@@ -1,0 +1,46 @@
+---
+title: "Seelengefäße und der Mortician"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Seelengefäße und der Mortician
+
+## Gefäße
+
+| Gegenstand | Verwendung |
+| --- | --- |
+| Zerbrochenes Seelengefäß | Wird beim Abbau von Verfallenem Tachylit gefunden (20 Prozent, +10 Prozent pro Glück-Stufe). Der Mortician repariert es für 1 Goldbarren. |
+| Leeres Seelengefäß | Halte die Benutzen-Taste auf einem lebenden Mob gedrückt, um das Einfangen der Seele zu kanalisieren. Die Seele wird nur entfernt, wenn die Kanalisierung endet und der Wurf gelingt; andernfalls zerbricht das Gefäß, und du erhältst Zermürbung. Wirkt nicht bei Bossen oder bereits seelenlosen Mobs. |
+| Gefülltes Seelengefäß | Speichert eine Seele. Setze sie von Hand oder mit einem Werfer frei, um den Mob zurückzubringen (ist er gestorben, bricht er zusammen). Handle damit beim Mortician. Aktive Obelisken nehmen es als Seelenenergie auf. |
+| Kreatives Seelengefäß | Nur im Kreativmodus. Gelingt immer. |
+| Versiegeltes Überrest-Gefäß | Verflucht eine sterbliche Seele zum Überrest; gibt ein leeres Gefäß zurück. |
+| Reines Seelengefäß | Heilt eine Überrest- oder Vagabunden-Seele in Richtung sterblich; gibt ein leeres Gefäß zurück. Ein besessener Körper folgt weiterhin den Heilungsregeln. |
+| Ichor-Gefäße | Verleihen 10 Minuten lang Emanzipation, Rückforderung, Zermürbung oder Buße. Siehe [Seeleneffekte](effects.mdx). |
+| Totem der Skelettierung | Eine Variante des Totems der Unsterblichkeit, die dich als Skelett wiederbelebt. Siehe [Wiederbelebungen](datapacks/resurrections.mdx). |
+
+![Eine Seele mit einem Gefäß einfangen](@requiemunofficial:vessel_capture){center width=400}
+
+### Einfangchance
+
+Die Chance hängt von deiner Zermürbung sowie von Gesundheit, maximaler Gesundheit, Rüstung und Zähigkeit des Ziels ab. Mobs unterscheiden sich in ihrer Seelenabwehr. Die Konfigurationsoption `soulCaptureChance` (0 bis 1, Standard 1) skaliert die Chance bei Kills mit einem leeren Gefäß.
+
+Bosse und Geister stehen im Tag `soul_capture/soul_capture_blacklist`. Der Warden und der Wither sind *Seelenaggregate* und bringen mehr Energie.
+
+## Der Mortician
+
+![Handel mit dem Mortician](@requiemunofficial:mortician_trades){center width=400}
+
+Der Mortician ist ein fahrender Händler, der nie verschwindet. Er kann weder besessen noch eingefangen werden. Er handelt mit:
+
+| Du gibst | Du erhältst |
+| --- | --- |
+| 32 Goldbarren + 1 Netheritbarren | Versiegeltes Überrest-Gefäß |
+| Zerbrochenes Seelengefäß + 1 Goldbarren | Leeres Seelengefäß |
+| Buch Menschlichkeit I + 20 Goldbarren | Buch Menschlichkeit II (5 Verwendungen) |
+| Gefülltes Gefäß mit der Seele eines Dorfbewohners + 5 Gold | Ichor-Gefäß der Emanzipation |
+| Gefülltes Gefäß mit der Seele eines Axolotls + 5 Gold | Ichor-Gefäß der Rückforderung |
+| Gefülltes Gefäß mit der Seele eines Ghasts + 5 Gold | Ichor-Gefäß der Zermürbung |
+| Gefülltes Gefäß mit der Seele eines Plünderers + 5 Gold | Ichor-Gefäß der Buße |
+
+Bücher Menschlichkeit I findet man in Netherfestungen.

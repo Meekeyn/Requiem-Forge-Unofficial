@@ -1,0 +1,81 @@
+---
+title: "命令、游戏规则、按键与配置"
+icon: minecraft:command_block
+related_items: []
+---
+
+# 命令、游戏规则、按键与配置
+
+## 命令
+
+所有命令均以 `/requiem` 开头。目标默认为命令执行者。需要权限等级 2。
+
+| 命令 | 效果 |
+| --- | --- |
+| `/requiem remnant query [player]` | 显示玩家的残魂类型。 |
+| `/requiem remnant set <remnant_type> [players]` | 设置残魂类型，例如 `requiemunofficial:remnant` 或 `requiemunofficial:mortal`。 |
+| `/requiem vagrant query [player]` | 玩家是否为虚灵幽灵。 |
+| `/requiem vagrant set <true or false> [players]` | 将玩家变为幽灵或变回原样。 |
+| `/requiem possession start <mob> [player]` | 让游魂附身一只生物。 |
+| `/requiem possession stop [players]` | 停止附身。 |
+| `/requiem shell create [player]` | 在命令执行位置创建一具复制该玩家的躯壳。 |
+| `/requiem shell split [players]` | 分离玩家，效果如同按下了解离键。 |
+| `/requiem shell merge <shell> [player]` | 将游魂与躯壳合并。 |
+| `/requiem shell identity set <shells> <profile>` | 设置躯壳的名称和皮肤。 |
+| `/requiem soul query <entity>` | 实体是否拥有灵魂。 |
+| `/requiem soul remove <entities>` | 移除灵魂，效果如同使用了容器。 |
+| `/requiem soul restore <entities>` | 恢复灵魂。 |
+| `/requiemunofficial mortal [players]` | **仅限移植版。** 使玩家成为凡人。 |
+
+直接召唤一只无魂的生物：
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+（这是原版的语法；在本移植版中，请在召唤后使用 `/requiem soul remove`。）
+
+### 选择器与谓词
+
+原版添加了谓词 `requiem:live_shell`、`requiem:possessing`、`requiem:possessed` 以及选择器参数 `requiem:possessor`。参见[战利品、谓词与触发条件](datapacks/loot.mdx)。
+
+## 游戏规则
+
+| 规则 | 取值 | 默认值 | 含义 |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | 在宿主上方显示附身者的名称。 |
+| `requiem:disableCure` | true/false | false | 完全禁用治愈。 |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **仅限移植版。** 附身中的玩家断开连接时留下容器。 |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | 新玩家如何选择灵魂类型。 |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | 灵魂是否保留宿主的物品栏。 |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | 敌对生物是否会察觉被附身的宿主。 |
+
+## 按键绑定
+
+| 按键 | 默认值 | 用途 |
+| --- | --- | --- |
+| 解离 | `,` | 离开当前身体（除非宿主是无摩擦宿主，否则需要解放效果）。 |
+| 能力 | 鼠标右键 | 使用宿主的特殊动作。 |
+| 无条件离开 | `V` | **仅限移植版。** 离开任何身体，仅在配置启用时有效。 |
+
+## 配置文件
+
+![Requiem 设置界面](@requiemunofficial:config_screen){center width=400}
+
+模组的通用配置文件（`config` 文件夹中的 `requiemunofficial-common.toml`，章节 `requiemunofficial`）：
+
+| 选项 | 默认值 | 含义 |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | 将被击杀生物的灵魂捕获到空容器中的几率。 |
+| `rift.riftTeleportEnergyCost` | 0 | 每次裂隙传送消耗的灵魂能量。 |
+| `runestones.runeEffectBaseDurationTicks` | 220 | 符文效果的基础持续时间。 |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | 方尖碑宽度每超过 1 增加的额外时间。 |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | 符文等级每超过 1 增加的额外时间。 |
+| `runestones.obeliskRequireSoulBlocks` | true | 方尖碑附近需要有灵魂沙或灵魂土。 |
+| `runestones.obeliskStoredEnergyBonus` | false | **仅限移植版。** 储存的能量最多可额外增加 0.5 的功率。 |
+| `extras.runeCraftingRecipes` | false | **仅限移植版。** 符文玄武玻璃的合成配方。 |
+| `extras.ichorVesselUseConditions` | false | **仅限移植版。** 收复需要有缺失的生命值；损耗和忏悔灵液无法饮用。 |
+| `possession.allowUnconditionalPossessionExit` | false | **仅限移植版。** 启用 `V` 键。 |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **仅限移植版。** 活着的残魂可以用 `,` 离开自己的身体。 |
+
+仅客户端选项**华丽的无形体着色器渲染**（`fancyDemonRender`，默认开启）位于同一个设置界面中。它会切换无形灵魂上显示的特殊视觉效果，如果影响帧数，可以将其关闭。

@@ -1,0 +1,52 @@
+---
+title: "Differences from original Requiem"
+icon: minecraft:writable_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# Differences from original Requiem
+
+The original Requiem 2.0.0-beta.16 runs on Quilt for Minecraft 1.19.2. Requiem Unofficial is a port to **NeoForge 1.21.1** (with a separate Forge 1.20.1 branch) and keeps the beta.16 rules. Behaviour was ported from beta.16 code, but the port was tested by the author, not by the original team.
+
+## Platform
+
+| | Original | Port |
+| --- | --- | --- |
+| Loader | Quilt (Fabric mods run) | NeoForge 1.21.1 |
+| Minecraft | 1.19.2 | 1.21.1 |
+| Origins | Optional | Optional, soul type layer is included |
+| Pandemonium expansion | Yes | No |
+| Configuration | Game rules and data packs | Game rules, data packs **and** a config file |
+
+## Identifiers
+
+The port uses the namespace `requiemunofficial` for its own content. For compatibility it also reads the original paths:
+
+- Default data lives in `data/requiem/...` (tags, `mob_items`, `requiem_resurrections`, `entity_mobility.json`), so packs written for the original overwrite the same files.
+- `mob_items` `type` accepts both `requiem:diet` and `requiemunofficial:diet` (also `healing`, `cure`).
+- Loot conditions `requiem:host`, `requiem:possessor`, `requiem:bound_shell`, `requiem:rift_mortician` are accepted.
+- Game rule ids and `/requiem` keep the original `requiem:` names.
+
+> [!WARNING]
+> Some fields inside shipped data use the new namespace, such as the predicate `requiemunofficial:can_be_cured` and the biome tag key `requiemunofficial:biome_tag` in resurrections. An original data pack that uses the old `requiem:` ids for those may need editing.
+
+## Added by the port
+
+- `/requiemunofficial mortal` command.
+- Game rule `requiem:dropVesselOnDisconnect`.
+- A config file with the options listed in [Commands, gamerules, keys and config](commands.mdx). Everything marked *Port-only* is off by default, so the default experience matches the original.
+- Key `V` for leaving any body (off unless enabled).
+- JEI information pages for the main items, and an optional Oracle Index guide and Universal Multiblock Viewer obelisk guide (this documentation).
+- Bewitchment ritual recipes, loaded only when Bewitchment is present.
+- Origins powers have English names for both namespaces (`requiem` and `requiemunofficial`).
+
+## Behaviour notes
+
+- **Possession targets.** As in the original, a body must be soulless. The tag `possession/possessables` does not gate hosts that are already soulless, so modded mobs work after their soul is removed.
+- **Mortician trades** match the original. The Mortician cannot be possessed or captured.
+- **Commands.** `/requiem` is the same as beta.16. Port extras sit under `/requiemunofficial`.
+- **Shell position.** A shell that is not loaded has no known position; checks on distance or location for it fail.
+
+## Not covered
+
+The original documents the Mortician, obelisks and add-ons in pages that were not used to write this guide; details there come from the port's own code.

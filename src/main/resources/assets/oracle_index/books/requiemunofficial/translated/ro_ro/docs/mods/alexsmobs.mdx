@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+Id-ul modului `alexsmobs`. Intrările se aplică doar când acest mod este instalat.
+
+Creaturi cu date: **101**.
+
+## Abilități (din cod)
+
+Alex's Mobs este detectat doar după id-ul din registru, fără dependență la compilare. Apelurile de animație folosesc reflecție și eșuează silențios dacă numele diferă. Efectele **tastei de atac**:
+
+| Grup | Creaturi | Efect |
+| --- | --- | --- |
+| Mingi de foc | `sunbird`, `straddler` | Minge de foc mică (sunbird) sau mare (straddler), și înainte fără țintă (rază 15, reîncărcare 24) |
+| Rafală | `guster` | Recul, Încetinire 50 de ticuri, 4 daune; rafală înainte pe o rază de 6 blocuri fără țintă |
+| Lovitură cu piciorul | `kangaroo` | Lovitură cu piciorul sau cu pumnul, recul și ridicare, 3 daune |
+| Atacatori care se teleportează | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Se teleportează cam 1.8 blocuri în spatele țintei, apoi 3 daune |
+| Otravă | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Otrăvire 100 de ticuri (rattlesnake mai puternic) |
+| Prinzători care încetinesc | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Trage ținta spre tine, Încetinire 60 de ticuri (puternică) |
+| Frig și întuneric | `froststalker`, `skreecher` | Încetinire plus înghețare (froststalker), Întuneric plus Încetinire (skreecher) |
+| Stare | `skunk` Orbire și Greață; `soul_vulture` Wither; `crimson_mosquito` Slăbiciune și te vindecă cu 2 | |
+| Balene | `cachalot_whale`, `orca` | Recul și împingere în jos |
+| Atacatori în plin | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Se năpustesc asupra țintei |
+| Lovitori grei | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Recul și ridicare mai puternice (rhinoceros, elephant, void_worm cele mai puternice) |
+
+**Tasta de abilitate:**
+
+| Creatură | Acțiune | Reîncărcare |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Se teleportează până la 32 de blocuri înainte | 40 |
+| `guster` | Rafală înainte | 30 |
+| `kangaroo` | Salt (1.2 înainte, 0.7 în sus) | 30 |
+| `roadrunner`, `gazelle` | Salt lung (1.8 înainte, 0.25 în sus) | 40 |
+
+**Reguli pasive:** grupul rezistent la foc și vătămat de apă (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) primesc Rezistență la foc, înot în lavă și suferă daune de la apă. Cei care respiră sub apă (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) respiră apă. Cu ochi de noapte: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Putere de salt: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
+
+Hrană de vindecare (date): ierbivorele mănâncă plante, carnivorele carne crudă, consumatoarele de pește pește crud.
+
+## Tabelul creaturilor
+
+| Creatură | Suflet / gazdă | Inventar | Vedere | Comportament | Mișcare | Altele |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | gazdă | fără obiecte | - | - | înot activat | - |
+| `anaconda` | gazdă | fără obiecte | - | - | înot activat | - |
+| `anaconda_part` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `anteater` | gazdă | fără obiecte | - | - | - | - |
+| `bald_eagle` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `banana_slug` | gazdă | fără obiecte | - | - | - | - |
+| `bison` | gazdă | fără obiecte | - | - | - | - |
+| `blobfish` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `blue_jay` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `bone_serpent` | gazdă | fără obiecte | - | - | înot plutitor | - |
+| `bone_serpent_part` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `bunfungus` | gazdă | fără obiecte | - | - | mers în salturi | - |
+| `cachalot_part` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `cachalot_whale` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `caiman` | gazdă | fără obiecte | - | - | înot activat | - |
+| `capuchin_monkey` | gazdă | obiect în mână | - | - | se cațără pe pereți | - |
+| `catfish` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `cave_centipede` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `centipede_body` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `centipede_head` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `centipede_tail` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `cockroach` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `comb_jelly` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `cosmaw` | gazdă | fără obiecte | - | - | zbor forțat | - |
+| `cosmic_cod` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `crimson_mosquito` | gazdă | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `crocodile` | gazdă | fără obiecte | - | - | înot activat | - |
+| `crow` | gazdă | obiect în mână | - | - | zbor activat, înot dezactivat | - |
+| `devils_hole_pupfish` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `dropbear` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `elephant` | gazdă | fără obiecte | - | - | - | - |
+| `emu` | gazdă | fără obiecte | - | - | - | - |
+| `endergrade` | gazdă | fără obiecte | - | - | zbor forțat | - |
+| `enderiophage` | gazdă | fără obiecte | - | - | zbor forțat | - |
+| `farseer` | blocat | fără obiecte | - | - | zbor forțat | nu poate fi capturat |
+| `flutter` | gazdă | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `fly` | gazdă | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `flying_fish` | gazdă | fără obiecte | - | - | zbor activat, înot forțat, se zbate pe uscat | - |
+| `frilled_shark` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `froststalker` | gazdă | fără obiecte | - | - | - | - |
+| `gazelle` | gazdă | fără obiecte | - | - | - | - |
+| `gelada_monkey` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `ghost_miner` | gazdă | fără obiecte | - | - | - | - |
+| `giant_squid` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `giant_squid_part` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `gorilla` | gazdă | obiect în mână | - | - | se cațără pe pereți | - |
+| `grizzly_bear` | gazdă | fără obiecte | - | - | înot activat | - |
+| `guster` | gazdă | fără obiecte | - | - | zbor forțat | - |
+| `hammerhead_shark` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `hummingbird` | gazdă | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `jerboa` | gazdă | fără obiecte | - | - | mers în salturi | - |
+| `kangaroo` | gazdă | fără obiecte | - | - | mers în salturi | - |
+| `komodo_dragon` | gazdă | fără obiecte | - | - | - | - |
+| `laviathan` | gazdă | fără obiecte | - | - | înot plutitor | - |
+| `laviathan_part` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `leafcutter_ant` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `leafcutter_ant_queen` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `lobster` | gazdă | fără obiecte | - | - | înot activat | - |
+| `maned_wolf` | gazdă | fără obiecte | - | - | - | - |
+| `mantis_shrimp` | gazdă | fără obiecte | - | - | înot activat | - |
+| `mimic_octopus` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `mimicube` | gazdă | fără obiecte | - | - | înot plutitor, mers în salturi | - |
+| `moose` | gazdă | fără obiecte | - | - | - | - |
+| `mudskipper` | gazdă | fără obiecte | - | - | înot activat, mers în salturi | - |
+| `mungus` | gazdă | fără obiecte | - | - | - | - |
+| `murmur` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `murmur_head` | gazdă | fără obiecte | - | - | zbor forțat | - |
+| `orca` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `platypus` | gazdă | fără obiecte | - | - | înot activat | - |
+| `potoo` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `raccoon` | gazdă | obiect în mână | - | - | se cațără pe pereți | - |
+| `rain_frog` | gazdă | fără obiecte | - | - | mers în salturi | - |
+| `rattlesnake` | gazdă | fără obiecte | - | - | - | - |
+| `rhinoceros` | gazdă | fără obiecte | - | - | - | - |
+| `roadrunner` | gazdă | fără obiecte | - | - | - | - |
+| `rocky_roller` | gazdă | fără obiecte | - | - | mers în salturi | - |
+| `sea_bear` | gazdă | fără obiecte | - | - | înot activat | - |
+| `seagull` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `seal` | gazdă | fără obiecte | - | - | înot activat | - |
+| `shoebill` | gazdă | fără obiecte | - | - | zbor activat | - |
+| `skelewag` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `skreecher` | gazdă | fără obiecte | - | - | se cațără pe pereți | - |
+| `skunk` | gazdă | fără obiecte | - | - | - | - |
+| `snow_leopard` | gazdă | fără obiecte | - | - | - | - |
+| `soul_vulture` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `spectre` | gazdă | fără obiecte | - | - | zbor forțat | - |
+| `straddler` | gazdă | fără obiecte | - | - | înot plutitor | - |
+| `stradpole` | gazdă | fără obiecte | - | - | înot plutitor | - |
+| `sugar_glider` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `sunbird` | gazdă | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `tarantula_hawk` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `tasmanian_devil` | gazdă | fără obiecte | - | - | - | - |
+| `terrapin` | gazdă | fără obiecte | - | - | înot activat | - |
+| `tiger` | gazdă | fără obiecte | - | - | - | - |
+| `toucan` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `triops` | gazdă | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+| `tusklin` | gazdă | fără obiecte | - | - | - | - |
+| `underminer` | gazdă | fără obiecte | - | - | - | - |
+| `void_worm` | blocat | fără obiecte | - | - | zbor forțat | nu poate fi capturat |
+| `warped_mosco` | gazdă | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `warped_toad` | gazdă | fără obiecte | - | - | înot activat, mers în salturi | - |
+
+## Posedare și suflet
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Gazde listate (posedabile) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| Nu pot fi posedate niciodată (lista neagră) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Inventar și echipament
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Poate ține și folosi un obiect (utilizatori de obiecte) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## Capturarea sufletului
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Nu pot fi capturate | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Grupuri folosite de diete și reguli
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Bossi | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| Ierbivore (vindecare cu plante) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| Carnivore (vindecare cu carne crudă) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| Consumatoare de pește (vindecare cu pește crud) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## Profiluri de mișcare
+
+| Creatură | flightMode | swimMode | walkMode | climbsWalls | trece prin pereți / se zbate | gravity | inertia | fallSpeedModifier | viteză |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | viteză pe uscat -0.35, viteză în apă 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | viteză în apă 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | viteză pe uscat -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | viteză pe uscat -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | viteză pe uscat -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | viteză în apă 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | se zbate | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | viteză în apă 0.45 |
+| `capuchin_monkey` | - | - | - | da | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `cave_centipede` | - | - | - | da | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | da | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | da | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | viteză în apă 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | viteză pe uscat -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `dropbear` | - | - | - | da | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | se zbate | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | da | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | se zbate | - | 0.65 | - | - |
+| `gorilla` | - | - | - | da | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | viteză în apă 0.35 |
+| `leafcutter_ant` | - | - | - | da | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | da | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | viteză în apă 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | viteză în apă 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | viteză în apă 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | da | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | se zbate | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | viteză în apă 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | viteză pe uscat -0.55 |
+| `raccoon` | - | - | - | da | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | viteză în apă 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | viteză pe uscat -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | viteză pe uscat -0.45, viteză în apă 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `skreecher` | - | - | - | da | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | viteză pe uscat -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | viteză pe uscat -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | viteză pe uscat -0.35, viteză în apă 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | viteză pe uscat -0.55 |
+| `triops` | - | FORCED | - | - | se zbate | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | viteză în apă 0.25 |
+
+## Hrană, vindecare și cură
+
+| Tip | Fișier | Cine | Ce |
+| --- | --- | --- | --- |
+| vindecare | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| vindecare | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| vindecare | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

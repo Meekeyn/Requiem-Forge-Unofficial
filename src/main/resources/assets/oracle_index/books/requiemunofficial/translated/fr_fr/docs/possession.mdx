@@ -1,0 +1,62 @@
+---
+title: "Possession et hôtes"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Possession et hôtes
+
+En tant que vagabond, fais un clic droit sur un mob pour tenter de t'en emparer. Une icône d'âme s'affiche sur les hôtes valides.
+
+![La santé de l'hôte affichée à la place des cœurs](@requiemunofficial:possessed_hud){center width=400}
+
+## Quels corps peuvent être pris
+
+Une cible est acceptée lorsque toutes ces conditions sont réunies :
+
+1. Tu es un vagabond, tu ne possèdes pas déjà un corps et tu n'es pas sous une Pénitence qui bloque la possession.
+2. La cible est vivante, n'est pas un joueur et n'a aucun passager.
+3. Elle ne figure **pas** dans le tag `requiemunofficial:possession/possession_blacklist` (boss, fantômes, le croque-mort).
+4. Elle est **sans âme** : soit elle figure dans le tag `requiemunofficial:possession/soulless` (zombies, squelettes, golems, fantômes, zoglins), soit son âme a été retirée avec un [Réceptacle d'âme vide](vessels.mdx) ou `/requiem soul remove`.
+5. Elle n'est pas déjà possédée par quelqu'un d'autre.
+
+Tout ce qui possède une âme échoue avec le message *« possède encore une âme »*. C'est pourquoi les mobs de mods fonctionnent aussi : une fois l'âme retirée, n'importe quel mob vivant peut devenir un hôte. Le tag `possession/possessables` liste les mobs qui sont des hôtes prévus, mais avec cette règle il ne bloque rien de ce qui est déjà sans âme (l'original précise la même chose : il est sans importance quand Pandemonium est installé).
+
+Les joueurs ne peuvent pas être possédés. Tenter de posséder un Enderman avant d'avoir retiré son âme le téléporte, et t'entraîne avec lui.
+
+![Icône de possession au niveau du viseur](@requiemunofficial:vagrant_possess){center width=400}
+
+## Déplacement et combat
+
+Les mobs possédés sont plus lents, ne régénèrent pas naturellement leur santé, ne peuvent pas faire d'attaque balayante et ne peuvent pas dormir (sauf les villageois, les chats et les renards). Les attaques utilisent le comportement propre de l'hôte : les creepers s'amorcent en attaquant, les shulkers visent automatiquement la cible la plus proche quand rien n'est dans ton viseur. Les particularités de déplacement (vol, nage, escalade des murs, gravité) viennent de [Mobilité des entités](datapacks/mobility.mdx).
+
+Les mobs possédés ne rapportent ni XP de combat ni butin rare, car le meurtre n'est pas attribué à un joueur. Une arme avec **Humanité I** permet d'obtenir du butin rare sans XP ; **Humanité II** permet aussi l'XP.
+
+## Détection
+
+Les mobs hostiles peuvent remarquer un hôte possédé et l'attaquer. La règle de jeu `requiem:possessionDetection` vaut `DISABLED`, `NORMAL` (par défaut) ou `HARD`.
+
+## Faim et régimes
+
+Les mobs possédés n'utilisent généralement pas la barre de faim. La barre de faim classique est utilisée par le tag `behavior/regular_eaters` (humains et piglins). Les régimes sont restreints :
+
+| Groupe de mobs | Mange |
+| --- | --- |
+| Villageois | Nourriture végétarienne et pâtisseries |
+| Illageois | Nourriture à base de viande et pâtisseries |
+| Sorcières | Champignons et nourriture « déraisonnable », pâtisseries |
+| Piglins | Porc et nourriture en or |
+
+Nourritures spéciales (configurées dans [Objets des mobs](datapacks/mob-items.mdx)) : les zombies mangent de la viande crue et l'En-cas de zombie ; les noyés mangent du poisson cru et le Mets de noyé ; les squelettes utilisent des os pour la Prothèse osseuse (soigne 2 cœurs) et du lait pour les Bienfaits du calcium ; les renards se soignent avec des baies.
+
+## Inventaire
+
+Ce qu'un hôte peut porter dépend de tags : `inventory/item_users` (un objet tenu), `inventory/armor_users`, `inventory/inventory_carriers` (inventaire entier), `inventory/hotbar_carriers`, `inventory/supercrafters` (fabrication portable 3x3) et `inventory/armor_banned`. La règle de jeu `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) détermine si l'âme conserve l'inventaire en quittant l'hôte.
+
+## Vision
+
+Certains hôtes voient différemment : `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Les shaders correspondants sont inclus.
+
+## Quitter un hôte
+
+Quitte-le avec la touche de dissociation (`,`) lorsque tu as l'Émancipation, ou à tout moment depuis un hôte sans friction. Le portage ajoute une touche facultative pour quitter n'importe où (voir [Différences](differences.mdx)).

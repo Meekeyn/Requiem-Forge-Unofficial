@@ -1,0 +1,25 @@
+---
+title: "生物: 食事と回復"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# 生物: 食事と回復
+
+`requiem/mob_items` から得た、バニラの生物に適用される食事、特別な食べ物、治療のルールです。形式: [モブのアイテム](../datapacks/mob-items.mdx)。
+
+| 種類 | ファイル | 対象 | 内容 |
+| --- | --- | --- | --- |
+| 食事 | `illager_diet` | `evoker`, `pillager`, `vindicator` | `#requiemunofficial:food/illager_diet` |
+| 食事 | `piglin_diet` | `piglin`, `piglin_brute` | `#requiemunofficial:food/piglin_diet` |
+| 食事 | `piglin_diet_always_edible` | `piglin`, `piglin_brute` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| 食事 | `villager_base_diet` | `evoker`, `pillager`, `villager`, `vindicator`, `wandering_trader`, `witch` | `#requiemunofficial:food/villager_base_diet` |
+| 食事 | `villager_diet` | `villager`, `wandering_trader` | `#requiemunofficial:food/villager_diet` |
+| 食事 | `witch_diet` | `witch` | `#requiemunofficial:food/witch_diet` |
+| 食事 | `witch_diet_always_edible` | `witch` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| 回復 | `bony_prosthesis` | `bogged`, `skeleton`, `stray`, `wither_skeleton` | `#requiemunofficial:bones` (replace_bone) |
+| 回復 | `drowned_delicacy` | `drowned` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| 回復 | `enderman_pearl` | `enderman` | `minecraft:ender_pearl` (eat_to_heal) |
+| 回復 | `foxy_berry` | `fox` | `minecraft:sweet_berries` (eat_to_heal) |
+| 回復 | `zombie_snack` | `drowned`, `giant`, `husk`, `zombie`, `zombie_horse`, `zombie_villager`, `zombified_piglin` | `#requiemunofficial:raw_meats` (eat_to_heal) |
+| 治療 | `undead_cure` | `can_be_cured` | `#requiemunofficial:undead_cures` |

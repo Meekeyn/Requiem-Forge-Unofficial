@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Id моду `adventurez`. Записи діють, лише якщо мод установлено.
+
+Істот з даними: **8**.
+
+## Таблиця істот
+
+| Істота | Душа / тіло | Інвентар | Зір | Поведінка | Рух | Інше |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | без предметів | - | - | політ forced | - |
+| `necromancer` | бездушне | увесь інвентар, броня | нічний зір, курина сліпота | безкоштовні стріли | - | скелетизоване |
+| `orc` | - | увесь інвентар | - | - | - | - |
+| `skeleton_vanguard` | бездушне | увесь інвентар, броня | нічний зір, курина сліпота | безкоштовні стріли | - | скелетизоване |
+| `soul_reaper` | бездушне | увесь інвентар, броня | нічний зір, курина сліпота | безкоштовні стріли | - | скелетизоване |
+| `summoner` | бездушне | увесь інвентар, броня | нічний зір, курина сліпота | безкоштовні стріли | - | скелетизоване |
+| `the_eye` | заборонено | без предметів | - | - | - | не можна впіймати |
+| `wither_puppet` | бездушне | увесь інвентар, без броні | нічний зір, курина сліпота | безкоштовні стріли | - | скелетизоване |
+
+## Заволодіння і душа
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Бездушні (завжди придатні тіла) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Перелічені тіла (possessables) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Не можна зайняти (чорний список) | 1 | `the_eye` |
+
+## Інвентар і спорядження
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Тримають і використовують предмет (item users) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Носять броню | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Броня заборонена | 1 | `wither_puppet` |
+| Увесь інвентар гравця | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Зір
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Нічний зір | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Курина сліпота | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Поведінка
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Луки й арбалети без боєприпасів | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Захоплення душі
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Не можна впіймати | 1 | `the_eye` |
+
+## Перетворення
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Можуть використовувати Тотем скелетизації | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Групи для дієт і правил
+
+| Тег | Усього | Істоти |
+| --- | --- | --- |
+| Нежить | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Скелети | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Гуманоїдні скелети | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Боси | 1 | `the_eye` |
+
+## Профілі руху
+
+| Істота | flightMode | swimMode | walkMode | climbsWalls | phases / flops | gravity | inertia | fallSpeedModifier | speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## Їжа, лікування і зцілення
+
+| Вид | Файл | Хто | Що |
+| --- | --- | --- | --- |
+| лікування | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

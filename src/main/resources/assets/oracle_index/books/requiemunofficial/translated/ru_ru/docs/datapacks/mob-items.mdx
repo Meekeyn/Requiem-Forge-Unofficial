@@ -1,0 +1,92 @@
+---
+title: "Датапаки: предметы мобов"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Датапаки: предметы мобов
+
+Папка: `data/<пространство>/requiem/mob_items/{diets,healing,cure}`. Каждый файл — одно переопределение.
+
+Общие поля:
+
+| Поле | Смысл |
+| --- | --- |
+| `schema_version` | `1` для текущих файлов, `0` для старой схемы. |
+| `priority` | Выше — раньше. По умолчанию 100. |
+| `enabled` | По умолчанию true. |
+| `tooltip` | Необязательный текстовый компонент подсказки предмета. |
+| `mob` | Предикат сущности: занятый моб. Можно использовать `type` с `#тегом` или предикат порта `requiemunofficial:can_be_cured`. |
+| `override` | Само поведение, см. ниже. |
+
+`override.type` можно писать как `requiemunofficial:<имя>` или `requiem:<имя>`.
+
+## diet (диета)
+
+Что моб может есть (все подходящие диеты объединяются):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` — предикат предмета. Необязательный `filter`: `none` или `remove_harmful_effects`.
+
+## healing (лечение)
+
+Особые предметы, которые лечат. `usage` — `eat_to_heal` или `replace_bone` (замена кости у скелета, лечит 2 сердца).
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` и `cooldown` задаются в тиках.
+
+## cure (исцеление)
+
+Как лечится нежить. Реагент применяется, пока у тела есть Слабость:
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+Предметный тег `undead_cures` содержит золотое яблоко. Файлы `undead_cure_catalyst.json` и `undead_cure_catalyst_long.json` используют схему 0 и разрешают зелья Слабости как катализатор.
+
+## Поставляемые файлы
+
+| Папка | Файлы |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+Чтобы добавить еду для моба вашего мода, скопируйте файл диеты, замените `mob.type` на свой тег, а `food` на свой предметный тег.

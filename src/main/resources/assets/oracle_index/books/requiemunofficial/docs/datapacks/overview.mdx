@@ -1,0 +1,46 @@
+---
+title: "Data packs: overview"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# Data packs: overview
+
+Requiem is data driven. Anything below can be changed with an ordinary data pack (`data/<namespace>/...`) without Java code. Packs reload with `/reload`.
+
+## What is generic and what is Requiem-specific
+
+Recipes, loot tables, advancements, damage types and world generation use the normal Minecraft formats. The mod ships its own entries for them, and you can override or extend them as for any mod:
+
+| Folder | Content |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | Tachylite recipes and Bewitchment ritual recipes. |
+| `loot_table/blocks`, `loot_table/entities` | Block drops, Mortician and cured mob drops. |
+| `advancement/requiem` | Eight advancements: `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`. |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`. |
+| `worldgen/*`, `structure` | Derelict obelisk structures and biome tags `has_structure/derelict_obelisk`. |
+
+## Requiem-specific data
+
+These exist only in this mod and are the real configuration surface:
+
+| Page | Folder or file | Controls |
+| --- | --- | --- |
+| [Abilities](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | What souls and hosts can do. |
+| [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Which mobs are hosts, which carry items, diets, vision, obelisk blocks. |
+| [Mob items](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | What possessed mobs eat, heal with, and how undead are cured. |
+| [Resurrections](resurrections.mdx) | `requiem_resurrections` | How a dying remnant becomes a zombie, husk, drowned or skeleton. |
+| [Entity mobility](mobility.mdx) | `entity_mobility.json` | Flight, swimming, climbing, gravity of hosts. |
+| [Loot and predicates](loot.mdx) | `loot_table/requiem/possession`, loot conditions, predicates | Drops while possessing, custom conditions. |
+
+## Namespaces
+
+In your pack you may write either namespace. The mod's tags in `requiemunofficial:` include the matching tags in `requiem:`, so a pack written for the original Requiem keeps working. See [Differences](../differences.mdx).
+
+Optional entries are written as `{ "id": "othermod:mob", "required": false }` so the pack does not fail when the other mod is missing.
+
+## Rules of thumb
+
+- Prefer adding to a tag over replacing it. Use `"replace": false`.
+- Higher `priority` wins. The default is 100 for most files.
+- Everything here is read on the server, except vision, shaders and tooltips which are read on the client.

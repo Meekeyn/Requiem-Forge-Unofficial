@@ -1,0 +1,54 @@
+---
+title: "Almas, cuerpos y curación"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Almas, cuerpos y curación
+
+## Tipos de alma
+
+Todo jugador tiene un *tipo de alma*:
+
+- **Mortal**: un jugador normal. Al morir reapareces como de costumbre.
+- **Remanente** (llamado *Demonio* en la pantalla de Origins): al morir, tu alma se disocia del cuerpo y te conviertes en un **vagabundo**, un fantasma que debe encontrar un cuerpo nuevo.
+- **Vagabundo**: un remanente fuera de cualquier cuerpo. Consulta [Posesión y huéspedes](possession.mdx).
+
+## Primera muerte y convertirse en remanente
+
+Por defecto, la regla del juego `requiem:startingRemnantType` es `CHOOSE`: la primera vez que un jugador muere, un diálogo le pregunta si quiere convertirse en remanente. La elección otorga el logro *Un dilema diabólico* y el diálogo no vuelve a aparecer. Más adelante se puede cambiar la elección con una Vasija de remanente sellada del funerario (para convertirse en remanente) o con una Vasija de alma pura (para curarse de vuelta hacia mortal). Los operadores pueden establecerla con `/requiem remnant set` y `/requiemunofficial mortal`.
+
+`FORCE_REMNANT` convierte a todos los jugadores en remanentes y `FORCE_VANILLA` mantiene a todos como mortales. Cuando Origins está instalado, el tipo de alma se elige en la pantalla de Origins (capa `requiemunofficial:soul_type`, orígenes *Mortal* y *Demonio*).
+
+## Disociación
+
+El alma de un remanente muerto abandona el cuerpo. Como vagabundo tienes vuelo al estilo creativo, visión nocturna y puedes atravesar la mayoría de los bloques (camina contra una pared durante unos segundos). Puedes abandonar un cuerpo vivo a propósito con la tecla de disociación (por defecto `,`) mientras el efecto **Emancipación** está activo. Si lo haces como jugador normal, dejas una *cáscara de jugador*, una copia inerte de tu cuerpo, en la que se puede volver a entrar mientras siga viva. Los golems y otros *huéspedes sin fricción* se pueden abandonar en cualquier momento.
+
+## Convertirse en no-muerto
+
+Si mueres como remanente y tu alma conserva el cuerpo, este puede transformarse. Las reglas vienen como datos, consulta [Resurrecciones](datapacks/resurrections.mdx):
+
+| Causa de la muerte | Resultado |
+| --- | --- |
+| Muerto por un mob de tipo zombi (etiqueta `zombies`) con nivel de luz 8 o menos | Zombi |
+| Ahogado en un bioma oceánico con nivel de luz 10 o menos | Ahogado |
+| Muerto por lava en el Nether | Esqueleto wither |
+| Asfixiado con la cabeza dentro de arena | Husk |
+| Morir con un Tótem de esqueletización en el inventario | Esqueleto, o esqueleto wither si tienes el efecto Wither |
+| El mismo tótem mientras posees un mob esqueletizable | Esqueleto, o esqueleto wither con el efecto Wither en el huésped |
+
+Tu alma conserva su inventario y el control del nuevo cuerpo.
+
+## Curación: volver a ser humano
+
+Un remanente no-muerto se cura como un aldeano zombi: consigue **Debilidad** y luego come una **manzana dorada**. Cuando se acaba la Fuerza resultante, vuelves a ser humano y se elimina el Desgaste. Otros jugadores pueden curarte del mismo modo. Solo los no-muertos humanoides (etiquetas `humanoid_zombies` y `humanoid_skeletons`) pueden convertirse en cuerpos de jugador. Un aldeano zombi curado se convierte en un *Aldeano curado*; un piglin zombificado se convierte en un *Hombre cerdo* o un *Bruto hombre cerdo*; estos se pueden poseer sin quitarles un alma. Los objetos de curación están en la etiqueta de objetos `requiemunofficial:undead_cures` y se configuran en [Objetos de mobs](datapacks/mob-items.mdx).
+
+La regla del juego `requiem:disableCure` desactiva la curación.
+
+## Desgaste y modo extremo
+
+Cada muerte de un cuerpo añade **Desgaste** (consulta [Efectos del alma](effects.mdx)). En modo extremo crece el doble de rápido, y morir con un huésped en Desgaste IV hace perder el mundo.
+
+## Energía de almas
+
+Las almas capturadas se miden en *energía de almas*: las almas mortales y no-muertas dan 2 por alma, las bestias 1 y los conjuntos (Warden, Wither) 3. Los obeliscos absorben las vasijas llenas como energía almacenada que los rituales consumen.

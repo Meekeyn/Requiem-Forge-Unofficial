@@ -1,0 +1,96 @@
+---
+title: "データパック: タグ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# データパック: タグ
+
+タグファイルは `data/<namespace>/tags/entity_type/...`、`tags/block/...`、`tags/item/...` に置きます。パックでは名前空間 `requiemunofficial` または `requiem` を使います。デフォルトの形式:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## エンティティタイプのタグ
+
+### 憑依
+
+| タグ | 意味 |
+| --- | --- |
+| `possession/soulless` | 魂のないモブ(ゾンビ、スケルトン、ゴーレム、ファントム、ゾグリン)。常に有効な宿主。 |
+| `possession/possessables` | 宿主として想定されたモブ(約150項目)。魂のないモブへの憑依を妨げ**ない**。[憑依](../possession.mdx)を参照。 |
+| `possession/possession_blacklist` | 憑依できない: `bosses`、`ghosts`、モーティシャン。最初に判定される。 |
+| `possession/frictionless_hosts` | 解放なしで、いつでも出られる(ゴーレム、動けないモブ)。 |
+
+### 行動
+
+| タグ | 意味 |
+| --- | --- |
+| `behavior/immovable` | 通常は移動できない(シュルカー、Biomes Makeoverのストーンゴーレム)。 |
+| `behavior/regular_eaters` | 通常の空腹ゲージを使う(人間、ピグリン)。 |
+| `behavior/arrow_generators` | 弓とクロスボウが矢弾を消費しない(デフォルト: 人型のスケルトン、ストーンゴーレム)。 |
+| `behavior/regular_sleepers` | 憑依中でも眠れる。 |
+
+### インベントリ
+
+| タグ | 意味 |
+| --- | --- |
+| `inventory/item_users` | アイテムを持って使える。 |
+| `inventory/armor_users` / `armor_banned` | 防具を許可、または禁止する(禁止が優先)。 |
+| `inventory/inventory_carriers` | プレイヤーのインベントリ全体。 |
+| `inventory/hotbar_carriers` | ホットバーのみ。 |
+| `inventory/supercrafters` | 持ち運べる3x3のクラフト欄。 |
+
+### 視界
+
+`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`(暗視)、`vision/hemeralopes`(夜盲症)。
+
+### 変容
+
+| タグ | 意味 |
+| --- | --- |
+| `transformation/skeletonizable` | 骨格化のトーテムを使える(人型のゾンビ、スケルトン、人間、ピグリン)。 |
+| `transformation/replaceable_skeletons` | 通常のスケルトンに置き換えられるスケルトン(デフォルト: ウィザースケルトン)。 |
+
+### 魂の捕獲
+
+| タグ | 意味 |
+| --- | --- |
+| `soul_capture/soul_aggregates` | より多くのエネルギーになる(ウォーデン、ウィザー)。 |
+| `soul_capture/soul_capture_blacklist` | 捕獲できない(ボス、幽霊、プレイヤー、モーティシャン)。 |
+
+### グループ
+
+再利用できるグループ: `undead`、`zombies`、`humanoid_zombies`、`skeletons`、`humanoid_skeletons`、`humans`、`villagers`、`villager_folk`、`illagers`、`piglins`、`witches`、`mushroom_folk`、`golems`、`bosses`、`ghosts`、`curable_undead`、およびAlex's Mobsのグループ `alexsmobs_herbivores`、`alexsmobs_carnivores`、`alexsmobs_fish_eaters`。これらは食事と治療のルールに使われます。
+
+## ブロックタグ
+
+| タグ | 意味 |
+| --- | --- |
+| `obelisk/core` | オベリスクのコアに使えるルーンストーン。 |
+| `obelisk/frame` | オベリスクの枠ブロック。 |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | ブロックのファミリー。 |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | 魂との干渉の仕方。 |
+
+## アイテムタグ
+
+`undead_cures`、`bones`、`pork`、`raw_meats`、`raw_fishes`、`food/*`(`baked_goods`、`cooked_meats`、`cooked_fishes`、`golden`、`illager_diet`、`meat_based`、`mushroom_based`、`piglin_diet`、`plant_based`、`vegetarian`、`villager_diet`、`villager_base_diet`、`witch_diet`)。
+
+## 魂のないモブにはどれでも憑依できるのに、なぜエンティティタグを使うのか
+
+憑依そのものに必要なのは魂のない体だけであり、他のModのモブであっても、容器で魂を取り除けば魂のない体になります。タグが決めるのは、**その後に起こるすべて**です。
+
+- どのように移動し、食べ、見るか。
+- アイテムや防具を持てるか。
+- 自由に出られるか、治療、骨格化、捕獲ができるか。
+- そもそも有効な対象か(`possession_blacklist`)、生まれつき魂がないものとして数えられるか(`soulless`)。
+
+新しい他のModのモブは、デフォルトでは素の宿主として機能します。手、食事、飛行の設定を与えるには、タグに追加してください。

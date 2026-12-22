@@ -1,0 +1,96 @@
+---
+title: "Data packs: tags"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Data packs: tags
+
+Tag files go in `data/<namespace>/tags/entity_type/...`, `tags/block/...` or `tags/item/...`. In a pack use the namespace `requiemunofficial` or `requiem`. Default format:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Entity type tags
+
+### Possession
+
+| Tag | Meaning |
+| --- | --- |
+| `possession/soulless` | Mobs with no soul (zombies, skeletons, golems, phantoms, zoglins). Always valid hosts. |
+| `possession/possessables` | Intended hosts (about 150 entries). Does **not** block possession of any mob that is soulless; see [Possession](../possession.mdx). |
+| `possession/possession_blacklist` | Never possessable: `bosses`, `ghosts`, Mortician. Checked first. |
+| `possession/frictionless_hosts` | Can be left at any time without Emancipation (golems, immovable mobs). |
+
+### Behaviour
+
+| Tag | Meaning |
+| --- | --- |
+| `behavior/immovable` | Cannot move normally (shulker, Biomes Makeover stone golem). |
+| `behavior/regular_eaters` | Use a normal hunger bar (humans, piglins). |
+| `behavior/arrow_generators` | Bows and crossbows do not use ammo (default: humanoid skeletons, stone golem). |
+| `behavior/regular_sleepers` | May sleep when possessed. |
+
+### Inventory
+
+| Tag | Meaning |
+| --- | --- |
+| `inventory/item_users` | May hold and use items. |
+| `inventory/armor_users` / `armor_banned` | Armor allowed or forbidden (banned wins). |
+| `inventory/inventory_carriers` | Whole player inventory. |
+| `inventory/hotbar_carriers` | Hotbar only. |
+| `inventory/supercrafters` | Portable 3x3 crafting grid. |
+
+### Vision
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (night vision), `vision/hemeralopes` (night blindness).
+
+### Transformation
+
+| Tag | Meaning |
+| --- | --- |
+| `transformation/skeletonizable` | May use a Totem of Skeletonization (humanoid zombies, skeletons, humans, piglins). |
+| `transformation/replaceable_skeletons` | Skeletons replaced by a regular skeleton (default: Wither Skeleton). |
+
+### Soul capture
+
+| Tag | Meaning |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Worth more energy (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | Cannot be captured (bosses, ghosts, players, Mortician). |
+
+### Groups
+
+Reusable groups: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, and Alex's Mobs groups `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. They feed the diet and cure rules.
+
+## Block tags
+
+| Tag | Meaning |
+| --- | --- |
+| `obelisk/core` | Runestones allowed in an obelisk core. |
+| `obelisk/frame` | Frame blocks of an obelisk. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Families of blocks. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | How souls interact. |
+
+## Item tags
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Why use entity tags if any soulless mob can be possessed?
+
+Possession itself only needs a soulless body, and any mob, even from another mod, becomes one when a vessel removes its soul. The tags decide **everything that happens after**:
+
+- how it moves, eats and sees;
+- whether it can carry items or armor;
+- whether it can be left freely, cured, skeletonized or captured;
+- whether it is ever a valid target at all (`possession_blacklist`) or counted as naturally soulless (`soulless`).
+
+A new modded mob works as a bare host by default. Add it to tags to give it hands, a diet or a flight profile.

@@ -1,0 +1,96 @@
+---
+title: "Датапаки: теги"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Датапаки: теги
+
+Файли тегів лежать у `data/<простір>/tags/entity_type/...`, `tags/block/...` або `tags/item/...`. У паку використовуйте простір `requiemunofficial` або `requiem`. Формат за замовчуванням:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Теги типів сутностей
+
+### Заволодіння
+
+| Тег | Зміст |
+| --- | --- |
+| `possession/soulless` | Моби без душі (зомбі, скелети, големи, фантоми, зоґліни). Завжди підходять як тіла. |
+| `possession/possessables` | Задумані тіла (близько 150 записів). **Не** блокує заволодіння будь-яким бездушним мобом, див. [Заволодіння](../possession.mdx). |
+| `possession/possession_blacklist` | Ніколи не можна зайняти: `bosses`, `ghosts`, Трунар. Перевіряється першим. |
+| `possession/frictionless_hosts` | Можна залишити будь-коли без Звільнення (големи, нерухомі моби). |
+
+### Поведінка
+
+| Тег | Зміст |
+| --- | --- |
+| `behavior/immovable` | Не можуть нормально рухатися (шалкер, кам'яний голем Biomes Makeover). |
+| `behavior/regular_eaters` | Звичайна шкала голоду (люди, піглини). |
+| `behavior/arrow_generators` | Луки й арбалети не витрачають боєприпаси (за замовчуванням гуманоїдні скелети, кам'яний голем). |
+| `behavior/regular_sleepers` | Можуть спати при заволодінні. |
+
+### Інвентар
+
+| Тег | Зміст |
+| --- | --- |
+| `inventory/item_users` | Можуть тримати та використовувати предмети. |
+| `inventory/armor_users` / `armor_banned` | Броня дозволена або заборонена (заборона головніша). |
+| `inventory/inventory_carriers` | Увесь інвентар гравця. |
+| `inventory/hotbar_carriers` | Лише хотбар. |
+| `inventory/supercrafters` | Переносна сітка крафту 3x3. |
+
+### Зір
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (нічний зір), `vision/hemeralopes` (куряча сліпота).
+
+### Перетворення
+
+| Тег | Зміст |
+| --- | --- |
+| `transformation/skeletonizable` | Можуть використовувати Тотем скелетизації (гуманоїдні зомбі, скелети, люди, піглини). |
+| `transformation/replaceable_skeletons` | Скелети, що замінюються звичайним скелетом (за замовчуванням скелет-іссушувач). |
+
+### Захоплення душі
+
+| Тег | Зміст |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Дають більше енергії (Вартовий, Іссушувач). |
+| `soul_capture/soul_capture_blacklist` | Не можна впіймати (боси, привиди, гравці, Трунар). |
+
+### Групи
+
+Групи для повторного використання: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, а також групи Alex's Mobs: `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Вони використовуються правилами дієт і зцілення.
+
+## Блокові теги
+
+| Тег | Зміст |
+| --- | --- |
+| `obelisk/core` | Рунні камені, допустимі в ядрі обеліска. |
+| `obelisk/frame` | Блоки каркаса обеліска. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Родини блоків. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Як душі взаємодіють із блоками. |
+
+## Предметні теги
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Навіщо теги сутностей, якщо можна зайняти будь-яке бездушне тіло
+
+Для самого заволодіння достатньо бездушного тіла, а будь-який моб, навіть з іншого мода, стає ним, коли посудина видаляє його душу. Теги визначають **усе, що відбувається далі**:
+
+- як тіло рухається, їсть і бачить;
+- чи може воно нести предмети або броню;
+- чи можна його вільно залишати, лікувати, скелетизувати або ловити;
+- чи є воно взагалі допустимою ціллю (`possession_blacklist`) або вважається бездушним від природи (`soulless`).
+
+Новий моб із мода працює як голе тіло за замовчуванням. Додайте його до тегів, щоб дати йому руки, дієту або профіль польоту.

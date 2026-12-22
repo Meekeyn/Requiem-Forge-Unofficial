@@ -73,12 +73,21 @@ repositories {
         url = "https://maven.blamejared.com/"
         content { includeGroup "mezz.jei"; includeGroup "net.mezzdev.config" }
     }
+    maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com"
+        content { includeGroup "curse.maven" }
+    }
 }
 
 dependencies {
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.70.0.469"
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.70.0.469"
     runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.70.0.469"
+    // Optional documentation/guide mods: dev environment only, never a dependency of the mod itself.
+    runtimeOnly "maven.modrinth:oracle-index:8UTmNa3g"
+    runtimeOnly "maven.modrinth:architectury-api:xGfBrBzj" // required by Oracle Index
+    runtimeOnly "curse.maven:universal-multiblock-viewer-jei-emi-1716876:10364515"
 }
 
 tasks.named('processResources', ProcessResources).configure {

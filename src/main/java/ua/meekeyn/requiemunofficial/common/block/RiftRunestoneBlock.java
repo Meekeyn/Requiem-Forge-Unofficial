@@ -67,8 +67,16 @@ public class RiftRunestoneBlock extends RunestoneBlock {
             ));
         }
 
-        if (!canUseRift(serverPlayer, runestone)) {
-            return InteractionResult.PASS;
+        String denied = riftDenialReason(serverPlayer, runestone);
+        if (denied != null) {
+            serverPlayer.displayClientMessage(Component.translatable("message.requiemunofficial.rift.denied." + denied), false);
+            ua.meekeyn.requiemunofficial.RequiemUnofficial.LOGGER.info(
+                    "Rift menu denied for {}: {} (head={}, valid={}, activated={}, powered={}, riftLevel={}, soulState={}, possessed={}, attrition={})",
+                    serverPlayer.getGameProfile().getName(), denied, runestone.isHeadBlock(), runestone.isStructureValid(),
+                    runestone.isActivatedBlock(), runestone.isPowered(), runestone.getRuneLevel("rift"),
+                    SoulManager.getState(serverPlayer), SoulManager.getPossessedEntityId(serverPlayer),
+                    serverPlayer.getEffect(ModEffects.ATTRITION));
+            return InteractionResult.CONSUME;
         }
 
         MenuProvider provider = new SimpleMenuProvider(
@@ -89,13 +97,20 @@ public class RiftRunestoneBlock extends RunestoneBlock {
     }
 
     public static boolean canUseRift(Player player, RunestoneBlockEntity runestone) {
-        return runestone.isHeadBlock()
-                && runestone.isStructureValid()
-                && runestone.isActivatedBlock()
-                && runestone.isPowered()
-                && runestone.getRuneLevel("rift") > 0
-                && isIncorporealVagrant(player)
-                && !hasMaximumAttrition(player);
+        return riftDenialReason(player, runestone) == null;
+    }
+
+    /** Returns the lang-key suffix of the first failed requirement, or null when the menu may open. */
+    public static String riftDenialReason(Player player, RunestoneBlockEntity runestone) {
+        if (!runestone.isHeadBlock()) return "not_head";
+        if (!runestone.isStructureValid()) return "invalid";
+        if (!runestone.isActivatedBlock()) return "inactive";
+        if (!runestone.isPowered()) return "unpowered";
+        if (runestone.getRuneLevel("rift") <= 0) return "no_rift_rune";
+        if (SoulManager.getState(player) != SoulState.VAGRANT) return "not_vagrant";
+        if (SoulManager.getPossessedEntityId(player) != null) return "possessing";
+        if (hasMaximumAttrition(player)) return "attrition";
+        return null;
     }
 
     private static boolean isIncorporealVagrant(Player player) {

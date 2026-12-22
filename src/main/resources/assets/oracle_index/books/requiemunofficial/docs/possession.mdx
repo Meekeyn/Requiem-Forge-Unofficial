@@ -1,0 +1,62 @@
+---
+title: "Possession and hosts"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Possession and hosts
+
+As a vagrant, right-click a mob to try to take it over. A soul icon shows on valid hosts.
+
+![Host health drawn in place of the hearts](@requiemunofficial:possessed_hud){center width=400}
+
+## Which bodies can be taken
+
+A target is accepted when all of these hold:
+
+1. You are a vagrant, not already possessing, and not under Penance that blocks possession.
+2. The target is alive, not a player, and has no passengers.
+3. It is **not** in the tag `requiemunofficial:possession/possession_blacklist` (bosses, ghosts, the Mortician).
+4. It is **soulless**: either it is in the tag `requiemunofficial:possession/soulless` (zombies, skeletons, golems, phantoms, zoglins), or its soul was removed with an [Empty Soul Vessel](vessels.mdx) or `/requiem soul remove`.
+5. It is not currently possessed by someone else.
+
+Everything with a soul fails with the message *"has a soul"*. This is why modded mobs work too: once a soul is removed, any living mob can be a host. The tag `possession/possessables` lists mobs that are intended hosts, but with this rule it does not block anything that is already soulless (the original documents the same: it is irrelevant when Pandemonium is installed).
+
+Players cannot be possessed. Trying to possess an Enderman before removing its soul teleports it, dragging you along.
+
+![Possess icon at the crosshair](@requiemunofficial:vagrant_possess){center width=400}
+
+## Moving and fighting
+
+Possessed mobs are slower, do not regenerate naturally, cannot sweep-attack, and cannot sleep (except villagers, cats and foxes). Attacks use the host's own behaviour: creepers prime on attack, shulkers auto-aim at the nearest target when nothing is in your sights. Movement quirks (flight, swimming, wall-climbing, gravity) come from [Entity mobility](datapacks/mobility.mdx).
+
+Possessed mobs get no combat XP and no rare drops, because the kill is not credited to a player. A **Humanity I** weapon allows rare drops without XP; **Humanity II** also allows XP.
+
+## Detection
+
+Hostile mobs may notice a possessed host and attack. The game rule `requiem:possessionDetection` is `DISABLED`, `NORMAL` (default) or `HARD`.
+
+## Hunger and diets
+
+Possessed mobs generally do not use the hunger bar. The regular hunger bar is used by tag `behavior/regular_eaters` (humans and piglins). Diets are restricted:
+
+| Mob group | Eats |
+| --- | --- |
+| Villagers | Vegetarian food and baked goods |
+| Illagers | Meat-based food and baked goods |
+| Witches | Mushrooms and "unreasonable" food, baked goods |
+| Piglins | Pork and golden food |
+
+Special foods (configured in [Mob items](datapacks/mob-items.mdx)): zombies eat raw meat and Zombie Snack; Drowned eat raw fish and Drowned Delicacy; skeletons use bones for the Bony Prosthesis (heals 2 hearts) and milk for Calcium Goodness; foxes heal on berries.
+
+## Inventory
+
+What a host can hold depends on tags: `inventory/item_users` (one held item), `inventory/armor_users`, `inventory/inventory_carriers` (whole inventory), `inventory/hotbar_carriers`, `inventory/supercrafters` (portable 3x3 crafting) and `inventory/armor_banned`. The game rule `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controls whether the soul keeps the inventory when it leaves.
+
+## Vision
+
+Some hosts see differently: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shaders for these are included.
+
+## Leaving a host
+
+Leave with the dissociation key (`,`) when you have Emancipation, or at any time from a frictionless host. The port adds an optional key for leaving anywhere (see [Differences](differences.mdx)).

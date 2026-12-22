@@ -1,0 +1,39 @@
+---
+title: "Pierres runiques et rituels"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Pierres runiques et rituels
+
+La tachylite runique d'un obélisque actif applique l'effet correspondant aux joueurs proches.
+
+| Pierre runique | Niveau max | Effet |
+| --- | --- | --- |
+| Pierre runique d'Usure | 3 | Usure |
+| Pierre runique d'Émancipation | 1 | Émancipation |
+| Pierre runique de Pénitence | 3 | Pénitence |
+| Pierre runique de Récupération | 1 | Récupération |
+| Pierre runique de la faille d'âme | 1 | Ouvre la faille, requise pour les rituels |
+| Pierre runique de tachylite | 0 | Remplissage neutre |
+
+La durée de l'effet commence à `runeEffectBaseDurationTicks` (220 ticks), plus `runeEffectWidthDurationBonusTicks` (40) par largeur supplémentaire et `runeEffectLevelDurationBonusTicks` (0) par niveau supplémentaire.
+
+## Rituels
+
+Les rituels se lancent depuis l'écran de la Faille. La pierre runique de tête doit être activée et alimentée, la structure valide, la rune requise présente et assez d'énergie d'âme stockée.
+
+> [!WARNING]
+> L'écran de la Faille ne s'ouvre que pour une **âme libre** : tu dois être un vagabond et ne pas te trouver dans le corps d'un hôte. Un mortel, un rémanent dans son propre corps ou un joueur qui possède un corps ne reçoit que le message « Tu ressens la faille ». Si l'écran ne s'ouvre pas, le jeu indique désormais pourquoi dans le chat et écrit la raison dans `latest.log`.
+
+| Rituel | Rune | Énergie | Durée |
+| --- | --- | --- | --- |
+| Résurrection | Faille, niveau 1 | 5 | 5 s |
+| Décomposition de zombie | Faille, niveau 1 | 3 | 3 s |
+| Décomposition de squelette | Faille, niveau 1 | 3 | 3 s |
+
+La *Résurrection* définit un point de résurrection pour l'âme. La *Décomposition de zombie* transforme un squelette humanoïde en zombie, la *Décomposition de squelette* transforme un zombie humanoïde en squelette (les tags `humanoid_skeletons` et `humanoid_zombies` ; voir [Résurrections](datapacks/resurrections.mdx)). La téléportation de faille à faille coûte `riftTeleportEnergyCost` d'énergie (0 par défaut).
+
+Si Bewitchment est installé, le mod fournit aussi deux recettes de rituel Bewitchment (*decay*), activées uniquement quand ce mod est chargé.
+
+Les blocs runiques ne peuvent être fabriqués à partir d'une pierre runique et d'un réceptacle d'ichor que si l'option propre au portage `runeCraftingRecipes` est activée.

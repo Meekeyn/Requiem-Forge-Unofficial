@@ -1,0 +1,54 @@
+---
+title: "Almas, corpos e cura"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Almas, corpos e cura
+
+## Tipos de alma
+
+Todo jogador tem um *tipo de alma*:
+
+- **Mortal**: um jogador comum. Ao morrer, você renasce normalmente.
+- **Remanescente** (chamado de *Demônio* na tela do Origins): ao morrer, sua alma se dissocia do corpo e você se torna um **errante**, um fantasma que precisa encontrar um novo corpo.
+- **Errante**: um remanescente fora de qualquer corpo. Veja [Possessão e hospedeiros](possession.mdx).
+
+## Primeira morte e tornar-se remanescente
+
+Por padrão, a regra do jogo `requiem:startingRemnantType` é `CHOOSE`: na primeira vez que um jogador morre, um diálogo pergunta se ele quer se tornar um remanescente. A escolha concede a conquista *Um dilema diabólico* e o diálogo não aparece de novo. A escolha pode ser alterada depois com um Recipiente de remanescente selado, vendido pelo Agente funerário (para se tornar remanescente), ou com um Recipiente de alma puro (para ser curado de volta ao estado mortal). Operadores podem definir isso com `/requiem remnant set` e `/requiemunofficial mortal`.
+
+`FORCE_REMNANT` faz de todo jogador um remanescente, e `FORCE_VANILLA` mantém todos mortais. Quando o Origins está instalado, o tipo de alma é escolhido na tela do Origins (camada `requiemunofficial:soul_type`, origens *Mortal* e *Demônio*).
+
+## Dissociação
+
+A alma de um remanescente morto deixa o corpo. Como errante, você tem voo no estilo criativo, visão noturna e pode atravessar a maioria dos blocos (ande contra uma parede por alguns segundos). Você pode deixar um corpo vivo de propósito com a tecla de dissociação (padrão `,`) enquanto o efeito **Emancipação** estiver ativo. Fazer isso como jogador comum deixa uma *casca de jogador*, uma cópia inerte do seu corpo, e uma casca viva pode ser reocupada. Golens e outros *hospedeiros sem atrito* podem ser deixados a qualquer momento.
+
+## Tornar-se morto-vivo
+
+Se você morre como remanescente e sua alma mantém o corpo, o corpo pode se transformar. As regras vêm como dados, veja [Ressurreições](datapacks/resurrections.mdx):
+
+| Causa da morte | Resultado |
+| --- | --- |
+| Morto por um mob do tipo zumbi (tag `zombies`) com nível de luz 8 ou menos | Zumbi |
+| Afogado em um bioma de oceano com nível de luz 10 ou menos | Afogado |
+| Morto por lava no Nether | Esqueleto wither |
+| Sufocado com a cabeça na areia | Zumbi do deserto |
+| Morrer com um Totem de esqueletização no inventário | Esqueleto, ou esqueleto wither se você tiver o efeito Wither |
+| O mesmo totem enquanto possui um mob esqueletizável | Esqueleto, ou esqueleto wither com o efeito Wither no hospedeiro |
+
+Sua alma mantém o inventário e o controle do novo corpo.
+
+## Cura: voltar a ser humano
+
+Um remanescente morto-vivo é curado como um aldeão zumbi: receba **Fraqueza** e depois coma uma **maçã dourada**. Quando a Força resultante acabar, você volta a ser humano e o Atrito é removido. Outros jogadores podem curar você da mesma forma. Somente mortos-vivos humanoides (tags `humanoid_zombies` e `humanoid_skeletons`) podem virar corpos de jogador. Um aldeão zumbi curado se torna um *Aldeão curado*; um piglin zumbificado se torna um *Homem-porco* ou *Homem-porco bruto*; estes podem ser possuídos sem remover uma alma. Os itens de cura estão na tag de item `requiemunofficial:undead_cures` e são configurados em [Itens de mobs](datapacks/mob-items.mdx).
+
+A regra do jogo `requiem:disableCure` desativa a cura.
+
+## Atrito e hardcore
+
+Cada morte de um corpo adiciona **Atrito** (veja [Efeitos da alma](effects.mdx)). No hardcore ele cresce duas vezes mais rápido, e morrer com um hospedeiro no Atrito IV faz você perder o mundo.
+
+## Energia da alma
+
+As almas capturadas são medidas em *energia da alma*: almas mortais e de mortos-vivos dão 2 por alma, feras 1, agregados (Warden, Wither) 3. Os obeliscos absorvem recipientes cheios como energia armazenada, que os rituais gastam.

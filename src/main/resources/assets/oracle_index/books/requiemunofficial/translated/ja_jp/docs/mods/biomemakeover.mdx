@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+Mod ID `biomemakeover`。項目は、このModが導入されている場合にのみ適用されます。
+
+データのある生物: **12**
+
+## 生物の一覧
+
+| 生物 | 魂 / 宿主 | インベントリ | 視界 | 行動 | 移動 | その他 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `cowboy` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `decayed` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | - | - | 骨格化可 |
+| `ghost` | 不可 | アイテムなし | - | - | 飛行強制、水泳不可 | 捕獲不可 |
+| `giant_slime` | - | アイテムなし | - | - | 水に浮く、跳ねて移動 | - |
+| `lightning_bug` | - | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `lightning_bug_alternate` | - | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `moth` | - | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `mushroom_trader` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `owl` | - | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `stone_golem` | 魂なし、自由に退出 | 手持ちアイテム | - | 移動不可、矢弾消費なし | - | - |
+| `tadpole` | - | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+
+## 憑依と魂
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 魂なし(常に有効な宿主) | 2 | `decayed`, `stone_golem` |
+| 一覧に載っている宿主(憑依可能) | 2 | `decayed`, `stone_golem` |
+| 憑依不可(ブラックリスト) | 1 | `ghost` |
+| いつでも出られる(摩擦なし) | 1 | `stone_golem` |
+
+## インベントリと装備
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アイテムを持って使える(アイテム使用者) | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| 防具を着られる | 1 | `decayed` |
+| プレイヤーのインベントリ全体 | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## 視界
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 暗視 | 1 | `decayed` |
+| 夜盲 | 1 | `decayed` |
+
+## 行動
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 移動不可 | 1 | `stone_golem` |
+| 通常の空腹ゲージ | 2 | `cowboy`, `mushroom_trader` |
+| 弓とクロスボウが矢弾を必要としない | 1 | `stone_golem` |
+
+## 魂の捕獲
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 捕獲不可 | 1 | `ghost` |
+
+## 変容
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 骨格化のトーテムを使える | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## 食事とルールに使われるグループ
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アンデッド | 1 | `decayed` |
+| ゾンビ | 1 | `decayed` |
+| 人型のゾンビ | 1 | `decayed` |
+| 人間 | 2 | `cowboy`, `mushroom_trader` |
+| 村人の仲間 | 2 | `cowboy`, `mushroom_trader` |
+| イリジャー | 1 | `cowboy` |
+| キノコの民 | 1 | `mushroom_trader` |
+| ゴーレム | 1 | `stone_golem` |
+| 幽霊 | 1 | `ghost` |
+
+## 移動のプロファイル
+
+| 生物 | flightMode | swimMode | walkMode | climbsWalls | すり抜け / のたうち | gravity | inertia | fallSpeedModifier | 速度 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | 陸上の速度 -0.8 |
+| `tadpole` | - | FORCED | - | - | のたうつ | - | - | - | - |
+
+## 食事、回復、治療
+
+| 種類 | ファイル | 対象 | 内容 |
+| --- | --- | --- | --- |
+| 食事 | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| 食事 | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| 食事 | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| 回復 | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

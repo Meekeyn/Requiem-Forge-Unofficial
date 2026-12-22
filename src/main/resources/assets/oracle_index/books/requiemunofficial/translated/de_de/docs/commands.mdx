@@ -1,0 +1,81 @@
+---
+title: "Befehle, Spielregeln, Tasten und Konfiguration"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Befehle, Spielregeln, Tasten und Konfiguration
+
+## Befehle
+
+Alle Befehle beginnen mit `/requiem`. Ziele sind standardmäßig der Ausführende. Sie erfordern Berechtigungsstufe 2.
+
+| Befehl | Wirkung |
+| --- | --- |
+| `/requiem remnant query [player]` | Zeigt den Überrest-Typ des Spielers an. |
+| `/requiem remnant set <remnant_type> [players]` | Setzt den Überrest-Typ, zum Beispiel `requiemunofficial:remnant` oder `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | Ob der Spieler ein ätherischer Geist ist. |
+| `/requiem vagrant set <true or false> [players]` | Verwandelt Spieler in Geister oder zurück. |
+| `/requiem possession start <mob> [player]` | Lässt einen Vagabunden einen Mob besitzen. |
+| `/requiem possession stop [players]` | Beendet die Besessenheit. |
+| `/requiem shell create [player]` | Erstellt eine Hülle, die den Spieler an der Befehlsposition kopiert. |
+| `/requiem shell split [players]` | Spaltet Spieler, als hätten sie die Dissoziationstaste gedrückt. |
+| `/requiem shell merge <shell> [player]` | Verschmilzt einen Vagabunden mit einer Hülle. |
+| `/requiem shell identity set <shells> <profile>` | Legt Namen und Skin von Hüllen fest. |
+| `/requiem soul query <entity>` | Ob die Entität eine Seele hat. |
+| `/requiem soul remove <entities>` | Entfernt Seelen, als wäre ein Gefäß benutzt worden. |
+| `/requiem soul restore <entities>` | Stellt Seelen wieder her. |
+| `/requiemunofficial mortal [players]` | **Nur im Port.** Macht Spieler sterblich. |
+
+Einen seelenlosen Mob direkt beschwören:
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(Das ist die Syntax des Originals; in diesem Port verwendest du nach dem Beschwören `/requiem soul remove`.)
+
+### Selektoren und Prädikate
+
+Das Original fügt die Prädikate `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` und ein Selektorargument `requiem:possessor` hinzu. Siehe [Beute, Prädikate und Kriterien](datapacks/loot.mdx).
+
+## Spielregeln
+
+| Regel | Werte | Standard | Bedeutung |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Zeigt den Namen des Besitzers über einem Wirt an. |
+| `requiem:disableCure` | true/false | false | Deaktiviert die Heilung vollständig. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Nur im Port.** Lässt das Gefäß fallen, wenn ein besitzender Spieler die Verbindung trennt. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | Wie neue Spieler ihren Seelentyp wählen. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Ob die Seele das Inventar des Wirts behält. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Ob feindliche Mobs besessene Wirte bemerken. |
+
+## Tastenbelegungen
+
+| Taste | Standard | Verwendung |
+| --- | --- | --- |
+| Dissoziation | `,` | Den aktuellen Körper verlassen (erfordert Emanzipation, außer der Wirt ist reibungslos). |
+| Fähigkeit | Rechte Maustaste | Die Spezialaktion des Wirts verwenden. |
+| Bedingungsloses Verlassen | `V` | **Nur im Port.** Jeden Körper verlassen, nur wenn die Konfiguration es erlaubt. |
+
+## Konfigurationsdatei
+
+![Requiem-Einstellungsbildschirm](@requiemunofficial:config_screen){center width=400}
+
+Die allgemeine Konfigurationsdatei der Mod (`requiemunofficial-common.toml` im Ordner `config`, Abschnitt `requiemunofficial`):
+
+| Option | Standard | Bedeutung |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Chance, die Seele eines getöteten Mobs in einem leeren Gefäß einzufangen. |
+| `rift.riftTeleportEnergyCost` | 0 | Pro Risstransport verbrauchte Seelenenergie. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Grunddauer der Runeneffekte. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Zusatz pro Obelisk-Breite über 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Zusatz pro Runenstufe über 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Obelisken benötigen Seelensand oder Seelenerde in der Nähe. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Nur im Port.** Gespeicherte Energie fügt bis zu +0,5 Leistung hinzu. |
+| `extras.runeCraftingRecipes` | false | **Nur im Port.** Herstellungsrezepte für runischen Tachylit. |
+| `extras.ichorVesselUseConditions` | false | **Nur im Port.** Rückforderung erfordert fehlende Gesundheit; Ichor der Zermürbung und der Buße kann nicht getrunken werden. |
+| `possession.allowUnconditionalPossessionExit` | false | **Nur im Port.** Aktiviert die Taste `V`. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Nur im Port.** Ein lebender Überrest darf seinen eigenen Körper mit `,` verlassen. |
+
+Die reine Client-Option **Aufwendige Shader-Darstellung für Körperlose** (`fancyDemonRender`, standardmäßig an) befindet sich im selben Einstellungsbildschirm. Sie schaltet den besonderen visuellen Effekt der körperlosen Seele um und kann abgeschaltet werden, wenn er Bilder pro Sekunde kostet.

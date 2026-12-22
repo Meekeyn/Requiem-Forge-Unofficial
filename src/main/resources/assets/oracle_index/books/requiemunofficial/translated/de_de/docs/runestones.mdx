@@ -1,0 +1,39 @@
+---
+title: "Runensteine und Rituale"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Runensteine und Rituale
+
+Runischer Tachylit in einem aktiven Obelisken wendet den passenden Effekt auf Spieler in der Nähe an.
+
+| Runenstein | Maximale Stufe | Effekt |
+| --- | --- | --- |
+| Runenstein der Zermürbung | 3 | Zermürbung |
+| Runenstein der Emanzipation | 1 | Emanzipation |
+| Runenstein der Buße | 3 | Buße |
+| Runenstein der Rückforderung | 1 | Rückforderung |
+| Seelenriss-Runenstein | 1 | Öffnet den Riss, für Rituale erforderlich |
+| Tachylit-Runenstein | 0 | Neutrales Füllmaterial |
+
+Die Effektdauer beginnt bei `runeEffectBaseDurationTicks` (220 Ticks), plus `runeEffectWidthDurationBonusTicks` (40) pro zusätzlicher Breite und `runeEffectLevelDurationBonusTicks` (0) pro zusätzlicher Stufe.
+
+## Rituale
+
+Rituale werden über den Rissbildschirm gestartet. Der Kopf-Runenstein muss aktiviert und mit Energie versorgt sein, die Struktur gültig, die benötigte Rune vorhanden und genug Seelenenergie gespeichert.
+
+> [!WARNING]
+> Der Rissbildschirm öffnet sich nur für eine **freie Seele**: Du musst ein Vagabund sein und darfst nicht in einem Wirtskörper stecken. Ein Sterblicher, ein Überrest im eigenen Körper oder ein Spieler, der einen Körper besitzt, erhält nur die Meldung „Du spürst den Riss“. Öffnet sich der Bildschirm nicht, nennt das Spiel jetzt den Grund im Chat und schreibt ihn in die `latest.log`.
+
+| Ritual | Rune | Energie | Zeit |
+| --- | --- | --- | --- |
+| Wiederbelebung | Riss, Stufe 1 | 5 | 5 s |
+| Verfall: Zombie | Riss, Stufe 1 | 3 | 3 s |
+| Verfall: Skelett | Riss, Stufe 1 | 3 | 3 s |
+
+*Wiederbelebung* legt einen Wiederbelebungspunkt für die Seele fest. *Verfall: Zombie* verwandelt ein humanoides Skelett in einen Zombie, *Verfall: Skelett* verwandelt einen humanoiden Zombie in ein Skelett (die Tags `humanoid_skeletons` und `humanoid_zombies`; siehe [Wiederbelebungen](datapacks/resurrections.mdx)). Ein Teleport von Riss zu Riss kostet `riftTeleportEnergyCost` Energie (Standard 0).
+
+Ist Bewitchment installiert, bringt die Mod außerdem zwei Bewitchment-Ritualrezepte (*Verfall*) mit, die nur aktiviert sind, wenn diese Mod geladen ist.
+
+Runische Blöcke können nur aus einem Runenstein und einem Ichor-Gefäß hergestellt werden, wenn die Option `runeCraftingRecipes` (nur im Port) aktiviert ist.

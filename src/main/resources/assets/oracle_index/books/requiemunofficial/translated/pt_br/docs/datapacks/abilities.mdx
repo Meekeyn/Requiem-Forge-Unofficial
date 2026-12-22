@@ -1,0 +1,105 @@
+---
+title: "Pacotes de dados: habilidades"
+icon: requiemunofficial:humanity_enchanted_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# Pacotes de dados: habilidades
+
+As *habilidades* no Requiem vêm em três camadas. Somente a segunda e a terceira podem ser alteradas com dados.
+
+## 1. Habilidades da alma (embutidas)
+
+O que uma alma pode fazer depende do seu estado, não de dados:
+
+| Estado | Habilidades |
+| --- | --- |
+| Mortal | Jogador comum. |
+| Remanescente (vivo em um corpo) | Pode se dissociar com a tecla de dissociação enquanto a Emancipação estiver ativa. |
+| Errante | Voo no estilo criativo, visão noturna, atravessar a maioria dos blocos (exceto `soul_impermeable`), possuir corpos sem alma, clique direito em blocos `soul_interactable`. |
+
+Os blocos com os quais as almas interagem são as tags de bloco `soul_impermeable` (não podem ser atravessados), `soul_interactable` (podem receber clique direito de um jogador incorpóreo) e `wandering_soul_traversable` (almas liberadas podem passar). Veja [Tags](tags.mdx).
+
+## 2. Habilidades do hospedeiro (dados)
+
+O que um corpo possuído pode fazer:
+
+- **Movimento**: a [mobilidade das entidades](mobility.mdx) define voo, natação, escalada de paredes, atravessar paredes, gravidade e inércia por mob.
+- **Itens e inventário**: as tags `inventory/*` decidem mãos, armadura, inventário inteiro e a grade de criação 3x3.
+- **Comida e cura**: os [itens de mobs](mob-items.mdx) decidem dietas, comidas especiais, cura e remédio.
+- **Extras de combate**: a tag `behavior/arrow_generators` faz arcos e bestas não usarem munição. Ações embutidas: um creeper se prepara ao atacar; um shulker mira automaticamente.
+- **Visão**: tags `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`.
+- **Regras especiais**: `behavior/immovable`, `possession/frictionless_hosts`, `behavior/regular_eaters`, `transformation/skeletonizable`.
+
+## 3. Poderes do Origins (opcional, com o Origins instalado)
+
+Com o mod Origins, o tipo de alma é escolhido na tela do Origins. O mod inclui estes poderes, todos do tipo `origins:simple` (são marcadores nomeados exibidos na tela):
+
+| Id do poder | Nome no jogo | Descrição |
+| --- | --- | --- |
+| `requiemunofficial:mortal` | Renascimento | Quando você morre, acorda no seu último ponto de descanso. |
+| `requiemunofficial:remnant` | Dissociação | Quando você morre, sua alma se dissocia e vaga como um fantasma. |
+| `requiemunofficial:freeform` | Forma livre | Fantasmas voam e podem atravessar paredes. |
+| `requiemunofficial:possession` | Possessão | Tome corpos vazios. |
+| `requiemunofficial:resurrection` | Garra da morte | Sob certas condições, sua alma se agarra a um corpo desfigurado após a morte. |
+| `requiemunofficial:damned` | Condenado | Você só obtém um novo corpo humano sendo curado em uma criatura adequada. |
+| `requiemunofficial:soul_mending` | Remendo da alma | Sua alma se remenda lentamente durante a possessão. |
+| `requiemunofficial:banished` | Banido | Você não pode obter um corpo humano curando outras criaturas. |
+
+Origens incluídas:
+
+| Origem | Poderes |
+| --- | --- |
+| `requiemunofficial:mortal` | `mortal` |
+| `requiemunofficial:remnant` (Demônio) | `remnant`, `freeform`, `possession`, `resurrection`, `damned` |
+| `requiemunofficial:vagrant` (não selecionável) | nenhum |
+
+A camada `requiemunofficial:soul_type` escolhe automaticamente entre Mortal e Demônio.
+
+Exemplo de poder:
+
+```json
+{
+  "type": "origins:simple",
+  "name": "origins:power.requiemunofficial.possession.name",
+  "description": "origins:power.requiemunofficial.possession.description"
+}
+```
+
+Exemplo de origem (o Demônio):
+
+```json
+{
+  "powers": [
+    "requiemunofficial:remnant",
+    "requiemunofficial:freeform",
+    "requiemunofficial:possession",
+    "requiemunofficial:resurrection",
+    "requiemunofficial:damned"
+  ],
+  "icon": "requiemunofficial:sealed_remnant_vessel",
+  "name": "origins:origin.requiemunofficial.remnant.name",
+  "description": "origins:origin.requiemunofficial.remnant.description",
+  "order": 1,
+  "impact": 3
+}
+```
+
+Camada:
+
+```json
+{
+  "replace": false,
+  "enabled": true,
+  "order": -1,
+  "auto_choose": true,
+  "name": "origins:layer.requiemunofficial.soul_type.name",
+  "origins": [ "requiemunofficial:remnant", "requiemunofficial:mortal" ]
+}
+```
+
+> [!WARNING]
+> Estes poderes são marcadores descritivos. O comportamento em si está embutido no mod e segue o estado da alma e as regras do jogo, então dar o poder `possession` a um jogador comum não o deixa possuir mobs por si só. Para conceder habilidades, defina o tipo de alma com `/requiem remnant set` ou pela escolha do Origins.
+
+> [!NOTE]
+> O nome e a descrição de cada poder precisam de uma chave de tradução, como `origins:power.requiemunofficial.possession.name`, em um arquivo de idioma de um pacote de recursos, como o mod faz.

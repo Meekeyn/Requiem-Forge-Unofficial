@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+模组 id `alexsmobs`。仅当安装了该模组时，这些条目才会生效。
+
+有数据的生物：**101**。
+
+## 能力（来自代码）
+
+Alex's Mobs 仅通过注册 id 检测，没有编译期依赖。动画调用使用反射，若名称不一致会静默失败。**攻击键**效果：
+
+| 分组 | 生物 | 效果 |
+| --- | --- | --- |
+| 火球 | `sunbird`, `straddler` | 小火球（sunbird）或大火球（straddler），没有目标时也会向前发射（距离 15，冷却 24） |
+| 疾风 | `guster` | 击退，缓慢 50 刻，4 点伤害；没有目标时向前方 6 格半径内吹出一阵疾风 |
+| 踢击 | `kangaroo` | 踢击或拳击，击退并击飞，3 点伤害 |
+| 传送攻击者 | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | 传送到目标身后约 1.8 格处，然后造成 3 点伤害 |
+| 中毒 | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | 中毒 100 刻（rattlesnake 更强） |
+| 减速抓取者 | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | 将目标拉向你，缓慢 60 刻（强效） |
+| 寒冷与黑暗 | `froststalker`, `skreecher` | 缓慢加冰冻（froststalker），黑暗加缓慢（skreecher） |
+| 状态效果 | `skunk` 失明和反胃；`soul_vulture` 凋零；`crimson_mosquito` 虚弱并为你恢复 2 点生命 |  |
+| 鲸 | `cachalot_whale`, `orca` | 击退并向下压制 |
+| 冲撞者 | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | 冲撞目标 |
+| 重击者 | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | 更强的击退和击飞（rhinoceros、elephant、void_worm 最强） |
+
+**能力键：**
+
+| 生物 | 动作 | 冷却 |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | 向前传送最多 32 格 | 40 |
+| `guster` | 向前吹出疾风 | 30 |
+| `kangaroo` | 跳跃（向前 1.2，向上 0.7） | 30 |
+| `roadrunner`, `gazelle` | 远跳（向前 1.8，向上 0.25） | 40 |
+
+**被动规则：**防火且怕水的一组（`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`）获得抗火效果，可在岩浆中游泳，并会受到水伤害。水下呼吸者（`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`）可在水中呼吸。夜视：`cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`。跳跃力：kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
+
+治疗食物（数据）：食草动物吃植物，食肉动物吃生肉，食鱼动物吃生鱼。
+
+## 生物表
+
+| 生物 | 灵魂 / 宿主 | 物品栏 | 视觉 | 行为 | 移动 | 其他 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `anaconda` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `anaconda_part` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `anteater` | 宿主 | 无物品 | - | - | - | - |
+| `bald_eagle` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `banana_slug` | 宿主 | 无物品 | - | - | - | - |
+| `bison` | 宿主 | 无物品 | - | - | - | - |
+| `blobfish` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `blue_jay` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `bone_serpent` | 宿主 | 无物品 | - | - | 漂浮游泳 | - |
+| `bone_serpent_part` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `bunfungus` | 宿主 | 无物品 | - | - | 跳跃行走 | - |
+| `cachalot_part` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `cachalot_whale` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `caiman` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `capuchin_monkey` | 宿主 | 手持物品 | - | - | 攀墙 | - |
+| `catfish` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `cave_centipede` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `centipede_body` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `centipede_head` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `centipede_tail` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `cockroach` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `comb_jelly` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `cosmaw` | 宿主 | 无物品 | - | - | 强制飞行 | - |
+| `cosmic_cod` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `crimson_mosquito` | 宿主 | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `crocodile` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `crow` | 宿主 | 手持物品 | - | - | 可飞行，禁止游泳 | - |
+| `devils_hole_pupfish` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `dropbear` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `elephant` | 宿主 | 无物品 | - | - | - | - |
+| `emu` | 宿主 | 无物品 | - | - | - | - |
+| `endergrade` | 宿主 | 无物品 | - | - | 强制飞行 | - |
+| `enderiophage` | 宿主 | 无物品 | - | - | 强制飞行 | - |
+| `farseer` | 已阻止 | 无物品 | - | - | 强制飞行 | 无法被捕获 |
+| `flutter` | 宿主 | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `fly` | 宿主 | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `flying_fish` | 宿主 | 无物品 | - | - | 可飞行，强制游泳，在陆地上扑腾 | - |
+| `frilled_shark` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `froststalker` | 宿主 | 无物品 | - | - | - | - |
+| `gazelle` | 宿主 | 无物品 | - | - | - | - |
+| `gelada_monkey` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `ghost_miner` | 宿主 | 无物品 | - | - | - | - |
+| `giant_squid` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `giant_squid_part` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `gorilla` | 宿主 | 手持物品 | - | - | 攀墙 | - |
+| `grizzly_bear` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `guster` | 宿主 | 无物品 | - | - | 强制飞行 | - |
+| `hammerhead_shark` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `hummingbird` | 宿主 | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `jerboa` | 宿主 | 无物品 | - | - | 跳跃行走 | - |
+| `kangaroo` | 宿主 | 无物品 | - | - | 跳跃行走 | - |
+| `komodo_dragon` | 宿主 | 无物品 | - | - | - | - |
+| `laviathan` | 宿主 | 无物品 | - | - | 漂浮游泳 | - |
+| `laviathan_part` | 已阻止 | 无物品 | - | - | - | 无法被捕获 |
+| `leafcutter_ant` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `leafcutter_ant_queen` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `lobster` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `maned_wolf` | 宿主 | 无物品 | - | - | - | - |
+| `mantis_shrimp` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `mimic_octopus` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `mimicube` | 宿主 | 无物品 | - | - | 漂浮游泳，跳跃行走 | - |
+| `moose` | 宿主 | 无物品 | - | - | - | - |
+| `mudskipper` | 宿主 | 无物品 | - | - | 可游泳，跳跃行走 | - |
+| `mungus` | 宿主 | 无物品 | - | - | - | - |
+| `murmur` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `murmur_head` | 宿主 | 无物品 | - | - | 强制飞行 | - |
+| `orca` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `platypus` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `potoo` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `raccoon` | 宿主 | 手持物品 | - | - | 攀墙 | - |
+| `rain_frog` | 宿主 | 无物品 | - | - | 跳跃行走 | - |
+| `rattlesnake` | 宿主 | 无物品 | - | - | - | - |
+| `rhinoceros` | 宿主 | 无物品 | - | - | - | - |
+| `roadrunner` | 宿主 | 无物品 | - | - | - | - |
+| `rocky_roller` | 宿主 | 无物品 | - | - | 跳跃行走 | - |
+| `sea_bear` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `seagull` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `seal` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `shoebill` | 宿主 | 无物品 | - | - | 可飞行 | - |
+| `skelewag` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `skreecher` | 宿主 | 无物品 | - | - | 攀墙 | - |
+| `skunk` | 宿主 | 无物品 | - | - | - | - |
+| `snow_leopard` | 宿主 | 无物品 | - | - | - | - |
+| `soul_vulture` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `spectre` | 宿主 | 无物品 | - | - | 强制飞行 | - |
+| `straddler` | 宿主 | 无物品 | - | - | 漂浮游泳 | - |
+| `stradpole` | 宿主 | 无物品 | - | - | 漂浮游泳 | - |
+| `sugar_glider` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `sunbird` | 宿主 | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `tarantula_hawk` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `tasmanian_devil` | 宿主 | 无物品 | - | - | - | - |
+| `terrapin` | 宿主 | 无物品 | - | - | 可游泳 | - |
+| `tiger` | 宿主 | 无物品 | - | - | - | - |
+| `toucan` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `triops` | 宿主 | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+| `tusklin` | 宿主 | 无物品 | - | - | - | - |
+| `underminer` | 宿主 | 无物品 | - | - | - | - |
+| `void_worm` | 已阻止 | 无物品 | - | - | 强制飞行 | 无法被捕获 |
+| `warped_mosco` | 宿主 | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `warped_toad` | 宿主 | 无物品 | - | - | 可游泳，跳跃行走 | - |
+
+## 附身与灵魂
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 列出的宿主（可附身） | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| 永远无法附身（黑名单） | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## 物品栏与装备
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 可以持有并使用物品（物品使用者） | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## 灵魂捕获
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 无法被捕获 | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## 饮食与规则所用的分组
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 首领 | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| 食草动物（植物治疗） | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| 食肉动物（生肉治疗） | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| 食鱼动物（生鱼治疗） | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## 移动配置
+
+| 生物 | flightMode | swimMode | walkMode | climbsWalls | 穿墙 / 扑腾 | gravity | inertia | fallSpeedModifier | 速度 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | 陆地速度 -0.35, 水中速度 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 水中速度 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | 陆地速度 -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | 陆地速度 -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陆地速度 -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | 水中速度 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | 扑腾 | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 水中速度 0.45 |
+| `capuchin_monkey` | - | - | - | yes | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `cave_centipede` | - | - | - | yes | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | yes | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | yes | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | 水中速度 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陆地速度 -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `dropbear` | - | - | - | yes | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | 扑腾 | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | yes | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | 扑腾 | - | 0.65 | - | - |
+| `gorilla` | - | - | - | yes | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | 水中速度 0.35 |
+| `leafcutter_ant` | - | - | - | yes | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | yes | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | 水中速度 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | 水中速度 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | 水中速度 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | yes | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | 扑腾 | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | 水中速度 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陆地速度 -0.55 |
+| `raccoon` | - | - | - | yes | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 水中速度 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陆地速度 -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 陆地速度 -0.45, 水中速度 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `skreecher` | - | - | - | yes | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | 陆地速度 -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | 陆地速度 -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 陆地速度 -0.35, 水中速度 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陆地速度 -0.55 |
+| `triops` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | 水中速度 0.25 |
+
+## 食物、治疗与治愈
+
+| 类型 | 文件 | 对象 | 内容 |
+| --- | --- | --- | --- |
+| 治疗 | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| 治疗 | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| 治疗 | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

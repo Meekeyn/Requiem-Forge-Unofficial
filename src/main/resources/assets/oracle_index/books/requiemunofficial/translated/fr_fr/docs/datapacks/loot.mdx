@@ -1,0 +1,56 @@
+---
+title: "Packs de données : butin, prédicats et critères"
+icon: minecraft:chest
+related_items: []
+---
+
+# Packs de données : butin, prédicats et critères
+
+## Tables de butin de possession
+
+Chemin : `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`, où l'espace de noms et l'identifiant sont ceux du mob (pour un squelette : `data/minecraft/loot_table/requiem/possession/skeleton.json`). La table est tirée **une seule fois, la première fois qu'un joueur possède ce corps**, et les objets vont dans l'inventaire du joueur (lâchés au sol s'il est plein). L'exemple standard est un squelette qui donne 1 à 5 flèches. Le contexte de butin fournit `this_entity` (l'hôte) et `origin`, donc les conditions ci-dessous fonctionnent. Le corps est ensuite marqué comme ayant déjà été possédé, et la marque survit aux transformations.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Conditions de butin
+
+| Condition | Champs |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate` : teste le mob possédé. |
+| `requiem:possessor` | `entity`, `predicate` : teste le joueur qui possède. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`) : teste l'enveloppe liée d'un joueur vagabond. |
+| `requiem:rift_mortician` | `entity` : indique si un croque-mort est apparu depuis une faille. |
+
+`entity` vaut `this`, `killer`, `killer_player` ou `direct_killer`. Le portage fournit aussi des alias en `requiemunofficial:`.
+
+## Prédicats
+
+- Prédicat d'entité `requiem:can_be_cured` (portage : `requiemunofficial:can_be_cured`) : vrai ou faux.
+- Prédicat d'entité `requiem:health_fraction` : plage de 0 à 1 de la santé sur la santé maximale.
+- Prédicat d'objet `requiem:food` : `hunger`, `saturation_modifier` (plages), `meat`, `always_edible`, `snack` (booléens).
+- Prédicats de commande : `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Argument de sélecteur `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## Déclencheurs de progrès
+
+Le mod ajoute ses propres critères utilisés par ses progrès, par exemple quand un mob possédé frappe quelque chose, quand une entité possédée se transforme (guérison comprise) et quand une faille est aperçue. Utilise-les dans tes propres progrès avec les critères enregistrés sous l'identifiant du mod.
+
+## Types de dégâts
+
+`mortal_dysmorphia` et `attrition_hardcore_death` sont des types de dégâts ; les tags `is_suffocation`, `is_drowning`, `is_lava` existent dans les tags de dégâts du mod et sont utilisés par les règles de résurrection.

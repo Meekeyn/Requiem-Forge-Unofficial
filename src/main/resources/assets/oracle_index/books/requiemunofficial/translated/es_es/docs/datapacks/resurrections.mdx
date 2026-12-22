@@ -1,0 +1,91 @@
+---
+title: "Paquetes de datos: resurrecciones y esqueletización"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# Paquetes de datos: resurrecciones y esqueletización
+
+Carpeta: `data/<namespace>/requiem_resurrections/`. Cada archivo describe **una forma en que un remanente moribundo conserva su cuerpo**. Cuando el jugador muere, el mod prueba los archivos desde la `priority` más alta y aplica el primero que coincide. El resultado es un cuerpo nuevo de la `entity` indicada, y el alma permanece dentro con su inventario.
+
+## Campos
+
+| Campo | Significado |
+| --- | --- |
+| `schema_version` | Debe ser `0`. |
+| `priority` | Los más altos primero. Por defecto 100. |
+| `killing_blow` | Predicado de daño: lista `tags` con `id` y `expected`, o `direct_entity` con un `type` de entidad (se permiten etiquetas). |
+| `player` | Predicado de entidad sobre el jugador moribundo: `location` (`dimension`, `light`, `requiemunofficial:biome_tag`), `effects`. |
+| `special_conditions` | Pruebas adicionales como `head_in_sand`. |
+| `possessed` | Predicado de entidad sobre el huésped si el jugador estaba poseyendo (`type`, `effects`). Sin él, la regla solo se aplica cuando no se está poseyendo. |
+| `consumable` | Lista `items`. Se consume uno del inventario si tiene éxito (un tótem). |
+| `entity` | `type` del cuerpo nuevo, `nbt` opcional. |
+
+Una regla con `consumable` o `possessed` es una **regla de tótem**; en otro caso es una **regla de muerte**.
+
+## Reglas incluidas
+
+| Archivo | Condición | Resultado |
+| --- | --- | --- |
+| `zombie` | Muerto por un mob de `zombies`, luz 8 o menos | Zombi |
+| `drowned` | Ahogamiento en un bioma oceánico, luz 10 o menos | Ahogado |
+| `husk` | Asfixia, cabeza en arena | Husk |
+| `wither_skeleton` | Lava en el Nether | Esqueleto wither |
+| `totem_of_skeletonization` | Tótem en el inventario | Esqueleto |
+| `totem_of_skeletonization_wither` | Tótem y el efecto Wither | Esqueleto wither |
+| `possessed_totem_of_skeletonization` | Poseer un mob esqueletizable y tener un tótem | Esqueleto |
+| `possessed_totem_of_skeletonization_wither` | Lo mismo con Wither en el huésped | Esqueleto wither |
+
+Ejemplos:
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## La esqueletización en detalle
+
+El **Tótem de esqueletización** es una variante del Tótem de la inmortalidad. Si un remanente fuera a morir con él en el inventario (o mientras posee un cuerpo que está en la etiqueta `transformation/skeletonizable`), el tótem se consume y el alma se coloca en un esqueleto. Si el efecto Wither está activo, se convierte en un esqueleto wither.
+
+Mecánicas relacionadas:
+
+- **La etiqueta `transformation/skeletonizable`** limita qué huéspedes pueden usar el tótem: zombis humanoides, esqueletos humanoides, humanos y piglins.
+- **La etiqueta `transformation/replaceable_skeletons`**: un esqueleto wither poseído que usa la Prótesis ósea se convierte lentamente en un esqueleto normal (suelta su cabeza con una probabilidad de 1 entre 5).
+- **Los rituales de descomposición** (consulta [Piedras rúnicas](../runestones.mdx)) convierten zombis humanoides en esqueletos y esqueletos humanoides en zombis en una Grieta, usando las etiquetas `humanoid_zombies` y `humanoid_skeletons`.
+- Elección del tipo de esqueleto: los ahogados se convierten en strays, los mobs parecidos a piglins en esqueletos wither y todo lo demás en un esqueleto. A la inversa, los strays se convierten en ahogados, los esqueletos wither en piglins zombificados y los demás en zombis.
+- Convertir un mob poseído a la manera vanilla (zombi a ahogado, esqueleto a stray, piglin a piglin zombificado, hoglin a zoglin) traslada la posesión al resultado.
+
+El Tótem de esqueletización no tiene receta de fabricación en el original, y este port tampoco incluye ninguna. Dalo con un comando, una tabla de botín o tu propia receta.
+
+## La coincidencia no usa regex
+
+Los tipos de entidad en estos archivos se comparan por id exacto o `#tag`. Este port no usa expresiones regulares en los archivos de datos. Para comparar muchos mobs, ponlos en una etiqueta.

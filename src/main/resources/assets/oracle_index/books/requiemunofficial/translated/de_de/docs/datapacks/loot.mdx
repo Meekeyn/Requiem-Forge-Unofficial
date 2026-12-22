@@ -1,0 +1,56 @@
+---
+title: "Datenpakete: Beute, Prädikate und Kriterien"
+icon: minecraft:chest
+related_items: []
+---
+
+# Datenpakete: Beute, Prädikate und Kriterien
+
+## Beutetabellen der Besessenheit
+
+Pfad: `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`, wobei Namespace und ID die des Mobs sind (für ein Skelett: `data/minecraft/loot_table/requiem/possession/skeleton.json`). Die Tabelle wird **einmal gewürfelt, nämlich wenn ein Spieler diesen Körper zum ersten Mal besitzt**, und die Gegenstände gehen ins Inventar des Spielers (werden fallen gelassen, wenn es voll ist). Das Standardbeispiel ist ein Skelett, das 1 bis 5 Pfeile gibt. Der Beutekontext liefert `this_entity` (den Wirt) und `origin`, sodass die folgenden Bedingungen funktionieren. Der Körper wird danach als zuvor besessen markiert, und die Markierung übersteht Verwandlungen.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Beutebedingungen
+
+| Bedingung | Felder |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: prüft den besessenen Mob. |
+| `requiem:possessor` | `entity`, `predicate`: prüft den besitzenden Spieler. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): prüft die gebundene Hülle eines Vagabunden-Spielers. |
+| `requiem:rift_mortician` | `entity`: ob ein Mortician aus einem Riss erschienen ist. |
+
+`entity` ist eines von `this`, `killer`, `killer_player`, `direct_killer`. Der Port stellt außerdem Aliase mit `requiemunofficial:` bereit.
+
+## Prädikate
+
+- Entitätsprädikat `requiem:can_be_cured` (Port: `requiemunofficial:can_be_cured`): wahr oder falsch.
+- Entitätsprädikat `requiem:health_fraction`: Bereich 0 bis 1 von Gesundheit geteilt durch maximale Gesundheit.
+- Gegenstandsprädikat `requiem:food`: `hunger`, `saturation_modifier` (Bereiche), `meat`, `always_edible`, `snack` (Booleans).
+- Befehlsprädikate: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Selektorargument `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## Fortschrittsauslöser
+
+Die Mod fügt eigene Kriterien hinzu, die von ihren Fortschritten verwendet werden, zum Beispiel wenn ein besessener Mob etwas trifft, wenn sich eine besessene Entität verwandelt (einschließlich Heilung) und wenn ein Riss bezeugt wird. Verwende sie in deinen eigenen Fortschritten mit den Kriterien, die unter der Mod-ID registriert sind.
+
+## Schadensarten
+
+`mortal_dysmorphia` und `attrition_hardcore_death` sind Schadensarten; die Tags `is_suffocation`, `is_drowning`, `is_lava` existieren in den Schadens-Tags der Mod und werden von den Wiederbelebungsregeln verwendet.

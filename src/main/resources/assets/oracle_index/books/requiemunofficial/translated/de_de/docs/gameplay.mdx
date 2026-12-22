@@ -1,0 +1,54 @@
+---
+title: "Seelen, Körper und Heilung"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Seelen, Körper und Heilung
+
+## Seelentypen
+
+Jeder Spieler hat einen *Seelentyp*:
+
+- **Sterblicher**: ein gewöhnlicher Spieler. Beim Sterben erscheinst du wie gewohnt wieder.
+- **Überrest** (im Origins-Bildschirm *Dämon* genannt): Beim Tod löst sich deine Seele vom Körper, und du wirst zum **Vagabunden**, einem Geist, der einen neuen Körper finden muss.
+- **Vagabund**: ein Überrest außerhalb jedes Körpers. Siehe [Besessenheit und Wirte](possession.mdx).
+
+## Erster Tod und die Wandlung zum Überrest
+
+Standardmäßig steht die Spielregel `requiem:startingRemnantType` auf `CHOOSE`: Beim ersten Tod eines Spielers fragt ein Dialog, ob er zum Überrest werden möchte. Die Wahl schaltet den Fortschritt *Ein teuflisches Dilemma* frei, und der Dialog erscheint nicht erneut. Die Wahl lässt sich später mit einem Versiegelten Überrest-Gefäß vom Mortician (um zum Überrest zu werden) oder einem Reinen Seelengefäß (um wieder in Richtung Sterblicher geheilt zu werden) ändern. Operatoren können sie mit `/requiem remnant set` und `/requiemunofficial mortal` setzen.
+
+`FORCE_REMNANT` macht jeden Spieler zum Überrest, `FORCE_VANILLA` hält alle sterblich. Ist Origins installiert, wird der Seelentyp im Origins-Bildschirm gewählt (Ebene `requiemunofficial:soul_type`, Origins *Sterblicher* und *Dämon*).
+
+## Dissoziation
+
+Die Seele eines toten Überrests verlässt den Körper. Als Vagabund hast du Flug wie im Kreativmodus und Nachtsicht und kannst durch die meisten Blöcke phasen (lauf einige Sekunden gegen eine Wand). Einen lebenden Körper kannst du mit der Dissoziationstaste (Standard `,`) absichtlich verlassen, solange der Effekt **Emanzipation** aktiv ist. Als normaler Spieler hinterlässt du dabei eine *Spielerhülle*, eine leblose Kopie deines Körpers, und eine unversehrte Hülle kann erneut betreten werden. Golems und andere *reibungslose Wirte* können jederzeit verlassen werden.
+
+## Zum Untoten werden
+
+Wenn du als Überrest stirbst und deine Seele den Körper behält, kann sich der Körper verwandeln. Die Regeln sind Daten, siehe [Wiederbelebungen](datapacks/resurrections.mdx):
+
+| Todesursache | Ergebnis |
+| --- | --- |
+| Von einem Mob des Zombie-Typs (Tag `zombies`) bei Lichtstufe 8 oder weniger getötet | Zombie |
+| In einem Ozean-Biom bei Lichtstufe 10 oder weniger ertrunken | Ertrunkener |
+| In der Nether durch Lava getötet | Witherskelett |
+| Erstickt, während dein Kopf im Sand steckt | Wüstenzombie |
+| Sterben mit einem Totem der Skelettierung im Inventar | Skelett oder Witherskelett, wenn du den Wither-Effekt hast |
+| Dasselbe Totem, während du einen skelettierbaren Mob besitzt | Skelett oder Witherskelett, wenn der Wirt den Wither-Effekt hat |
+
+Deine Seele behält ihr Inventar und die Kontrolle über den neuen Körper.
+
+## Heilung: wieder zum Menschen werden
+
+Ein untoter Überrest wird wie ein Zombiedorfbewohner geheilt: Erhalte **Schwäche** und iss dann einen **Goldenen Apfel**. Wenn die daraus entstehende Stärke ausläuft, wirst du wieder zum Menschen, und die Zermürbung wird entfernt. Andere Spieler können dich auf dieselbe Weise heilen. Nur humanoide Untote (Tag `humanoid_zombies` und `humanoid_skeletons`) können zu Spielerkörpern werden. Ein geheilter Zombiedorfbewohner wird zu einem *Geheilten Dorfbewohner*; ein Zombifizierter Piglin wird zu einem *Geheilten Piglin* oder *Geheilten Piglin-Barbaren*; diese können besessen werden, ohne dass eine Seele entfernt werden muss. Die Heilungsgegenstände stehen im Gegenstands-Tag `requiemunofficial:undead_cures` und werden unter [Mob-Gegenstände](datapacks/mob-items.mdx) konfiguriert.
+
+Die Spielregel `requiem:disableCure` schaltet die Heilung ab.
+
+## Zermürbung und Hardcore
+
+Jeder Tod eines Körpers erhöht die **Zermürbung** (siehe [Seeleneffekte](effects.mdx)). Im Hardcore-Modus wächst sie doppelt so schnell, und wer mit einem Wirt bei Zermürbung IV stirbt, verliert die Welt.
+
+## Seelenenergie
+
+Eingefangene Seelen werden in *Seelenenergie* gemessen: Sterbliche und untote Seelen geben je 2, Bestien 1, Aggregate (Warden, Wither) 3. Obelisken nehmen gefüllte Gefäße als gespeicherte Energie auf, die von Ritualen verbraucht wird.

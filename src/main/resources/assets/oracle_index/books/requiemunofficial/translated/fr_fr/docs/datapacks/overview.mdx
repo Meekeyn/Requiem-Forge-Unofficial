@@ -1,0 +1,46 @@
+---
+title: "Packs de données : vue d'ensemble"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# Packs de données : vue d'ensemble
+
+Requiem est piloté par les données. Tout ce qui suit peut être modifié avec un pack de données ordinaire (`data/<namespace>/...`) sans code Java. Les packs se rechargent avec `/reload`.
+
+## Ce qui est générique et ce qui est propre à Requiem
+
+Les recettes, tables de butin, progrès, types de dégâts et la génération du monde utilisent les formats normaux de Minecraft. Le mod fournit ses propres entrées pour ceux-ci, et tu peux les remplacer ou les étendre comme pour n'importe quel mod :
+
+| Dossier | Contenu |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | Recettes de tachylite et recettes de rituel Bewitchment. |
+| `loot_table/blocks`, `loot_table/entities` | Butin des blocs, butin du croque-mort et des mobs guéris. |
+| `advancement/requiem` | Huit progrès : `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`. |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`. |
+| `worldgen/*`, `structure` | Structures d'obélisques abandonnés et tags de biome `has_structure/derelict_obelisk`. |
+
+## Données propres à Requiem
+
+Elles n'existent que dans ce mod et constituent la véritable surface de configuration :
+
+| Page | Dossier ou fichier | Contrôle |
+| --- | --- | --- |
+| [Capacités](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Ce que les âmes et les hôtes peuvent faire. |
+| [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Quels mobs sont des hôtes, lesquels portent des objets, régimes, vision, blocs d'obélisque. |
+| [Objets des mobs](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Ce que mangent les mobs possédés, avec quoi ils se soignent et comment les morts-vivants sont guéris. |
+| [Résurrections](resurrections.mdx) | `requiem_resurrections` | Comment un rémanent mourant devient un zombie, un zombie momifié, un noyé ou un squelette. |
+| [Mobilité des entités](mobility.mdx) | `entity_mobility.json` | Vol, nage, escalade, gravité des hôtes. |
+| [Butin et prédicats](loot.mdx) | `loot_table/requiem/possession`, conditions de butin, prédicats | Butin pendant la possession, conditions personnalisées. |
+
+## Espaces de noms
+
+Dans ton pack, tu peux écrire l'un ou l'autre espace de noms. Les tags du mod dans `requiemunofficial:` incluent les tags correspondants de `requiem:`, donc un pack écrit pour le Requiem original continue de fonctionner. Voir [Différences](../differences.mdx).
+
+Les entrées facultatives s'écrivent `{ "id": "othermod:mob", "required": false }` afin que le pack n'échoue pas quand l'autre mod est absent.
+
+## Règles pratiques
+
+- Préfère ajouter à un tag plutôt que le remplacer. Utilise `"replace": false`.
+- La `priority` la plus élevée l'emporte. La valeur par défaut est 100 pour la plupart des fichiers.
+- Tout ce qui est ici est lu côté serveur, sauf la vision, les shaders et les infobulles, lus côté client.

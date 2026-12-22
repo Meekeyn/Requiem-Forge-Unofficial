@@ -1139,8 +1139,31 @@ public final class PossessionManager {
             RECONNECT_HOST_GRACE.remove(player.getUUID());
         }
 
-        if (event.getEntity() instanceof ServerPlayer player
-                && SoulManager.getPossessedEntityId(player) != null) {
+        if (event.getEntity() instanceof ServerPlayer player && !STOP_HANDLED.remove(player.getUUID())) {
+            handleDisconnect(player);
+        }
+    }
+
+    private static final Set<UUID> STOP_HANDLED = new HashSet<>();
+
+    /**
+     * Singleplayer / server shutdown saves player data BEFORE the logout events fire, so the stored
+     * host would never reach disk. Suspend every possessing player here, while data is still unsaved.
+     */
+    @SubscribeEvent
+    public static void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        for (ServerPlayer player : List.copyOf(event.getServer().getPlayerList().getPlayers())) {
+            if (SoulManager.getPossessedEntityId(player) == null) {
+                continue;
+            }
+            RequiemUnofficial.LOGGER.info("Suspending possession of {} before shutdown save", player.getGameProfile().getName());
+            handleDisconnect(player);
+            STOP_HANDLED.add(player.getUUID());
+        }
+    }
+
+    private static void handleDisconnect(ServerPlayer player) {
+        if (SoulManager.getPossessedEntityId(player) != null) {
             POSSESSION_TARGET_HINTS.remove(player.getUUID());
             POSSESSION_INPUTS.remove(player.getUUID());
             ACTIVE_POSSESSORS.remove(player.getUUID());
@@ -1151,10 +1174,12 @@ public final class PossessionManager {
             }
             LivingEntity host = findHost(player, SoulManager.getPossessedEntityId(player));
             if (host != null) {
-                suspendForDisconnect(player, host);
+                boolean ok = suspendForDisconnect(player, host);
+                RequiemUnofficial.LOGGER.info("Disconnect: stored host {} for {} -> {}", host.getType(), player.getGameProfile().getName(), ok);
+            } else {
+                RequiemUnofficial.LOGGER.warn("Disconnect: host of {} not found, possession cannot be restored", player.getGameProfile().getName());
             }
-        } else if (event.getEntity() instanceof ServerPlayer player
-                && player.level().getGameRules().getBoolean(ModGameRules.DROP_VESSEL_ON_DISCONNECT)) {
+        } else if (player.level().getGameRules().getBoolean(ModGameRules.DROP_VESSEL_ON_DISCONNECT)) {
             POSSESSION_TARGET_HINTS.remove(player.getUUID());
             DroppedVesselTracker.dropVessel(player);
         }

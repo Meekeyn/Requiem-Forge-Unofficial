@@ -1,0 +1,54 @@
+---
+title: "Abilități pe creatură"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Abilități pe creatură
+
+Aceste acțiuni sunt scrise în codul modului, nu în pachete de date. Declanșatoare: **Tasta de atac** este butonul normal de atac, **Tasta de abilitate** este tasta separată Requiem (implicit clic dreapta), **Pasiv** nu necesită nicio apăsare. Numerele (rază, timp de reîncărcare în ticuri, 20 de ticuri = 1 secundă) sunt citite din `PossessionManager`.
+
+> [!WARNING]
+> După cod, cu tasta de abilitate implicită clic dreapta, abilitatea poate să nu se declanșeze la majoritatea corpurilor de mobi (se declanșează de la aceeași tastă ca folosirea obiectelor și necesită mâna goală). Dacă abilitatea nu face nimic, reasociază **Abilitatea corpului** altei taste în Opțiuni, Controale, Requiem. Acest lucru a fost citit din cod și nu a fost testat în joc.
+
+Aici sunt doar creaturile vanilla. Abilitățile din Alex's Mobs sunt pe pagina [Alex's Mobs](../mods/alexsmobs.mdx).
+
+| Creatură | Declanșator | Ce se întâmplă |
+| --- | --- | --- |
+| `creeper` | Tasta de atac | Pornește sau anulează fitilul (apasă din nou pentru a anula). Funcționează fără țintă. |
+| `enderman` | Tasta de abilitate | Se teleportează până la 32 de blocuri în direcția privirii (pe blocul lovit sau în cel mai apropiat loc pe care se poate sta). Reîncărcare 20 de ticuri, consumată doar la succes. Reîncărcarea atacului este de 80 de ticuri. |
+| `shulker` | Tasta de atac | Trage un proiectil de shulker (rază 16, reîncărcare 20). Fără țintă în vizor, țintește automat cea mai apropiată entitate vie într-un cub de 16x4x16. |
+| `shulker` | Tasta de abilitate | Deschide sau închide carapacea (reîncărcare 20). Nu se poate mișca; Shift sau `,` părăsește corpul oricând. |
+| `ghast` | Tasta de atac | Minge de foc mare, putere de explozie 1 (rază 32, reîncărcare 30). Funcționează cu sau fără țintă. Zboară. |
+| `blaze` | Tasta de atac | Salvă de 3 mingi de foc mici după o încărcare (reîncărcare 20, rază 15). Primește 1 daună de înec la fiecare 20 de ticuri în apă sau ploaie. Rezistență la foc cât timp este posedat. Zboară. |
+| `evoker` | Tasta de atac | Linie de 5 colți de evoker, ținta primește Încetinire (reîncărcare 30, rază 15). |
+| `evoker` | Tasta de abilitate | Îndreptat spre o oaie albastră la cel mult 16 blocuri: o face roșie (reîncărcare 140). Altfel invocă 3 vexi (reîncărcare 340). |
+| `snow_golem` | Tasta de atac | Aruncă un bulgăre de zăpadă (rază 10, reîncărcare 20), și fără țintă. |
+| `snow_golem` | Tasta de abilitate | Aruncă un bulgăre de zăpadă înainte (reîncărcare 20). |
+| `iron_golem` | Tasta de atac | Lovitură grea: 10 daune plus recul și ridicare (rază 5.5, reîncărcare 24). |
+| `witch` | Tasta de atac | Aruncă o poțiune (rază 10, reîncărcare 24); alege Slăbiciune împotriva mort-viilor. Nu bea niciodată automat cât timp este posedată. |
+| `guardian` | Tasta de atac | Rază laser: 40 de ticuri de încălzire, apoi 6 daune magice dacă ținta rămâne în vizor (reîncărcare 80, rază 15). Se usucă pe uscat. |
+| `elder_guardian` | Tasta de atac | Aceeași rază ca la guardian, 8 daune. |
+| `llama` | Tasta de atac | Scuipă (rază 10, reîncărcare 20). La fel pentru `trader_llama`. |
+| `ravager` | Tasta de atac | Se năpustește spre țintă: 9 daune, recul puternic (rază 5.5, reîncărcare 24). Nu sparge blocuri pe client. |
+| `hoglin` | Tasta de atac | Atac în plin cu 6 daune și recul. Se transformă într-un zoglin după 300 de ticuri în Overworld. |
+| `goat` | Tasta de atac | Lovitură cu capul: 6 daune și recul (reîncărcare 24). |
+| `polar_bear` | Tasta de atac | 6 daune și recul (reîncărcare 24). |
+| `bee` | Tasta de atac | Otrăvire 120 de ticuri plus 2 daune. Zboară, cădere lentă. |
+| `cave_spider` | Tasta de atac | Otrăvire 120 de ticuri plus 2 daune. Se cațără pe pereți, vedere pe timp de noapte. |
+| `pufferfish` | Tasta de atac | Comută umflarea; otrava și dauna cresc odată cu starea de umflare. |
+| `frog` | Tasta de atac | Limbă: trage ținta; 10 daune dacă broasca ar putea-o mânca, altfel 1. Putere de salt 0.72, extragere mai ușoară a sufletului. |
+| `axolotl` | Tasta de abilitate | Se preface mort 200 de ticuri: Regenerare, mișcare foarte lentă (necesită sănătate lipsă, reîncărcare 600). Corpul respiră apă. |
+| `panda` | Pasiv | Shift îl sperie pe panda și îi mărește hitbox-ul (x1.85). Mănâncă doar mâncarea ținută în mână. |
+| `fox` | Pasiv | Ghemuirea oglindește Shift. Se vindecă cu fructe de pădure dulci. Vedere pe timp de noapte. |
+| `drowned` | Pasiv | Tridenții aruncați nu sunt consumați în 80% din cazuri. Se vindecă cu pește crud; corpul respiră apă. |
+| `skeleton` | Pasiv | Arcurile păstrează săgeata în 80% din cazuri, arbaletele în 50%; se oferă o săgeată gratuită când nu ai niciuna. Vindecă 4 per os. La fel pentru `stray`, `bogged`, `wither_skeleton`. Un schelet wither hrănit cu suficiente oase devine un schelet simplu (Ușor peste 8, Normal peste 4, Dificil peste 2). |
+| `zombie` | Pasiv | Se vindecă cu carne crudă. Se aplică regulile pentru husk și sătean zombi; conversia sub apă în înecat continuă să ruleze. `zombie_villager` și `zombified_piglin` pot fi vindecați. |
+| `spider` | Pasiv | Se cațără pe pereți. Un schelet umanoid îl poate călări și conduce. |
+| `piglin` | Pasiv | Devine piglin zombificat după 300 de ticuri în Overworld (posedarea se mută în noul corp). Călăritul unui strider este permis. |
+| `pig` | Pasiv | Fulgerul îl transformă într-un piglin zombificat, posedarea se mută odată cu el. Aceeași idee: `villager` în vrăjitoare, `mooshroom` în vacă tunsă. |
+| `vex` | Pasiv | Zboară și trece prin pereți; vedere pe timp de noapte. |
+| `phantom` | Pasiv | Zboară; fără suflet. |
+| `strider` | Pasiv | Plutește pe lavă, vedere de foc, primește daune de la apă ca un blaze. |
+| `magma_cube` | Pasiv | Rezistență la foc, lava contează ca navigabilă prin înot. Putere de salt 0.52. |
+| `enderman` | Pasiv | Se vindecă cu perle de Ender; vedere pe timp de noapte. |

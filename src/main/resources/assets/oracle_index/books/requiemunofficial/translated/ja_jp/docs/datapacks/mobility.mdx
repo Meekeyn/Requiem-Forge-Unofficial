@@ -1,0 +1,39 @@
+---
+title: "データパック: エンティティの移動"
+icon: minecraft:feather
+related_items: []
+---
+
+# データパック: エンティティの移動
+
+ファイル: `data/requiem/entity_mobility.json`(移植版は `data/requiemunofficial/entity_mobility.json` も読み込みます)。エンティティタイプIDごとに1つのオブジェクトを持ち、すべてのフィールドは任意です。憑依したモブがどう動くかを記述します。
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| フィールド | 値 | 意味 |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | 宿主が飛ぶかどうか。`UNSPECIFIED` は自動判定を意味する。 |
+| `swimMode` | 同上、および `FLOATING`(スライムとマグマキューブが使用) | 宿主が泳ぐかどうか。 |
+| `flopsOnLand` | true/false | 水から出た魚のように自動でジャンプする。 |
+| `climbsWalls` | true/false | クモのように登る。 |
+| `phasesThroughWalls` | true/false | ヴェックスのようになる。 |
+| `gravity` | 浮動小数点数 | 毎ティック、垂直方向の速度から引かれる。負の値も可。 |
+| `fallSpeedModifier` | 浮動小数点数 | 落下中の垂直方向の速度に掛けられる。 |
+| `walkSpeedModifier` | 浮動小数点数 | 乗算式の速度属性修飾子。負の値は遅くなる。 |
+| `landedSpeedModifier`, `waterSpeedModifier` | 浮動小数点数 | 陸上または水中での速度修飾子(移植版のデータでは、水生のモブに使用)。 |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` は跳ねながら移動する(ウサギ、マグマキューブ)。 |
+| `inertia` | 0から1 | 1は、方向と速度が決して変わらないことを意味する。 |
+| `required` | true/false | 一部の同梱項目に存在する。移植版は無視する。 |
+
+同梱のファイルには172項目があり、Alex's Mobsの生物も含まれています。自分のモブのIDを新しいキーとして追加してください。複数のパックが同じモブを定義している場合、後のパックがそのモブの項目全体を置き換えます。フィールドは統合されません。

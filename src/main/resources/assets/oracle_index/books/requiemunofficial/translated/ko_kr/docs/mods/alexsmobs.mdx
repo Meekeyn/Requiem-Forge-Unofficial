@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+모드 id는 `alexsmobs`입니다. 이 모드가 설치되어 있을 때만 항목이 적용됩니다.
+
+데이터가 있는 생물: **101**.
+
+## 능력 (코드 기준)
+
+Alex's Mobs는 컴파일 의존성 없이 등록 id로만 감지합니다. 애니메이션 호출은 리플렉션을 사용하며, 이름이 다르면 조용히 실패합니다. **공격 키** 효과:
+
+| 그룹 | 생물 | 효과 |
+| --- | --- | --- |
+| 화염구 | `sunbird`, `straddler` | 작은 화염구(sunbird) 또는 큰 화염구(straddler). 대상이 없어도 앞으로 발사합니다(사거리 15, 쿨다운 24) |
+| 돌풍 | `guster` | 밀치기, 구속 50틱, 피해 4. 대상이 없으면 반지름 6블록 범위로 앞쪽에 돌풍을 일으킵니다 |
+| 발차기 | `kangaroo` | 발차기 또는 주먹질, 밀치기와 띄우기, 피해 3 |
+| 순간이동 공격자 | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | 대상의 약 1.8블록 뒤로 순간이동한 뒤 피해 3 |
+| 독 | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | 독 100틱 (rattlesnake는 더 강함) |
+| 속박형 붙잡기 | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | 대상을 끌어당기고 구속 60틱(강함) |
+| 추위와 어둠 | `froststalker`, `skreecher` | 구속과 빙결(froststalker), 어둠과 구속(skreecher) |
+| 상태 이상 | `skunk` 실명과 멀미; `soul_vulture` 위더; `crimson_mosquito` 나약함, 그리고 당신을 2 회복시킴 | |
+| 고래 | `cachalot_whale`, `orca` | 밀치기와 아래로 밀어내기 |
+| 돌진형 | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | 대상에게 달려듭니다 |
+| 강타형 | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | 더 강한 밀치기와 띄우기 (rhinoceros, elephant, void_worm이 가장 강함) |
+
+**능력 키:**
+
+| 생물 | 동작 | 쿨다운 |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | 앞으로 최대 32블록 순간이동 | 40 |
+| `guster` | 앞으로 돌풍 | 30 |
+| `kangaroo` | 도약 (앞으로 1.2, 위로 0.7) | 30 |
+| `roadrunner`, `gazelle` | 긴 도약 (앞으로 1.8, 위로 0.25) | 40 |
+
+**상시 규칙:** 불에 강하고 물에 약한 그룹(`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`)은 화염 저항을 얻고, 용암에서 헤엄치며, 물에서 피해를 입습니다. 물속 호흡자(`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`)는 물속에서 숨을 쉽니다. 밤눈: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. 점프력: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
+
+회복 음식(데이터): 초식동물은 식물, 육식동물은 날고기, 물고기를 먹는 동물은 날생선을 먹습니다.
+
+## 생물 표
+
+| 생물 | 영혼 / 숙주 | 인벤토리 | 시야 | 행동 | 이동 | 기타 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `anaconda` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `anaconda_part` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `anteater` | 숙주 | 아이템 없음 | - | - | - | - |
+| `bald_eagle` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `banana_slug` | 숙주 | 아이템 없음 | - | - | - | - |
+| `bison` | 숙주 | 아이템 없음 | - | - | - | - |
+| `blobfish` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `blue_jay` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `bone_serpent` | 숙주 | 아이템 없음 | - | - | 수영 부유 | - |
+| `bone_serpent_part` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `bunfungus` | 숙주 | 아이템 없음 | - | - | 도약 이동 | - |
+| `cachalot_part` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `cachalot_whale` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `caiman` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `capuchin_monkey` | 숙주 | 손에 든 아이템 | - | - | 벽 오르기 | - |
+| `catfish` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `cave_centipede` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `centipede_body` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `centipede_head` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `centipede_tail` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `cockroach` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `comb_jelly` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `cosmaw` | 숙주 | 아이템 없음 | - | - | 비행 강제 | - |
+| `cosmic_cod` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `crimson_mosquito` | 숙주 | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `crocodile` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `crow` | 숙주 | 손에 든 아이템 | - | - | 비행 가능, 수영 불가 | - |
+| `devils_hole_pupfish` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `dropbear` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `elephant` | 숙주 | 아이템 없음 | - | - | - | - |
+| `emu` | 숙주 | 아이템 없음 | - | - | - | - |
+| `endergrade` | 숙주 | 아이템 없음 | - | - | 비행 강제 | - |
+| `enderiophage` | 숙주 | 아이템 없음 | - | - | 비행 강제 | - |
+| `farseer` | 차단 | 아이템 없음 | - | - | 비행 강제 | 포획 불가 |
+| `flutter` | 숙주 | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `fly` | 숙주 | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `flying_fish` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 강제, 땅에서 파닥임 | - |
+| `frilled_shark` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `froststalker` | 숙주 | 아이템 없음 | - | - | - | - |
+| `gazelle` | 숙주 | 아이템 없음 | - | - | - | - |
+| `gelada_monkey` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `ghost_miner` | 숙주 | 아이템 없음 | - | - | - | - |
+| `giant_squid` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `giant_squid_part` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `gorilla` | 숙주 | 손에 든 아이템 | - | - | 벽 오르기 | - |
+| `grizzly_bear` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `guster` | 숙주 | 아이템 없음 | - | - | 비행 강제 | - |
+| `hammerhead_shark` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `hummingbird` | 숙주 | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `jerboa` | 숙주 | 아이템 없음 | - | - | 도약 이동 | - |
+| `kangaroo` | 숙주 | 아이템 없음 | - | - | 도약 이동 | - |
+| `komodo_dragon` | 숙주 | 아이템 없음 | - | - | - | - |
+| `laviathan` | 숙주 | 아이템 없음 | - | - | 수영 부유 | - |
+| `laviathan_part` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `leafcutter_ant` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `leafcutter_ant_queen` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `lobster` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `maned_wolf` | 숙주 | 아이템 없음 | - | - | - | - |
+| `mantis_shrimp` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `mimic_octopus` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `mimicube` | 숙주 | 아이템 없음 | - | - | 수영 부유, 도약 이동 | - |
+| `moose` | 숙주 | 아이템 없음 | - | - | - | - |
+| `mudskipper` | 숙주 | 아이템 없음 | - | - | 수영 가능, 도약 이동 | - |
+| `mungus` | 숙주 | 아이템 없음 | - | - | - | - |
+| `murmur` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `murmur_head` | 숙주 | 아이템 없음 | - | - | 비행 강제 | - |
+| `orca` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `platypus` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `potoo` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `raccoon` | 숙주 | 손에 든 아이템 | - | - | 벽 오르기 | - |
+| `rain_frog` | 숙주 | 아이템 없음 | - | - | 도약 이동 | - |
+| `rattlesnake` | 숙주 | 아이템 없음 | - | - | - | - |
+| `rhinoceros` | 숙주 | 아이템 없음 | - | - | - | - |
+| `roadrunner` | 숙주 | 아이템 없음 | - | - | - | - |
+| `rocky_roller` | 숙주 | 아이템 없음 | - | - | 도약 이동 | - |
+| `sea_bear` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `seagull` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `seal` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `shoebill` | 숙주 | 아이템 없음 | - | - | 비행 가능 | - |
+| `skelewag` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `skreecher` | 숙주 | 아이템 없음 | - | - | 벽 오르기 | - |
+| `skunk` | 숙주 | 아이템 없음 | - | - | - | - |
+| `snow_leopard` | 숙주 | 아이템 없음 | - | - | - | - |
+| `soul_vulture` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `spectre` | 숙주 | 아이템 없음 | - | - | 비행 강제 | - |
+| `straddler` | 숙주 | 아이템 없음 | - | - | 수영 부유 | - |
+| `stradpole` | 숙주 | 아이템 없음 | - | - | 수영 부유 | - |
+| `sugar_glider` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `sunbird` | 숙주 | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `tarantula_hawk` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `tasmanian_devil` | 숙주 | 아이템 없음 | - | - | - | - |
+| `terrapin` | 숙주 | 아이템 없음 | - | - | 수영 가능 | - |
+| `tiger` | 숙주 | 아이템 없음 | - | - | - | - |
+| `toucan` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `triops` | 숙주 | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+| `tusklin` | 숙주 | 아이템 없음 | - | - | - | - |
+| `underminer` | 숙주 | 아이템 없음 | - | - | - | - |
+| `void_worm` | 차단 | 아이템 없음 | - | - | 비행 강제 | 포획 불가 |
+| `warped_mosco` | 숙주 | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `warped_toad` | 숙주 | 아이템 없음 | - | - | 수영 가능, 도약 이동 | - |
+
+## 빙의와 영혼
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 목록에 있는 숙주 (빙의 가능) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| 절대 빙의할 수 없음 (블랙리스트) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## 인벤토리와 장비
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 아이템을 들고 사용할 수 있음 (아이템 사용자) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## 영혼 포획
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 포획할 수 없음 | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## 식단과 규칙에 쓰이는 그룹
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 보스 | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| 초식동물 (식물로 회복) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| 육식동물 (날고기로 회복) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| 물고기를 먹는 동물 (날생선으로 회복) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## 이동 특성
+
+| 생물 | flightMode | swimMode | walkMode | climbsWalls | 통과 / 파닥임 | gravity | inertia | fallSpeedModifier | 속도 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | 땅 위 속도 -0.35, 물속 속도 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 물속 속도 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | 땅 위 속도 -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | 땅 위 속도 -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 땅 위 속도 -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | 물속 속도 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | 파닥임 | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 물속 속도 0.45 |
+| `capuchin_monkey` | - | - | - | 예 | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `cave_centipede` | - | - | - | 예 | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | 예 | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | 예 | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | 물속 속도 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 땅 위 속도 -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `dropbear` | - | - | - | 예 | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | 파닥임 | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | 예 | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | 파닥임 | - | 0.65 | - | - |
+| `gorilla` | - | - | - | 예 | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | 물속 속도 0.35 |
+| `leafcutter_ant` | - | - | - | 예 | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | 예 | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | 물속 속도 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | 물속 속도 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | 물속 속도 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | 예 | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | 파닥임 | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | 물속 속도 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 땅 위 속도 -0.55 |
+| `raccoon` | - | - | - | 예 | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 물속 속도 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 땅 위 속도 -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 땅 위 속도 -0.45, 물속 속도 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `skreecher` | - | - | - | 예 | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | 땅 위 속도 -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | 땅 위 속도 -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 땅 위 속도 -0.35, 물속 속도 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 땅 위 속도 -0.55 |
+| `triops` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | 물속 속도 0.25 |
+
+## 음식, 회복, 치료
+
+| 종류 | 파일 | 대상 | 내용 |
+| --- | --- | --- | --- |
+| 회복 | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| 회복 | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| 회복 | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

@@ -1,0 +1,39 @@
+---
+title: "Pacotes de dados: mobilidade das entidades"
+icon: minecraft:feather
+related_items: []
+---
+
+# Pacotes de dados: mobilidade das entidades
+
+Arquivo: `data/requiem/entity_mobility.json` (o port também lê `data/requiemunofficial/entity_mobility.json`). Um objeto por id de tipo de entidade, todos os campos opcionais. Ele descreve como um mob possuído se move.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Campo | Valores | Significado |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Se o hospedeiro voa. `UNSPECIFIED` significa detecção automática. |
+| `swimMode` | os mesmos, e `FLOATING` (usado por slimes e cubos de magma) | Se o hospedeiro nada. |
+| `flopsOnLand` | true/false | Pula automaticamente como um peixe fora da água. |
+| `climbsWalls` | true/false | Escala como uma aranha. |
+| `phasesThroughWalls` | true/false | Como um vex. |
+| `gravity` | float | Subtraída da velocidade vertical a cada tick. Pode ser negativa. |
+| `fallSpeedModifier` | float | Multiplica a velocidade vertical durante a queda. |
+| `walkSpeedModifier` | float | Modificador multiplicativo do atributo de velocidade; negativo reduz. |
+| `landedSpeedModifier`, `waterSpeedModifier` | float | Modificadores de velocidade em terra ou na água (os dados do port usam isso para mobs aquáticos). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` se move em saltos (coelho, cubo de magma). |
+| `inertia` | 0 a 1 | 1 significa que direção e velocidade nunca mudam. |
+| `required` | true/false | Presente em algumas entradas incluídas; o port o ignora. |
+
+O arquivo incluído tem 172 entradas, incluindo criaturas do Alex's Mobs. Adicione o id do seu mob como uma nova chave. Se vários pacotes definirem o mesmo mob, o pacote posterior substitui a entrada inteira desse mob; os campos não são mesclados.

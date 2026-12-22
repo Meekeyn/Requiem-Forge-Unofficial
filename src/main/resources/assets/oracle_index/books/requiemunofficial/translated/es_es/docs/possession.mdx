@@ -1,0 +1,62 @@
+---
+title: "Posesión y huéspedes"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Posesión y huéspedes
+
+Como vagabundo, haz clic derecho sobre un mob para intentar apoderarte de él. Un icono de alma aparece sobre los huéspedes válidos.
+
+![La salud del huésped dibujada en lugar de los corazones](@requiemunofficial:possessed_hud){center width=400}
+
+## Qué cuerpos se pueden tomar
+
+Un objetivo es aceptado cuando se cumple todo lo siguiente:
+
+1. Eres un vagabundo, no estás poseyendo ya y no estás bajo una Penitencia que bloquee la posesión.
+2. El objetivo está vivo, no es un jugador y no tiene pasajeros.
+3. **No** está en la etiqueta `requiemunofficial:possession/possession_blacklist` (jefes, fantasmas, el funerario).
+4. Es **sin alma**: o bien está en la etiqueta `requiemunofficial:possession/soulless` (zombis, esqueletos, golems, phantoms, zoglins), o bien se le quitó el alma con una [Vasija de alma vacía](vessels.mdx) o con `/requiem soul remove`.
+5. No está poseído en este momento por otra persona.
+
+Todo lo que tiene alma falla con el mensaje *"Este cuerpo aún tiene alma."* Por eso también funcionan los mobs de otros mods: una vez extraída el alma, cualquier mob vivo puede ser huésped. La etiqueta `possession/possessables` enumera los mobs que son huéspedes previstos, pero con esta regla no bloquea nada que ya carezca de alma (el original documenta lo mismo: es irrelevante cuando Pandemonium está instalado).
+
+Los jugadores no pueden ser poseídos. Intentar poseer a un enderman antes de quitarle el alma lo teletransporta y te arrastra consigo.
+
+![Icono de posesión en la mira](@requiemunofficial:vagrant_possess){center width=400}
+
+## Moverse y luchar
+
+Los mobs poseídos son más lentos, no se regeneran de forma natural, no pueden hacer ataques de barrido y no pueden dormir (salvo aldeanos, gatos y zorros). Los ataques usan el comportamiento propio del huésped: los creepers se activan al atacar y los shulkers apuntan automáticamente al objetivo más cercano cuando no hay nada en tu punto de mira. Las peculiaridades de movimiento (vuelo, natación, escalada de paredes, gravedad) provienen de [Movilidad de entidades](datapacks/mobility.mdx).
+
+Los mobs poseídos no dan experiencia de combate ni botín raro, porque la muerte no se acredita a un jugador. Un arma con **Humanidad I** permite el botín raro sin experiencia; **Humanidad II** permite también la experiencia.
+
+## Detección
+
+Los mobs hostiles pueden notar a un huésped poseído y atacarlo. La regla del juego `requiem:possessionDetection` es `DISABLED`, `NORMAL` (por defecto) o `HARD`.
+
+## Hambre y dietas
+
+Los mobs poseídos por lo general no usan la barra de hambre. La barra de hambre normal la usan los de la etiqueta `behavior/regular_eaters` (humanos y piglins). Las dietas están restringidas:
+
+| Grupo de mobs | Come |
+| --- | --- |
+| Aldeanos | Comida vegetariana y productos horneados |
+| Illagers | Comida a base de carne y productos horneados |
+| Brujas | Hongos y comida "poco razonable", productos horneados |
+| Piglins | Cerdo y comida dorada |
+
+Comidas especiales (configuradas en [Objetos de mobs](datapacks/mob-items.mdx)): los zombis comen carne cruda y Bocadillo de zombi; los ahogados comen pescado crudo y Manjar de ahogado; los esqueletos usan huesos para la Prótesis ósea (cura 2 corazones) y leche para las Bondades del calcio; los zorros se curan con bayas.
+
+## Inventario
+
+Lo que un huésped puede llevar depende de las etiquetas: `inventory/item_users` (un objeto en la mano), `inventory/armor_users`, `inventory/inventory_carriers` (inventario completo), `inventory/hotbar_carriers`, `inventory/supercrafters` (fabricación portátil 3x3) e `inventory/armor_banned`. La regla del juego `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controla si el alma conserva el inventario al marcharse.
+
+## Visión
+
+Algunos huéspedes ven de forma distinta: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Se incluyen shaders para ellos.
+
+## Abandonar un huésped
+
+Abandona con la tecla de disociación (`,`) cuando tengas Emancipación, o en cualquier momento desde un huésped sin fricción. El port añade una tecla opcional para salir en cualquier lugar (consulta [Diferencias](differences.mdx)).

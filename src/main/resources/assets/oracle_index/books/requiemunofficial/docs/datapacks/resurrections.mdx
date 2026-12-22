@@ -1,0 +1,91 @@
+---
+title: "Data packs: resurrections and skeletonization"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# Data packs: resurrections and skeletonization
+
+Folder: `data/<namespace>/requiem_resurrections/`. Each file describes **one way for a dying remnant to keep its body**. When the player dies, the mod tests the files from the highest `priority` and applies the first that matches. The result is a new body of the given `entity`, and the soul stays inside with its inventory.
+
+## Fields
+
+| Field | Meaning |
+| --- | --- |
+| `schema_version` | Must be `0`. |
+| `priority` | Higher first. Default 100. |
+| `killing_blow` | Damage predicate: `tags` list with `id` and `expected`, or `direct_entity` with an entity `type` (tag allowed). |
+| `player` | Entity predicate on the dying player: `location` (`dimension`, `light`, `requiemunofficial:biome_tag`), `effects`. |
+| `special_conditions` | Extra tests such as `head_in_sand`. |
+| `possessed` | Entity predicate on the host if the player was possessing (`type`, `effects`). Without it, the rule only applies when not possessing. |
+| `consumable` | `items` list. One is consumed from the inventory on success (a totem). |
+| `entity` | `type` of the new body, optional `nbt`. |
+
+A rule with `consumable` or `possessed` is a **totem rule**, otherwise a **death rule**.
+
+## Shipped rules
+
+| File | Condition | Result |
+| --- | --- | --- |
+| `zombie` | Killed by a `zombies` mob, light 8 or less | Zombie |
+| `drowned` | Drowning in an ocean biome, light 10 or less | Drowned |
+| `husk` | Suffocation, head in sand | Husk |
+| `wither_skeleton` | Lava in the Nether | Wither Skeleton |
+| `totem_of_skeletonization` | Totem in inventory | Skeleton |
+| `totem_of_skeletonization_wither` | Totem and the Wither effect | Wither Skeleton |
+| `possessed_totem_of_skeletonization` | Possessing a skeletonizable mob and a totem | Skeleton |
+| `possessed_totem_of_skeletonization_wither` | Same with Wither on the host | Wither Skeleton |
+
+Examples:
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## Skeletonization in detail
+
+**Totem of Skeletonization** is a variant of the Totem of Undying. If a remnant would die with it in the inventory (or while possessing a body that is in the tag `transformation/skeletonizable`) the totem is consumed and the soul is placed in a skeleton instead. If the Wither effect is active, it becomes a Wither Skeleton.
+
+Related mechanics:
+
+- **Tag `transformation/skeletonizable`** limits which hosts can use the totem: humanoid zombies, humanoid skeletons, humans and piglins.
+- **Tag `transformation/replaceable_skeletons`**: a possessed Wither Skeleton that uses the Bony Prosthesis slowly turns into a regular skeleton (it drops its head with a 1 in 5 chance).
+- **Decay rituals** (see [Runestones](../runestones.mdx)) change humanoid zombies into skeletons and humanoid skeletons into zombies at a Rift, using the tags `humanoid_zombies` and `humanoid_skeletons`.
+- Skeleton type choice: drowned become strays, piglin-like mobs become wither skeletons, everything else a skeleton. In reverse, strays become drowned, wither skeletons become zombified piglins, others become zombies.
+- Converting a possessed mob the vanilla way (zombie to drowned, skeleton to stray, piglin to zombified piglin, hoglin to zoglin) moves the possession to the result.
+
+The Totem of Skeletonization has no crafting recipe in the original, and this port ships none either. Give it with a command, a loot table or your own recipe.
+
+## Matching is not regex
+
+Entity types in these files are matched by exact id or `#tag`. This port does not use regular expressions in data files. To match many mobs, put them in a tag.

@@ -1,0 +1,39 @@
+---
+title: "Датапаки: рухливість істот"
+icon: minecraft:feather
+related_items: []
+---
+
+# Датапаки: рухливість істот
+
+Файл: `data/requiem/entity_mobility.json` (порт читає також `data/requiemunofficial/entity_mobility.json`). По одному об'єкту на id типу сутності, усі поля необов'язкові. Він описує, як рухається зайнятий моб.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Поле | Значення | Зміст |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Чи літає тіло. `UNSPECIFIED` — визначити автоматично. |
+| `swimMode` | те саме, і `FLOATING` (слизні та магмові кубики) | Чи плаває тіло. |
+| `flopsOnLand` | true/false | Автоматично підстрибує, як риба на суші. |
+| `climbsWalls` | true/false | Лазить, як павук. |
+| `phasesThroughWalls` | true/false | Як вексі. |
+| `gravity` | число | Віднімається від вертикальної швидкості кожного тіку. Може бути від'ємною. |
+| `fallSpeedModifier` | число | Множить вертикальну швидкість при падінні. |
+| `walkSpeedModifier` | число | Мультиплікативний модифікатор атрибута швидкості; від'ємний уповільнює. |
+| `landedSpeedModifier`, `waterSpeedModifier` | число | Модифікатори швидкості на суші та у воді (в даних порту використовуються для водних мобів). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` рухається стрибками (кролик, магмовий кубик). |
+| `inertia` | від 0 до 1 | 1 означає, що напрямок і швидкість не змінюються. |
+| `required` | true/false | Є в деяких записах, що постачаються; порт його ігнорує. |
+
+У файлі, що постачається, 172 записи, включно з істотами Alex's Mobs. Додайте id свого моба новим ключем. Якщо кілька паків описують одного й того самого моба, пізніший пак замінює запис цілком; поля не об'єднуються.

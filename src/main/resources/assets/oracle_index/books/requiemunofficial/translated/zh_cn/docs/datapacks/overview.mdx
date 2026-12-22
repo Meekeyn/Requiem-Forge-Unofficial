@@ -1,0 +1,46 @@
+---
+title: "数据包：概览"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# 数据包：概览
+
+Requiem 由数据驱动。下面的任何内容都可以通过普通数据包（`data/<namespace>/...`）修改，无需编写 Java 代码。数据包可通过 `/reload` 重新加载。
+
+## 哪些是通用的，哪些是 Requiem 专属的
+
+配方、战利品表、进度、伤害类型和世界生成使用普通的 Minecraft 格式。模组为它们附带了自己的条目，你可以像对待其他模组一样覆盖或扩展它们：
+
+| 文件夹 | 内容 |
+| --- | --- |
+| `recipe/tachylite`、`recipe/ritual` | 玄武玻璃配方和 Bewitchment 仪式配方。 |
+| `loot_table/blocks`、`loot_table/entities` | 方块掉落物、唤魂师以及被治愈生物的掉落物。 |
+| `advancement/requiem` | 八项进度：`root`、`first_possession`、`good_as_new`、`i_hate_sand`、`kung_fu_panda`、`makeshift_makeover`、`classic_look`、`piglin_seppukku`。 |
+| `damage_type` | `mortal_dysmorphia`、`attrition_hardcore_death`。 |
+| `worldgen/*`、`structure` | 废弃的方尖碑结构和生物群系标签 `has_structure/derelict_obelisk`。 |
+
+## Requiem 专属数据
+
+这些仅存在于本模组中，是真正的配置入口：
+
+| 页面 | 文件夹或文件 | 控制内容 |
+| --- | --- | --- |
+| [能力](abilities.mdx) | `powers`、`origins`、`origin_layers`、`entity_mobility.json` | 灵魂和宿主能做什么。 |
+| [标签](tags.mdx) | `tags/entity_type`、`tags/block`、`tags/item` | 哪些生物是宿主，哪些可以携带物品，饮食、视觉、方尖碑方块。 |
+| [生物物品](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | 被附身的生物吃什么、用什么治疗，以及亡灵如何被治愈。 |
+| [复活](resurrections.mdx) | `requiem_resurrections` | 死亡的残魂如何变成僵尸、尸壳、溺尸或骷髅。 |
+| [实体移动](mobility.mdx) | `entity_mobility.json` | 宿主的飞行、游泳、攀爬、重力。 |
+| [战利品与谓词](loot.mdx) | `loot_table/requiem/possession`、战利品条件、谓词 | 附身期间的掉落物、自定义条件。 |
+
+## 命名空间
+
+在你的数据包中，可以使用任一命名空间。模组在 `requiemunofficial:` 中的标签包含 `requiem:` 中对应的标签，因此为原版 Requiem 编写的数据包依然可用。参见[差异](../differences.mdx)。
+
+可选条目写作 `{ "id": "othermod:mob", "required": false }`，这样当另一个模组缺失时，数据包不会失败。
+
+## 经验法则
+
+- 优先向标签中添加内容，而不是替换它。使用 `"replace": false`。
+- `priority` 越高越优先。大多数文件的默认值为 100。
+- 这里的一切都在服务端读取，唯有视觉、着色器和工具提示在客户端读取。

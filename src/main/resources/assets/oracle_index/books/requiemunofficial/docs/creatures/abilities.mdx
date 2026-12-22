@@ -1,0 +1,54 @@
+---
+title: "Abilities by creature"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Abilities by creature
+
+These actions are written in the mod's code, not in data packs. Triggers: **Attack key** is the normal attack button, **Ability key** is the separate Requiem key (right mouse by default), **Passive** needs no input. Numbers (reach, cooldown in ticks, 20 ticks = 1 second) are read from `PossessionManager`.
+
+> [!WARNING]
+> By the code, with the default right-mouse ability key, the ability may not fire for most mob bodies (it fires from the same key as item use and needs an empty hand). If the ability does nothing, rebind **Ability** to another key in Options, Controls, Requiem. This was read from code and has not been tested in game.
+
+Only vanilla creatures are here. Alex's Mobs abilities are on the [Alex's Mobs](../mods/alexsmobs.mdx) page.
+
+| Creature | Trigger | What happens |
+| --- | --- | --- |
+| `creeper` | Attack key | Starts or cancels the fuse (press again to cancel). Works without a target. |
+| `enderman` | Ability key | Teleports up to 32 blocks along the look direction (onto the hit block, or to the nearest standable spot). Cooldown 20 ticks, only spent on success. Attack cooldown is 80 ticks. |
+| `shulker` | Attack key | Fires a shulker bullet (reach 16, cooldown 20). With no target in sight it auto-aims at the nearest living entity in a 16x4x16 box. |
+| `shulker` | Ability key | Opens or closes the shell (cooldown 20). It cannot move; Shift or `,` leaves the body at any time. |
+| `ghast` | Attack key | Large fireball, explosion power 1 (reach 32, cooldown 30). Works with or without a target. Flies. |
+| `blaze` | Attack key | Volley of 3 small fireballs after a charge-up (cooldown 20, reach 15). Takes 1 drowning damage every 20 ticks in water or rain. Fire Resistance while possessed. Flies. |
+| `evoker` | Attack key | Line of 5 evoker fangs, target gets Slowness (cooldown 30, reach 15). |
+| `evoker` | Ability key | Aimed at a blue sheep within 16 blocks: turns it red (cooldown 140). Otherwise summons 3 vexes (cooldown 340). |
+| `snow_golem` | Attack key | Throws a snowball (reach 10, cooldown 20), also without a target. |
+| `snow_golem` | Ability key | Throws a snowball forward (cooldown 20). |
+| `iron_golem` | Attack key | Heavy hit: 10 damage plus knockback and lift (reach 5.5, cooldown 24). |
+| `witch` | Attack key | Throws a potion (reach 10, cooldown 24); picks Weakness against undead. Never auto-drinks while possessed. |
+| `guardian` | Attack key | Laser beam: 40 ticks of warm-up, then 6 magic damage if the target stays in sight (cooldown 80, reach 15). Dries out on land. |
+| `elder_guardian` | Attack key | Same beam as the guardian, 8 damage. |
+| `llama` | Attack key | Spits (reach 10, cooldown 20). Same for `trader_llama`. |
+| `ravager` | Attack key | Charges at the target: 9 damage, strong knockback (reach 5.5, cooldown 24). Does not break blocks on the client. |
+| `hoglin` | Attack key | Charge with 6 damage and knockback. Turns into a zoglin after 300 ticks in the Overworld. |
+| `goat` | Attack key | Ram: 6 damage and knockback (cooldown 24). |
+| `polar_bear` | Attack key | 6 damage and knockback (cooldown 24). |
+| `bee` | Attack key | Poison 120 ticks plus 2 damage. Flies, slow fall. |
+| `cave_spider` | Attack key | Poison 120 ticks plus 2 damage. Climbs walls, night vision. |
+| `pufferfish` | Attack key | Toggles inflation; poison and damage grow with the puff state. |
+| `frog` | Attack key | Tongue: pulls the target; 10 damage if the frog could eat it, otherwise 1. Jump power 0.72, easier soul extraction. |
+| `axolotl` | Ability key | Plays dead for 200 ticks: Regeneration, very slow movement (needs missing health, cooldown 600). Body breathes water. |
+| `panda` | Passive | Shift makes the panda scared and enlarges its hitbox (x1.85). Eats only held food. |
+| `fox` | Passive | Crouching mirrors Shift. Heals with sweet berries. Night vision. |
+| `drowned` | Passive | Thrown tridents are not consumed 80% of the time. Heals with raw fish; body breathes water. |
+| `skeleton` | Passive | Bows keep the arrow 80% of the time, crossbows 50%; a free arrow is given when you have none. Heals 4 per bone. Same for `stray`, `bogged`, `wither_skeleton`. A wither skeleton fed enough bones becomes a plain skeleton (Easy over 8, Normal over 4, Hard over 2). |
+| `zombie` | Passive | Heals with raw meat. Husk and zombie villager rules apply; underwater conversion to drowned keeps running. `zombie_villager` and `zombified_piglin` can be cured. |
+| `spider` | Passive | Climbs walls. A humanoid skeleton can ride it and steer it. |
+| `piglin` | Passive | Becomes a zombified piglin after 300 ticks in the Overworld (possession moves to the new body). Strider riding allowed. |
+| `pig` | Passive | Lightning turns it into a zombified piglin, possession moves with it. Same idea: `villager` to witch, `mooshroom` to sheared cow. |
+| `vex` | Passive | Flies and phases through walls; night vision. |
+| `phantom` | Passive | Flies; soulless. |
+| `strider` | Passive | Floats on lava, fire vision, takes water damage like a blaze. |
+| `magma_cube` | Passive | Fire Resistance, lava counts as swimmable. Jump power 0.52. |
+| `enderman` | Passive | Heals with ender pearls; night vision. |

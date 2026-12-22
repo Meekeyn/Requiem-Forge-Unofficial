@@ -1,0 +1,25 @@
+---
+title: "생물: 음식과 회복"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# 생물: 음식과 회복
+
+`requiem/mob_items`에서 가져온, 바닐라 생물에 적용되는 식단, 특수 음식, 치료 규칙입니다. 형식: [몹 아이템](../datapacks/mob-items.mdx).
+
+| 종류 | 파일 | 대상 | 내용 |
+| --- | --- | --- | --- |
+| 식단 | `illager_diet` | `evoker`, `pillager`, `vindicator` | `#requiemunofficial:food/illager_diet` |
+| 식단 | `piglin_diet` | `piglin`, `piglin_brute` | `#requiemunofficial:food/piglin_diet` |
+| 식단 | `piglin_diet_always_edible` | `piglin`, `piglin_brute` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| 식단 | `villager_base_diet` | `evoker`, `pillager`, `villager`, `vindicator`, `wandering_trader`, `witch` | `#requiemunofficial:food/villager_base_diet` |
+| 식단 | `villager_diet` | `villager`, `wandering_trader` | `#requiemunofficial:food/villager_diet` |
+| 식단 | `witch_diet` | `witch` | `#requiemunofficial:food/witch_diet` |
+| 식단 | `witch_diet_always_edible` | `witch` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| 회복 | `bony_prosthesis` | `bogged`, `skeleton`, `stray`, `wither_skeleton` | `#requiemunofficial:bones` (replace_bone) |
+| 회복 | `drowned_delicacy` | `drowned` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| 회복 | `enderman_pearl` | `enderman` | `minecraft:ender_pearl` (eat_to_heal) |
+| 회복 | `foxy_berry` | `fox` | `minecraft:sweet_berries` (eat_to_heal) |
+| 회복 | `zombie_snack` | `drowned`, `giant`, `husk`, `zombie`, `zombie_horse`, `zombie_villager`, `zombified_piglin` | `#requiemunofficial:raw_meats` (eat_to_heal) |
+| 치료 | `undead_cure` | `can_be_cured` | `#requiemunofficial:undead_cures` |

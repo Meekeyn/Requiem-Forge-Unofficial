@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+모드 id는 `biomemakeover`입니다. 이 모드가 설치되어 있을 때만 항목이 적용됩니다.
+
+데이터가 있는 생물: **12**.
+
+## 생물 표
+
+| 생물 | 영혼 / 숙주 | 인벤토리 | 시야 | 행동 | 이동 | 기타 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `cowboy` | - | 인벤토리 전체 | - | 일반 허기 | - | 백골화 가능 |
+| `decayed` | 영혼 없음 | 인벤토리 전체, 방어구 | 야간 투시, 야맹증 | - | - | 백골화 가능 |
+| `ghost` | 차단 | 아이템 없음 | - | - | 비행 강제, 수영 불가 | 포획 불가 |
+| `giant_slime` | - | 아이템 없음 | - | - | 수영 부유, 도약 이동 | - |
+| `lightning_bug` | - | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `lightning_bug_alternate` | - | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `moth` | - | 아이템 없음 | - | - | 비행 강제, 수영 불가 | - |
+| `mushroom_trader` | - | 인벤토리 전체 | - | 일반 허기 | - | 백골화 가능 |
+| `owl` | - | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `stone_golem` | 영혼 없음, 자유롭게 나옴 | 손에 든 아이템 | - | 움직일 수 없음, 무료 탄약 | - | - |
+| `tadpole` | - | 아이템 없음 | - | - | 수영 강제, 땅에서 파닥임 | - |
+
+## 빙의와 영혼
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 영혼 없음 (항상 유효한 숙주) | 2 | `decayed`, `stone_golem` |
+| 목록에 있는 숙주 (빙의 가능) | 2 | `decayed`, `stone_golem` |
+| 절대 빙의할 수 없음 (블랙리스트) | 1 | `ghost` |
+| 언제든 나올 수 있음 (마찰 없음) | 1 | `stone_golem` |
+
+## 인벤토리와 장비
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 아이템을 들고 사용할 수 있음 (아이템 사용자) | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| 방어구 착용 가능 | 1 | `decayed` |
+| 플레이어 인벤토리 전체 | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## 시야
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 야간 투시 | 1 | `decayed` |
+| 야맹증 | 1 | `decayed` |
+
+## 행동
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 움직일 수 없음 | 1 | `stone_golem` |
+| 일반 허기 바 | 2 | `cowboy`, `mushroom_trader` |
+| 활과 쇠뇌에 탄약이 필요 없음 | 1 | `stone_golem` |
+
+## 영혼 포획
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 포획할 수 없음 | 1 | `ghost` |
+
+## 변환
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 백골화의 토템 사용 가능 | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## 식단과 규칙에 쓰이는 그룹
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 언데드 | 1 | `decayed` |
+| 좀비 | 1 | `decayed` |
+| 인간형 좀비 | 1 | `decayed` |
+| 인간 | 2 | `cowboy`, `mushroom_trader` |
+| 주민 계열 | 2 | `cowboy`, `mushroom_trader` |
+| 일리저 | 1 | `cowboy` |
+| 버섯 종족 | 1 | `mushroom_trader` |
+| 골렘 | 1 | `stone_golem` |
+| 유령 | 1 | `ghost` |
+
+## 이동 특성
+
+| 생물 | flightMode | swimMode | walkMode | climbsWalls | 통과 / 파닥임 | gravity | inertia | fallSpeedModifier | 속도 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | 땅 위 속도 -0.8 |
+| `tadpole` | - | FORCED | - | - | 파닥임 | - | - | - | - |
+
+## 음식, 회복, 치료
+
+| 종류 | 파일 | 대상 | 내용 |
+| --- | --- | --- | --- |
+| 식단 | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| 식단 | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| 식단 | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| 회복 | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

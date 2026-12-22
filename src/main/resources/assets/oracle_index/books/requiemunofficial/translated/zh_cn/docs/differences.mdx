@@ -1,0 +1,52 @@
+---
+title: "与原版 Requiem 的差异"
+icon: minecraft:writable_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# 与原版 Requiem 的差异
+
+原版 Requiem 2.0.0-beta.16 运行于 Minecraft 1.19.2 的 Quilt 之上。Requiem Unofficial 是移植到 **NeoForge 1.21.1** 的版本（另有独立的 Forge 1.20.1 分支），并保留了 beta.16 的规则。其行为移植自 beta.16 的代码，但移植版由作者自行测试，而非原团队测试。
+
+## 平台
+
+| | 原版 | 移植版 |
+| --- | --- | --- |
+| 加载器 | Quilt（可运行 Fabric 模组） | NeoForge 1.21.1 |
+| Minecraft | 1.19.2 | 1.21.1 |
+| Origins | 可选 | 可选，包含灵魂类型图层 |
+| Pandemonium 扩展 | 有 | 无 |
+| 配置方式 | 游戏规则和数据包 | 游戏规则、数据包**以及**配置文件 |
+
+## 标识符
+
+移植版为自己的内容使用命名空间 `requiemunofficial`。为了保持兼容，它也会读取原版的路径：
+
+- 默认数据位于 `data/requiem/...`（标签、`mob_items`、`requiem_resurrections`、`entity_mobility.json`），因此为原版编写的数据包会覆盖相同的文件。
+- `mob_items` 的 `type` 同时接受 `requiem:diet` 和 `requiemunofficial:diet`（`healing`、`cure` 同理）。
+- 战利品条件 `requiem:host`、`requiem:possessor`、`requiem:bound_shell`、`requiem:rift_mortician` 均可使用。
+- 游戏规则 id 和 `/requiem` 保留原版的 `requiem:` 名称。
+
+> [!WARNING]
+> 附带数据中的一些字段使用了新的命名空间，例如谓词 `requiemunofficial:can_be_cured`，以及复活规则中的生物群系标签键 `requiemunofficial:biome_tag`。使用旧 `requiem:` id 的原版数据包可能需要对这些字段进行修改。
+
+## 移植版新增内容
+
+- `/requiemunofficial mortal` 命令。
+- 游戏规则 `requiem:dropVesselOnDisconnect`。
+- 一个配置文件，其选项列在[命令、游戏规则、按键与配置](commands.mdx)中。所有标有*仅限移植版*的内容默认关闭，因此默认体验与原版一致。
+- 用于离开任何身体的 `V` 键（除非启用，否则无效）。
+- 主要物品的 JEI 信息页，以及可选的 Oracle Index 指南和 Universal Multiblock Viewer 方尖碑指南（即本文档）。
+- Bewitchment 仪式配方，仅在存在 Bewitchment 时加载。
+- Origins 能力在两个命名空间（`requiem` 和 `requiemunofficial`）下都有对应的名称。
+
+## 行为说明
+
+- **附身目标。** 与原版一样，身体必须是无魂的。标签 `possession/possessables` 不会限制已经无魂的宿主，因此其他模组的生物在移除灵魂后即可使用。
+- **唤魂师交易**与原版一致。唤魂师无法被附身或捕获。
+- **命令。** `/requiem` 与 beta.16 相同。移植版的额外命令位于 `/requiemunofficial` 之下。
+- **躯壳位置。** 未加载的躯壳没有已知位置；针对它的距离或位置检查会失败。
+
+## 未涵盖的内容
+
+原版中关于唤魂师、方尖碑和附加内容的页面并未用于编写本指南；其中的细节来自移植版自身的代码。

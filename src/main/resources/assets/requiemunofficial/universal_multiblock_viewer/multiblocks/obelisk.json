@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "id": "requiemunofficial:obelisk",
+  "title": "Obelisk",
+  "description": "Runestone core inside a tachylite frame. Every layer of the core must use one runestone type.",
+  "lookups": {
+    "U": [
+      "requiemunofficial:rift_rune",
+      "requiemunofficial:tachylite_runestone",
+      "requiemunofficial:runic_tachylite_attrition",
+      "requiemunofficial:runic_tachylite_emancipation",
+      "requiemunofficial:runic_tachylite_penance",
+      "requiemunofficial:runic_tachylite_reclamation"
+    ],
+    "R": [
+      "requiemunofficial:rift_rune"
+    ]
+  },
+  "default_variant": "small",
+  "variants": [
+    {
+      "id": "small",
+      "title": "Small (1x1 core)",
+      "palette": {
+        "F": {
+          "any_of": [
+            {
+              "block": "requiemunofficial:tachylite"
+            },
+            {
+              "block": "requiemunofficial:tachylite/chiseled"
+            },
+            {
+              "block": "requiemunofficial:tachylite/chiseled_pillar"
+            },
+            {
+              "block": "requiemunofficial:tachylite/scraped"
+            }
+          ],
+          "default": "requiemunofficial:tachylite",
+          "label": "Frame"
+        },
+        "N": {
+          "block": "requiemunofficial:tachylite_runestone",
+          "label": "Neutral runestone"
+        },
+        "A": {
+          "block": "requiemunofficial:runic_tachylite_attrition",
+          "label": "Attrition"
+        },
+        "E": {
+          "block": "requiemunofficial:runic_tachylite_emancipation",
+          "label": "Emancipation"
+        },
+        "P": {
+          "block": "requiemunofficial:runic_tachylite_penance",
+          "label": "Penance"
+        },
+        "C": {
+          "block": "requiemunofficial:runic_tachylite_reclamation",
+          "label": "Reclamation"
+        },
+        "R": {
+          "block": "requiemunofficial:rift_rune",
+          "label": "Soul Rift"
+        }
+      },
+      "layers": [
+        [
+          "FFF",
+          "F F",
+          "FFF"
+        ],
+        [
+          "F F",
+          " A ",
+          "F F"
+        ],
+        [
+          "F F",
+          " P ",
+          "F F"
+        ],
+        [
+          "F F",
+          " R ",
+          "F F"
+        ],
+        [
+          "FFF",
+          "F F",
+          "FFF"
+        ]
+      ]
+    },
+    {
+      "id": "large",
+      "title": "Large (3x3 core)",
+      "palette": {
+        "F": {
+          "any_of": [
+            {
+              "block": "requiemunofficial:tachylite"
+            },
+            {
+              "block": "requiemunofficial:tachylite/chiseled"
+            },
+            {
+              "block": "requiemunofficial:tachylite/chiseled_pillar"
+            },
+            {
+              "block": "requiemunofficial:tachylite/scraped"
+            }
+          ],
+          "default": "requiemunofficial:tachylite",
+          "label": "Frame"
+        },
+        "N": {
+          "block": "requiemunofficial:tachylite_runestone",
+          "label": "Neutral runestone"
+        },
+        "A": {
+          "block": "requiemunofficial:runic_tachylite_attrition",
+          "label": "Attrition"
+        },
+        "E": {
+          "block": "requiemunofficial:runic_tachylite_emancipation",
+          "label": "Emancipation"
+        },
+        "P": {
+          "block": "requiemunofficial:runic_tachylite_penance",
+          "label": "Penance"
+        },
+        "C": {
+          "block": "requiemunofficial:runic_tachylite_reclamation",
+          "label": "Reclamation"
+        },
+        "R": {
+          "block": "requiemunofficial:rift_rune",
+          "label": "Soul Rift"
+        }
+      },
+      "layers": [
+        [
+          "FFFFF",
+          "F   F",
+          "F   F",
+          "F   F",
+          "FFFFF"
+        ],
+        [
+          "F   F",
+          " AAA ",
+          " AAA ",
+          " AAA ",
+          "F   F"
+        ],
+        [
+          "F   F",
+          " PPP ",
+          " PPP ",
+          " PPP ",
+          "F   F"
+        ],
+        [
+          "F   F",
+          " EEE ",
+          " EEE ",
+          " EEE ",
+          "F   F"
+        ],
+        [
+          "F   F",
+          " CCC ",
+          " CCC ",
+          " CCC ",
+          "F   F"
+        ],
+        [
+          "F   F",
+          " RRR ",
+          " RRR ",
+          " RRR ",
+          "F   F"
+        ],
+        [
+          "FFFFF",
+          "F   F",
+          "F   F",
+          "F   F",
+          "FFFFF"
+        ]
+      ]
+    }
+  ]
+}

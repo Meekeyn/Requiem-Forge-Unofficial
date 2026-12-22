@@ -1,0 +1,26 @@
+---
+title: "Obelisken"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# Obelisken
+
+Een obelisk is een kolom van runenstenen binnen een frame van tachyliet.
+
+1. **Kern**: een vierkant van runenstenen, 1 tot 5 blokken breed en tot 20 hoog. Blokken moeten in de tag `requiemunofficial:obelisk/core` staan.
+2. **Basis en top**: een ring van framebokken één blok buiten de kern, onder de eerste laag en boven de laatste. De blokken staan in `requiemunofficial:obelisk/frame` (tachyliet, gebeitelde tachyliet, pilaar, afgeschraapt).
+3. **Framehoeken**: een frameblok op elke buitenhoek van elke kernlaag.
+
+Elke kernlaag moet één type runensteen gebruiken. Een complete laag voegt één niveau van die rune toe, tot het maximum van de rune. Gewone tachylietrunenstenen voegen niets toe.
+
+> [!TIP]
+> Met Universal Multiblock Viewer geïnstalleerd open je de *Obelisk*-gids in JEI/EMI voor een 3D-model met zowel een kleine als een grote variant.
+
+## Energie
+
+Standaard haalt een obelisk energie uit zielenzand of zielengrond eromheen (configuratie `obeliskRequireSoulBlocks`). Runensteeneffecten duren een basistijd plus bonussen voor breedte en runeniveau (zie [configuratie](commands.mdx)). Een actieve obelisk absorbeert gevulde zielenvaten en slaat de energie op, die rituelen verbruiken. De *Kloof*-runensteen opent het kloofscherm met stabiliteit, opgeslagen energie en ritueelstatus.
+
+## Verlaten obelisken
+
+Vervallen obelisken (8 structuurvarianten) genereren in de wereld. Het delven van Verlaten tachyliet kan Verbrijzelde zielenvaten laten vallen. Waar ze verschijnen, wordt bepaald door biometags in `tags/worldgen/biome/has_structure`.

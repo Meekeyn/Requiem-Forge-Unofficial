@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+모드 id는 `adventurez`입니다. 이 모드가 설치되어 있을 때만 항목이 적용됩니다.
+
+데이터가 있는 생물: **8**.
+
+## 생물 표
+
+| 생물 | 영혼 / 숙주 | 인벤토리 | 시야 | 행동 | 이동 | 기타 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | 아이템 없음 | - | - | 비행 강제 | - |
+| `necromancer` | 영혼 없음 | 인벤토리 전체, 방어구 | 야간 투시, 야맹증 | 무료 탄약 | - | 백골화 가능 |
+| `orc` | - | 인벤토리 전체 | - | - | - | - |
+| `skeleton_vanguard` | 영혼 없음 | 인벤토리 전체, 방어구 | 야간 투시, 야맹증 | 무료 탄약 | - | 백골화 가능 |
+| `soul_reaper` | 영혼 없음 | 인벤토리 전체, 방어구 | 야간 투시, 야맹증 | 무료 탄약 | - | 백골화 가능 |
+| `summoner` | 영혼 없음 | 인벤토리 전체, 방어구 | 야간 투시, 야맹증 | 무료 탄약 | - | 백골화 가능 |
+| `the_eye` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `wither_puppet` | 영혼 없음 | 인벤토리 전체, 방어구 불가 | 야간 투시, 야맹증 | 무료 탄약 | - | 백골화 가능 |
+
+## 빙의와 영혼
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 영혼 없음 (항상 유효한 숙주) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 목록에 있는 숙주 (빙의 가능) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 절대 빙의할 수 없음 (블랙리스트) | 1 | `the_eye` |
+
+## 인벤토리와 장비
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 아이템을 들고 사용할 수 있음 (아이템 사용자) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 방어구 착용 가능 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 방어구 착용 금지 | 1 | `wither_puppet` |
+| 플레이어 인벤토리 전체 | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 시야
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 야간 투시 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 야맹증 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 행동
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 활과 쇠뇌에 탄약이 필요 없음 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 영혼 포획
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 포획할 수 없음 | 1 | `the_eye` |
+
+## 변환
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 백골화의 토템 사용 가능 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 식단과 규칙에 쓰이는 그룹
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 언데드 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 스켈레톤 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 인간형 스켈레톤 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 보스 | 1 | `the_eye` |
+
+## 이동 특성
+
+| 생물 | flightMode | swimMode | walkMode | climbsWalls | 통과 / 파닥임 | gravity | inertia | fallSpeedModifier | 속도 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## 음식, 회복, 치료
+
+| 종류 | 파일 | 대상 | 내용 |
+| --- | --- | --- | --- |
+| 회복 | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

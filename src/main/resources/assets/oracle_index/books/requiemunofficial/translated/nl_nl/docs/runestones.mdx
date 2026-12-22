@@ -1,0 +1,39 @@
+---
+title: "Runenstenen en rituelen"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Runenstenen en rituelen
+
+Runisch tachyliet in een actieve obelisk past het bijbehorende effect toe op spelers in de buurt.
+
+| Runensteen | Max. niveau | Effect |
+| --- | --- | --- |
+| Runensteen van Slijtage | 3 | Slijtage |
+| Runensteen van Emancipatie | 1 | Emancipatie |
+| Runensteen van Boetedoening | 3 | Boetedoening |
+| Runensteen van Terugwinning | 1 | Terugwinning |
+| Runensteen van de Zielenkloof | 1 | Opent de kloof, vereist voor rituelen |
+| Tachylietrunensteen | 0 | Neutraal opvulblok |
+
+De effectduur begint bij `runeEffectBaseDurationTicks` (220 ticks), plus `runeEffectWidthDurationBonusTicks` (40) per extra breedte en `runeEffectLevelDurationBonusTicks` (0) per extra niveau.
+
+## Rituelen
+
+Rituelen starten vanuit het Kloofscherm. De hoofdrunensteen moet geactiveerd zijn en stroom hebben, de structuur moet geldig zijn, de vereiste rune aanwezig en er moet genoeg zielenergie zijn opgeslagen.
+
+> [!WARNING]
+> Het Kloofscherm opent alleen voor een **vrije ziel**: je moet een zwerver zijn en niet in een gastlichaam zitten. Een sterveling, een overblijfsel in zijn eigen lichaam of een speler die bezit uitoefent krijgt alleen de melding "Je voelt de kloof". Als het scherm niet opent, meldt het spel nu in de chat waarom en schrijft het de reden naar `latest.log`.
+
+| Ritueel | Rune | Energie | Tijd |
+| --- | --- | --- | --- |
+| Wederopstanding | Kloof, niveau 1 | 5 | 5 s |
+| Zombie laten vergaan | Kloof, niveau 1 | 3 | 3 s |
+| Skelet laten vergaan | Kloof, niveau 1 | 3 | 3 s |
+
+*Wederopstanding* stelt een wederopstandingspunt in voor de ziel. *Zombie laten vergaan* verandert een mensachtig skelet in een zombie, *Skelet laten vergaan* verandert een mensachtige zombie in een skelet (de tags `humanoid_skeletons` en `humanoid_zombies`; zie [Wederopstandingen](datapacks/resurrections.mdx)). Teleportatie van kloof naar kloof kost `riftTeleportEnergyCost` energie (standaard 0).
+
+Als Bewitchment is geïnstalleerd, levert de mod ook twee Bewitchment-ritueelrecepten (*decay*) mee, die alleen worden ingeschakeld wanneer die mod is geladen.
+
+Runische blokken kunnen alleen worden gecraft uit een runensteen en een ichorvat als de port-only optie `runeCraftingRecipes` aanstaat.

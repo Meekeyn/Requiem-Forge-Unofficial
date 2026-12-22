@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+Id мода `alexsmobs`. Записи действуют, только если мод установлен.
+
+Существ с данными: **101**.
+
+## Способности (из кода)
+
+Alex's Mobs определяется только по id реестра, без зависимости при сборке. Вызовы анимаций идут через рефлексию и молча не срабатывают, если имена отличаются. Эффекты **атаки**:
+
+| Группа | Существа | Эффект |
+| --- | --- | --- |
+| Огненные шары | `sunbird`, `straddler` | Малый шар (sunbird) или большой (straddler), в том числе вперёд без цели (дальность 15, перезарядка 24) |
+| Порыв | `guster` | Отбрасывание, Замедление 50 тиков, 4 урона; порыв вперёд в радиусе 6 блоков без цели |
+| Удар ногой | `kangaroo` | Удар ногой или кулаком, отбрасывание и подброс, 3 урона |
+| Телепортирующиеся | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Телепорт примерно на 1.8 блока за цель, затем 3 урона |
+| Яд | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Яд 100 тиков (у rattlesnake сильнее) |
+| Замедляющие захваты | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Притягивают цель, сильное Замедление 60 тиков |
+| Холод и тьма | `froststalker`, `skreecher` | Замедление и заморозка (froststalker), Тьма и Замедление (skreecher) |
+| Статусы | `skunk` Слепота и Тошнота; `soul_vulture` Иссушение; `crimson_mosquito` Слабость и лечит вас на 2 | |
+| Киты | `cachalot_whale`, `orca` | Отбрасывание и толчок вниз |
+| Таранящие | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Бегут на цель |
+| Тяжёлые удары | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Усиленное отбрасывание и подброс (сильнее всех rhinoceros, elephant, void_worm) |
+
+**Клавиша способности:**
+
+| Существо | Действие | Перезарядка |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Телепорт вперёд до 32 блоков | 40 |
+| `guster` | Порыв вперёд | 30 |
+| `kangaroo` | Прыжок (1.2 вперёд, 0.7 вверх) | 30 |
+| `roadrunner`, `gazelle` | Длинный прыжок (1.8 вперёд, 0.25 вверх) | 40 |
+
+**Пассивные правила:** огнеупорные и боящиеся воды (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) получают Огнестойкость, плавают в лаве и получают урон от воды. Дышащие водой (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`). С ночным зрением: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Сила прыжка: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
+
+Лечебная еда (данные): травоядные едят растения, хищники сырое мясо, рыбоеды сырую рыбу.
+
+## Таблица существ
+
+| Существо | Душа / тело | Инвентарь | Зрение | Поведение | Движение | Прочее |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | тело | без предметов | - | - | плавание enabled | - |
+| `anaconda` | тело | без предметов | - | - | плавание enabled | - |
+| `anaconda_part` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `anteater` | тело | без предметов | - | - | - | - |
+| `bald_eagle` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `banana_slug` | тело | без предметов | - | - | - | - |
+| `bison` | тело | без предметов | - | - | - | - |
+| `blobfish` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `blue_jay` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `bone_serpent` | тело | без предметов | - | - | плавание floating | - |
+| `bone_serpent_part` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `bunfungus` | тело | без предметов | - | - | ходьба jumpy | - |
+| `cachalot_part` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `cachalot_whale` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `caiman` | тело | без предметов | - | - | плавание enabled | - |
+| `capuchin_monkey` | тело | предмет в руке | - | - | лазает по стенам | - |
+| `catfish` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `cave_centipede` | тело | без предметов | - | - | лазает по стенам | - |
+| `centipede_body` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `centipede_head` | тело | без предметов | - | - | лазает по стенам | - |
+| `centipede_tail` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `cockroach` | тело | без предметов | - | - | лазает по стенам | - |
+| `comb_jelly` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `cosmaw` | тело | без предметов | - | - | полёт forced | - |
+| `cosmic_cod` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `crimson_mosquito` | тело | без предметов | - | - | полёт forced, плавание disabled | - |
+| `crocodile` | тело | без предметов | - | - | плавание enabled | - |
+| `crow` | тело | предмет в руке | - | - | полёт enabled, плавание disabled | - |
+| `devils_hole_pupfish` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `dropbear` | тело | без предметов | - | - | лазает по стенам | - |
+| `elephant` | тело | без предметов | - | - | - | - |
+| `emu` | тело | без предметов | - | - | - | - |
+| `endergrade` | тело | без предметов | - | - | полёт forced | - |
+| `enderiophage` | тело | без предметов | - | - | полёт forced | - |
+| `farseer` | запрещено | без предметов | - | - | полёт forced | нельзя поймать |
+| `flutter` | тело | без предметов | - | - | полёт forced, плавание disabled | - |
+| `fly` | тело | без предметов | - | - | полёт forced, плавание disabled | - |
+| `flying_fish` | тело | без предметов | - | - | полёт enabled, плавание forced, бьётся на суше | - |
+| `frilled_shark` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `froststalker` | тело | без предметов | - | - | - | - |
+| `gazelle` | тело | без предметов | - | - | - | - |
+| `gelada_monkey` | тело | без предметов | - | - | лазает по стенам | - |
+| `ghost_miner` | тело | без предметов | - | - | - | - |
+| `giant_squid` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `giant_squid_part` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `gorilla` | тело | предмет в руке | - | - | лазает по стенам | - |
+| `grizzly_bear` | тело | без предметов | - | - | плавание enabled | - |
+| `guster` | тело | без предметов | - | - | полёт forced | - |
+| `hammerhead_shark` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `hummingbird` | тело | без предметов | - | - | полёт forced, плавание disabled | - |
+| `jerboa` | тело | без предметов | - | - | ходьба jumpy | - |
+| `kangaroo` | тело | без предметов | - | - | ходьба jumpy | - |
+| `komodo_dragon` | тело | без предметов | - | - | - | - |
+| `laviathan` | тело | без предметов | - | - | плавание floating | - |
+| `laviathan_part` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `leafcutter_ant` | тело | без предметов | - | - | лазает по стенам | - |
+| `leafcutter_ant_queen` | тело | без предметов | - | - | лазает по стенам | - |
+| `lobster` | тело | без предметов | - | - | плавание enabled | - |
+| `maned_wolf` | тело | без предметов | - | - | - | - |
+| `mantis_shrimp` | тело | без предметов | - | - | плавание enabled | - |
+| `mimic_octopus` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `mimicube` | тело | без предметов | - | - | плавание floating, ходьба jumpy | - |
+| `moose` | тело | без предметов | - | - | - | - |
+| `mudskipper` | тело | без предметов | - | - | плавание enabled, ходьба jumpy | - |
+| `mungus` | тело | без предметов | - | - | - | - |
+| `murmur` | тело | без предметов | - | - | лазает по стенам | - |
+| `murmur_head` | тело | без предметов | - | - | полёт forced | - |
+| `orca` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `platypus` | тело | без предметов | - | - | плавание enabled | - |
+| `potoo` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `raccoon` | тело | предмет в руке | - | - | лазает по стенам | - |
+| `rain_frog` | тело | без предметов | - | - | ходьба jumpy | - |
+| `rattlesnake` | тело | без предметов | - | - | - | - |
+| `rhinoceros` | тело | без предметов | - | - | - | - |
+| `roadrunner` | тело | без предметов | - | - | - | - |
+| `rocky_roller` | тело | без предметов | - | - | ходьба jumpy | - |
+| `sea_bear` | тело | без предметов | - | - | плавание enabled | - |
+| `seagull` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `seal` | тело | без предметов | - | - | плавание enabled | - |
+| `shoebill` | тело | без предметов | - | - | полёт enabled | - |
+| `skelewag` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `skreecher` | тело | без предметов | - | - | лазает по стенам | - |
+| `skunk` | тело | без предметов | - | - | - | - |
+| `snow_leopard` | тело | без предметов | - | - | - | - |
+| `soul_vulture` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `spectre` | тело | без предметов | - | - | полёт forced | - |
+| `straddler` | тело | без предметов | - | - | плавание floating | - |
+| `stradpole` | тело | без предметов | - | - | плавание floating | - |
+| `sugar_glider` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `sunbird` | тело | без предметов | - | - | полёт forced, плавание disabled | - |
+| `tarantula_hawk` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `tasmanian_devil` | тело | без предметов | - | - | - | - |
+| `terrapin` | тело | без предметов | - | - | плавание enabled | - |
+| `tiger` | тело | без предметов | - | - | - | - |
+| `toucan` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `triops` | тело | без предметов | - | - | плавание forced, бьётся на суше | - |
+| `tusklin` | тело | без предметов | - | - | - | - |
+| `underminer` | тело | без предметов | - | - | - | - |
+| `void_worm` | запрещено | без предметов | - | - | полёт forced | нельзя поймать |
+| `warped_mosco` | тело | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `warped_toad` | тело | без предметов | - | - | плавание enabled, ходьба jumpy | - |
+
+## Вселение и душа
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Перечисленные тела (possessables) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| Нельзя занять (чёрный список) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Инвентарь и снаряжение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Держат и используют предмет (item users) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## Захват души
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Нельзя поймать | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Группы для диет и правил
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Боссы | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| Травоядные (лечение растениями) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| Хищники (лечение сырым мясом) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| Рыбоеды (лечение сырой рыбой) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## Профили движения
+
+| Существо | flightMode | swimMode | walkMode | climbsWalls | phases / flops | gravity | inertia | fallSpeedModifier | speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | скорость на суше -0.35, скорость в воде 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | скорость в воде 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | скорость на суше -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | скорость на суше -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | flops | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | скорость на суше -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | скорость в воде 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | flops | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | скорость в воде 0.45 |
+| `capuchin_monkey` | - | - | - | yes | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | flops | - | - | - | - |
+| `cave_centipede` | - | - | - | yes | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | yes | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | yes | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | flops | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | flops | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | скорость в воде 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | скорость на суше -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | flops | - | - | - | - |
+| `dropbear` | - | - | - | yes | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | flops | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | flops | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | yes | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | flops | - | 0.65 | - | - |
+| `gorilla` | - | - | - | yes | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | flops | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | скорость в воде 0.35 |
+| `leafcutter_ant` | - | - | - | yes | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | yes | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | скорость в воде 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | скорость в воде 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | flops | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | скорость в воде 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | yes | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | flops | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | скорость в воде 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | скорость на суше -0.55 |
+| `raccoon` | - | - | - | yes | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | скорость в воде 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | скорость на суше -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | скорость на суше -0.45, скорость в воде 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | flops | - | - | - | - |
+| `skreecher` | - | - | - | yes | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | скорость на суше -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | скорость на суше -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | скорость на суше -0.35, скорость в воде 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | скорость на суше -0.55 |
+| `triops` | - | FORCED | - | - | flops | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | скорость в воде 0.25 |
+
+## Еда, лечение и исцеление
+
+| Вид | Файл | Кто | Что |
+| --- | --- | --- | --- |
+| лечение | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| лечение | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| лечение | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

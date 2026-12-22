@@ -1,0 +1,39 @@
+---
+title: "ルーンストーンと儀式"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# ルーンストーンと儀式
+
+稼働中のオベリスクにあるルーン入りのタキライトは、近くのプレイヤーに対応する効果を与えます。
+
+| ルーンストーン | 最大レベル | 効果 |
+| --- | --- | --- |
+| 消耗のルーンストーン | 3 | 消耗 |
+| 解放のルーンストーン | 1 | 解放 |
+| 贖罪のルーンストーン | 3 | 贖罪 |
+| 奪還のルーンストーン | 1 | 奪還 |
+| 魂の裂け目のルーンストーン | 1 | 裂け目を開く。儀式に必要 |
+| タキライトのルーンストーン | 0 | 効果のない詰め物 |
+
+効果の持続時間は `runeEffectBaseDurationTicks`(220ティック)から始まり、幅が1つ増えるごとに `runeEffectWidthDurationBonusTicks`(40)、レベルが1つ増えるごとに `runeEffectLevelDurationBonusTicks`(0)が加算されます。
+
+## 儀式
+
+儀式は裂け目の画面から始めます。頭部のルーンストーンが起動して動力を得ており、構造が正しく、必要なルーンがあり、十分な魂のエネルギーが蓄えられている必要があります。
+
+> [!WARNING]
+> 裂け目の画面は**自由な魂**にしか開きません。あなたが放浪者であり、宿主の体の中にいないことが必要です。定命、自分の体の中にいるレムナント、憑依中のプレイヤーには、「裂け目を感じる」というメッセージしか表示されません。画面が開かない場合は、現在ではチャットに理由が表示され、その理由が `latest.log` にも書き込まれます。
+
+| 儀式 | ルーン | エネルギー | 時間 |
+| --- | --- | --- | --- |
+| 蘇生 | 裂け目、レベル1 | 5 | 5秒 |
+| ゾンビの腐朽 | 裂け目、レベル1 | 3 | 3秒 |
+| スケルトンの腐朽 | 裂け目、レベル1 | 3 | 3秒 |
+
+*蘇生*は、魂の蘇生地点を設定します。*ゾンビの腐朽*は人型のスケルトンをゾンビに、*スケルトンの腐朽*は人型のゾンビをスケルトンに変えます(タグ `humanoid_skeletons` と `humanoid_zombies`。[蘇生](datapacks/resurrections.mdx)を参照)。裂け目から裂け目へのテレポートは `riftTeleportEnergyCost` のエネルギーを消費します(デフォルトは0)。
+
+Bewitchmentを導入している場合、このModはBewitchmentの儀式レシピ(*腐朽*)も2つ同梱しており、そのModが読み込まれているときにのみ有効になります。
+
+ルーン入りのブロックは、移植版限定のオプション `runeCraftingRecipes` がオンの場合にのみ、ルーンストーンとイコル容器からクラフトできます。

@@ -1,0 +1,26 @@
+---
+title: "Obélisques"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# Obélisques
+
+Un obélisque est une colonne de pierres runiques à l'intérieur d'un cadre de tachylite.
+
+1. **Noyau** : un carré de pierres runiques, large de 1 à 5 blocs et haut de 20 blocs au plus. Les blocs doivent figurer dans le tag `requiemunofficial:obelisk/core`.
+2. **Base et sommet** : un anneau de blocs de cadre un bloc à l'extérieur du noyau, sous la première couche et au-dessus de la dernière. Les blocs figurent dans `requiemunofficial:obelisk/frame` (tachylite, tachylite ciselée, pilier, grattée).
+3. **Coins du cadre** : un bloc de cadre à chaque coin extérieur de chaque couche du noyau.
+
+Chaque couche du noyau doit utiliser un seul type de pierre runique. Une couche complète ajoute un niveau de cette rune, jusqu'au maximum de la rune. Les pierres runiques de tachylite simples n'ajoutent rien.
+
+> [!TIP]
+> Avec Universal Multiblock Viewer installé, ouvre le guide *Obélisque* dans JEI/EMI pour un modèle 3D avec une petite et une grande variante.
+
+## Alimentation
+
+Par défaut, un obélisque puise son énergie dans le sable ou la terre des âmes qui l'entoure (config `obeliskRequireSoulBlocks`). Les effets des pierres runiques durent un temps de base plus des bonus selon la largeur et le niveau de la rune (voir [la configuration](commands.mdx)). Un obélisque actif absorbe les réceptacles d'âme remplis et stocke l'énergie, que consomment les rituels. La pierre runique de *Faille* ouvre l'écran de la faille, avec la stabilité, l'énergie stockée et l'état du rituel.
+
+## Obélisques abandonnés
+
+Des obélisques en ruine (8 variantes de structure) se génèrent dans le monde. Miner de la Tachylite abandonnée peut faire tomber des Réceptacles d'âme brisés. Leur apparition est contrôlée par les tags de biome dans `tags/worldgen/biome/has_structure`.

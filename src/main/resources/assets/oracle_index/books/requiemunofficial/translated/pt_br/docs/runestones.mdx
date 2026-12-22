@@ -1,0 +1,39 @@
+---
+title: "Pedras rúnicas e rituais"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Pedras rúnicas e rituais
+
+A taquilita rúnica em um obelisco ativo aplica o efeito correspondente aos jogadores próximos.
+
+| Pedra rúnica | Nível máx. | Efeito |
+| --- | --- | --- |
+| Pedra rúnica do Atrito | 3 | Atrito |
+| Pedra rúnica da Emancipação | 1 | Emancipação |
+| Pedra rúnica da Penitência | 3 | Penitência |
+| Pedra rúnica da Recuperação | 1 | Recuperação |
+| Pedra rúnica da fenda de alma | 1 | Abre a fenda, necessária para rituais |
+| Pedra rúnica de taquilita | 0 | Preenchimento neutro |
+
+A duração do efeito começa em `runeEffectBaseDurationTicks` (220 ticks), mais `runeEffectWidthDurationBonusTicks` (40) por largura extra e `runeEffectLevelDurationBonusTicks` (0) por nível extra.
+
+## Rituais
+
+Os rituais começam na tela da Fenda. A pedra rúnica da cabeça deve estar ativada e com energia, a estrutura válida, a runa necessária presente e energia da alma suficiente armazenada.
+
+> [!WARNING]
+> A tela da Fenda só abre para uma **alma livre**: você deve ser um errante e não estar dentro de um corpo hospedeiro. Um mortal, um remanescente no próprio corpo ou um jogador que está possuindo recebe apenas a mensagem "Você sente a fenda". Se a tela não abrir, o jogo agora diz o motivo no chat e grava a causa em `latest.log`.
+
+| Ritual | Runa | Energia | Tempo |
+| --- | --- | --- | --- |
+| Ressurreição | Fenda, nível 1 | 5 | 5 s |
+| Decomposição de zumbi | Fenda, nível 1 | 3 | 3 s |
+| Decomposição de esqueleto | Fenda, nível 1 | 3 | 3 s |
+
+A *Ressurreição* define um ponto de ressurreição para a alma. A *Decomposição de zumbi* transforma um esqueleto humanoide em zumbi, e a *Decomposição de esqueleto* transforma um zumbi humanoide em esqueleto (as tags `humanoid_skeletons` e `humanoid_zombies`; veja [Ressurreições](datapacks/resurrections.mdx)). O teletransporte de fenda para fenda custa `riftTeleportEnergyCost` de energia (padrão 0).
+
+Se o Bewitchment estiver instalado, o mod também traz duas receitas de ritual do Bewitchment (*decay*), ativadas somente quando esse mod está carregado.
+
+Blocos rúnicos podem ser criados a partir de uma pedra rúnica e um recipiente de icor somente se a opção exclusiva do port `runeCraftingRecipes` estiver ligada.

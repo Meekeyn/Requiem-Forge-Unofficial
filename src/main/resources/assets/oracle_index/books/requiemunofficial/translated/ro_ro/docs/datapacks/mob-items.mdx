@@ -1,0 +1,92 @@
+---
+title: "Pachete de date: obiecte pentru mobi"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Pachete de date: obiecte pentru mobi
+
+Folder: `data/<namespace>/requiem/mob_items/{diets,healing,cure}`. Fiecare fișier este o suprascriere.
+
+Câmpuri comune:
+
+| Câmp | Semnificație |
+| --- | --- |
+| `schema_version` | `1` pentru fișierele actuale, `0` pentru structura mai veche. |
+| `priority` | Mai mare mai întâi. Implicit 100. |
+| `enabled` | Implicit true. |
+| `tooltip` | Componentă de text opțională afișată pe obiect. |
+| `mob` | Predicat de entitate: mobul posedat. Poate folosi `type` cu `#tag`, sau predicatul portării `requiemunofficial:can_be_cured`. |
+| `override` | Comportamentul, mai jos. |
+
+`override.type` poate fi scris `requiemunofficial:<name>` sau `requiem:<name>`.
+
+## diet
+
+Ce poate mânca un mob (toate dietele potrivite se combină):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` este un predicat de obiect. `filter` opțional: `none` sau `remove_harmful_effects`.
+
+## healing
+
+Obiecte speciale care vindecă. `usage` este `eat_to_heal` sau `replace_bone` (schimbarea unui os de schelet, vindecă 2 inimi).
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` este în ticuri, `cooldown` în ticuri.
+
+## cure
+
+Cum sunt vindecați mort-viii. Reactivul se aplică cât timp gazda are Slăbiciune:
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+Eticheta de obiect `undead_cures` conține Mărul de aur. Fișierele `undead_cure_catalyst.json` și `undead_cure_catalyst_long.json` folosesc schema 0 pentru a permite poțiunile de Slăbiciune drept catalizator.
+
+## Fișiere livrate
+
+| Folder | Fișiere |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+Pentru a adăuga o mâncare pentru mobul propriului tău mod, copiază un fișier de dietă, schimbă `mob.type` la eticheta ta și `food` la eticheta ta de obiect.

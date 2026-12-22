@@ -1,0 +1,81 @@
+---
+title: "Comandos, regras do jogo, teclas e configuração"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Comandos, regras do jogo, teclas e configuração
+
+## Comandos
+
+Todos os comandos começam com `/requiem`. Os alvos são, por padrão, quem executa o comando. Eles exigem nível de permissão 2.
+
+| Comando | Efeito |
+| --- | --- |
+| `/requiem remnant query [player]` | Mostra o tipo de remanescente do jogador. |
+| `/requiem remnant set <remnant_type> [players]` | Define o tipo de remanescente, por exemplo `requiemunofficial:remnant` ou `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | Informa se o jogador é um fantasma etéreo. |
+| `/requiem vagrant set <true or false> [players]` | Transforma jogadores em fantasmas ou os traz de volta. |
+| `/requiem possession start <mob> [player]` | Faz um errante possuir um mob. |
+| `/requiem possession stop [players]` | Interrompe a possessão. |
+| `/requiem shell create [player]` | Cria uma casca que copia o jogador na posição do comando. |
+| `/requiem shell split [players]` | Separa jogadores como se tivessem pressionado a tecla de dissociação. |
+| `/requiem shell merge <shell> [player]` | Une um errante a uma casca. |
+| `/requiem shell identity set <shells> <profile>` | Define nome e skin das cascas. |
+| `/requiem soul query <entity>` | Informa se a entidade tem uma alma. |
+| `/requiem soul remove <entities>` | Remove almas como se um recipiente tivesse sido usado. |
+| `/requiem soul restore <entities>` | Restaura almas. |
+| `/requiemunofficial mortal [players]` | **Exclusivo do port.** Torna jogadores mortais. |
+
+Invoque um mob sem alma diretamente:
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(Essa é a sintaxe do original; neste port, use `/requiem soul remove` depois de invocar.)
+
+### Seletores e predicados
+
+O original adiciona os predicados `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` e um argumento de seletor `requiem:possessor`. Veja [Itens de saque, predicados e critérios](datapacks/loot.mdx).
+
+## Regras do jogo
+
+| Regra | Valores | Padrão | Significado |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Mostra o nome do possuidor sobre um hospedeiro. |
+| `requiem:disableCure` | true/false | false | Desativa a cura por completo. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Exclusivo do port.** Larga o recipiente quando um jogador que está possuindo se desconecta. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | Como os novos jogadores escolhem seu tipo de alma. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Se a alma mantém o inventário do hospedeiro. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Se mobs hostis percebem hospedeiros possuídos. |
+
+## Teclas
+
+| Tecla | Padrão | Uso |
+| --- | --- | --- |
+| Dissociação | `,` | Deixa o corpo atual (exige Emancipação, a menos que o hospedeiro seja sem atrito). |
+| Habilidade do corpo | Botão direito do mouse | Usa a ação especial do hospedeiro. |
+| Saída incondicional do corpo | `V` | **Exclusivo do port.** Deixa qualquer corpo, somente se a configuração permitir. |
+
+## Arquivo de configuração
+
+![Tela de configurações do Requiem](@requiemunofficial:config_screen){center width=400}
+
+O arquivo de configuração comum do mod (`requiemunofficial-common.toml` na pasta `config`, seção `requiemunofficial`):
+
+| Opção | Padrão | Significado |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Chance de capturar a alma de um mob morto em um recipiente vazio. |
+| `rift.riftTeleportEnergyCost` | 0 | Energia da alma gasta por teletransporte de fenda. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Duração base dos efeitos das runas. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Adicional por largura do obelisco acima de 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Adicional por nível da runa acima de 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Obeliscos precisam de areia ou terra das almas por perto. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Exclusivo do port.** A energia armazenada adiciona até +0,5 de potência. |
+| `extras.runeCraftingRecipes` | false | **Exclusivo do port.** Receitas de criação para a taquilita rúnica. |
+| `extras.ichorVesselUseConditions` | false | **Exclusivo do port.** A Recuperação exige vida faltando; o icor do Atrito e da Penitência não pode ser bebido. |
+| `possession.allowUnconditionalPossessionExit` | false | **Exclusivo do port.** Ativa a tecla `V`. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Exclusivo do port.** Um remanescente vivo pode deixar o próprio corpo com `,`. |
+
+A opção apenas de cliente **Renderização elaborada do shader incorpóreo** (`fancyDemonRender`, ligada por padrão) está na mesma tela de configurações. Ela alterna o efeito visual especial mostrado na alma incorpórea e pode ser desligada se custar quadros por segundo.

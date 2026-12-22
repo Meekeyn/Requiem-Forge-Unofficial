@@ -1,0 +1,118 @@
+---
+title: "MobZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# MobZ
+
+Id мода `mobz`. Записи действуют, только если мод установлен.
+
+Существ с данными: **33**.
+
+## Таблица существ
+
+| Существо | Душа / тело | Инвентарь | Зрение | Поведение | Движение | Прочее |
+| --- | --- | --- | --- | --- | --- | --- |
+| `archer2_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `archer_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `armored_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | - | - | скелетизируемое |
+| `bigboss_entity` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `boss_entity` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `dwarf_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `enderzombie_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | - | - | скелетизируемое |
+| `fast_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | - | - | скелетизируемое |
+| `friend_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `frost_entity` | - | без предметов | - | - | полёт forced | - |
+| `fulliron_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `gchicken_entity` | - | без предметов | - | - | - | - |
+| `illusioner_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `islandking_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `islandknightnormal_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `islandknightspecial2_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `islandknightspecial_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `islandvex_entity` | - | без предметов | - | - | полёт forced, проходит стены | - |
+| `knight2_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `knight3_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `knight4_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `knight5_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `knight_entity` | - | весь инвентарь, броня | - | обычный голод | - | скелетизируемое |
+| `mage2_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `mage_entity` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `pillagerboss_entity` | запрещено | без предметов | - | - | - | нельзя поймать |
+| `skeli1_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | бесплатные стрелы | - | скелетизируемое |
+| `skeli2_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | бесплатные стрелы | - | скелетизируемое |
+| `skeli3_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | бесплатные стрелы | - | скелетизируемое |
+| `skeli4_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | бесплатные стрелы | - | скелетизируемое |
+| `smallzombie_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | - | - | скелетизируемое |
+| `tank_entity` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | - | - | скелетизируемое |
+| `test_entity` | запрещено | без предметов | - | - | - | нельзя поймать |
+
+## Вселение и душа
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Бездушные (всегда подходящие тела) | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Перечисленные тела (possessables) | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Нельзя занять (чёрный список) | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## Инвентарь и снаряжение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Держат и используют предмет (item users) | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Носят броню | 16 | `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Весь инвентарь игрока | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## Зрение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Ночное зрение | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Куриная слепота | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## Поведение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Обычная шкала голода | 17 | `archer2_entity`, `archer_entity`, `dwarf_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity` |
+| Луки и арбалеты без боеприпасов | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+
+## Захват души
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Нельзя поймать | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## Превращение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Могут использовать Тотем скелетизации | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## Группы для диет и правил
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Нежить | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Зомби | 5 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` |
+| Гуманоидные зомби | 5 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` |
+| Скелеты | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+| Гуманоидные скелеты | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+| Люди | 17 | `archer2_entity`, `archer_entity`, `dwarf_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity` |
+| Боссы | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## Профили движения
+
+| Существо | flightMode | swimMode | walkMode | climbsWalls | phases / flops | gravity | inertia | fallSpeedModifier | speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `frost_entity` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+| `gchicken_entity` | - | - | - | - | - | - | - | 0.6 | - |
+| `islandvex_entity` | FORCED | - | - | - | yes | - | - | - | - |
+
+## Еда, лечение и исцеление
+
+| Вид | Файл | Кто | Что |
+| --- | --- | --- | --- |
+| лечение | `bony_prosthesis` | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` | `#requiemunofficial:bones` (replace_bone) |
+| лечение | `zombie_snack` | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` | `#requiemunofficial:raw_meats` (eat_to_heal) |

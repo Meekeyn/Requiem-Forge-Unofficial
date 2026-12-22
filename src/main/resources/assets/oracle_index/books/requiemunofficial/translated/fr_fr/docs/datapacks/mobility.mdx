@@ -1,0 +1,39 @@
+---
+title: "Packs de données : mobilité des entités"
+icon: minecraft:feather
+related_items: []
+---
+
+# Packs de données : mobilité des entités
+
+Fichier : `data/requiem/entity_mobility.json` (le portage lit aussi `data/requiemunofficial/entity_mobility.json`). Un objet par identifiant de type d'entité, tous les champs sont facultatifs. Il décrit comment se déplace un mob possédé.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Champ | Valeurs | Signification |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Si l'hôte vole. `UNSPECIFIED` signifie détection automatique. |
+| `swimMode` | idem, et `FLOATING` (utilisé par les slimes et les cubes de magma) | Si l'hôte nage. |
+| `flopsOnLand` | true/false | Saute automatiquement comme un poisson hors de l'eau. |
+| `climbsWalls` | true/false | Escalade comme une araignée. |
+| `phasesThroughWalls` | true/false | Comme un vex. |
+| `gravity` | flottant | Soustraite de la vitesse verticale à chaque tick. Peut être négative. |
+| `fallSpeedModifier` | flottant | Multiplie la vitesse verticale pendant la chute. |
+| `walkSpeedModifier` | flottant | Modificateur multiplicatif de l'attribut de vitesse ; une valeur négative ralentit. |
+| `landedSpeedModifier`, `waterSpeedModifier` | flottant | Modificateurs de vitesse sur terre ou dans l'eau (les données du portage les utilisent pour les mobs aquatiques). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` se déplace par bonds (lapin, cube de magma). |
+| `inertia` | 0 à 1 | 1 signifie que la direction et la vitesse ne changent jamais. |
+| `required` | true/false | Présent dans certaines entrées fournies ; le portage l'ignore. |
+
+Le fichier fourni compte 172 entrées, dont des créatures d'Alex's Mobs. Ajoute l'identifiant de ton mob comme nouvelle clé. Si plusieurs packs définissent le même mob, le pack le plus tardif remplace toute l'entrée de ce mob ; les champs ne sont pas fusionnés.

@@ -1,0 +1,46 @@
+---
+title: "Vasele de suflet și Funerarul"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Vasele de suflet și Funerarul
+
+## Vase
+
+| Obiect | Utilizare |
+| --- | --- |
+| Vas de suflet spart | Se găsește la minarea Tachylitului abandonat (20 la sută, +10 la sută per nivel de Fortune). Funerarul îl repară pentru 1 lingou de aur. |
+| Vas de suflet gol | Ține apăsat pe un mob viu pentru a canaliza capturarea sufletului. Sufletul este eliminat doar dacă canalizarea se încheie și zarul reușește; altfel vasul se sparge și primești Atriție. Nu funcționează pe bossi sau pe mobi deja fără suflet. |
+| Vas de suflet plin | Stochează un suflet. Eliberează-l cu mâna sau cu un dispenser pentru a aduce mobul înapoi (dacă a murit, se prăbușește). Fă schimb cu el la Funerar. Obeliscurile active îl absorb ca energie de suflet. |
+| Vas de suflet creativ | Doar în creativ. Reușește mereu. |
+| Vas de rămășiță sigilat | Blestemă un suflet muritor în starea de rămășiță; returnează un vas gol. |
+| Vas de suflet pur | Vindecă un suflet de rămășiță sau vagabond spre starea de muritor; returnează un vas gol. Un corp posedat urmează în continuare regulile de vindecare. |
+| Vase de ichor | Oferă Emancipare, Recuperare, Atriție sau Penitență pentru 10 minute. Vezi [Efectele sufletului](effects.mdx). |
+| Totem al scheletizării | O variantă a Totemului nemuririi care te reînvie ca schelet. Vezi [Reînvieri](datapacks/resurrections.mdx). |
+
+![Capturarea unui suflet cu un vas](@requiemunofficial:vessel_capture){center width=400}
+
+### Șansa de capturare
+
+Șansa depinde de Atriția ta, de sănătatea țintei, de sănătatea maximă, de armură și de duritate. Mobii diferă prin apărarea sufletului. Opțiunea de configurare `soulCaptureChance` (0 la 1, implicit 1) scalează șansa pentru uciderile făcute cu un vas gol.
+
+Bossii și fantomele se află în eticheta `soul_capture/soul_capture_blacklist`. Warden și Wither sunt *agregate de suflete* și valorează mai multă energie.
+
+## Funerarul
+
+![Schimburile Funerarului](@requiemunofficial:mortician_trades){center width=400}
+
+Funerarul este un negustor ambulant care nu dispare niciodată. Nu poate fi posedat sau capturat. Face următoarele schimburi:
+
+| Îi dai | Primești |
+| --- | --- |
+| 32 lingouri de aur + 1 lingou de netherite | Vas de rămășiță sigilat |
+| Vas de suflet spart + 1 lingou de aur | Vas de suflet gol |
+| Carte Umanitate I + 20 lingouri de aur | Carte Umanitate II (5 utilizări) |
+| Vas plin cu suflet de sătean + 5 aur | Vas de ichor al Emancipării |
+| Vas plin cu suflet de axolotl + 5 aur | Vas de ichor al Recuperării |
+| Vas plin cu suflet de ghast + 5 aur | Vas de ichor al Atriției |
+| Vas plin cu suflet de pillager + 5 aur | Vas de ichor al Penitenței |
+
+Cărțile Umanitate I pot fi găsite în fortărețele din Nether.

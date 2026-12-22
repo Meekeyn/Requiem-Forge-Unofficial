@@ -1,0 +1,62 @@
+---
+title: "附身与宿主"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# 附身与宿主
+
+作为游魂，右键点击生物即可尝试夺取它。有效的宿主身上会显示灵魂图标。
+
+![宿主生命值取代心形显示](@requiemunofficial:possessed_hud){center width=400}
+
+## 哪些身体可以被夺取
+
+满足以下所有条件时，目标才会被接受：
+
+1. 你是游魂，尚未附身，并且没有受到会阻止附身的忏悔影响。
+2. 目标存活、不是玩家，并且没有乘客。
+3. 它**不在**标签 `requiemunofficial:possession/possession_blacklist` 中（首领、幽灵、唤魂师）。
+4. 它是**无魂的**：要么在标签 `requiemunofficial:possession/soulless` 中（僵尸、骷髅、傀儡、幻翼、僵尸疣猪兽），要么其灵魂已通过[空灵魂容器](vessels.mdx)或 `/requiem soul remove` 被移除。
+5. 它目前没有被其他人附身。
+
+任何拥有灵魂的生物都会失败，并显示消息*“这具身体仍有灵魂。”*。这也是其他模组的生物同样适用的原因：一旦灵魂被移除，任何活着的生物都可以成为宿主。标签 `possession/possessables` 列出了预期的宿主，但按照这条规则，它不会阻止任何已经无魂的生物（原版的说明也是如此：安装 Pandemonium 时它无关紧要）。
+
+玩家无法被附身。在移除末影人的灵魂之前尝试附身它，会使它传送并把你一起带走。
+
+![准星处的附身图标](@requiemunofficial:vagrant_possess){center width=400}
+
+## 移动与战斗
+
+被附身的生物速度较慢，不会自然恢复生命，无法横扫攻击，也无法入睡（村民、猫和狐狸除外）。攻击采用宿主自身的行为：苦力怕攻击时会点燃，当你的视野中没有目标时，潜影贝会自动瞄准最近的目标。移动上的特性（飞行、游泳、攀墙、重力）来自[实体移动](datapacks/mobility.mdx)。
+
+被附身的生物不会获得战斗经验，也没有稀有掉落物，因为击杀不会记在玩家名下。**人性 I** 武器允许稀有掉落但不给经验；**人性 II** 同时允许获得经验。
+
+## 检测
+
+敌对生物可能会察觉被附身的宿主并发起攻击。游戏规则 `requiem:possessionDetection` 可设为 `DISABLED`、`NORMAL`（默认）或 `HARD`。
+
+## 饥饿与饮食
+
+被附身的生物通常不使用饥饿条。标签 `behavior/regular_eaters`（人类和猪灵）使用普通的饥饿条。饮食受到限制：
+
+| 生物组 | 食物 |
+| --- | --- |
+| 村民 | 素食和烘焙食品 |
+| 灾厄村民 | 肉类食品和烘焙食品 |
+| 女巫 | 蘑菇和“不合常理”的食物、烘焙食品 |
+| 猪灵 | 猪肉和金制食物 |
+
+特殊食物（在[生物物品](datapacks/mob-items.mdx)中配置）：僵尸吃生肉和僵尸的点心；溺尸吃生鱼和溺尸的美味；骷髅用骨头制成骨质义体（回复 2 颗心）、用牛奶获得补钙良品；狐狸吃浆果来恢复生命。
+
+## 物品栏
+
+宿主能携带什么取决于标签：`inventory/item_users`（手持一件物品）、`inventory/armor_users`、`inventory/inventory_carriers`（整个物品栏）、`inventory/hotbar_carriers`、`inventory/supercrafters`（便携式 3x3 合成）以及 `inventory/armor_banned`。游戏规则 `requiem:possessionKeepInventory`（`NEVER`、`LIVING`、`ALWAYS`）控制灵魂离开时是否保留物品栏。
+
+## 视觉
+
+部分宿主的视觉有所不同：`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`、`vision/hemeralopes`。模组内附带了相应的着色器。
+
+## 离开宿主
+
+拥有解放效果时，可用解离键（`,`）离开；从无摩擦宿主身上则可随时离开。移植版增加了一个可选按键，用于在任何地方离开（参见[差异](differences.mdx)）。

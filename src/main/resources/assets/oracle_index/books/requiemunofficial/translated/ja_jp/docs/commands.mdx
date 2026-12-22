@@ -1,0 +1,81 @@
+---
+title: "コマンド、ゲームルール、キー、設定"
+icon: minecraft:command_block
+related_items: []
+---
+
+# コマンド、ゲームルール、キー、設定
+
+## コマンド
+
+すべてのコマンドは `/requiem` で始まります。対象を省略すると実行者になります。権限レベル2が必要です。
+
+| コマンド | 効果 |
+| --- | --- |
+| `/requiem remnant query [player]` | プレイヤーのレムナントの種類を表示する。 |
+| `/requiem remnant set <remnant_type> [players]` | レムナントの種類を設定する。例: `requiemunofficial:remnant` や `requiemunofficial:mortal`。 |
+| `/requiem vagrant query [player]` | プレイヤーが霊体の幽霊かどうかを表示する。 |
+| `/requiem vagrant set <true or false> [players]` | プレイヤーを幽霊にする、または元に戻す。 |
+| `/requiem possession start <mob> [player]` | 放浪者にモブへ憑依させる。 |
+| `/requiem possession stop [players]` | 憑依を終了する。 |
+| `/requiem shell create [player]` | コマンドの位置に、プレイヤーを複製したシェルを作成する。 |
+| `/requiem shell split [players]` | 乖離キーを押したかのように、プレイヤーを分離する。 |
+| `/requiem shell merge <shell> [player]` | 放浪者をシェルと統合する。 |
+| `/requiem shell identity set <shells> <profile>` | シェルの名前とスキンを設定する。 |
+| `/requiem soul query <entity>` | エンティティが魂を持っているかどうかを表示する。 |
+| `/requiem soul remove <entities>` | 容器を使ったかのように、魂を取り除く。 |
+| `/requiem soul restore <entities>` | 魂を復元する。 |
+| `/requiemunofficial mortal [players]` | **移植版限定。** プレイヤーを定命にする。 |
+
+魂のないモブを直接召喚するには、次のようにします。
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(これはオリジナル版の構文です。この移植版では、召喚後に `/requiem soul remove` を使ってください。)
+
+### セレクターとプレディケート
+
+オリジナル版では、プレディケート `requiem:live_shell`、`requiem:possessing`、`requiem:possessed` と、セレクター引数 `requiem:possessor` が追加されます。[戦利品、プレディケート、進捗条件](datapacks/loot.mdx)を参照してください。
+
+## ゲームルール
+
+| ルール | 値 | デフォルト | 意味 |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | 宿主の上に憑依者の名前を表示する。 |
+| `requiem:disableCure` | true/false | false | 治療を完全に無効にする。 |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **移植版限定。** 憑依中のプレイヤーが切断したとき、容器を残す。 |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | 新規プレイヤーが魂の種類を選ぶ方法。 |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | 魂が宿主のインベントリを保持するかどうか。 |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | 敵対モブが憑依された宿主に気づくかどうか。 |
+
+## キー割り当て
+
+| キー | デフォルト | 用途 |
+| --- | --- | --- |
+| 乖離 | `,` | 現在の体から出る(宿主が摩擦のない場合を除き、解放が必要)。 |
+| 能力 | 右マウスボタン | 宿主の特殊アクションを使う。 |
+| 無条件の体外離脱 | `V` | **移植版限定。** どの体からも出られる。コンフィグで有効にした場合のみ。 |
+
+## 設定ファイル
+
+![Requiemの設定画面](@requiemunofficial:config_screen){center width=400}
+
+Modの共通設定ファイル(`config` フォルダ内の `requiemunofficial-common.toml`、セクション `requiemunofficial`)です。
+
+| 項目 | デフォルト | 意味 |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | 倒したモブの魂を空の容器に捕獲する確率。 |
+| `rift.riftTeleportEnergyCost` | 0 | 裂け目のテレポート1回で消費する魂のエネルギー。 |
+| `runestones.runeEffectBaseDurationTicks` | 220 | ルーン効果の基本の持続時間。 |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | オベリスクの幅が1を超えるごとの追加分。 |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | ルーンレベルが1を超えるごとの追加分。 |
+| `runestones.obeliskRequireSoulBlocks` | true | オベリスクの近くにソウルサンドまたはソウルソイルが必要。 |
+| `runestones.obeliskStoredEnergyBonus` | false | **移植版限定。** 蓄積エネルギーにより、動力が最大+0.5加算される。 |
+| `extras.runeCraftingRecipes` | false | **移植版限定。** ルーン入りのタキライトのクラフトレシピ。 |
+| `extras.ichorVesselUseConditions` | false | **移植版限定。** 奪還には失われた体力が必要で、消耗と贖罪のイコルは飲めない。 |
+| `possession.allowUnconditionalPossessionExit` | false | **移植版限定。** `V` キーを有効にする。 |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **移植版限定。** 生きているレムナントは `,` で自分の体から出られる。 |
+
+クライアント専用のオプション**高品質な非実体シェーダー描画**(`fancyDemonRender`、デフォルトはオン)は、同じ設定画面にあります。非実体の魂に表示される特殊な視覚効果を切り替えるもので、フレームレートが下がる場合はオフにできます。

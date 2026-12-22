@@ -1,0 +1,91 @@
+---
+title: "Datapacks: wederopstandingen en skeletisatie"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# Datapacks: wederopstandingen en skeletisatie
+
+Map: `data/<namespace>/requiem_resurrections/`. Elk bestand beschrijft **één manier waarop een stervend overblijfsel zijn lichaam behoudt**. Wanneer de speler sterft, test de mod de bestanden vanaf de hoogste `priority` en past de eerste toe die overeenkomt. Het resultaat is een nieuw lichaam van de opgegeven `entity`, en de ziel blijft erin met haar inventaris.
+
+## Velden
+
+| Veld | Betekenis |
+| --- | --- |
+| `schema_version` | Moet `0` zijn. |
+| `priority` | Hoogste eerst. Standaard 100. |
+| `killing_blow` | Schadepredicaat: lijst `tags` met `id` en `expected`, of `direct_entity` met een entiteits-`type` (tag toegestaan). |
+| `player` | Entiteitspredicaat op de stervende speler: `location` (`dimension`, `light`, `requiemunofficial:biome_tag`), `effects`. |
+| `special_conditions` | Extra tests zoals `head_in_sand`. |
+| `possessed` | Entiteitspredicaat op de gastheer als de speler bezit uitoefende (`type`, `effects`). Zonder dit geldt de regel alleen wanneer de speler niets bezit. |
+| `consumable` | Lijst `items`. Bij succes wordt er één uit de inventaris verbruikt (een totem). |
+| `entity` | `type` van het nieuwe lichaam, optionele `nbt`. |
+
+Een regel met `consumable` of `possessed` is een **totemregel**, anders een **doodsregel**.
+
+## Meegeleverde regels
+
+| Bestand | Voorwaarde | Resultaat |
+| --- | --- | --- |
+| `zombie` | Gedood door een `zombies`-mob, licht 8 of lager | Zombie |
+| `drowned` | Verdrinking in een oceaanbiome, licht 10 of lager | Verdronkene |
+| `husk` | Verstikking, hoofd in zand | Woestijnzombie |
+| `wither_skeleton` | Lava in de Nether | Witherskelet |
+| `totem_of_skeletonization` | Totem in de inventaris | Skelet |
+| `totem_of_skeletonization_wither` | Totem en het Wither-effect | Witherskelet |
+| `possessed_totem_of_skeletonization` | Een skeletiseerbare mob bezitten en een totem | Skelet |
+| `possessed_totem_of_skeletonization_wither` | Hetzelfde met Wither op de gastheer | Witherskelet |
+
+Voorbeelden:
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## Skeletisatie in detail
+
+De **Totem van skeletisatie** is een variant van de Totem of Undying. Als een overblijfsel zou sterven terwijl hij in de inventaris zit (of terwijl het een lichaam bezit dat in de tag `transformation/skeletonizable` staat), wordt de totem verbruikt en komt de ziel in plaats daarvan in een skelet terecht. Als het Wither-effect actief is, wordt het een Witherskelet.
+
+Gerelateerde mechanismen:
+
+- **Tag `transformation/skeletonizable`** beperkt welke gastheren de totem kunnen gebruiken: mensachtige zombies, mensachtige skeletten, mensen en piglins.
+- **Tag `transformation/replaceable_skeletons`**: een bezeten Witherskelet dat de Benige prothese gebruikt, verandert langzaam in een gewoon skelet (het laat zijn hoofd vallen met een kans van 1 op 5).
+- **Verfalrituelen** (zie [Runenstenen](../runestones.mdx)) veranderen bij een Kloof mensachtige zombies in skeletten en mensachtige skeletten in zombies, met de tags `humanoid_zombies` en `humanoid_skeletons`.
+- Keuze van het skelettype: verdronkenen worden zwervers (strays), piglinachtige mobs worden witherskeletten, al het andere wordt een skelet. Omgekeerd worden zwervers (strays) verdronkenen, worden witherskeletten zombificeerde piglins en worden andere zombies.
+- Het op de vanilla-manier omzetten van een bezeten mob (zombie naar verdronkene, skelet naar zwerver (stray), piglin naar zombificeerde piglin, hoglin naar zoglin) verplaatst het bezit naar het resultaat.
+
+De Totem van skeletisatie heeft in het origineel geen craftrecept, en deze port levert er ook geen mee. Geef hem met een commando, een buittabel of je eigen recept.
+
+## Matching is geen regex
+
+Entiteitstypen in deze bestanden worden gematcht op exacte id of `#tag`. Deze port gebruikt geen reguliere expressies in databestanden. Om veel mobs te matchen, zet je ze in een tag.

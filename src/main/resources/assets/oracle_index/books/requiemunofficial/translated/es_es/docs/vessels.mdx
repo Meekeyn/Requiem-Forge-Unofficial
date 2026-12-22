@@ -1,0 +1,46 @@
+---
+title: "Vasijas de alma y el funerario"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Vasijas de alma y el funerario
+
+## Vasijas
+
+| Objeto | Uso |
+| --- | --- |
+| Vasija de alma rota | Se encuentra al picar Taquilita abandonada (20 por ciento, +10 por ciento por nivel de Fortuna). El funerario la repara por 1 lingote de oro. |
+| Vasija de alma vacía | Mantén pulsado el uso sobre un mob vivo para canalizar la captura del alma. El alma solo se extrae si la canalización termina y la tirada tiene éxito; de lo contrario la vasija se rompe y ganas Desgaste. No funciona con jefes ni con mobs que ya no tienen alma. |
+| Vasija de alma llena | Almacena un alma. Libérala a mano o con un dispensador para devolver al mob (si había muerto, se desploma). Se la puede intercambiar con el funerario. Los obeliscos activos la absorben como energía de almas. |
+| Vasija de alma creativa | Solo en creativo. Siempre tiene éxito. |
+| Vasija de remanente sellada | Maldice un alma mortal convirtiéndola en remanente; devuelve una vasija vacía. |
+| Vasija de alma pura | Cura un alma remanente o vagabunda hacia mortal; devuelve una vasija vacía. Un cuerpo poseído sigue rigiéndose por las reglas de curación. |
+| Vasijas de icor | Otorgan Emancipación, Recuperación, Desgaste o Penitencia durante 10 minutos. Consulta [Efectos del alma](effects.mdx). |
+| Tótem de esqueletización | Una variante del Tótem de la inmortalidad que te revive como esqueleto. Consulta [Resurrecciones](datapacks/resurrections.mdx). |
+
+![Captura de un alma con una vasija](@requiemunofficial:vessel_capture){center width=400}
+
+### Probabilidad de captura
+
+La probabilidad depende de tu Desgaste y de la salud, la salud máxima, la armadura y la dureza del objetivo. Los mobs difieren en defensa del alma. La opción de configuración `soulCaptureChance` (de 0 a 1, por defecto 1) escala la probabilidad en las muertes hechas con una vasija vacía.
+
+Los jefes y los fantasmas están en la etiqueta `soul_capture/soul_capture_blacklist`. El Warden y el Wither son *conjuntos de almas* y valen más energía.
+
+## El funerario
+
+![Intercambios del funerario](@requiemunofficial:mortician_trades){center width=400}
+
+El funerario es un comerciante errante que nunca desaparece. No se puede poseer ni capturar. Comercia así:
+
+| Entregas | Recibes |
+| --- | --- |
+| 32 lingotes de oro + 1 lingote de netherita | Vasija de remanente sellada |
+| Vasija de alma rota + 1 lingote de oro | Vasija de alma vacía |
+| Libro de Humanidad I + 20 lingotes de oro | Libro de Humanidad II (5 usos) |
+| Vasija llena con el alma de un aldeano + 5 de oro | Vasija de icor de emancipación |
+| Vasija llena con el alma de un ajolote + 5 de oro | Vasija de icor de recuperación |
+| Vasija llena con el alma de un ghast + 5 de oro | Vasija de icor de desgaste |
+| Vasija llena con el alma de un saqueador + 5 de oro | Vasija de icor de penitencia |
+
+Los libros de Humanidad I se pueden encontrar en las fortalezas del Nether.

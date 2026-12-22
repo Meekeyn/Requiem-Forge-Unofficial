@@ -1,0 +1,54 @@
+---
+title: "Souls, bodies and cure"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Souls, bodies and cure
+
+## Soul types
+
+Every player has a *soul type*:
+
+- **Mortal**: an ordinary player. Dying respawns you as usual.
+- **Remnant** (called *Demon* in the Origins screen): on death your soul dissociates from the body and you become a **vagrant**, a ghost that has to find a new body.
+- **Vagrant**: a remnant outside any body. See [Possession and hosts](possession.mdx).
+
+## First death and becoming a remnant
+
+By default the game rule `requiem:startingRemnantType` is `CHOOSE`: the first time a player dies, a dialogue asks whether to become a remnant. The choice sets the advancement *A Devilish Conundrum* and the dialogue does not appear again. The choice can be changed later with a Sealed Remnant Vessel from the Mortician (to become a remnant) or a Pure Soul Vessel (to be cured back toward mortal). Operators can set it with `/requiem remnant set` and `/requiemunofficial mortal`.
+
+`FORCE_REMNANT` makes every player a remnant, `FORCE_VANILLA` keeps everyone mortal. When Origins is installed, the soul type is picked on the Origins screen (layer `requiemunofficial:soul_type`, origins *Mortal* and *Demon*).
+
+## Dissociation
+
+A dead remnant's soul leaves the body. As a vagrant you have creative-style flight, night vision, and can phase through most blocks (walk into a wall for a few seconds). You can leave a living body on purpose with the dissociation key (default `,`) while the **Emancipation** effect is active. Doing so as a regular player leaves a *player shell*, an inert copy of your body, and a live shell can be re-entered. Golems and other *frictionless hosts* can be left at any time.
+
+## Becoming undead
+
+If you die as a remnant and your soul keeps the body, the body can transform. Rules ship as data, see [Resurrections](datapacks/resurrections.mdx):
+
+| Cause of death | Result |
+| --- | --- |
+| Killed by a zombie-type mob (tag `zombies`) at light level 8 or less | Zombie |
+| Drowned in an ocean biome at light level 10 or less | Drowned |
+| Killed by lava in the Nether | Wither Skeleton |
+| Suffocated while your head is in sand | Husk |
+| Dying with a Totem of Skeletonization in the inventory | Skeleton, or Wither Skeleton if you have the Wither effect |
+| The same totem while possessing a skeletonizable mob | Skeleton, or Wither Skeleton with the Wither effect on the host |
+
+Your soul keeps its inventory and control of the new body.
+
+## Cure: becoming human again
+
+An undead remnant is cured like a zombie villager: get **Weakness**, then eat a **Golden Apple**. When the resulting Strength runs out, you become human again and Attrition is removed. Other players can cure you the same way. Only humanoid undead (tag `humanoid_zombies` and `humanoid_skeletons`) can be turned into player bodies. A cured Zombie Villager becomes a *Cured Villager*; a Zombified Piglin becomes a *Cured Piglin* or *Cured Piglin Brute*; these can be possessed without removing a soul. The cure items are in the item tag `requiemunofficial:undead_cures` and are configured in [Mob items](datapacks/mob-items.mdx).
+
+The game rule `requiem:disableCure` turns the cure off.
+
+## Attrition and hardcore
+
+Each death of a body adds **Attrition** (see [Soul effects](effects.mdx)). In hardcore it grows twice as fast, and dying with a host at Attrition IV loses the world.
+
+## Soul energy
+
+Captured souls are measured in *soul energy*: mortal and undead souls give 2 per soul, beasts 1, aggregates (Warden, Wither) 3. Obelisks absorb filled vessels as stored energy that rituals spend.

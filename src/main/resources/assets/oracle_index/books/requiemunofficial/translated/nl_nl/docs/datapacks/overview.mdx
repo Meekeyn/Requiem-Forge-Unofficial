@@ -1,0 +1,46 @@
+---
+title: "Datapacks: overzicht"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# Datapacks: overzicht
+
+Requiem is datagestuurd. Alles hieronder kan worden gewijzigd met een gewone datapack (`data/<namespace>/...`) zonder Java-code. Packs worden herladen met `/reload`.
+
+## Wat is generiek en wat is Requiem-specifiek
+
+Recepten, buittabellen, voortgang, schadetypen en wereldgeneratie gebruiken de normale Minecraft-formaten. De mod levert er eigen items voor mee en je kunt ze overschrijven of uitbreiden zoals bij elke mod:
+
+| Map | Inhoud |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | Tachylietrecepten en Bewitchment-ritueelrecepten. |
+| `loot_table/blocks`, `loot_table/entities` | Blokdrops, drops van de Mortician en genezen mobs. |
+| `advancement/requiem` | Acht voortgangen: `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`. |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`. |
+| `worldgen/*`, `structure` | Structuren van verlaten obelisken en biometags `has_structure/derelict_obelisk`. |
+
+## Requiem-specifieke data
+
+Deze bestaan alleen in deze mod en vormen het echte configuratieoppervlak:
+
+| Pagina | Map of bestand | Bepaalt |
+| --- | --- | --- |
+| [Vaardigheden](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Wat zielen en gastheren kunnen. |
+| [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Welke mobs gastheren zijn, welke voorwerpen dragen, diëten, zicht, obeliskblokken. |
+| [Mobvoorwerpen](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Wat bezeten mobs eten, waarmee ze genezen en hoe ondoden worden genezen. |
+| [Wederopstandingen](resurrections.mdx) | `requiem_resurrections` | Hoe een stervend overblijfsel een zombie, woestijnzombie, verdronkene of skelet wordt. |
+| [Mobiliteit van entiteiten](mobility.mdx) | `entity_mobility.json` | Vlucht, zwemmen, klimmen, zwaartekracht van gastheren. |
+| [Buit en predicaten](loot.mdx) | `loot_table/requiem/possession`, buitvoorwaarden, predicaten | Drops tijdens bezit, eigen voorwaarden. |
+
+## Namespaces
+
+In je pack mag je beide namespaces schrijven. De tags van de mod in `requiemunofficial:` bevatten de overeenkomstige tags in `requiem:`, zodat een pack dat voor het originele Requiem is geschreven blijft werken. Zie [Verschillen](../differences.mdx).
+
+Optionele items worden geschreven als `{ "id": "othermod:mob", "required": false }` zodat de pack niet faalt wanneer de andere mod ontbreekt.
+
+## Vuistregels
+
+- Voeg liever toe aan een tag dan hem te vervangen. Gebruik `"replace": false`.
+- Een hogere `priority` wint. De standaardwaarde is 100 voor de meeste bestanden.
+- Alles hier wordt op de server gelezen, behalve zicht, shaders en tooltips, die op de client worden gelezen.

@@ -1,0 +1,54 @@
+---
+title: "Âmes, corps et guérison"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Âmes, corps et guérison
+
+## Types d'âme
+
+Chaque joueur possède un *type d'âme* :
+
+- **Mortel** : un joueur ordinaire. Mourir te fait réapparaître comme d'habitude.
+- **Rémanent** (appelé *Démon* dans l'écran Origins) : à ta mort, ton âme se dissocie du corps et tu deviens un **vagabond**, un fantôme qui doit trouver un nouveau corps.
+- **Vagabond** : un rémanent hors de tout corps. Voir [Possession et hôtes](possession.mdx).
+
+## Première mort et devenir rémanent
+
+Par défaut, la règle de jeu `requiem:startingRemnantType` vaut `CHOOSE` : la première fois qu'un joueur meurt, un dialogue lui demande s'il veut devenir rémanent. Ce choix débloque le progrès *Un dilemme diabolique* et le dialogue n'apparaît plus ensuite. Le choix peut être modifié plus tard avec un Réceptacle de rémanent scellé vendu par le croque-mort (pour devenir rémanent) ou un Réceptacle d'âme pure (pour être guéri vers l'état mortel). Les opérateurs peuvent le définir avec `/requiem remnant set` et `/requiemunofficial mortal`.
+
+`FORCE_REMNANT` fait de chaque joueur un rémanent, `FORCE_VANILLA` garde tout le monde mortel. Quand Origins est installé, le type d'âme se choisit sur l'écran Origins (couche `requiemunofficial:soul_type`, origines *Mortel* et *Démon*).
+
+## Dissociation
+
+L'âme d'un rémanent mort quitte le corps. En tant que vagabond, tu voles comme en mode créatif, tu as la vision nocturne et tu peux traverser la plupart des blocs (avance contre un mur pendant quelques secondes). Tu peux quitter volontairement un corps vivant avec la touche de dissociation (par défaut `,`) tant que l'effet **Émancipation** est actif. En tant que joueur normal, cela laisse une *enveloppe de joueur*, une copie inerte de ton corps, et une enveloppe vivante peut être réintégrée. Les golems et autres *hôtes sans friction* peuvent être quittés à tout moment.
+
+## Devenir mort-vivant
+
+Si tu meurs en tant que rémanent et que ton âme garde le corps, ce dernier peut se transformer. Les règles sont fournies sous forme de données, voir [Résurrections](datapacks/resurrections.mdx) :
+
+| Cause de la mort | Résultat |
+| --- | --- |
+| Tué par un mob de type zombie (tag `zombies`) à un niveau de lumière de 8 ou moins | Zombie |
+| Noyé dans un biome océanique à un niveau de lumière de 10 ou moins | Noyé |
+| Tué par la lave dans le Nether | Squelette Wither |
+| Étouffé alors que ta tête est dans du sable | Zombie momifié |
+| Mourir avec un Totem de squelettisation dans l'inventaire | Squelette, ou Squelette Wither si tu as l'effet Wither |
+| Le même totem en possédant un mob squelettisable | Squelette, ou Squelette Wither avec l'effet Wither sur l'hôte |
+
+Ton âme conserve son inventaire et le contrôle du nouveau corps.
+
+## Guérison : redevenir humain
+
+Un rémanent mort-vivant se guérit comme un villageois zombie : obtiens **Faiblesse**, puis mange une **Pomme dorée**. Quand la Force qui en résulte prend fin, tu redeviens humain et l'Usure est retirée. D'autres joueurs peuvent te guérir de la même façon. Seuls les morts-vivants humanoïdes (tags `humanoid_zombies` et `humanoid_skeletons`) peuvent devenir des corps de joueur. Un villageois zombie guéri devient un *Villageois guéri* ; un piglin zombifié devient un *Homme-cochon* ou une *Brute homme-cochon* ; ceux-ci peuvent être possédés sans retirer d'âme. Les objets de guérison figurent dans le tag d'objets `requiemunofficial:undead_cures` et se configurent dans [Objets des mobs](datapacks/mob-items.mdx).
+
+La règle de jeu `requiem:disableCure` désactive la guérison.
+
+## Usure et mode hardcore
+
+Chaque mort d'un corps ajoute de l'**Usure** (voir [Effets d'âme](effects.mdx)). En hardcore, elle augmente deux fois plus vite, et mourir avec un hôte à Usure IV fait perdre le monde.
+
+## Énergie d'âme
+
+Les âmes capturées se mesurent en *énergie d'âme* : les âmes mortelles et mortes-vivantes donnent 2 par âme, les bêtes 1, les agrégats (Warden, Wither) 3. Les obélisques absorbent les réceptacles remplis sous forme d'énergie stockée, que dépensent les rituels.

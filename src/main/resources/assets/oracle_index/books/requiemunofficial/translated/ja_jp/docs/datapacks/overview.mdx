@@ -1,0 +1,46 @@
+---
+title: "データパック: 概要"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# データパック: 概要
+
+Requiemはデータ駆動です。以下のものはすべて、Javaコードなしで通常のデータパック(`data/<namespace>/...`)によって変更できます。パックは `/reload` で再読み込みされます。
+
+## 汎用のものとRequiem固有のもの
+
+レシピ、戦利品テーブル、進捗、ダメージタイプ、ワールド生成は、通常のMinecraftの形式を使います。このModはそれらの独自の項目を同梱しており、他のModと同様に上書きや拡張ができます。
+
+| フォルダ | 内容 |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | タキライトのレシピと、Bewitchmentの儀式レシピ。 |
+| `loot_table/blocks`, `loot_table/entities` | ブロックのドロップ、モーティシャンと治療されたモブのドロップ。 |
+| `advancement/requiem` | 8つの進捗: `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`。 |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`。 |
+| `worldgen/*`, `structure` | 荒廃したオベリスクの構造物と、バイオームタグ `has_structure/derelict_obelisk`。 |
+
+## Requiem固有のデータ
+
+これらはこのModにのみ存在し、実際の設定の入り口となります。
+
+| ページ | フォルダまたはファイル | 制御するもの |
+| --- | --- | --- |
+| [能力](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | 魂と宿主にできること。 |
+| [タグ](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | どのモブが宿主か、何を持てるか、食事、視界、オベリスクのブロック。 |
+| [モブのアイテム](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | 憑依したモブが食べるもの、回復に使うもの、アンデッドの治療方法。 |
+| [蘇生](resurrections.mdx) | `requiem_resurrections` | 死にゆくレムナントが、ゾンビ、ハスク、ドラウンド、スケルトンになる仕組み。 |
+| [エンティティの移動](mobility.mdx) | `entity_mobility.json` | 宿主の飛行、水泳、登攀、重力。 |
+| [戦利品とプレディケート](loot.mdx) | `loot_table/requiem/possession`, 戦利品条件, プレディケート | 憑依中のドロップ、カスタム条件。 |
+
+## 名前空間
+
+パックでは、どちらの名前空間でも書けます。`requiemunofficial:` のこのModのタグは、対応する `requiem:` のタグを含んでいるため、オリジナルのRequiem向けに書かれたパックもそのまま動作します。[違い](../differences.mdx)を参照してください。
+
+任意の項目は `{ "id": "othermod:mob", "required": false }` のように書くと、他のModがなくてもパックが失敗しません。
+
+## 経験則
+
+- タグは置き換えるより、追加するほうが望ましいです。`"replace": false` を使ってください。
+- `priority` が高いほうが優先されます。ほとんどのファイルでデフォルトは100です。
+- ここにあるものはすべてサーバー側で読み込まれます。ただし、視界、シェーダー、ツールチップはクライアント側で読み込まれます。

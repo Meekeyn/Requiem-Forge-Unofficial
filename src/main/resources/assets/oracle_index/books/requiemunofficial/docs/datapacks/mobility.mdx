@@ -1,0 +1,39 @@
+---
+title: "Data packs: entity mobility"
+icon: minecraft:feather
+related_items: []
+---
+
+# Data packs: entity mobility
+
+File: `data/requiem/entity_mobility.json` (the port also reads `data/requiemunofficial/entity_mobility.json`). One object per entity type id, every field optional. It describes how a possessed mob moves.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Field | Values | Meaning |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Whether the host flies. `UNSPECIFIED` means auto-detect. |
+| `swimMode` | same, and `FLOATING` (used by slimes and magma cubes) | Whether the host swims. |
+| `flopsOnLand` | true/false | Auto-jumps like a fish out of water. |
+| `climbsWalls` | true/false | Climbs like a spider. |
+| `phasesThroughWalls` | true/false | Like a vex. |
+| `gravity` | float | Subtracted from vertical speed each tick. May be negative. |
+| `fallSpeedModifier` | float | Multiplies vertical speed while falling. |
+| `walkSpeedModifier` | float | Multiplicative speed attribute modifier; negative slows. |
+| `landedSpeedModifier`, `waterSpeedModifier` | float | Speed modifiers on land or in water (port data uses these for water mobs). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` moves in hops (rabbit, magma cube). |
+| `inertia` | 0 to 1 | 1 means direction and speed never change. |
+| `required` | true/false | Present in some shipped entries; the port ignores it. |
+
+The shipped file has 172 entries, including Alex's Mobs creatures. Add your mob's id as a new key. If several packs define the same mob, the later pack replaces the whole entry for that mob; fields are not merged.

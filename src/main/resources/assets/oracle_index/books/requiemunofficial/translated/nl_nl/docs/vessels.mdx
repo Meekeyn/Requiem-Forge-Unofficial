@@ -1,0 +1,46 @@
+---
+title: "Zielenvaten en de Mortician"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Zielenvaten en de Mortician
+
+## Vaten
+
+| Voorwerp | Gebruik |
+| --- | --- |
+| Verbrijzeld zielenvat | Gevonden bij het delven van Verlaten tachyliet (20 procent, +10 procent per Fortune-niveau). De Mortician repareert het voor 1 goudstaaf. |
+| Leeg zielenvat | Houd de gebruiksknop ingedrukt op een levende mob om zielenvangst te kanaliseren. De ziel wordt alleen verwijderd als het kanaliseren wordt voltooid en de worp slaagt; anders valt het vat uiteen en krijg je Slijtage. Werkt niet op bazen of al zielloze mobs. |
+| Gevuld zielenvat | Bevat een ziel. Laat haar met de hand of met een dispenser vrij om de mob terug te brengen (als hij gestorven is, stort hij in). Ruil het bij de Mortician. Actieve obelisken absorberen het als zielenergie. |
+| Creatief zielenvat | Alleen creatief. Slaagt altijd. |
+| Verzegeld overblijfselvat | Vervloekt een sterfelijke ziel tot overblijfseltoestand; geeft een leeg vat terug. |
+| Puur zielenvat | Geneest een overblijfsel- of zwerverziel richting sterveling; geeft een leeg vat terug. Een bezeten lichaam volgt nog steeds de genezingsregels. |
+| Ichorvaten | Geven Emancipatie, Terugwinning, Slijtage of Boetedoening gedurende 10 minuten. Zie [Zieleneffecten](effects.mdx). |
+| Totem van skeletisatie | Een variant van de Totem of Undying die je als skelet doet herrijzen. Zie [Wederopstandingen](datapacks/resurrections.mdx). |
+
+![Een ziel vangen met een vat](@requiemunofficial:vessel_capture){center width=400}
+
+### Vangkans
+
+De kans hangt af van je Slijtage en de gezondheid, maximale gezondheid, bepantsering en taaiheid van het doelwit. Mobs verschillen in zielenverdediging. De configuratie-optie `soulCaptureChance` (0 tot 1, standaard 1) schaalt de kans voor kills gemaakt met een leeg vat.
+
+Bazen en geesten staan in de tag `soul_capture/soul_capture_blacklist`. De Warden en de Wither zijn *zielenaggregaten* en zijn meer energie waard.
+
+## De Mortician
+
+![Handel met de Mortician](@requiemunofficial:mortician_trades){center width=400}
+
+De Mortician is een rondtrekkende handelaar die nooit verdwijnt. Hij kan niet worden bezeten of gevangen. Hij ruilt:
+
+| Jij geeft | Jij krijgt |
+| --- | --- |
+| 32 goudstaven + 1 netherietstaaf | Verzegeld overblijfselvat |
+| Verbrijzeld zielenvat + 1 goudstaaf | Leeg zielenvat |
+| Menselijkheid I-boek + 20 goudstaven | Menselijkheid II-boek (5 keer te gebruiken) |
+| Gevuld vat met een dorpelingenziel + 5 goud | Ichorvat van Emancipatie |
+| Gevuld vat met een axolotlziel + 5 goud | Ichorvat van Terugwinning |
+| Gevuld vat met een ghastziel + 5 goud | Ichorvat van Slijtage |
+| Gevuld vat met een plunderaarziel + 5 goud | Ichorvat van Boetedoening |
+
+Menselijkheid I-boeken zijn te vinden in Nether-forten.

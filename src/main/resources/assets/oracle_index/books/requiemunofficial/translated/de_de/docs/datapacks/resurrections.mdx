@@ -1,0 +1,91 @@
+---
+title: "Datenpakete: Wiederbelebungen und Skelettierung"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# Datenpakete: Wiederbelebungen und Skelettierung
+
+Ordner: `data/<namespace>/requiem_resurrections/`. Jede Datei beschreibt **eine Möglichkeit für einen sterbenden Überrest, seinen Körper zu behalten**. Wenn der Spieler stirbt, prüft die Mod die Dateien ab der höchsten `priority` und wendet die erste passende an. Das Ergebnis ist ein neuer Körper der angegebenen `entity`, und die Seele bleibt samt Inventar darin.
+
+## Felder
+
+| Feld | Bedeutung |
+| --- | --- |
+| `schema_version` | Muss `0` sein. |
+| `priority` | Höhere zuerst. Standard 100. |
+| `killing_blow` | Schadensprädikat: Liste `tags` mit `id` und `expected`, oder `direct_entity` mit einem Entitäts-`type` (Tag erlaubt). |
+| `player` | Entitätsprädikat für den sterbenden Spieler: `location` (`dimension`, `light`, `requiemunofficial:biome_tag`), `effects`. |
+| `special_conditions` | Zusätzliche Prüfungen wie `head_in_sand`. |
+| `possessed` | Entitätsprädikat für den Wirt, falls der Spieler besessen hat (`type`, `effects`). Ohne es gilt die Regel nur, wenn nicht besessen wird. |
+| `consumable` | Liste `items`. Bei Erfolg wird eines aus dem Inventar verbraucht (ein Totem). |
+| `entity` | `type` des neuen Körpers, optional `nbt`. |
+
+Eine Regel mit `consumable` oder `possessed` ist eine **Totem-Regel**, andernfalls eine **Todesregel**.
+
+## Mitgelieferte Regeln
+
+| Datei | Bedingung | Ergebnis |
+| --- | --- | --- |
+| `zombie` | Von einem `zombies`-Mob getötet, Licht 8 oder weniger | Zombie |
+| `drowned` | Ertrinken in einem Ozean-Biom, Licht 10 oder weniger | Ertrunkener |
+| `husk` | Ersticken, Kopf im Sand | Wüstenzombie |
+| `wither_skeleton` | Lava im Nether | Witherskelett |
+| `totem_of_skeletonization` | Totem im Inventar | Skelett |
+| `totem_of_skeletonization_wither` | Totem und der Wither-Effekt | Witherskelett |
+| `possessed_totem_of_skeletonization` | Besitz eines skelettierbaren Mobs und ein Totem | Skelett |
+| `possessed_totem_of_skeletonization_wither` | Dasselbe mit Wither beim Wirt | Witherskelett |
+
+Beispiele:
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## Skelettierung im Detail
+
+Das **Totem der Skelettierung** ist eine Variante des Totems der Unsterblichkeit. Wenn ein Überrest mit ihm im Inventar sterben würde (oder während er einen Körper besitzt, der im Tag `transformation/skeletonizable` steht), wird das Totem verbraucht, und die Seele wird stattdessen in ein Skelett versetzt. Ist der Wither-Effekt aktiv, wird es ein Witherskelett.
+
+Verwandte Mechaniken:
+
+- **Tag `transformation/skeletonizable`** begrenzt, welche Wirte das Totem verwenden können: humanoide Zombies, humanoide Skelette, Menschen und Piglins.
+- **Tag `transformation/replaceable_skeletons`**: Ein besessenes Witherskelett, das die Knochenprothese verwendet, verwandelt sich langsam in ein normales Skelett (es lässt seinen Kopf mit einer Chance von 1 zu 5 fallen).
+- **Verfallsrituale** (siehe [Runensteine](../runestones.mdx)) verwandeln an einem Riss humanoide Zombies in Skelette und humanoide Skelette in Zombies, mithilfe der Tags `humanoid_zombies` und `humanoid_skeletons`.
+- Wahl des Skelett-Typs: Ertrunkene werden zu Eiswanderern, piglinartige Mobs werden zu Witherskeletten, alles andere zu einem Skelett. Umgekehrt werden Eiswanderer zu Ertrunkenen, Witherskelette zu Zombifizierten Piglins, andere zu Zombies.
+- Wird ein besessener Mob auf die Vanilla-Weise umgewandelt (Zombie zu Ertrunkenem, Skelett zu Eiswanderer, Piglin zu Zombifiziertem Piglin, Hoglin zu Zoglin), geht die Besessenheit auf das Ergebnis über.
+
+Das Totem der Skelettierung hat im Original kein Herstellungsrezept, und auch dieser Port bringt keines mit. Vergib es mit einem Befehl, einer Beutetabelle oder deinem eigenen Rezept.
+
+## Der Abgleich ist kein Regex
+
+Entitätstypen in diesen Dateien werden über die exakte ID oder `#tag` abgeglichen. Dieser Port verwendet in Datendateien keine regulären Ausdrücke. Um viele Mobs abzugleichen, lege sie in ein Tag.

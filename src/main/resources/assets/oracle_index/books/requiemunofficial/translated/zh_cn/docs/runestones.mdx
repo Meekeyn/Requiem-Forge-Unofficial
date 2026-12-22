@@ -1,0 +1,39 @@
+---
+title: "符文石与仪式"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# 符文石与仪式
+
+已激活方尖碑中的符文玄武玻璃会对附近的玩家施加对应的效果。
+
+| 符文石 | 最高等级 | 效果 |
+| --- | --- | --- |
+| 损耗符文石 | 3 | 损耗 |
+| 解放符文石 | 1 | 解放 |
+| 忏悔符文石 | 3 | 忏悔 |
+| 收复符文石 | 1 | 收复 |
+| 灵魂裂隙符文石 | 1 | 打开裂隙，仪式必需 |
+| 玄武玻璃符文石 | 0 | 无效果的填充物 |
+
+效果持续时间起始为 `runeEffectBaseDurationTicks`（220 刻），每多一格宽度增加 `runeEffectWidthDurationBonusTicks`（40），每多一级符文增加 `runeEffectLevelDurationBonusTicks`（0）。
+
+## 仪式
+
+仪式从裂隙界面开始。顶层符文石必须已激活并有能量，结构有效，所需符文存在，并且储存了足够的灵魂能量。
+
+> [!WARNING]
+> 裂隙界面只会为**自由的灵魂**打开：你必须是游魂，并且不在宿主身体内。凡人、处于自己身体中的残魂或正在附身的玩家只会收到消息“你感受到了裂隙”。如果界面没有打开，游戏现在会在聊天栏中说明原因，并将原因写入 `latest.log`。
+
+| 仪式 | 符文 | 能量 | 时间 |
+| --- | --- | --- | --- |
+| 复活 | 裂隙，1 级 | 5 | 5 秒 |
+| 腐朽僵尸 | 裂隙，1 级 | 3 | 3 秒 |
+| 腐朽骷髅 | 裂隙，1 级 | 3 | 3 秒 |
+
+*复活*会为灵魂设置一个复活点。*腐朽僵尸*会把类人骷髅变成僵尸，*腐朽骷髅*会把类人僵尸变成骷髅（标签 `humanoid_skeletons` 和 `humanoid_zombies`；参见[复活](datapacks/resurrections.mdx)）。裂隙之间的传送消耗 `riftTeleportEnergyCost` 点能量（默认为 0）。
+
+如果安装了 Bewitchment，本模组还会附带两个 Bewitchment 仪式配方（*decay*），仅在该模组加载时启用。
+
+只有开启仅限移植版的选项 `runeCraftingRecipes` 后，才能用符文石和灵液容器合成符文方块。

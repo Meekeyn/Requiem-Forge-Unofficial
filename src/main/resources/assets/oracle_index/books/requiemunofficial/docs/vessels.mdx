@@ -1,0 +1,46 @@
+---
+title: "Soul vessels and the Mortician"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Soul vessels and the Mortician
+
+## Vessels
+
+| Item | Use |
+| --- | --- |
+| Shattered Soul Vessel | Found when mining Derelict Tachylite (20 percent, +10 percent per Fortune level). The Mortician repairs it for 1 gold ingot. |
+| Empty Soul Vessel | Hold use on a living mob to channel soul capture. The soul is removed only if the channel finishes and the roll succeeds; otherwise the vessel shatters and you gain Attrition. Does not work on bosses or already soulless mobs. |
+| Filled Soul Vessel | Stores a soul. Release it by hand or with a dispenser to bring the mob back (if it died, it collapses). Trade it to the Mortician. Active obelisks absorb it as soul energy. |
+| Creative Soul Vessel | Creative only. Always succeeds. |
+| Sealed Remnant Vessel | Curses a mortal soul into remnant state; returns an empty vessel. |
+| Pure Soul Vessel | Cures a remnant or vagrant soul toward mortal; returns an empty vessel. A possessed body still follows the cure rules. |
+| Ichor Vessels | Give Emancipation, Reclamation, Attrition or Penance for 10 minutes. See [Soul effects](effects.mdx). |
+| Totem of Skeletonization | A Totem of Undying variant that revives you as a skeleton. See [Resurrections](datapacks/resurrections.mdx). |
+
+![Capturing a soul with a vessel](@requiemunofficial:vessel_capture){center width=400}
+
+### Capture chance
+
+The chance depends on your Attrition, the target's health, max health, armor and toughness. Mobs differ in soul defence. The config option `soulCaptureChance` (0 to 1, default 1) scales the chance for kills made with an empty vessel.
+
+Bosses and ghosts are in the tag `soul_capture/soul_capture_blacklist`. The Warden and the Wither are *soul aggregates* and are worth more energy.
+
+## The Mortician
+
+![Mortician trades](@requiemunofficial:mortician_trades){center width=400}
+
+The Mortician is a wandering trader that never despawns. It cannot be possessed or captured. It trades:
+
+| You give | You get |
+| --- | --- |
+| 32 gold ingots + 1 netherite ingot | Sealed Remnant Vessel |
+| Shattered Soul Vessel + 1 gold ingot | Empty Soul Vessel |
+| Humanity I book + 20 gold ingots | Humanity II book (5 uses) |
+| Filled vessel with a villager soul + 5 gold | Ichor Vessel of Emancipation |
+| Filled vessel with an axolotl soul + 5 gold | Ichor Vessel of Reclamation |
+| Filled vessel with a ghast soul + 5 gold | Ichor Vessel of Attrition |
+| Filled vessel with a pillager soul + 5 gold | Ichor Vessel of Penance |
+
+Humanity I books can be found in Nether fortresses.

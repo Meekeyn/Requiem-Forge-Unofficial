@@ -1,0 +1,96 @@
+---
+title: "Pacotes de dados: tags"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Pacotes de dados: tags
+
+Os arquivos de tag ficam em `data/<namespace>/tags/entity_type/...`, `tags/block/...` ou `tags/item/...`. Em um pacote, use o namespace `requiemunofficial` ou `requiem`. Formato padrão:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Tags de tipo de entidade
+
+### Possessão
+
+| Tag | Significado |
+| --- | --- |
+| `possession/soulless` | Mobs sem alma (zumbis, esqueletos, golens, phantoms, zoglins). Sempre hospedeiros válidos. |
+| `possession/possessables` | Hospedeiros pretendidos (cerca de 150 entradas). **Não** bloqueia a possessão de nenhum mob que esteja sem alma; veja [Possessão](../possession.mdx). |
+| `possession/possession_blacklist` | Nunca possuíveis: `bosses`, `ghosts`, Agente funerário. Verificada primeiro. |
+| `possession/frictionless_hosts` | Podem ser deixados a qualquer momento sem Emancipação (golens, mobs imóveis). |
+
+### Comportamento
+
+| Tag | Significado |
+| --- | --- |
+| `behavior/immovable` | Não podem se mover normalmente (shulker, golem de pedra do Biomes Makeover). |
+| `behavior/regular_eaters` | Usam uma barra de fome normal (humanos, piglins). |
+| `behavior/arrow_generators` | Arcos e bestas não usam munição (padrão: esqueletos humanoides, golem de pedra). |
+| `behavior/regular_sleepers` | Podem dormir quando possuídos. |
+
+### Inventário
+
+| Tag | Significado |
+| --- | --- |
+| `inventory/item_users` | Podem segurar e usar itens. |
+| `inventory/armor_users` / `armor_banned` | Armadura permitida ou proibida (a proibida vence). |
+| `inventory/inventory_carriers` | Inventário inteiro do jogador. |
+| `inventory/hotbar_carriers` | Somente a barra de atalhos. |
+| `inventory/supercrafters` | Grade de criação 3x3 portátil. |
+
+### Visão
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (visão noturna), `vision/hemeralopes` (cegueira noturna).
+
+### Transformação
+
+| Tag | Significado |
+| --- | --- |
+| `transformation/skeletonizable` | Podem usar um Totem de esqueletização (zumbis humanoides, esqueletos, humanos, piglins). |
+| `transformation/replaceable_skeletons` | Esqueletos substituídos por um esqueleto comum (padrão: esqueleto wither). |
+
+### Captura de alma
+
+| Tag | Significado |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Valem mais energia (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | Não podem ser capturados (chefes, fantasmas, jogadores, Agente funerário). |
+
+### Grupos
+
+Grupos reutilizáveis: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, e os grupos do Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Eles alimentam as regras de dieta e de cura.
+
+## Tags de bloco
+
+| Tag | Significado |
+| --- | --- |
+| `obelisk/core` | Pedras rúnicas permitidas no núcleo de um obelisco. |
+| `obelisk/frame` | Blocos da moldura de um obelisco. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Famílias de blocos. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Como as almas interagem. |
+
+## Tags de item
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Por que usar tags de entidade se qualquer mob sem alma pode ser possuído?
+
+A possessão em si só precisa de um corpo sem alma, e qualquer mob, mesmo de outro mod, se torna um quando um recipiente remove sua alma. As tags decidem **tudo o que acontece depois**:
+
+- como ele se move, come e enxerga;
+- se pode carregar itens ou armadura;
+- se pode ser deixado livremente, curado, esqueletizado ou capturado;
+- se é um alvo válido de qualquer forma (`possession_blacklist`) ou contado como naturalmente sem alma (`soulless`).
+
+Um novo mob de outro mod funciona como hospedeiro básico por padrão. Adicione-o às tags para dar a ele mãos, uma dieta ou um perfil de voo.

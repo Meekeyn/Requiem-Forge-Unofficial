@@ -1,0 +1,26 @@
+---
+title: "Obelisks"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# Obelisks
+
+An obelisk is a column of runestones inside a frame of tachylite.
+
+1. **Core**: a square of runestones, 1 to 5 blocks wide and up to 20 tall. Blocks must be in the tag `requiemunofficial:obelisk/core`.
+2. **Base and cap**: a ring of frame blocks one block outside the core, below the first layer and above the last. Blocks are in `requiemunofficial:obelisk/frame` (tachylite, chiseled tachylite, pillar, scraped).
+3. **Frame corners**: a frame block at each outer corner on every core layer.
+
+Every core layer must use one runestone type. A complete layer adds one level of that rune, up to the rune's maximum. Plain tachylite runestones add nothing.
+
+> [!TIP]
+> With Universal Multiblock Viewer installed, open the *Obelisk* guide in JEI/EMI for a 3D model with both a small and a large variant.
+
+## Power
+
+By default an obelisk draws power from soul sand or soul soil around it (config `obeliskRequireSoulBlocks`). Runestone effects last a base time plus bonuses for width and rune level (see [config](commands.mdx)). An active obelisk absorbs filled soul vessels and stores the energy, which rituals consume. The *Rift* runestone opens the rift screen with stability, stored energy and ritual status.
+
+## Derelict obelisks
+
+Ruined obelisks (8 structure variants) generate in the world. Mining Derelict Tachylite can drop Shattered Soul Vessels. Where they spawn is controlled by biome tags in `tags/worldgen/biome/has_structure`.

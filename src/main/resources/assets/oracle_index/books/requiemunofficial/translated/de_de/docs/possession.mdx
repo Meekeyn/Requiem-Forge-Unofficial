@@ -1,0 +1,62 @@
+---
+title: "Besessenheit und Wirte"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Besessenheit und Wirte
+
+Klicke als Vagabund mit der rechten Maustaste auf einen Mob, um zu versuchen, ihn zu übernehmen. Auf gültigen Wirten wird ein Seelensymbol angezeigt.
+
+![Gesundheit des Wirts anstelle der Herzen angezeigt](@requiemunofficial:possessed_hud){center width=400}
+
+## Welche Körper übernommen werden können
+
+Ein Ziel wird akzeptiert, wenn alle folgenden Bedingungen erfüllt sind:
+
+1. Du bist ein Vagabund, besitzt noch keinen Körper und stehst nicht unter einer Buße, die Besessenheit blockiert.
+2. Das Ziel lebt, ist kein Spieler und hat keine Passagiere.
+3. Es steht **nicht** im Tag `requiemunofficial:possession/possession_blacklist` (Bosse, Geister, der Mortician).
+4. Es ist **seelenlos**: Entweder steht es im Tag `requiemunofficial:possession/soulless` (Zombies, Skelette, Golems, Phantome, Zoglins), oder seine Seele wurde mit einem [Leeren Seelengefäß](vessels.mdx) oder `/requiem soul remove` entfernt.
+5. Es ist derzeit nicht von jemand anderem besessen.
+
+Alles, was eine Seele hat, scheitert mit der Meldung *„Dieser Körper hat noch eine Seele.“*. Deshalb funktionieren auch Mobs aus anderen Mods: Sobald eine Seele entfernt wurde, kann jeder lebende Mob ein Wirt sein. Das Tag `possession/possessables` listet Mobs auf, die als Wirte vorgesehen sind, blockiert mit dieser Regel aber nichts, was bereits seelenlos ist (das Original dokumentiert dasselbe: Es ist irrelevant, wenn Pandemonium installiert ist).
+
+Spieler können nicht besessen werden. Wer versucht, einen Enderman zu besitzen, bevor seine Seele entfernt wurde, teleportiert ihn und nimmt dich mit.
+
+![Besessenheitssymbol am Fadenkreuz](@requiemunofficial:vagrant_possess){center width=400}
+
+## Bewegen und Kämpfen
+
+Besessene Mobs sind langsamer, regenerieren sich nicht natürlich, können keine Fegeangriffe ausführen und nicht schlafen (außer Dorfbewohner, Katzen und Füchse). Angriffe nutzen das eigene Verhalten des Wirts: Creeper zünden beim Angriff, Shulker zielen automatisch auf das nächste Ziel, wenn nichts in deinem Blickfeld ist. Bewegungseigenheiten (Flug, Schwimmen, Wandklettern, Schwerkraft) stammen aus [Entitätsmobilität](datapacks/mobility.mdx).
+
+Besessene Mobs erhalten keine Kampf-EP und keine seltenen Drops, weil der Kill keinem Spieler gutgeschrieben wird. Eine Waffe mit **Menschlichkeit I** erlaubt seltene Drops ohne EP; **Menschlichkeit II** erlaubt auch EP.
+
+## Erkennung
+
+Feindliche Mobs können einen besessenen Wirt bemerken und angreifen. Die Spielregel `requiem:possessionDetection` steht auf `DISABLED`, `NORMAL` (Standard) oder `HARD`.
+
+## Hunger und Nahrung
+
+Besessene Mobs nutzen im Allgemeinen die Hungerleiste nicht. Die normale Hungerleiste wird vom Tag `behavior/regular_eaters` (Menschen und Piglins) verwendet. Die Nahrung ist eingeschränkt:
+
+| Mob-Gruppe | Frisst |
+| --- | --- |
+| Dorfbewohner | Vegetarische Nahrung und Backwaren |
+| Illager | Fleischhaltige Nahrung und Backwaren |
+| Hexen | Pilze und „unvernünftige“ Nahrung, Backwaren |
+| Piglins | Schweinefleisch und goldene Nahrung |
+
+Besondere Nahrung (konfiguriert unter [Mob-Gegenstände](datapacks/mob-items.mdx)): Zombies essen rohes Fleisch und Zombie-Snack; Ertrunkene essen rohen Fisch und Ertrunkenen-Delikatesse; Skelette verwenden Knochen für die Knochenprothese (heilt 2 Herzen) und Milch für Kalziumköstlichkeit; Füchse heilen sich durch Beeren.
+
+## Inventar
+
+Was ein Wirt tragen kann, hängt von Tags ab: `inventory/item_users` (ein gehaltener Gegenstand), `inventory/armor_users`, `inventory/inventory_carriers` (das gesamte Inventar), `inventory/hotbar_carriers`, `inventory/supercrafters` (tragbares 3x3-Handwerk) und `inventory/armor_banned`. Die Spielregel `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) bestimmt, ob die Seele das Inventar behält, wenn sie den Körper verlässt.
+
+## Sicht
+
+Manche Wirte sehen anders: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shader dafür sind enthalten.
+
+## Einen Wirt verlassen
+
+Verlasse ihn mit der Dissoziationstaste (`,`), wenn du Emanzipation hast, oder jederzeit von einem reibungslosen Wirt aus. Der Port fügt eine optionale Taste hinzu, mit der du überall austreten kannst (siehe [Unterschiede](differences.mdx)).

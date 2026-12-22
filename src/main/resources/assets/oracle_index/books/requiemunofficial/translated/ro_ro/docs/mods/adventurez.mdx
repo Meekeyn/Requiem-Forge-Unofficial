@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Id-ul modului `adventurez`. Intrările se aplică doar când acest mod este instalat.
+
+Creaturi cu date: **8**.
+
+## Tabelul creaturilor
+
+| Creatură | Suflet / gazdă | Inventar | Vedere | Comportament | Mișcare | Altele |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | fără obiecte | - | - | zbor forțat | - |
+| `necromancer` | fără suflet | inventar complet, armură | vedere de noapte, orbire de noapte | muniție gratuită | - | scheletizabil |
+| `orc` | - | inventar complet | - | - | - | - |
+| `skeleton_vanguard` | fără suflet | inventar complet, armură | vedere de noapte, orbire de noapte | muniție gratuită | - | scheletizabil |
+| `soul_reaper` | fără suflet | inventar complet, armură | vedere de noapte, orbire de noapte | muniție gratuită | - | scheletizabil |
+| `summoner` | fără suflet | inventar complet, armură | vedere de noapte, orbire de noapte | muniție gratuită | - | scheletizabil |
+| `the_eye` | blocat | fără obiecte | - | - | - | nu poate fi capturat |
+| `wither_puppet` | fără suflet | inventar complet, fără armură | vedere de noapte, orbire de noapte | muniție gratuită | - | scheletizabil |
+
+## Posedare și suflet
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Fără suflet (întotdeauna o gazdă validă) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Gazde listate (posedabile) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Nu pot fi posedate niciodată (lista neagră) | 1 | `the_eye` |
+
+## Inventar și echipament
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Poate ține și folosi un obiect (utilizatori de obiecte) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Poate purta armură | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Armură interzisă | 1 | `wither_puppet` |
+| Inventar complet de jucător | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Vedere
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Vedere pe timp de noapte | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Orbire de noapte | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Comportament
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Arcurile și arbaletele nu necesită muniție | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Capturarea sufletului
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Nu pot fi capturate | 1 | `the_eye` |
+
+## Transformare
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Pot folosi un Totem al scheletizării | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Grupuri folosite de diete și reguli
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Mort-vii | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Schelete | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Schelete umanoide | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Bossi | 1 | `the_eye` |
+
+## Profiluri de mișcare
+
+| Creatură | flightMode | swimMode | walkMode | climbsWalls | trece prin pereți / se zbate | gravity | inertia | fallSpeedModifier | viteză |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## Hrană, vindecare și cură
+
+| Tip | Fișier | Cine | Ce |
+| --- | --- | --- | --- |
+| vindecare | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

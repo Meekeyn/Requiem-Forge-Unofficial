@@ -1,0 +1,81 @@
+---
+title: "Commands, gamerules, keys and config"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Commands, gamerules, keys and config
+
+## Commands
+
+All commands start with `/requiem`. Targets default to the executor. They need permission level 2.
+
+| Command | Effect |
+| --- | --- |
+| `/requiem remnant query [player]` | Shows the player's remnant type. |
+| `/requiem remnant set <remnant_type> [players]` | Sets the remnant type, for example `requiemunofficial:remnant` or `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | Whether the player is an ethereal ghost. |
+| `/requiem vagrant set <true or false> [players]` | Turns players into ghosts or back. |
+| `/requiem possession start <mob> [player]` | Makes a vagrant possess a mob. |
+| `/requiem possession stop [players]` | Stops possession. |
+| `/requiem shell create [player]` | Creates a shell copying the player at the command position. |
+| `/requiem shell split [players]` | Splits players as if they pressed the dissociation key. |
+| `/requiem shell merge <shell> [player]` | Merges a vagrant with a shell. |
+| `/requiem shell identity set <shells> <profile>` | Sets name and skin of shells. |
+| `/requiem soul query <entity>` | Whether the entity has a soul. |
+| `/requiem soul remove <entities>` | Removes souls as if a vessel was used. |
+| `/requiem soul restore <entities>` | Restores souls. |
+| `/requiemunofficial mortal [players]` | **Port-only.** Makes players mortal. |
+
+Summon a soulless mob directly:
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(That is the original's syntax; in this port use `/requiem soul remove` after summoning.)
+
+### Selectors and predicates
+
+The original adds predicates `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` and a selector argument `requiem:possessor`. See [Loot, predicates and criteria](datapacks/loot.mdx).
+
+## Game rules
+
+| Rule | Values | Default | Meaning |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Show the possessor's name over a host. |
+| `requiem:disableCure` | true/false | false | Disable cure completely. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Port-only.** Drop the vessel when a possessing player disconnects. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | How new players pick their soul type. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Whether the soul keeps the host's inventory. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Whether hostile mobs notice possessed hosts. |
+
+## Key bindings
+
+| Key | Default | Use |
+| --- | --- | --- |
+| Dissociation | `,` | Leave the current body (needs Emancipation unless the host is frictionless). |
+| Ability | Right mouse | Use the host's special action. |
+| Unconditional exit | `V` | **Port-only.** Leave any body, only if the config enables it. |
+
+## Config file
+
+![Requiem settings screen](@requiemunofficial:config_screen){center width=400}
+
+The common config file of the mod (`requiemunofficial-common.toml` in the `config` folder, section `requiemunofficial`):
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Chance to capture a killed mob's soul into an empty vessel. |
+| `rift.riftTeleportEnergyCost` | 0 | Soul energy used per rift teleport. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Base duration of rune effects. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Extra per obelisk width above 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Extra per rune level above 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Obelisks need soul sand or soul soil nearby. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Port-only.** Stored energy adds up to +0.5 power. |
+| `extras.runeCraftingRecipes` | false | **Port-only.** Crafting recipes for runic tachylite. |
+| `extras.ichorVesselUseConditions` | false | **Port-only.** Reclamation needs missing health; Attrition and Penance ichor cannot be drunk. |
+| `possession.allowUnconditionalPossessionExit` | false | **Port-only.** Enables the `V` key. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Port-only.** A living remnant may leave their own body with `,`. |
+
+Client-only option **Fancy incorporeal shader render** (`fancyDemonRender`, default on) is in the same settings screen. It switches the special visual effect shown on the incorporeal soul and can be turned off if it costs frames.

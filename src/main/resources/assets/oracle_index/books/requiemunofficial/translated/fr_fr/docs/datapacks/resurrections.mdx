@@ -1,0 +1,91 @@
+---
+title: "Packs de données : résurrections et squelettisation"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# Packs de données : résurrections et squelettisation
+
+Dossier : `data/<namespace>/requiem_resurrections/`. Chaque fichier décrit **une façon pour un rémanent mourant de conserver son corps**. Quand le joueur meurt, le mod teste les fichiers en partant de la `priority` la plus élevée et applique le premier qui correspond. Le résultat est un nouveau corps de l'`entity` indiquée, et l'âme y reste avec son inventaire.
+
+## Champs
+
+| Champ | Signification |
+| --- | --- |
+| `schema_version` | Doit valoir `0`. |
+| `priority` | Le plus élevé d'abord. 100 par défaut. |
+| `killing_blow` | Prédicat de dégâts : liste `tags` avec `id` et `expected`, ou `direct_entity` avec un `type` d'entité (tag autorisé). |
+| `player` | Prédicat d'entité sur le joueur mourant : `location` (`dimension`, `light`, `requiemunofficial:biome_tag`), `effects`. |
+| `special_conditions` | Tests supplémentaires comme `head_in_sand`. |
+| `possessed` | Prédicat d'entité sur l'hôte si le joueur possédait un corps (`type`, `effects`). Sans lui, la règle ne s'applique que si le joueur ne possède pas de corps. |
+| `consumable` | Liste `items`. Un seul est consommé dans l'inventaire en cas de succès (un totem). |
+| `entity` | `type` du nouveau corps, `nbt` facultatif. |
+
+Une règle avec `consumable` ou `possessed` est une **règle de totem**, sinon une **règle de mort**.
+
+## Règles fournies
+
+| Fichier | Condition | Résultat |
+| --- | --- | --- |
+| `zombie` | Tué par un mob `zombies`, lumière 8 ou moins | Zombie |
+| `drowned` | Noyade dans un biome océanique, lumière 10 ou moins | Noyé |
+| `husk` | Suffocation, tête dans le sable | Zombie momifié |
+| `wither_skeleton` | Lave dans le Nether | Squelette Wither |
+| `totem_of_skeletonization` | Totem dans l'inventaire | Squelette |
+| `totem_of_skeletonization_wither` | Totem et effet Wither | Squelette Wither |
+| `possessed_totem_of_skeletonization` | Possession d'un mob squelettisable et d'un totem | Squelette |
+| `possessed_totem_of_skeletonization_wither` | Pareil avec Wither sur l'hôte | Squelette Wither |
+
+Exemples :
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## La squelettisation en détail
+
+Le **Totem de squelettisation** est une variante du Totem d'immortalité. Si un rémanent allait mourir avec lui dans l'inventaire (ou en possédant un corps figurant dans le tag `transformation/skeletonizable`), le totem est consommé et l'âme est placée dans un squelette à la place. Si l'effet Wither est actif, elle devient un Squelette Wither.
+
+Mécaniques liées :
+
+- **Le tag `transformation/skeletonizable`** limite les hôtes pouvant utiliser le totem : zombies humanoïdes, squelettes humanoïdes, humains et piglins.
+- **Le tag `transformation/replaceable_skeletons`** : un Squelette Wither possédé qui utilise la Prothèse osseuse se transforme lentement en squelette ordinaire (il lâche sa tête avec une chance sur 5).
+- **Les rituels de décomposition** (voir [Pierres runiques](../runestones.mdx)) transforment des zombies humanoïdes en squelettes et des squelettes humanoïdes en zombies à une Faille, en utilisant les tags `humanoid_zombies` et `humanoid_skeletons`.
+- Choix du type de squelette : les noyés deviennent des vagabonds (strays), les mobs de type piglin deviennent des squelettes Wither, tout le reste un squelette. Dans l'autre sens, les vagabonds (strays) deviennent des noyés, les squelettes Wither des piglins zombifiés, les autres des zombies.
+- Convertir un mob possédé à la manière vanilla (zombie en noyé, squelette en vagabond (stray), piglin en piglin zombifié, hoglin en zoglin) transfère la possession au résultat.
+
+Le Totem de squelettisation n'a pas de recette de fabrication dans l'original, et ce portage n'en fournit pas non plus. Donne-le avec une commande, une table de butin ou ta propre recette.
+
+## La correspondance n'est pas une regex
+
+Les types d'entités de ces fichiers sont comparés par identifiant exact ou par `#tag`. Ce portage n'utilise pas d'expressions régulières dans les fichiers de données. Pour cibler de nombreux mobs, place-les dans un tag.

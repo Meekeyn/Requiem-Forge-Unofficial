@@ -1,0 +1,96 @@
+---
+title: "Датапаки: теги"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Датапаки: теги
+
+Файлы тегов лежат в `data/<пространство>/tags/entity_type/...`, `tags/block/...` или `tags/item/...`. В паке используйте пространство `requiemunofficial` или `requiem`. Формат по умолчанию:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Теги типов сущностей
+
+### Вселение
+
+| Тег | Смысл |
+| --- | --- |
+| `possession/soulless` | Мобы без души (зомби, скелеты, големы, фантомы, зоглины). Всегда подходят как тела. |
+| `possession/possessables` | Задуманные тела (около 150 записей). **Не** блокирует вселение в любого бездушного моба, см. [Вселение](../possession.mdx). |
+| `possession/possession_blacklist` | Никогда нельзя занять: `bosses`, `ghosts`, Гробовщик. Проверяется первым. |
+| `possession/frictionless_hosts` | Можно покинуть в любой момент без Освобождения (големы, неподвижные мобы). |
+
+### Поведение
+
+| Тег | Смысл |
+| --- | --- |
+| `behavior/immovable` | Не могут нормально двигаться (шалкер, каменный голем Biomes Makeover). |
+| `behavior/regular_eaters` | Обычная шкала голода (люди, пиглины). |
+| `behavior/arrow_generators` | Луки и арбалеты не тратят боеприпасы (по умолчанию гуманоидные скелеты, каменный голем). |
+| `behavior/regular_sleepers` | Могут спать при вселении. |
+
+### Инвентарь
+
+| Тег | Смысл |
+| --- | --- |
+| `inventory/item_users` | Могут держать и использовать предметы. |
+| `inventory/armor_users` / `armor_banned` | Броня разрешена или запрещена (запрет главнее). |
+| `inventory/inventory_carriers` | Весь инвентарь игрока. |
+| `inventory/hotbar_carriers` | Только хотбар. |
+| `inventory/supercrafters` | Переносная сетка крафта 3x3. |
+
+### Зрение
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (ночное зрение), `vision/hemeralopes` (куриная слепота).
+
+### Превращение
+
+| Тег | Смысл |
+| --- | --- |
+| `transformation/skeletonizable` | Могут использовать Тотем скелетизации (гуманоидные зомби, скелеты, люди, пиглины). |
+| `transformation/replaceable_skeletons` | Скелеты, заменяемые обычным скелетом (по умолчанию скелет-иссушитель). |
+
+### Захват души
+
+| Тег | Смысл |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Дают больше энергии (Хранитель, Иссушитель). |
+| `soul_capture/soul_capture_blacklist` | Нельзя поймать (боссы, призраки, игроки, Гробовщик). |
+
+### Группы
+
+Переиспользуемые группы: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, а также группы Alex's Mobs: `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Они используются правилами диет и исцеления.
+
+## Блочные теги
+
+| Тег | Смысл |
+| --- | --- |
+| `obelisk/core` | Рунные камни, допустимые в ядре обелиска. |
+| `obelisk/frame` | Блоки каркаса обелиска. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Семейства блоков. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Как души взаимодействуют с блоками. |
+
+## Предметные теги
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Зачем теги сущностей, если можно занять любое бездушное тело
+
+Для самого вселения достаточно бездушного тела, а любой моб, даже из другого мода, становится им, когда сосуд удаляет его душу. Теги определяют **всё, что происходит дальше**:
+
+- как тело двигается, ест и видит;
+- может ли оно нести предметы или броню;
+- можно ли его свободно покидать, лечить, скелетизировать или ловить;
+- является ли оно вообще допустимой целью (`possession_blacklist`) или считается бездушным от природы (`soulless`).
+
+Новый моб из мода работает как голое тело по умолчанию. Добавьте его в теги, чтобы дать ему руки, диету или профиль полёта.

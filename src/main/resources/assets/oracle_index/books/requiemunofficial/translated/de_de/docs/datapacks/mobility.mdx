@@ -1,0 +1,39 @@
+---
+title: "Datenpakete: Entitätsmobilität"
+icon: minecraft:feather
+related_items: []
+---
+
+# Datenpakete: Entitätsmobilität
+
+Datei: `data/requiem/entity_mobility.json` (der Port liest auch `data/requiemunofficial/entity_mobility.json`). Ein Objekt pro Entitätstyp-ID, jedes Feld optional. Sie beschreibt, wie sich ein besessener Mob bewegt.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Feld | Werte | Bedeutung |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Ob der Wirt fliegt. `UNSPECIFIED` bedeutet automatische Erkennung. |
+| `swimMode` | dasselbe, und `FLOATING` (von Schleimen und Magmawürfeln verwendet) | Ob der Wirt schwimmt. |
+| `flopsOnLand` | true/false | Springt automatisch wie ein Fisch an Land. |
+| `climbsWalls` | true/false | Klettert wie eine Spinne. |
+| `phasesThroughWalls` | true/false | Wie ein Plagegeist. |
+| `gravity` | float | Wird jeden Tick von der vertikalen Geschwindigkeit abgezogen. Kann negativ sein. |
+| `fallSpeedModifier` | float | Multipliziert die vertikale Geschwindigkeit beim Fallen. |
+| `walkSpeedModifier` | float | Multiplikativer Geschwindigkeitsattribut-Modifikator; negativ verlangsamt. |
+| `landedSpeedModifier`, `waterSpeedModifier` | float | Geschwindigkeitsmodifikatoren an Land oder im Wasser (die Daten des Ports verwenden diese für Wassermobs). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` bewegt sich in Sprüngen (Hase, Magmawürfel). |
+| `inertia` | 0 bis 1 | 1 bedeutet, dass Richtung und Geschwindigkeit sich nie ändern. |
+| `required` | true/false | In einigen mitgelieferten Einträgen vorhanden; der Port ignoriert es. |
+
+Die mitgelieferte Datei hat 172 Einträge, darunter Kreaturen aus Alex's Mobs. Füge die ID deines Mobs als neuen Schlüssel hinzu. Wenn mehrere Pakete denselben Mob definieren, ersetzt das spätere Paket den gesamten Eintrag für diesen Mob; Felder werden nicht zusammengeführt.

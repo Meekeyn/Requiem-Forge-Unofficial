@@ -1,0 +1,105 @@
+---
+title: "데이터 팩: 능력"
+icon: requiemunofficial:humanity_enchanted_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# 데이터 팩: 능력
+
+레퀴엠의 *능력*은 세 겹으로 이루어져 있습니다. 데이터로 바꿀 수 있는 것은 두 번째와 세 번째뿐입니다.
+
+## 1. 영혼 능력 (내장)
+
+영혼이 할 수 있는 일은 데이터가 아니라 영혼의 상태에 따라 정해집니다.
+
+| 상태 | 능력 |
+| --- | --- |
+| 필멸자 | 평범한 플레이어입니다. |
+| 잔재 (몸 안에서 살아 있음) | 해방이 활성화된 동안 분리 키로 분리될 수 있습니다. |
+| 방랑자 | 크리에이티브 방식의 비행, 야간 투시, 대부분의 블록 통과(`soul_impermeable` 제외), 영혼 없는 몸에 빙의, `soul_interactable` 블록 우클릭. |
+
+영혼이 상호작용하는 블록은 블록 태그 `soul_impermeable`(통과할 수 없음), `soul_interactable`(실체 없는 플레이어가 우클릭할 수 있음), `wandering_soul_traversable`(풀려난 영혼이 지나갈 수 있음)입니다. [태그](tags.mdx)를 참고하세요.
+
+## 2. 숙주 능력 (데이터)
+
+빙의한 몸이 할 수 있는 일입니다.
+
+- **이동**: [개체 이동성](mobility.mdx)이 몹마다 비행, 수영, 벽 오르기, 벽 통과, 중력, 관성을 정합니다.
+- **아이템과 인벤토리**: 태그 `inventory/*`가 손, 방어구, 인벤토리 전체, 3x3 제작 칸을 정합니다.
+- **음식과 회복**: [몹 아이템](mob-items.mdx)이 식단, 특수 음식, 회복, 치료를 정합니다.
+- **전투 부가 기능**: 태그 `behavior/arrow_generators`는 활과 쇠뇌가 탄약을 쓰지 않게 합니다. 내장 동작으로 크리퍼는 공격하면 점화되고 셜커는 자동 조준합니다.
+- **시야**: 태그 `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`.
+- **특수 규칙**: `behavior/immovable`, `possession/frictionless_hosts`, `behavior/regular_eaters`, `transformation/skeletonizable`.
+
+## 3. Origins 능력 (선택 사항, Origins 설치 시)
+
+Origins 모드가 있으면 영혼 유형을 Origins 화면에서 고릅니다. 모드는 다음 능력들을 제공하며, 모두 `origins:simple` 유형입니다(화면에 표시되는 이름 붙은 표지일 뿐입니다).
+
+| 능력 id | 게임 내 이름 | 설명 |
+| --- | --- | --- |
+| `requiemunofficial:mortal` | 리스폰 | 죽으면 마지막 안식처에서 깨어납니다. |
+| `requiemunofficial:remnant` | 분리 | 죽으면 영혼이 분리되어 유령으로 떠돕니다. |
+| `requiemunofficial:freeform` | 자유로운 형태 | 유령은 날 수 있고 벽을 통과할 수 있습니다. |
+| `requiemunofficial:possession` | 빙의 | 빈 몸을 차지합니다. |
+| `requiemunofficial:resurrection` | 죽음의 손아귀 | 특정 조건에서는 죽은 뒤에도 영혼이 훼손된 몸을 붙들고 있습니다. |
+| `requiemunofficial:damned` | 저주받은 자 | 알맞은 생물 안에서 치료받아야만 새로운 인간의 몸을 얻을 수 있습니다. |
+| `requiemunofficial:soul_mending` | 영혼 치유 | 빙의하는 동안 영혼이 서서히 스스로를 치유합니다. |
+| `requiemunofficial:banished` | 추방됨 | 다른 생물을 치료해도 인간의 몸을 얻을 수 없습니다. |
+
+포함된 오리진:
+
+| 오리진 | 능력 |
+| --- | --- |
+| `requiemunofficial:mortal` | `mortal` |
+| `requiemunofficial:remnant` (악마) | `remnant`, `freeform`, `possession`, `resurrection`, `damned` |
+| `requiemunofficial:vagrant` (선택 불가) | 없음 |
+
+레이어 `requiemunofficial:soul_type`은 필멸자와 악마 중에서 자동으로 선택합니다.
+
+능력 예시:
+
+```json
+{
+  "type": "origins:simple",
+  "name": "origins:power.requiemunofficial.possession.name",
+  "description": "origins:power.requiemunofficial.possession.description"
+}
+```
+
+오리진 예시 (악마):
+
+```json
+{
+  "powers": [
+    "requiemunofficial:remnant",
+    "requiemunofficial:freeform",
+    "requiemunofficial:possession",
+    "requiemunofficial:resurrection",
+    "requiemunofficial:damned"
+  ],
+  "icon": "requiemunofficial:sealed_remnant_vessel",
+  "name": "origins:origin.requiemunofficial.remnant.name",
+  "description": "origins:origin.requiemunofficial.remnant.description",
+  "order": 1,
+  "impact": 3
+}
+```
+
+레이어:
+
+```json
+{
+  "replace": false,
+  "enabled": true,
+  "order": -1,
+  "auto_choose": true,
+  "name": "origins:layer.requiemunofficial.soul_type.name",
+  "origins": [ "requiemunofficial:remnant", "requiemunofficial:mortal" ]
+}
+```
+
+> [!WARNING]
+> 이 능력들은 설명용 표지일 뿐입니다. 실제 동작은 모드에 내장되어 있으며 영혼 상태와 게임 규칙을 따르므로, 일반 플레이어에게 `possession` 능력을 준다고 해서 곧바로 몹에게 빙의할 수 있게 되지는 않습니다. 능력을 부여하려면 `/requiem remnant set`이나 Origins 선택으로 영혼 유형을 설정하세요.
+
+> [!NOTE]
+> 능력마다 이름과 설명에 대한 번역 키(예: `origins:power.requiemunofficial.possession.name`)가 리소스 팩의 언어 파일에 있어야 하며, 모드도 그렇게 하고 있습니다.

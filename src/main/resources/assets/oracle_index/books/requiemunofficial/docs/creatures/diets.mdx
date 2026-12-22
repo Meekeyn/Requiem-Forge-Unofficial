@@ -1,0 +1,25 @@
+---
+title: "Creatures: food and healing"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Creatures: food and healing
+
+Diets, special foods and cure rules that apply to vanilla creatures, from `requiem/mob_items`. Format: [Mob items](../datapacks/mob-items.mdx).
+
+| Kind | File | Who | What |
+| --- | --- | --- | --- |
+| diet | `illager_diet` | `evoker`, `pillager`, `vindicator` | `#requiemunofficial:food/illager_diet` |
+| diet | `piglin_diet` | `piglin`, `piglin_brute` | `#requiemunofficial:food/piglin_diet` |
+| diet | `piglin_diet_always_edible` | `piglin`, `piglin_brute` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| diet | `villager_base_diet` | `evoker`, `pillager`, `villager`, `vindicator`, `wandering_trader`, `witch` | `#requiemunofficial:food/villager_base_diet` |
+| diet | `villager_diet` | `villager`, `wandering_trader` | `#requiemunofficial:food/villager_diet` |
+| diet | `witch_diet` | `witch` | `#requiemunofficial:food/witch_diet` |
+| diet | `witch_diet_always_edible` | `witch` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| healing | `bony_prosthesis` | `bogged`, `skeleton`, `stray`, `wither_skeleton` | `#requiemunofficial:bones` (replace_bone) |
+| healing | `drowned_delicacy` | `drowned` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| healing | `enderman_pearl` | `enderman` | `minecraft:ender_pearl` (eat_to_heal) |
+| healing | `foxy_berry` | `fox` | `minecraft:sweet_berries` (eat_to_heal) |
+| healing | `zombie_snack` | `drowned`, `giant`, `husk`, `zombie`, `zombie_horse`, `zombie_villager`, `zombified_piglin` | `#requiemunofficial:raw_meats` (eat_to_heal) |
+| cure | `undead_cure` | `can_be_cured` | `#requiemunofficial:undead_cures` |

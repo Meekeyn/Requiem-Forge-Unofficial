@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+Facultatif. Les données Origins se trouvent dans `data/requiemunofficial/origins`. Elles ajoutent une couche **Type d'âme** avec trois origines et plusieurs pouvoirs, afin qu'un joueur puisse choisir son âme de départ dans l'écran Origins.
+
+| Type | Id | Signification |
+| --- | --- | --- |
+| Couche | `requiemunofficial:soul_type` | Écran de choix du type d'âme |
+| Origine | `mortal` | Commence comme un mortel normal |
+| Origine | `remnant` | Commence comme un rémanent (peut posséder) |
+| Origine | `vagrant` | Commence comme une âme libre |
+| Pouvoirs | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | Pouvoirs-marqueurs (`origins:simple`) ; le comportement est dans le code Java du mod |
+
+> [!WARNING]
+> Le code de lecture d'Origins utilise le nom de classe de l'Origins pour Forge (`io.github.edwinmindcraft...`). Son bon fonctionnement avec la version NeoForge d'Origins n'est pas vérifié, et le chemin de code qui l'appelle n'a pas été trouvé. Considère ce choix comme non confirmé tant qu'il n'a pas été testé en jeu.
+
+Sans Origins installé, rien de tout cela n'a d'effet.

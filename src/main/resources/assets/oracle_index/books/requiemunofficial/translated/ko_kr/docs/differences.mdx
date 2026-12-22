@@ -1,0 +1,52 @@
+---
+title: "원작 레퀴엠과의 차이점"
+icon: minecraft:writable_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# 원작 레퀴엠과의 차이점
+
+원작 Requiem 2.0.0-beta.16은 마인크래프트 1.19.2용 Quilt에서 실행됩니다. Requiem Unofficial은 **NeoForge 1.21.1**로 포팅한 것(별도의 Forge 1.20.1 브랜치도 있음)이며 beta.16의 규칙을 그대로 유지합니다. 동작은 beta.16 코드에서 옮겨 왔지만, 테스트는 원작 팀이 아니라 제작자가 했습니다.
+
+## 플랫폼
+
+| | 원작 | 포팅판 |
+| --- | --- | --- |
+| 로더 | Quilt (Fabric 모드 실행 가능) | NeoForge 1.21.1 |
+| 마인크래프트 | 1.19.2 | 1.21.1 |
+| Origins | 선택 사항 | 선택 사항, 영혼 유형 레이어 포함 |
+| Pandemonium 확장 | 있음 | 없음 |
+| 설정 | 게임 규칙과 데이터 팩 | 게임 규칙, 데이터 팩 **그리고** 설정 파일 |
+
+## 식별자
+
+포팅판은 자체 콘텐츠에 네임스페이스 `requiemunofficial`을 사용합니다. 호환성을 위해 원작의 경로도 함께 읽습니다.
+
+- 기본 데이터는 `data/requiem/...`(태그, `mob_items`, `requiem_resurrections`, `entity_mobility.json`)에 있으므로, 원작용으로 만든 팩이 같은 파일을 덮어씁니다.
+- `mob_items`의 `type`은 `requiem:diet`와 `requiemunofficial:diet`(`healing`, `cure`도 마찬가지)를 모두 받아들입니다.
+- 전리품 조건 `requiem:host`, `requiem:possessor`, `requiem:bound_shell`, `requiem:rift_mortician`도 받아들입니다.
+- 게임 규칙 id와 `/requiem`은 원작의 `requiem:` 이름을 그대로 씁니다.
+
+> [!WARNING]
+> 포함된 데이터의 일부 필드는 새 네임스페이스를 사용합니다. 예를 들어 조건 `requiemunofficial:can_be_cured`와 부활 데이터의 바이옴 태그 키 `requiemunofficial:biome_tag`가 그렇습니다. 이 부분에 옛 `requiem:` id를 쓰는 원작 데이터 팩은 수정해야 할 수 있습니다.
+
+## 포팅판에서 추가된 것
+
+- `/requiemunofficial mortal` 명령어.
+- 게임 규칙 `requiem:dropVesselOnDisconnect`.
+- [명령어, 게임 규칙, 키, 설정](commands.mdx)에 정리된 옵션이 있는 설정 파일. *포팅판 전용*이라고 표시된 것은 모두 기본적으로 꺼져 있으므로, 기본 경험은 원작과 같습니다.
+- 어떤 몸에서든 나올 수 있는 `V` 키(켜기 전에는 꺼져 있음).
+- 주요 아이템의 JEI 정보 페이지, 그리고 선택 사항인 Oracle Index 안내서와 Universal Multiblock Viewer 오벨리스크 안내(이 문서).
+- Bewitchment가 있을 때만 불러오는 Bewitchment 의식 제작법.
+- 두 네임스페이스(`requiem`, `requiemunofficial`) 모두에서 쓸 수 있는 Origins 능력 이름.
+
+## 동작 참고 사항
+
+- **빙의 대상.** 원작처럼 몸에 영혼이 없어야 합니다. 태그 `possession/possessables`는 이미 영혼이 없는 숙주를 제한하지 않으므로, 모드 몹도 영혼을 제거한 뒤에는 빙의할 수 있습니다.
+- **장의사의 거래**는 원작과 같습니다. 장의사에게는 빙의하거나 영혼을 포획할 수 없습니다.
+- **명령어.** `/requiem`은 beta.16과 같습니다. 포팅판의 추가 명령어는 `/requiemunofficial` 아래에 있습니다.
+- **껍데기의 위치.** 로드되지 않은 껍데기는 알려진 위치가 없으므로, 거리나 위치를 확인하는 조건은 실패합니다.
+
+## 다루지 않은 내용
+
+원작은 장의사, 오벨리스크, 애드온을 별도 페이지에서 설명하지만, 이 안내서를 쓸 때는 그 페이지들을 참고하지 않았습니다. 해당 내용은 포팅판의 코드에서 가져왔습니다.

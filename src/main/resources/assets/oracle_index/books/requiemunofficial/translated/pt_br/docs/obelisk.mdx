@@ -1,0 +1,26 @@
+---
+title: "Obeliscos"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# Obeliscos
+
+Um obelisco é uma coluna de pedras rúnicas dentro de uma moldura de taquilita.
+
+1. **Núcleo**: um quadrado de pedras rúnicas, de 1 a 5 blocos de largura e até 20 de altura. Os blocos devem estar na tag `requiemunofficial:obelisk/core`.
+2. **Base e topo**: um anel de blocos de moldura um bloco para fora do núcleo, abaixo da primeira camada e acima da última. Os blocos estão em `requiemunofficial:obelisk/frame` (taquilita, taquilita talhada, pilar, raspada).
+3. **Cantos da moldura**: um bloco de moldura em cada canto externo de cada camada do núcleo.
+
+Cada camada do núcleo deve usar um único tipo de pedra rúnica. Uma camada completa adiciona um nível daquela runa, até o máximo da runa. Pedras rúnicas de taquilita comuns não adicionam nada.
+
+> [!TIP]
+> Com o Universal Multiblock Viewer instalado, abra o guia *Obelisco* no JEI/EMI para ver um modelo 3D com uma variante pequena e uma grande.
+
+## Energia
+
+Por padrão, um obelisco obtém energia de areia ou terra das almas ao redor (config `obeliskRequireSoulBlocks`). Os efeitos das pedras rúnicas duram um tempo base mais bônus por largura e por nível da runa (veja [configuração](commands.mdx)). Um obelisco ativo absorve recipientes de alma cheios e armazena a energia, que os rituais consomem. A pedra rúnica da *Fenda* abre a tela da fenda com estabilidade, energia armazenada e estado do ritual.
+
+## Obeliscos abandonados
+
+Obeliscos em ruínas (8 variantes de estrutura) são gerados no mundo. Minerar Taquilita abandonada pode dropar Recipientes de alma estilhaçados. Onde eles surgem é controlado por tags de bioma em `tags/worldgen/biome/has_structure`.

@@ -1,0 +1,91 @@
+---
+title: "データパック: 蘇生と骨格化"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# データパック: 蘇生と骨格化
+
+フォルダ: `data/<namespace>/requiem_resurrections/`。各ファイルは、**死にゆくレムナントが体を保つ方法を1つ**記述します。プレイヤーが死ぬと、Modは `priority` の高いファイルから順に判定し、最初に一致したものを適用します。結果は、指定された `entity` の新しい体であり、魂はインベントリとともにその中に残ります。
+
+## フィールド
+
+| フィールド | 意味 |
+| --- | --- |
+| `schema_version` | `0` でなければならない。 |
+| `priority` | 高いほうが先。デフォルトは100。 |
+| `killing_blow` | ダメージのプレディケート: `id` と `expected` を持つ `tags` のリスト、またはエンティティの `type`(タグ可)を持つ `direct_entity`。 |
+| `player` | 死にゆくプレイヤーに対するエンティティのプレディケート: `location`(`dimension`、`light`、`requiemunofficial:biome_tag`)、`effects`。 |
+| `special_conditions` | `head_in_sand` などの追加判定。 |
+| `possessed` | プレイヤーが憑依していた場合の、宿主に対するエンティティのプレディケート(`type`、`effects`)。これがない場合、ルールは憑依していないときにのみ適用される。 |
+| `consumable` | `items` のリスト。成功すると、インベントリから1つ消費される(トーテム)。 |
+| `entity` | 新しい体の `type` と、任意の `nbt`。 |
+
+`consumable` または `possessed` を持つルールは**トーテムルール**、それ以外は**死亡ルール**です。
+
+## 同梱のルール
+
+| ファイル | 条件 | 結果 |
+| --- | --- | --- |
+| `zombie` | `zombies` のモブに倒された、明るさ8以下 | ゾンビ |
+| `drowned` | 海のバイオームで溺死、明るさ10以下 | ドラウンド |
+| `husk` | 窒息、頭が砂の中 | ハスク |
+| `wither_skeleton` | ネザーで溶岩 | ウィザースケルトン |
+| `totem_of_skeletonization` | インベントリにトーテム | スケルトン |
+| `totem_of_skeletonization_wither` | トーテムとウィザー効果 | ウィザースケルトン |
+| `possessed_totem_of_skeletonization` | 骨格化できるモブに憑依中で、トーテムを所持 | スケルトン |
+| `possessed_totem_of_skeletonization_wither` | 同上で、宿主にウィザー効果 | ウィザースケルトン |
+
+例:
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## 骨格化の詳細
+
+**骨格化のトーテム**は、不死のトーテムの派生品です。レムナントがこれをインベントリに入れたまま(または、タグ `transformation/skeletonizable` に含まれる体に憑依している間に)死にそうになると、トーテムが消費され、代わりに魂がスケルトンの中に置かれます。ウィザー効果が有効な場合は、ウィザースケルトンになります。
+
+関連する仕組み:
+
+- **タグ `transformation/skeletonizable`** は、トーテムを使える宿主を制限します。人型のゾンビ、人型のスケルトン、人間、ピグリンです。
+- **タグ `transformation/replaceable_skeletons`**: 骨の義体を使う、憑依したウィザースケルトンは、ゆっくりと通常のスケルトンに変わります(5分の1の確率で頭をドロップします)。
+- **腐朽の儀式**([ルーンストーン](../runestones.mdx)を参照)は、裂け目で、人型のゾンビをスケルトンに、人型のスケルトンをゾンビに変えます。タグ `humanoid_zombies` と `humanoid_skeletons` を使います。
+- スケルトンの種類の選択: ドラウンドはストレイに、ピグリンのようなモブはウィザースケルトンに、それ以外はスケルトンになります。逆に、ストレイはドラウンドに、ウィザースケルトンはゾンビピグリンに、それ以外はゾンビになります。
+- 憑依したモブをバニラ式に変換すると(ゾンビからドラウンド、スケルトンからストレイ、ピグリンからゾンビピグリン、ホグリンからゾグリン)、憑依が変換後のモブに移ります。
+
+骨格化のトーテムには、オリジナル版でもクラフトレシピがなく、この移植版にも用意されていません。コマンド、戦利品テーブル、または独自のレシピで入手できるようにしてください。
+
+## 一致判定は正規表現ではない
+
+これらのファイルのエンティティタイプは、完全なIDまたは `#tag` で一致判定されます。この移植版は、データファイルで正規表現を使いません。多数のモブに一致させるには、それらをタグに入れてください。

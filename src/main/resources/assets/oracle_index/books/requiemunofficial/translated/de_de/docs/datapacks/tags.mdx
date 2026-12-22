@@ -1,0 +1,96 @@
+---
+title: "Datenpakete: Tags"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Datenpakete: Tags
+
+Tag-Dateien liegen in `data/<namespace>/tags/entity_type/...`, `tags/block/...` oder `tags/item/...`. Verwende in einem Paket den Namespace `requiemunofficial` oder `requiem`. Standardformat:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Entitätstyp-Tags
+
+### Besessenheit
+
+| Tag | Bedeutung |
+| --- | --- |
+| `possession/soulless` | Mobs ohne Seele (Zombies, Skelette, Golems, Phantome, Zoglins). Immer gültige Wirte. |
+| `possession/possessables` | Vorgesehene Wirte (etwa 150 Einträge). Blockiert die Besessenheit eines seelenlosen Mobs **nicht**; siehe [Besessenheit](../possession.mdx). |
+| `possession/possession_blacklist` | Nie besitzbar: `bosses`, `ghosts`, Mortician. Wird zuerst geprüft. |
+| `possession/frictionless_hosts` | Können jederzeit ohne Emanzipation verlassen werden (Golems, unbewegliche Mobs). |
+
+### Verhalten
+
+| Tag | Bedeutung |
+| --- | --- |
+| `behavior/immovable` | Kann sich nicht normal bewegen (Shulker, Steingolem aus Biomes Makeover). |
+| `behavior/regular_eaters` | Verwenden eine normale Hungerleiste (Menschen, Piglins). |
+| `behavior/arrow_generators` | Bögen und Armbrüste verbrauchen keine Munition (Standard: humanoide Skelette, Steingolem). |
+| `behavior/regular_sleepers` | Dürfen schlafen, wenn sie besessen sind. |
+
+### Inventar
+
+| Tag | Bedeutung |
+| --- | --- |
+| `inventory/item_users` | Dürfen Gegenstände halten und benutzen. |
+| `inventory/armor_users` / `armor_banned` | Rüstung erlaubt oder verboten (Verbot gewinnt). |
+| `inventory/inventory_carriers` | Gesamtes Spielerinventar. |
+| `inventory/hotbar_carriers` | Nur die Schnellzugriffsleiste. |
+| `inventory/supercrafters` | Tragbares 3x3-Handwerksraster. |
+
+### Sicht
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (Nachtsicht), `vision/hemeralopes` (Nachtblindheit).
+
+### Verwandlung
+
+| Tag | Bedeutung |
+| --- | --- |
+| `transformation/skeletonizable` | Dürfen ein Totem der Skelettierung verwenden (humanoide Zombies, Skelette, Menschen, Piglins). |
+| `transformation/replaceable_skeletons` | Skelette, die durch ein normales Skelett ersetzt werden (Standard: Witherskelett). |
+
+### Seeleneinfang
+
+| Tag | Bedeutung |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Bringen mehr Energie (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | Können nicht eingefangen werden (Bosse, Geister, Spieler, Mortician). |
+
+### Gruppen
+
+Wiederverwendbare Gruppen: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead` sowie die Gruppen aus Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Sie speisen die Nahrungs- und Heilungsregeln.
+
+## Block-Tags
+
+| Tag | Bedeutung |
+| --- | --- |
+| `obelisk/core` | In einem Obelisk-Kern erlaubte Runensteine. |
+| `obelisk/frame` | Rahmenblöcke eines Obelisken. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Blockfamilien. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Wie Seelen interagieren. |
+
+## Gegenstands-Tags
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Warum Entitäts-Tags verwenden, wenn jeder seelenlose Mob besessen werden kann?
+
+Die Besessenheit selbst braucht nur einen seelenlosen Körper, und jeder Mob, auch aus einer anderen Mod, wird zu einem solchen, wenn ein Gefäß seine Seele entfernt. Die Tags bestimmen **alles, was danach geschieht**:
+
+- wie er sich bewegt, frisst und sieht;
+- ob er Gegenstände oder Rüstung tragen kann;
+- ob man ihn frei verlassen, heilen, skelettieren oder einfangen kann;
+- ob er überhaupt ein gültiges Ziel ist (`possession_blacklist`) oder als von Natur aus seelenlos gilt (`soulless`).
+
+Ein neuer Mob aus einer Mod funktioniert standardmäßig als einfacher Wirt. Füge ihn zu Tags hinzu, um ihm Hände, eine Nahrung oder ein Flugprofil zu geben.

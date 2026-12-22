@@ -1,0 +1,46 @@
+---
+title: "灵魂容器与唤魂师"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# 灵魂容器与唤魂师
+
+## 容器
+
+| 物品 | 用途 |
+| --- | --- |
+| 破碎的灵魂容器 | 挖掘废弃的玄武玻璃时获得（20%，每级时运 +10%）。唤魂师可用 1 个金锭修复它。 |
+| 空灵魂容器 | 对活着的生物按住使用键，引导捕获灵魂。只有引导完成且判定成功时才会移除灵魂；否则容器会破碎，你会获得损耗。对首领或已经无魂的生物无效。 |
+| 满灵魂容器 | 存储一个灵魂。可以手动释放或用发射器释放，让生物重新出现（若它已死亡，则会倒下）。可与唤魂师交易。已激活的方尖碑会将其吸收为灵魂能量。 |
+| 创造灵魂容器 | 仅限创造模式。总是成功。 |
+| 封印的残魂容器 | 将凡人灵魂诅咒为残魂状态；返还一个空容器。 |
+| 纯净灵魂容器 | 将残魂或游魂的灵魂向凡人方向治愈；返还一个空容器。被附身的身体仍遵循治愈规则。 |
+| 灵液容器 | 赋予解放、收复、损耗或忏悔，持续 10 分钟。参见[灵魂效果](effects.mdx)。 |
+| 骷髅化图腾 | 不死图腾的变种，会让你以骷髅身份复活。参见[复活](datapacks/resurrections.mdx)。 |
+
+![用容器捕获灵魂](@requiemunofficial:vessel_capture){center width=400}
+
+### 捕获几率
+
+几率取决于你的损耗，以及目标的生命值、最大生命值、护甲和盔甲韧性。不同生物的灵魂防御各不相同。配置项 `soulCaptureChance`（0 到 1，默认为 1）会缩放使用空容器击杀时的几率。
+
+首领和幽灵位于标签 `soul_capture/soul_capture_blacklist` 中。监守者和凋灵属于*灵魂聚合体*，价值更多的能量。
+
+## 唤魂师
+
+![唤魂师的交易](@requiemunofficial:mortician_trades){center width=400}
+
+唤魂师是一名永不消失的流浪商人，无法被附身或捕获。它的交易如下：
+
+| 你给出 | 你获得 |
+| --- | --- |
+| 32 个金锭 + 1 个下界合金锭 | 封印的残魂容器 |
+| 破碎的灵魂容器 + 1 个金锭 | 空灵魂容器 |
+| 人性 I 附魔书 + 20 个金锭 | 人性 II 附魔书（5 次使用） |
+| 装有村民灵魂的满容器 + 5 个金锭 | 解放灵液容器 |
+| 装有美西螈灵魂的满容器 + 5 个金锭 | 收复灵液容器 |
+| 装有恶魂灵魂的满容器 + 5 个金锭 | 损耗灵液容器 |
+| 装有掠夺者灵魂的满容器 + 5 个金锭 | 忏悔灵液容器 |
+
+人性 I 附魔书可以在下界要塞中找到。

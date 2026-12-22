@@ -1,0 +1,54 @@
+---
+title: "Vaardigheden per wezen"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Vaardigheden per wezen
+
+Deze acties staan in de code van de mod, niet in datapacks. Activeringen: **Aanvalstoets** is de normale aanvalsknop, **Vaardigheidstoets** is de aparte Requiem-toets (standaard rechtermuisknop), **Passief** vereist geen invoer. Getallen (bereik, afkoeltijd in ticks, 20 ticks = 1 seconde) komen uit `PossessionManager`.
+
+> [!WARNING]
+> Volgens de code werkt de vaardigheid met de standaard rechtermuisknop als vaardigheidstoets mogelijk niet voor de meeste moblichamen (hij gebruikt dezelfde toets als het gebruiken van voorwerpen en vereist een lege hand). Als de vaardigheid niets doet, wijs **Lichaamsvaardigheid** dan aan een andere toets toe in Opties, Besturing, Requiem. Dit is uit de code gelezen en niet in het spel getest.
+
+Hier staan alleen vanilla-wezens. De vaardigheden van Alex's Mobs staan op de pagina [Alex's Mobs](../mods/alexsmobs.mdx).
+
+| Wezen | Activering | Wat er gebeurt |
+| --- | --- | --- |
+| `creeper` | Aanvalstoets | Start of annuleert de lont (druk opnieuw om te annuleren). Werkt zonder doelwit. |
+| `enderman` | Vaardigheidstoets | Teleporteert tot 32 blokken in de kijkrichting (op het geraakte blok, of naar de dichtstbijzijnde plek waar je kunt staan). Afkoeltijd 20 ticks, alleen verbruikt bij succes. De aanvalsafkoeltijd is 80 ticks. |
+| `shulker` | Aanvalstoets | Schiet een shulkerkogel (bereik 16, afkoeltijd 20). Zonder doelwit in zicht richt hij automatisch op de dichtstbijzijnde levende entiteit in een kader van 16x4x16. |
+| `shulker` | Vaardigheidstoets | Opent of sluit de schaal (afkoeltijd 20). Hij kan niet bewegen; Shift of `,` verlaat het lichaam op elk moment. |
+| `ghast` | Aanvalstoets | Grote vuurbal, explosiekracht 1 (bereik 32, afkoeltijd 30). Werkt met of zonder doelwit. Vliegt. |
+| `blaze` | Aanvalstoets | Salvo van 3 kleine vuurballen na een oplaadtijd (afkoeltijd 20, bereik 15). Krijgt elke 20 ticks 1 verdrinkingsschade in water of regen. Vuurbestendigheid tijdens bezit. Vliegt. |
+| `evoker` | Aanvalstoets | Lijn van 5 evokerslagtanden, doelwit krijgt Traagheid (afkoeltijd 30, bereik 15). |
+| `evoker` | Vaardigheidstoets | Gericht op een blauw schaap binnen 16 blokken: verandert het in rood (afkoeltijd 140). Anders roept hij 3 vexen op (afkoeltijd 340). |
+| `snow_golem` | Aanvalstoets | Gooit een sneeuwbal (bereik 10, afkoeltijd 20), ook zonder doelwit. |
+| `snow_golem` | Vaardigheidstoets | Gooit een sneeuwbal naar voren (afkoeltijd 20). |
+| `iron_golem` | Aanvalstoets | Zware klap: 10 schade plus terugslag en optillen (bereik 5,5, afkoeltijd 24). |
+| `witch` | Aanvalstoets | Gooit een drankje (bereik 10, afkoeltijd 24); kiest Zwakte tegen ondoden. Drinkt tijdens bezit nooit automatisch. |
+| `guardian` | Aanvalstoets | Laserstraal: 40 ticks opwarmen, daarna 6 magische schade als het doelwit in zicht blijft (afkoeltijd 80, bereik 15). Droogt uit op het land. |
+| `elder_guardian` | Aanvalstoets | Dezelfde straal als de guardian, 8 schade. |
+| `llama` | Aanvalstoets | Spuugt (bereik 10, afkoeltijd 20). Hetzelfde voor `trader_llama`. |
+| `ravager` | Aanvalstoets | Stormt op het doelwit af: 9 schade, sterke terugslag (bereik 5,5, afkoeltijd 24). Breekt aan de clientzijde geen blokken. |
+| `hoglin` | Aanvalstoets | Aanval met 6 schade en terugslag. Verandert na 300 ticks in de Overworld in een zoglin. |
+| `goat` | Aanvalstoets | Ram: 6 schade en terugslag (afkoeltijd 24). |
+| `polar_bear` | Aanvalstoets | 6 schade en terugslag (afkoeltijd 24). |
+| `bee` | Aanvalstoets | Vergif 120 ticks plus 2 schade. Vliegt, trage val. |
+| `cave_spider` | Aanvalstoets | Vergif 120 ticks plus 2 schade. Beklimt muren, nachtzicht. |
+| `pufferfish` | Aanvalstoets | Schakelt het opblazen om; vergif en schade groeien met de opblaastoestand. |
+| `frog` | Aanvalstoets | Tong: trekt het doelwit naar zich toe; 10 schade als de kikker het kon eten, anders 1. Sprongkracht 0,72, makkelijkere zielenverwijdering. |
+| `axolotl` | Vaardigheidstoets | Speelt 200 ticks dood: Regeneratie, zeer trage beweging (vereist ontbrekende gezondheid, afkoeltijd 600). Lichaam ademt water. |
+| `panda` | Passief | Shift maakt de panda bang en vergroot zijn hitbox (x1,85). Eet alleen vastgehouden voedsel. |
+| `fox` | Passief | Bukken spiegelt Shift. Herstelt met zoete bessen. Nachtzicht. |
+| `drowned` | Passief | Geworpen drietanden worden in 80% van de gevallen niet verbruikt. Herstelt met rauwe vis; lichaam ademt water. |
+| `skeleton` | Passief | Bogen houden de pijl in 80% van de gevallen, kruisbogen in 50%; een gratis pijl wordt gegeven als je er geen hebt. Herstelt 4 per bot. Hetzelfde voor `stray`, `bogged`, `wither_skeleton`. Een witherskelet dat genoeg botten krijgt, wordt een gewoon skelet (Makkelijk boven 8, Normaal boven 4, Moeilijk boven 2). |
+| `zombie` | Passief | Herstelt met rauw vlees. De regels voor woestijnzombie en zombiedorpeling gelden; omzetting onder water naar verdronkene blijft doorlopen. `zombie_villager` en `zombified_piglin` kunnen worden genezen. |
+| `spider` | Passief | Beklimt muren. Een mensachtig skelet kan erop rijden en hem sturen. |
+| `piglin` | Passief | Wordt na 300 ticks in de Overworld een zombificeerde piglin (het bezit verhuist naar het nieuwe lichaam). Rijden op een strider is toegestaan. |
+| `pig` | Passief | Bliksem verandert hem in een zombificeerde piglin, het bezit gaat mee. Hetzelfde principe: `villager` naar heks, `mooshroom` naar geschoren koe. |
+| `vex` | Passief | Vliegt en fasert door muren; nachtzicht. |
+| `phantom` | Passief | Vliegt; zielloos. |
+| `strider` | Passief | Drijft op lava, vuurzicht, krijgt waterschade zoals een blaze. |
+| `magma_cube` | Passief | Vuurbestendigheid, lava telt als zwembaar. Sprongkracht 0,52. |
+| `enderman` | Passief | Herstelt met enderparels; nachtzicht. |

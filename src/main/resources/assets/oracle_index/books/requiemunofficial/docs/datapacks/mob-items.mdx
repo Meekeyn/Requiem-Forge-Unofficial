@@ -1,0 +1,92 @@
+---
+title: "Data packs: mob items"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Data packs: mob items
+
+Folder: `data/<namespace>/requiem/mob_items/{diets,healing,cure}`. Each file is one override.
+
+Common fields:
+
+| Field | Meaning |
+| --- | --- |
+| `schema_version` | `1` for current files, `0` for the older layout. |
+| `priority` | Higher first. Default 100. |
+| `enabled` | Default true. |
+| `tooltip` | Optional text component shown on the item. |
+| `mob` | Entity predicate: the possessed mob. May use `type` with `#tag`, or the port predicate `requiemunofficial:can_be_cured`. |
+| `override` | The behaviour, below. |
+
+`override.type` may be written `requiemunofficial:<name>` or `requiem:<name>`.
+
+## diet
+
+What a mob may eat (all matching diets combine):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` is an item predicate. Optional `filter`: `none` or `remove_harmful_effects`.
+
+## healing
+
+Special items that heal. `usage` is `eat_to_heal` or `replace_bone` (skeleton bone swap, heals 2 hearts).
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` is in ticks, `cooldown` in ticks.
+
+## cure
+
+How undead are cured. The reagent is applied while the host has Weakness:
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+The item tag `undead_cures` contains the Golden Apple. The files `undead_cure_catalyst.json` and `undead_cure_catalyst_long.json` use schema 0 to allow Weakness potions as a catalyst.
+
+## Shipped files
+
+| Folder | Files |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+To add a food for your own mod's mob, copy a diet file, change `mob.type` to your tag and `food` to your item tag.

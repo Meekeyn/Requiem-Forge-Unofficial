@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+Mod-id `alexsmobs`. Items gelden alleen wanneer deze mod is geïnstalleerd.
+
+Wezens met data: **101**.
+
+## Vaardigheden (uit de code)
+
+Alex's Mobs wordt alleen op registry-id herkend, zonder compileerafhankelijkheid. Animatieaanroepen gebruiken reflectie en mislukken stil als namen afwijken. Effecten van de **aanvalstoets**:
+
+| Groep | Wezens | Effect |
+| --- | --- | --- |
+| Vuurballen | `sunbird`, `straddler` | Kleine vuurbal (sunbird) of grote vuurbal (straddler), ook naar voren zonder doelwit (bereik 15, afkoeltijd 24) |
+| Windvlaag | `guster` | Terugslag, Traagheid 50 ticks, 4 schade; windvlaag naar voren in een straal van 6 blokken zonder doelwit |
+| Trap | `kangaroo` | Trap of stoot, terugslag en optillen, 3 schade |
+| Teleporterende aanvallers | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Teleporteer ongeveer 1,8 blokken achter het doelwit, daarna 3 schade |
+| Vergif | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Vergif 100 ticks (rattlesnake sterker) |
+| Vertragende grijpers | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Trek het doelwit naar je toe, Traagheid 60 ticks (sterk) |
+| Koud en donker | `froststalker`, `skreecher` | Traagheid plus bevriezing (froststalker), Duisternis plus Traagheid (skreecher) |
+| Status | `skunk` Blindheid en Misselijkheid; `soul_vulture` Wither; `crimson_mosquito` Zwakte en geneest jou 2 | |
+| Walvissen | `cachalot_whale`, `orca` | Terugslag en naar beneden duwen |
+| Stormlopers | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Rennen op het doelwit af |
+| Zware slagers | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Sterkere terugslag en optillen (rhinoceros, elephant, void_worm het sterkst) |
+
+**Vaardigheidstoets:**
+
+| Wezen | Actie | Afkoeltijd |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Teleporteer tot 32 blokken naar voren | 40 |
+| `guster` | Windvlaag naar voren | 30 |
+| `kangaroo` | Sprong (1.2 vooruit, 0.7 omhoog) | 30 |
+| `roadrunner`, `gazelle` | Verre sprong (1.8 vooruit, 0.25 omhoog) | 40 |
+
+**Passieve regels:** de groep vuurbestendige wezens die waterschade krijgen (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) krijgt Vuurbestendigheid, kan in lava zwemmen en krijgt waterschade. Waterademers (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) ademen water. Met nachtogen: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Sprongkracht: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
+
+Genezend voedsel (data): planteneters eten planten, vleeseters rauw vlees, viseters rauwe vis.
+
+## Wezentabel
+
+| Wezen | Ziel / gastheer | Inventaris | Zicht | Gedrag | Beweging | Overig |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `anaconda` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `anaconda_part` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `anteater` | gastheer | geen voorwerpen | - | - | - | - |
+| `bald_eagle` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `banana_slug` | gastheer | geen voorwerpen | - | - | - | - |
+| `bison` | gastheer | geen voorwerpen | - | - | - | - |
+| `blobfish` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `blue_jay` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `bone_serpent` | gastheer | geen voorwerpen | - | - | zwemmen drijvend | - |
+| `bone_serpent_part` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `bunfungus` | gastheer | geen voorwerpen | - | - | springerig lopen | - |
+| `cachalot_part` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `cachalot_whale` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `caiman` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `capuchin_monkey` | gastheer | voorwerp in hand | - | - | beklimt muren | - |
+| `catfish` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `cave_centipede` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `centipede_body` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `centipede_head` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `centipede_tail` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `cockroach` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `comb_jelly` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `cosmaw` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `cosmic_cod` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `crimson_mosquito` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `crocodile` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `crow` | gastheer | voorwerp in hand | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `devils_hole_pupfish` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `dropbear` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `elephant` | gastheer | geen voorwerpen | - | - | - | - |
+| `emu` | gastheer | geen voorwerpen | - | - | - | - |
+| `endergrade` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `enderiophage` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `farseer` | geblokkeerd | geen voorwerpen | - | - | vlucht afgedwongen | kan niet worden gevangen |
+| `flutter` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `fly` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `flying_fish` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen afgedwongen, spartelt op land | - |
+| `frilled_shark` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `froststalker` | gastheer | geen voorwerpen | - | - | - | - |
+| `gazelle` | gastheer | geen voorwerpen | - | - | - | - |
+| `gelada_monkey` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `ghost_miner` | gastheer | geen voorwerpen | - | - | - | - |
+| `giant_squid` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `giant_squid_part` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `gorilla` | gastheer | voorwerp in hand | - | - | beklimt muren | - |
+| `grizzly_bear` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `guster` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `hammerhead_shark` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `hummingbird` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `jerboa` | gastheer | geen voorwerpen | - | - | springerig lopen | - |
+| `kangaroo` | gastheer | geen voorwerpen | - | - | springerig lopen | - |
+| `komodo_dragon` | gastheer | geen voorwerpen | - | - | - | - |
+| `laviathan` | gastheer | geen voorwerpen | - | - | zwemmen drijvend | - |
+| `laviathan_part` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `leafcutter_ant` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `leafcutter_ant_queen` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `lobster` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `maned_wolf` | gastheer | geen voorwerpen | - | - | - | - |
+| `mantis_shrimp` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `mimic_octopus` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `mimicube` | gastheer | geen voorwerpen | - | - | zwemmen drijvend, springerig lopen | - |
+| `moose` | gastheer | geen voorwerpen | - | - | - | - |
+| `mudskipper` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld, springerig lopen | - |
+| `mungus` | gastheer | geen voorwerpen | - | - | - | - |
+| `murmur` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `murmur_head` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `orca` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `platypus` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `potoo` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `raccoon` | gastheer | voorwerp in hand | - | - | beklimt muren | - |
+| `rain_frog` | gastheer | geen voorwerpen | - | - | springerig lopen | - |
+| `rattlesnake` | gastheer | geen voorwerpen | - | - | - | - |
+| `rhinoceros` | gastheer | geen voorwerpen | - | - | - | - |
+| `roadrunner` | gastheer | geen voorwerpen | - | - | - | - |
+| `rocky_roller` | gastheer | geen voorwerpen | - | - | springerig lopen | - |
+| `sea_bear` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `seagull` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `seal` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `shoebill` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld | - |
+| `skelewag` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `skreecher` | gastheer | geen voorwerpen | - | - | beklimt muren | - |
+| `skunk` | gastheer | geen voorwerpen | - | - | - | - |
+| `snow_leopard` | gastheer | geen voorwerpen | - | - | - | - |
+| `soul_vulture` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `spectre` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `straddler` | gastheer | geen voorwerpen | - | - | zwemmen drijvend | - |
+| `stradpole` | gastheer | geen voorwerpen | - | - | zwemmen drijvend | - |
+| `sugar_glider` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `sunbird` | gastheer | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `tarantula_hawk` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `tasmanian_devil` | gastheer | geen voorwerpen | - | - | - | - |
+| `terrapin` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld | - |
+| `tiger` | gastheer | geen voorwerpen | - | - | - | - |
+| `toucan` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `triops` | gastheer | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+| `tusklin` | gastheer | geen voorwerpen | - | - | - | - |
+| `underminer` | gastheer | geen voorwerpen | - | - | - | - |
+| `void_worm` | geblokkeerd | geen voorwerpen | - | - | vlucht afgedwongen | kan niet worden gevangen |
+| `warped_mosco` | gastheer | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `warped_toad` | gastheer | geen voorwerpen | - | - | zwemmen ingeschakeld, springerig lopen | - |
+
+## Bezit en ziel
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Genoemde gastheren (possessables) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| Nooit te bezitten (zwarte lijst) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Inventaris en uitrusting
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan een voorwerp vasthouden en gebruiken (item users) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## Zielenvangst
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan niet worden gevangen | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Groepen die door diëten en regels worden gebruikt
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Bazen | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| Planteneters (genezing met planten) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| Vleeseters (genezing met rauw vlees) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| Viseters (genezing met rauwe vis) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## Bewegingsprofielen
+
+| Wezen | flightMode | swimMode | walkMode | climbsWalls | faseert / spartelt | gravity | inertia | fallSpeedModifier | snelheid |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | snelheid op land -0.35, snelheid in water 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | snelheid in water 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | snelheid op land -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | snelheid op land -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | snelheid op land -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | snelheid in water 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | spartelt | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | snelheid in water 0.45 |
+| `capuchin_monkey` | - | - | - | ja | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `cave_centipede` | - | - | - | ja | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | ja | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | ja | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | snelheid in water 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | snelheid op land -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `dropbear` | - | - | - | ja | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | spartelt | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | ja | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | spartelt | - | 0.65 | - | - |
+| `gorilla` | - | - | - | ja | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | snelheid in water 0.35 |
+| `leafcutter_ant` | - | - | - | ja | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | ja | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | snelheid in water 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | snelheid in water 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | snelheid in water 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | ja | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | spartelt | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | snelheid in water 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | snelheid op land -0.55 |
+| `raccoon` | - | - | - | ja | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | snelheid in water 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | snelheid op land -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | snelheid op land -0.45, snelheid in water 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `skreecher` | - | - | - | ja | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | snelheid op land -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | snelheid op land -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | snelheid op land -0.35, snelheid in water 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | snelheid op land -0.55 |
+| `triops` | - | FORCED | - | - | spartelt | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | snelheid in water 0.25 |
+
+## Voedsel, genezing en genezingskuur
+
+| Soort | Bestand | Wie | Wat |
+| --- | --- | --- | --- |
+| genezing | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| genezing | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| genezing | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |
