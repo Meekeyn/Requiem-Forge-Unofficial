@@ -2,6 +2,7 @@
   "overview.mdx": "Overview",
   "abilities.mdx": "Abilities",
   "tags.mdx": "Tags",
+  "mob-parameters.mdx": "Settings of one creature",
   "mob-items.mdx": "Mob items: diets, healing, cure",
   "resurrections.mdx": "Resurrections and skeletonization",
   "mobility.mdx": "Entity mobility",

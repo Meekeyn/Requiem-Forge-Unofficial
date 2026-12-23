@@ -2,7 +2,7 @@
   "format": 1,
   "id": "requiemunofficial:obelisk",
   "title": "Obelisk",
-  "description": "Runestone core inside a tachylite frame. Every layer of the core must use one runestone type.",
+  "description": "Runestone core inside a tachylite frame. The core may be 1x1 up to 5x5 and up to 20 layers tall; every layer uses one runestone type. The Soul Rift layer is optional.",
   "lookups": {
     "U": [
       "requiemunofficial:rift_rune",
@@ -90,6 +90,92 @@
           "FFF",
           "F F",
           "FFF"
+        ]
+      ]
+    },
+    {
+      "id": "medium",
+      "title": "Medium (2x2 core)",
+      "palette": {
+        "F": {
+          "any_of": [
+            {
+              "block": "requiemunofficial:tachylite"
+            },
+            {
+              "block": "requiemunofficial:tachylite/chiseled"
+            },
+            {
+              "block": "requiemunofficial:tachylite/chiseled_pillar"
+            },
+            {
+              "block": "requiemunofficial:tachylite/scraped"
+            }
+          ],
+          "default": "requiemunofficial:tachylite",
+          "label": "Frame"
+        },
+        "N": {
+          "block": "requiemunofficial:tachylite_runestone",
+          "label": "Neutral runestone"
+        },
+        "A": {
+          "block": "requiemunofficial:runic_tachylite_attrition",
+          "label": "Attrition"
+        },
+        "E": {
+          "block": "requiemunofficial:runic_tachylite_emancipation",
+          "label": "Emancipation"
+        },
+        "P": {
+          "block": "requiemunofficial:runic_tachylite_penance",
+          "label": "Penance"
+        },
+        "C": {
+          "block": "requiemunofficial:runic_tachylite_reclamation",
+          "label": "Reclamation"
+        },
+        "R": {
+          "block": "requiemunofficial:rift_rune",
+          "label": "Soul Rift"
+        }
+      },
+      "layers": [
+        [
+          "FFFF",
+          "F  F",
+          "F  F",
+          "FFFF"
+        ],
+        [
+          "F  F",
+          " AA ",
+          " AA ",
+          "F  F"
+        ],
+        [
+          "F  F",
+          " PP ",
+          " PP ",
+          "F  F"
+        ],
+        [
+          "F  F",
+          " EE ",
+          " EE ",
+          "F  F"
+        ],
+        [
+          "F  F",
+          " RR ",
+          " RR ",
+          "F  F"
+        ],
+        [
+          "FFFF",
+          "F  F",
+          "F  F",
+          "FFFF"
         ]
       ]
     },

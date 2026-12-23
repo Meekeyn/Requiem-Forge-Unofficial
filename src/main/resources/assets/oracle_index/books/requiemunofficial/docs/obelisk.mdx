@@ -15,7 +15,26 @@ An obelisk is a column of runestones inside a frame of tachylite.
 Every core layer must use one runestone type. A complete layer adds one level of that rune, up to the rune's maximum. Plain tachylite runestones add nothing.
 
 > [!TIP]
-> With Universal Multiblock Viewer installed, open the *Obelisk* guide in JEI/EMI for a 3D model with both a small and a large variant.
+> With Universal Multiblock Viewer installed, open the *Obelisk* guide in JEI/EMI for a 3D model with small (1x1), medium (2x2) and large (3x3) variants.
+
+## Sizes, height and the Rift layer
+
+There is **one** kind of obelisk, not several levels. The game measures it by itself:
+
+| Part | Allowed |
+| --- | --- |
+| Core width | 1x1, 2x2, 3x3, 4x4 or 5x5 runestones. Every size in between works. |
+| Core height | 1 to 20 layers. Any height works. |
+| Base and cap | A **hollow ring** of frame blocks, one block outside the core. Only the ring is checked; the middle can hold anything (usually air). It is not a solid plate. |
+| Corners | A frame block at each outer corner of every core layer. |
+
+A wider core makes rune effects last longer (config `runeEffectWidthDurationBonusTicks`), and each full layer adds one level of its rune. The three sizes shown in the 3D guide (1x1, 2x2 and 3x3) are only examples.
+
+**The Soul Rift layer is optional.** It is needed only for the rift screen: resurrection point, teleport between rifts and the decay rituals (see [Runestones](runestones.mdx)). An obelisk without it still works for every other rune. The Rift layer may sit at any height.
+
+The **head block** is the bottom north-west block of the core, not the top. It is the controller that stores the soul energy and checks the structure.
+
+These rules match the original Requiem obelisk matcher.
 
 ## Power
 

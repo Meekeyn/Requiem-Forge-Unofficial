@@ -1,0 +1,83 @@
+---
+title: "Data packs: settings of one creature"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Data packs: settings of one creature
+
+This page is a cookbook. Each row answers "I want my mob to ...". All of it is plain data: no Java code, applied with `/reload`. Files go in `data/<namespace>/...`; the namespace may be `requiem` or `requiemunofficial`.
+
+| I want the mob to ... | Where | What to write |
+| --- | --- | --- |
+| be possessable **right away**, without a vessel | tag `possession/soulless` | add the mob id |
+| need its **soul removed first** (Empty Soul Vessel or `/requiem soul remove`) | tag `possession/soulless` | leave the mob **out** of it |
+| **never** be possessable | tag `possession/possession_blacklist` | add the mob id (checked first, always wins) |
+| have **hands**: hold and use one item | tag `inventory/item_users` | add the mob id |
+| have a **full inventory** (27 slots and the hotbar) | tag `inventory/inventory_carriers` | add the mob id, normally also to `item_users` |
+| have a **3x3 crafting grid** in its inventory | tag `inventory/supercrafters` | add the mob id |
+| be able to **wear armor** | tag `inventory/armor_users` | add the mob id |
+| be **forbidden** to wear armor | tag `inventory/armor_banned` | add the mob id (wins over `armor_users`) |
+| have a **normal hunger bar** | tag `behavior/regular_eaters` | add the mob id |
+| eat only **certain food** and heal from it | `requiem/mob_items/diets` and `healing` | see [Mob items](mob-items.mdx) |
+| be **left at any time** without Emancipation | tag `possession/frictionless_hosts` | add the mob id |
+| fly, swim, climb, hop, be slow or light | `entity_mobility.json` | see [Entity mobility](mobility.mdx) |
+| see in the dark, or see in two colors | tags `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | add the mob id |
+| be **captured for more energy** by a vessel | tag `soul_capture/soul_aggregates` | add the mob id |
+| **never** be captured | tag `soul_capture/soul_capture_blacklist` | add the mob id |
+
+## Example: a full ghoul from another mod
+
+Give `mymod:ghoul` a soulless body, hands and a full inventory but no armor. Three small files:
+
+`data/mypack/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/mypack/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/mypack/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+For a creature that holds only one item, write just `item_users`. For no inventory at all, write neither. If the other mod may be missing, write the value as `{ "id": "mymod:ghoul", "required": false }`.
+
+## How the inventory settings combine
+
+| Tags on the mob | What the possessing player gets |
+| --- | --- |
+| none | No hands, no bag. The player's inventory stays with the soul. |
+| `item_users` | Main hand and off hand. Everything else stays with the soul and is locked. |
+| `item_users` + `inventory_carriers` | Hands, the 27-slot bag and the hotbar. |
+| `inventory_carriers` | The bag and hotbar slots, but no usable hands. Normally add `item_users` too. |
+| `hotbar_carriers` | Hotbar only. The tag is empty in the shipped data, because anyone with a bag already has a hotbar. |
+| `supercrafters` | Adds a portable 3x3 crafting grid (shipped for piglins and villagers). |
+
+A mob that can pick up loot by itself counts as having hands even without `item_users`. Items in slots the body cannot carry are not lost: they wait with the soul and come back when it leaves.
+
+## Armor
+
+`armor_users` allows armor in the head, chest, legs and feet slots. A mob that already wears a helmet, or whose own AI accepts armor, also counts. `armor_banned` always wins (the shipped file forbids it for the piglin brute).
+
+There is **no per-slot setting**. You cannot say "boots only": armor is either allowed in all four slots or not at all. A per-slot rule needs Java code.
+
+## Hunger
+
+Only mobs in `behavior/regular_eaters` (humans, piglins, villagers in the shipped data) get a hunger bar. It belongs to the body: a hungry body stays hungry when you leave and come back. Every other host has no hunger bar and no hunger value to set. Food only heals, and which food works is decided by [mob items](mob-items.mdx) (`diets` and `healing`).
+
+## What data packs cannot change
+
+- **Sunlight.** The mod has no setting for burning in daylight. A zombie burns because vanilla Minecraft says so, and fire immunity is a normal effect or a mod's own rule.
+- **Armor per slot** and **separate hotbar and bag sizes** (see above).
+- **The tags `behavior/regular_sleepers` and `vision/hemeralopes`.** The files ship in the data, but in this port nothing reads them yet, so adding mobs to them has no effect.
+- **Exact hunger numbers.** A mob either has the normal hunger bar or has none.
+
+Abilities (what a host can do on a key press) are written in Java for each creature. Data packs only give or take the **marker** powers described in [Abilities](abilities.mdx).
