@@ -6,7 +6,7 @@ related_items: []
 
 # Data packs: settings of one creature
 
-This page is a cookbook. Each row answers "I want my mob to ...". All of it is plain data: no Java code, applied with `/reload`. Files go in `data/<namespace>/...`; the namespace may be `requiem` or `requiemunofficial`.
+This page is a cookbook. Each row answers "I want my mob to ...". All of it is plain data: no Java code, applied with `/reload`. Files go in `data/<namespace>/...`. To add a mob to one of the mod's tags the folder **must** be `requiemunofficial` (or `requiem`). A folder with your own name such as `data/mypack/` creates a different tag that the mod never reads. `replace: false` means "add to the existing list"; `replace: true` throws the whole list away, so never use it on shipped tags. `required: false` means "skip this entry if its mod is not installed"; without it a missing mob breaks the whole tag.
 
 | I want the mob to ... | Where | What to write |
 | --- | --- | --- |
@@ -30,19 +30,19 @@ This page is a cookbook. Each row answers "I want my mob to ...". All of it is p
 
 Give `mymod:ghoul` a soulless body, hands and a full inventory but no armor. Three small files:
 
-`data/mypack/tags/entity_type/possession/soulless.json`
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
 
 ```json
 { "replace": false, "values": ["mymod:ghoul"] }
 ```
 
-`data/mypack/tags/entity_type/inventory/item_users.json`
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
 
 ```json
 { "replace": false, "values": ["mymod:ghoul"] }
 ```
 
-`data/mypack/tags/entity_type/inventory/inventory_carriers.json`
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
 
 ```json
 { "replace": false, "values": ["mymod:ghoul"] }

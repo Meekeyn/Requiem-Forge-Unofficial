@@ -6,7 +6,7 @@ related_items: []
 
 # Датапаки: настройки одного существа
 
-Эта страница — сборник рецептов. Каждая строка отвечает на вопрос «хочу, чтобы моб ...». Всё это обычные данные: без Java-кода, применяется командой `/reload`. Файлы лежат в `data/<пространство>/...`; пространство может быть `requiem` или `requiemunofficial`.
+Эта страница — сборник рецептов. Каждая строка отвечает на вопрос «хочу, чтобы моб ...». Всё это обычные данные: без Java-кода, применяется командой `/reload`. Файлы лежат в `data/<пространство>/...`. Чтобы добавить моба в один из тегов мода, папка **должна** называться `requiemunofficial` (или `requiem`). Папка со своим именем, например `data/mypack/`, создаёт другой тег, который мод не читает. `replace: false` значит «добавить к существующему списку»; `replace: true` выбрасывает весь список, поэтому не используйте его на поставляемых тегах. `required: false` значит «пропустить запись, если её мода нет»; без этого отсутствующий моб ломает весь тег.
 
 | Хочу, чтобы ... | Где | Что написать |
 | --- | --- | --- |
@@ -30,19 +30,19 @@ related_items: []
 
 Дадим `mymod:ghoul` бездушное тело, руки и полный инвентарь, но без брони. Три небольших файла:
 
-`data/mypack/tags/entity_type/possession/soulless.json`
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
 
 ```json
 { "replace": false, "values": ["mymod:ghoul"] }
 ```
 
-`data/mypack/tags/entity_type/inventory/item_users.json`
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
 
 ```json
 { "replace": false, "values": ["mymod:ghoul"] }
 ```
 
-`data/mypack/tags/entity_type/inventory/inventory_carriers.json`
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
 
 ```json
 { "replace": false, "values": ["mymod:ghoul"] }
