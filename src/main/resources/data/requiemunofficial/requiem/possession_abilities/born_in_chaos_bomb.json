@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "born_in_chaos_v1:skeleton_demoman"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      {
+        "type": "projectile",
+        "entity": "minecraft:fireball",
+        "speed": 1.0,
+        "inaccuracy": 1.0
+      }
+    ]
+  }
+}

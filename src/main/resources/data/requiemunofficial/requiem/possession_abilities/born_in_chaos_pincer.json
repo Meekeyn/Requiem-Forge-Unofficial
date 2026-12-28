@@ -1,0 +1,19 @@
+{
+  "entities": [
+    "born_in_chaos_v1:thornshell_crab"
+  ],
+  "attack": {
+    "cooldown": 20,
+    "reach": 3.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "knockback",
+        "horizontal": 0.6,
+        "vertical": 0.35
+      }
+    ]
+  }
+}

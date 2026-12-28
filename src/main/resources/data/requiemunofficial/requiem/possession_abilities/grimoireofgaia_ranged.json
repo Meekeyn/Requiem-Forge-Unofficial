@@ -1,0 +1,29 @@
+{
+  "entities": [
+    "grimoireofgaia:ant_salvager",
+    "grimoireofgaia:cecaelia",
+    "grimoireofgaia:centaur",
+    "grimoireofgaia:dwarf",
+    "grimoireofgaia:flesh_lich",
+    "grimoireofgaia:goblin",
+    "grimoireofgaia:goblin_feral",
+    "grimoireofgaia:hunter",
+    "grimoireofgaia:kobold",
+    "grimoireofgaia:minotaurus",
+    "grimoireofgaia:nine_tails",
+    "grimoireofgaia:orc",
+    "grimoireofgaia:shaman",
+    "grimoireofgaia:siren",
+    "grimoireofgaia:witch",
+    "grimoireofgaia:wizard_harpy"
+  ],
+  "ability": {
+    "cooldown": 30,
+    "reach": 24,
+    "actions": [
+      {
+        "type": "ranged_attack"
+      }
+    ]
+  }
+}

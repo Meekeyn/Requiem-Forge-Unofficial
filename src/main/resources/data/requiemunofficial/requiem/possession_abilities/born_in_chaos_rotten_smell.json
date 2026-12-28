@@ -1,0 +1,20 @@
+{
+  "entities": [
+    "born_in_chaos_v1:zombie_fisherman"
+  ],
+  "attack": {
+    "cooldown": 20,
+    "reach": 3.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:hunger",
+        "duration": 140,
+        "amplifier": 0
+      }
+    ]
+  }
+}

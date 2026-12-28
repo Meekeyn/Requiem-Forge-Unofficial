@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "grimoireofgaia:deathword"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "effect",
+        "effect": "minecraft:levitation",
+        "duration": 50,
+        "amplifier": 0
+      }
+    ]
+  }
+}

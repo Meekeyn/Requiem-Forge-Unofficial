@@ -1,0 +1,23 @@
+{
+  "entities": [
+    "grimoireofgaia:behender"
+  ],
+  "ability": {
+    "cooldown": 80,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "effect",
+        "effect": "minecraft:weakness",
+        "duration": 100,
+        "amplifier": 0
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 100,
+        "amplifier": 0
+      }
+    ]
+  }
+}

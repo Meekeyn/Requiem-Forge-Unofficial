@@ -3,7 +3,11 @@
   "values": [
     "#requiemunofficial:bosses",
     "#requiemunofficial:ghosts",
-    "requiemunofficial:mortician"
+    "requiemunofficial:mortician",
+    {"id": "grimoireofgaia:trader", "required": false},
+    {"id": "grimoireofgaia:creeper_girl", "required": false},
+    {"id": "grimoireofgaia:ender_girl", "required": false},
+    {"id": "grimoireofgaia:slime_girl", "required": false}
   ]
 }
 

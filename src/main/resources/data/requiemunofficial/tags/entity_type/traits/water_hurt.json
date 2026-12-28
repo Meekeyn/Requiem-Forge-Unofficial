@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "hmag:ender_executor", "required": false},
+    {"id": "hmag:melty_monster", "required": false},
+    {"id": "hmag:kasha", "required": false}
+  ]
+}

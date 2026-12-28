@@ -18,6 +18,8 @@
     {"id": "golemsgalore:laser_golem", "required": false},
     {"id": "golemsgalore:netherite_golem", "required": false},
     {"id": "golemsgalore:obsidian_golem", "required": false},
-    {"id": "golemsgalore:quartz_golem", "required": false}
+    {"id": "golemsgalore:quartz_golem", "required": false},
+    {"id": "grimoireofgaia:cobble_golem", "required": false},
+    {"id": "grimoireofgaia:cobblestone_golem", "required": false}
   ]
 }

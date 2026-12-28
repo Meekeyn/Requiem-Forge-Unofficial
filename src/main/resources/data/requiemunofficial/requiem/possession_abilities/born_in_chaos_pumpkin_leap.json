@@ -1,0 +1,16 @@
+{
+  "entities": [
+    "born_in_chaos_v1:senor_pumpkin"
+  ],
+  "ability": {
+    "cooldown": 60,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "leap",
+        "horizontal": 1.4,
+        "vertical": 0.5
+      }
+    ]
+  }
+}

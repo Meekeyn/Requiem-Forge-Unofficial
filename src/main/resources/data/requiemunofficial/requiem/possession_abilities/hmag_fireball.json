@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "hmag:ghastly_seeker"
+  ],
+  "ability": {
+    "cooldown": 60,
+    "reach": 48,
+    "actions": [
+      {
+        "type": "projectile",
+        "entity": "minecraft:fireball",
+        "speed": 1.0,
+        "inaccuracy": 1.0
+      }
+    ]
+  }
+}

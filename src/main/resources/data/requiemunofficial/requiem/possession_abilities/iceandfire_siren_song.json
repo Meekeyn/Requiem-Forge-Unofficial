@@ -1,0 +1,27 @@
+{
+  "entities": [
+    "iceandfire:siren"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "pull",
+        "strength": 0.6
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:nausea",
+        "duration": 140,
+        "amplifier": 0
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 60,
+        "amplifier": 1
+      }
+    ]
+  }
+}

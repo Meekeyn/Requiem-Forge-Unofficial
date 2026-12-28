@@ -927,5 +927,446 @@
     "inertia": 0.4,
     "gravity":0.02,
     "required": false
+  },
+  "born_in_chaos_v1:restless_spirit": {
+    "flightMode": "FORCED",
+    "gravity": 0.008,
+    "inertia": 0.7,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "born_in_chaos_v1:mr_pumpkin": {
+    "flightMode": "FORCED",
+    "gravity": 0.008,
+    "inertia": 0.7,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "grimoireofgaia:bee": {
+    "flightMode": "FORCED",
+    "gravity": 0.008,
+    "inertia": 0.7,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "grimoireofgaia:ender_eye": {
+    "flightMode": "FORCED",
+    "gravity": 0.008,
+    "inertia": 0.7,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "hmag:hornet": {
+    "flightMode": "FORCED",
+    "gravity": 0.008,
+    "inertia": 0.7,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "born_in_chaos_v1:senor_pumpkin": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "born_in_chaos_v1:scarlet_persecutor": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "iceandfire:pixie": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "iceandfire:ghost": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "grimoireofgaia:behender": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "grimoireofgaia:deathword": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "grimoireofgaia:witch": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "hmag:ghost": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "hmag:wither_ghost": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "hmag:ghastly_seeker": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "grimoireofgaia:banshee": {
+    "flightMode": "FORCED",
+    "phasesThroughWalls": true,
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "hmag:banshee": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.8,
+    "required": false
+  },
+  "mowziesmobs:lantern": {
+    "flightMode": "FORCED",
+    "gravity": 0.003,
+    "inertia": 0.9,
+    "required": false
+  },
+  "born_in_chaos_v1:corpse_fly": {
+    "flightMode": "ENABLED",
+    "gravity": 0.006,
+    "inertia": 0.65,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "born_in_chaos_v1:bloody_gadfly": {
+    "flightMode": "ENABLED",
+    "gravity": 0.006,
+    "inertia": 0.65,
+    "fallSpeedModifier": 0.8,
+    "required": false
+  },
+  "mowziesmobs:naga": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.6,
+    "fallSpeedModifier": 0.75,
+    "required": false
+  },
+  "mowziesmobs:bluff": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.6,
+    "fallSpeedModifier": 0.75,
+    "required": false
+  },
+  "iceandfire:hippogryph": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.6,
+    "fallSpeedModifier": 0.75,
+    "required": false
+  },
+  "iceandfire:amphithere": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.6,
+    "fallSpeedModifier": 0.75,
+    "required": false
+  },
+  "iceandfire:stymphalian_bird": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.6,
+    "fallSpeedModifier": 0.75,
+    "required": false
+  },
+  "iceandfire:myrmex_royal": {
+    "flightMode": "ENABLED",
+    "climbsWalls": true,
+    "gravity": 0.02,
+    "inertia": 0.5,
+    "fallSpeedModifier": 0.75,
+    "required": false
+  },
+  "grimoireofgaia:gryphon": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:harpy": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:mimic": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:sphinx": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:succubus": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:valkyrie": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:wizard_harpy": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "grimoireofgaia:yuki_onna": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "hmag:harpy": {
+    "fallSpeedModifier": 0.6,
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "born_in_chaos_v1:corpse_fish": {
+    "swimMode": "FORCED",
+    "flopsOnLand": true,
+    "required": false
+  },
+  "born_in_chaos_v1:glutton_fish": {
+    "swimMode": "FORCED",
+    "flopsOnLand": true,
+    "required": false
+  },
+  "hmag:savagefang": {
+    "swimMode": "FORCED",
+    "flopsOnLand": true,
+    "required": false
+  },
+  "iceandfire:hippocampus": {
+    "swimMode": "FORCED",
+    "waterSpeedModifier": 0.45,
+    "landedSpeedModifier": -0.6,
+    "required": false
+  },
+  "born_in_chaos_v1:thornshell_crab": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "iceandfire:siren": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "grimoireofgaia:cecaelia": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "grimoireofgaia:mermaid": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "grimoireofgaia:sharko": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "hmag:drowned_girl": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "hmag:swamper": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "waterSpeedModifier": 0.4,
+    "required": false
+  },
+  "hmag:melty_monster": {
+    "swimMode": "FLOATING",
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "required": false
+  },
+  "born_in_chaos_v1:baby_spider": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "iceandfire:dread_scuttler": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "iceandfire:myrmex_worker": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "iceandfire:myrmex_soldier": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "iceandfire:myrmex_sentinel": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "grimoireofgaia:arachne": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "grimoireofgaia:toad": {
+    "walkMode": "JUMPY",
+    "gravity": 0.08,
+    "inertia": 0.3,
+    "required": false
+  },
+  "hmag:slime_girl": {
+    "walkMode": "JUMPY",
+    "gravity": 0.08,
+    "inertia": 0.3,
+    "required": false
+  },
+  "hmag:magical_slime": {
+    "walkMode": "JUMPY",
+    "gravity": 0.08,
+    "inertia": 0.3,
+    "required": false
+  },
+  "hmag:jiangshi": {
+    "walkMode": "JUMPY",
+    "gravity": 0.08,
+    "inertia": 0.3,
+    "required": false
+  },
+  "born_in_chaos_v1:door_knight": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:door_knight_not_despawn": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:skeleton_thrasher": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:skeleton_thrasher_not_despawn": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:zombie_bruiser": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:pumpkin_bruiser": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:felsteed": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "iceandfire:troll": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "grimoireofgaia:cobble_golem": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "grimoireofgaia:cobblestone_golem": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "grimoireofgaia:cyclops": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "grimoireofgaia:minotaur": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "grimoireofgaia:minotaurus": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "grimoireofgaia:oni": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "hmag:ogre": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "hmag:giant_mummy": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
   }
 }

@@ -1,0 +1,15 @@
+{
+  "entities": [
+    "hmag:ender_executor"
+  ],
+  "ability": {
+    "cooldown": 60,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "teleport",
+        "distance": 16
+      }
+    ]
+  }
+}

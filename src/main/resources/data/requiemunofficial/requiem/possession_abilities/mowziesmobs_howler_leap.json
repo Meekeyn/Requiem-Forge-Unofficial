@@ -1,0 +1,16 @@
+{
+  "entities": [
+    "mowziesmobs:elokosa_follower_howler"
+  ],
+  "ability": {
+    "cooldown": 60,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "leap",
+        "horizontal": 1.3,
+        "vertical": 0.55
+      }
+    ]
+  }
+}

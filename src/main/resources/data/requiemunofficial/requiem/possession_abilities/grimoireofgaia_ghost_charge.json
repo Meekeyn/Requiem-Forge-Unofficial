@@ -1,0 +1,16 @@
+{
+  "entities": [
+    "grimoireofgaia:banshee"
+  ],
+  "ability": {
+    "cooldown": 60,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "leap",
+        "horizontal": 1.2,
+        "vertical": 0.2
+      }
+    ]
+  }
+}

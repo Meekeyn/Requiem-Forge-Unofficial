@@ -1,0 +1,19 @@
+{
+  "entities": [
+    "hmag:alraune",
+    "hmag:jack_frost",
+    "hmag:lich",
+    "hmag:melty_monster",
+    "hmag:nightwalker",
+    "hmag:swamper"
+  ],
+  "ability": {
+    "cooldown": 30,
+    "reach": 24,
+    "actions": [
+      {
+        "type": "ranged_attack"
+      }
+    ]
+  }
+}

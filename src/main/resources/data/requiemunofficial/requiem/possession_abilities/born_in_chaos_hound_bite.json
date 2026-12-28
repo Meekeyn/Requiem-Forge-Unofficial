@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "born_in_chaos_v1:dread_hound",
+    "born_in_chaos_v1:dread_hound_not_despawn"
+  ],
+  "attack": {
+    "cooldown": 20,
+    "reach": 3.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 60,
+        "amplifier": 1
+      }
+    ]
+  }
+}

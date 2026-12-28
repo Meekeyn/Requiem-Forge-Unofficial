@@ -1,0 +1,36 @@
+{
+  "entities": [
+    "mowziesmobs:naga"
+  ],
+  "attack": {
+    "cooldown": 20,
+    "reach": 3.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:poison",
+        "duration": 80,
+        "amplifier": 0
+      }
+    ]
+  },
+  "ability": {
+    "cooldown": 80,
+    "reach": 24,
+    "actions": [
+      {
+        "type": "damage",
+        "amount": 4
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:poison",
+        "duration": 100,
+        "amplifier": 0
+      }
+    ]
+  }
+}

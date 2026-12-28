@@ -1,0 +1,19 @@
+{
+  "entities": [
+    "hmag:kasha",
+    "hmag:jiangshi",
+    "hmag:savagefang",
+    "hmag:slime_girl"
+  ],
+  "ability": {
+    "cooldown": 50,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "leap",
+        "horizontal": 1.2,
+        "vertical": 0.55
+      }
+    ]
+  }
+}

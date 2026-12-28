@@ -1,0 +1,23 @@
+{
+  "entities": [
+    "grimoireofgaia:valkyrie"
+  ],
+  "ability": {
+    "cooldown": 400,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "self_effect",
+        "effect": "minecraft:strength",
+        "duration": 160,
+        "amplifier": 0
+      },
+      {
+        "type": "self_effect",
+        "effect": "minecraft:resistance",
+        "duration": 160,
+        "amplifier": 0
+      }
+    ]
+  }
+}

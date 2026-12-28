@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "grimoireofgaia:arachne"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 60,
+        "amplifier": 4
+      }
+    ]
+  }
+}

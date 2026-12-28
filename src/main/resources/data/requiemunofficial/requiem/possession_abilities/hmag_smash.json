@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "hmag:ogre"
+  ],
+  "ability": {
+    "cooldown": 80,
+    "reach": 6,
+    "actions": [
+      {
+        "type": "gust",
+        "radius": 5,
+        "strength": 1.2,
+        "damage": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "born_in_chaos_v1:zombie_clown",
+    "born_in_chaos_v1:zombie_clown_not_despawn"
+  ],
+  "attack": {
+    "cooldown": 20,
+    "reach": 3.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:nausea",
+        "duration": 140,
+        "amplifier": 0
+      }
+    ]
+  }
+}

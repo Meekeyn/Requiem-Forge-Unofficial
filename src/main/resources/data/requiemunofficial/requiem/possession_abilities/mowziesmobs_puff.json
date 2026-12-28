@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "mowziesmobs:lantern"
+  ],
+  "ability": {
+    "cooldown": 60,
+    "reach": 8,
+    "actions": [
+      {
+        "type": "gust",
+        "radius": 5,
+        "strength": 1.0,
+        "damage": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "born_in_chaos_v1:diamond_termite", "required": false},
+    {"id": "mowziesmobs:lantern", "required": false},
+    {"id": "iceandfire:pixie", "required": false},
+    {"id": "iceandfire:hippocampus", "required": false},
+    {"id": "iceandfire:myrmex_worker", "required": false},
+    {"id": "iceandfire:myrmex_soldier", "required": false},
+    {"id": "iceandfire:myrmex_sentinel", "required": false},
+    {"id": "grimoireofgaia:ant", "required": false},
+    {"id": "grimoireofgaia:ant_salvager", "required": false},
+    {"id": "grimoireofgaia:bee", "required": false},
+    {"id": "grimoireofgaia:centaur", "required": false},
+    {"id": "grimoireofgaia:dryad", "required": false},
+    {"id": "grimoireofgaia:mandragora", "required": false},
+    {"id": "grimoireofgaia:satyress", "required": false},
+    {"id": "grimoireofgaia:shaman", "required": false},
+    {"id": "grimoireofgaia:spriggan", "required": false},
+    {"id": "grimoireofgaia:horse", "required": false},
+    {"id": "hmag:hornet", "required": false},
+    {"id": "hmag:catoblepas", "required": false},
+    {"id": "hmag:glaryad", "required": false}
+  ]
+}

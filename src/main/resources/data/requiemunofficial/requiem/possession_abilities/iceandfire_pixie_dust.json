@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "iceandfire:pixie"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 8,
+    "actions": [
+      {
+        "type": "effect",
+        "effect": "minecraft:levitation",
+        "duration": 60,
+        "amplifier": 0
+      }
+    ]
+  }
+}

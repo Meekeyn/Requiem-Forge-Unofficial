@@ -1,0 +1,18 @@
+{
+  "entities": [
+    "grimoireofgaia:mandragora",
+    "grimoireofgaia:matango"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 6,
+    "actions": [
+      {
+        "type": "effect",
+        "effect": "minecraft:nausea",
+        "duration": 140,
+        "amplifier": 0
+      }
+    ]
+  }
+}
