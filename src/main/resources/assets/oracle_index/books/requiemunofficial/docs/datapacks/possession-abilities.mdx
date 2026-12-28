@@ -1,0 +1,89 @@
+---
+title: "Data packs: possession abilities"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Data packs: possession abilities
+
+What a possessed mob does on the attack key or the ability key, without Java. **NeoForge 1.21.1 only.**
+
+Folder: `data/<namespace>/requiem/possession_abilities/*.json`. Any namespace works. Reload with `/reload`. The files the mod ships are in `data/requiemunofficial/requiem/possession_abilities/`; a file with the same namespace and name in your pack replaces one of them.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `entities` | Required list of entity ids and `#entity_type_tags`. |
+| `attack`, `ability` | Optional, one object per key. |
+| `cooldown` | Ticks, 1 to 72000. Default 20 for `attack`, 40 for `ability`. |
+| `reach` | Targeting distance, above 0 and at most 64. Default 4.5 for `attack`, 16 for `ability`. |
+| `actions` | Required list, run in order on one key press. |
+
+## Priority
+
+For each key separately: **data pack, then [Java registration](../developers/api.mdx), then built-in behaviour.**
+
+Between data pack files, an exact entity id beats a tag match, even if the tag is in a higher pack. Among equal matches the higher pack wins.
+
+`"actions": []` disables the key: nothing happens, not even the built-in behaviour (for `attack` also no normal melee).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Actions
+
+| Type | Parameters and defaults | Needs target | Effect |
+| --- | --- | --- | --- |
+| `melee` | - | yes | The host's own melee hit; 1 damage if it has no attack attribute |
+| `damage` | `amount` (0 - 1000000) | yes | Fixed damage from the host |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | yes | Status effect on the target |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | no | Status effect on the host |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | yes | Pushes the target away |
+| `pull` | `strength` 0.85 (0 - 10) | yes | Drags the target to the host |
+| `ignite` | `seconds` 4 (0 - 3600) | yes | Sets the target on fire |
+| `freeze` | `ticks` 100 (1 - 72000) | yes | Adds freezing |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | no | Jump in the look direction |
+| `teleport` | `distance` 16 (1 - 64) | no | Teleport forward to a free spot |
+| `teleport_behind` | - | yes | Teleport behind the target |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | no | Fires a projectile entity along the look direction |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | no | Push (and damage) in a cone in front of the host |
+| `ranged_attack` | - | yes | The mob's own ranged attack; skipped if the mob has none |
+| `sound` | `sound` | no | Plays a sound; cosmetic |
+
+## Rules
+
+- The target is the visible mob aimed at within `reach`. PvP, team rules, creative players and free ghosts are respected.
+- If there is no target and every non-sound action needs one, nothing happens and no cooldown starts. The cooldown also does not start if all actions were skipped.
+- An action referring to an effect, entity or sound that is not registered is skipped with a warning. If all actions of a key are skipped this way, the key falls back to the next priority level. This lets a file name mobs and effects of a mod that is not installed.
+- An unknown `type` or a value out of range rejects the whole file; the error is in the log.
+- `self_effect` with slow falling, levitation, dolphin's grace or night vision is also given to the player.
+
+> [!NOTE]
+> The ability key is the right mouse button by default and shares it with item use. If an ability does not fire, rebind **Ability** in Options, Controls, Requiem. This was read from code and has not been tested in game.

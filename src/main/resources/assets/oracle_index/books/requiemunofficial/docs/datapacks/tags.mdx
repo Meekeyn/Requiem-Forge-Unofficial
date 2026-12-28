@@ -53,6 +53,19 @@ Tag files go in `data/<namespace>/tags/entity_type/...`, `tags/block/...` or `ta
 
 `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (night vision), `vision/hemeralopes` (night blindness; not read by this port yet).
 
+### Traits and underwater vision (NeoForge 1.21.1)
+
+These four are read by the mod under `requiemunofficial:` only.
+
+| Tag (`requiemunofficial:`) | Effect on a possessed body |
+| --- | --- |
+| `traits/water_breathing` | The body does not drown. |
+| `traits/fire_immune` | The body and the player get Fire Resistance. |
+| `traits/water_hurt` | Water hurts the body, as for blazes. |
+| `vision/underwater` | The player sees clearly underwater (water breathing and conduit power). |
+
+The files go in `data/requiemunofficial/tags/entity_type/`.
+
 ### Transformation
 
 | Tag | Meaning |
@@ -70,6 +83,8 @@ Tag files go in `data/<namespace>/tags/entity_type/...`, `tags/block/...` or `ta
 ### Groups
 
 Reusable groups: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, and Alex's Mobs groups `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. They feed the diet and cure rules.
+
+The diet groups `modded_carnivores`, `modded_herbivores` and `modded_fish_eaters` (namespace `requiemunofficial`) let mobs of the [supported mods](../mods/supported.mdx) heal from raw meat, plants and raw fish.
 
 ## Block tags
 

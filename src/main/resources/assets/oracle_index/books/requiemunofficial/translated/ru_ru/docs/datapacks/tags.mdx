@@ -53,6 +53,19 @@ related_items: []
 
 `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (ночное зрение), `vision/hemeralopes` (куриная слепота; в этом порте пока не читается).
 
+### Свойства и подводное зрение (NeoForge 1.21.1)
+
+Эти четыре тега мод читает только в пространстве `requiemunofficial:`.
+
+| Тег (`requiemunofficial:`) | Эффект для занятого тела |
+| --- | --- |
+| `traits/water_breathing` | Тело не тонет. |
+| `traits/fire_immune` | Тело и игрок получают огнестойкость. |
+| `traits/water_hurt` | Вода ранит тело, как ифрита. |
+| `vision/underwater` | Игрок хорошо видит под водой (подводное дыхание и сила источника). |
+
+Файлы кладутся в `data/requiemunofficial/tags/entity_type/`.
+
 ### Превращение
 
 | Тег | Смысл |
@@ -70,6 +83,8 @@ related_items: []
 ### Группы
 
 Переиспользуемые группы: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, а также группы Alex's Mobs: `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Они используются правилами диет и исцеления.
+
+Группы диет `modded_carnivores`, `modded_herbivores` и `modded_fish_eaters` (пространство `requiemunofficial`) позволяют мобам [поддерживаемых модов](../mods/supported.mdx) лечиться сырым мясом, растениями и сырой рыбой.
 
 ## Блочные теги
 

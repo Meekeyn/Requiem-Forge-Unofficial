@@ -1,0 +1,68 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Id мода `grimoireofgaia`. Необязателен; см. [версии и ссылки](supported.mdx). Существа названы по registry id.
+
+## Вселение
+
+| Группа | Существа |
+| --- | --- |
+| Можно занять сразу (бездушные) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Можно занять после извлечения души | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Нельзя занять или поймать | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+Душа извлекается [пустым сосудом душ](../vessels.mdx) или `/requiem soul remove`. Мобов, которых нет в списках и блокировке, тоже можно занять после этого, с обычным поведением.
+
+## Движение
+
+| Движение | Существа |
+| --- | --- |
+| всегда летает | `bee`, `ender_eye`, `behender`, `deathword`, `witch` |
+| всегда летает, проходит сквозь стены | `banshee` |
+| медленно падает без урона | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| плавает | `cecaelia`, `mermaid`, `sharko` |
+| лазает по стенам | `arachne` |
+| прыгает | `toad` |
+| тяжёлый (больше инерция) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Способности
+
+Это [способности из датапака](../datapacks/possession-abilities.mdx), пак может изменить или отключить их.
+
+| Существа | Клавиша | Эффект | Кулдаун, тики |
+| --- | --- | --- | --- |
+| `minotaur` | способность | прыжок | 80 |
+| `mandragora`, `matango` | способность | `nausea` 1 7 с | 100 |
+| `behender` | способность | `weakness` 1 5 с, `slowness` 1 5 с | 80 |
+| `banshee` | способность | прыжок | 60 |
+| `deathword` | способность | `levitation` 1 2.5 с | 120 |
+| `gryphon`, `harpy`, `toad`, `werecat` | способность | прыжок | 50 |
+| `ant_salvager`, `cecaelia`, `centaur`, `dwarf`, `flesh_lich`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `minotaurus`, `nine_tails`, `orc`, `shaman`, `siren`, `witch`, `wizard_harpy` | способность | собственная дальняя атака моба | 30 |
+| `valkyrie` | способность | `strength` 1 8 с на себя, `resistance` 1 8 с на себя | 400 |
+| `arachne` | способность | `slowness` 5 3 с | 100 |
+
+## Свойства, инвентарь и еда
+
+| Свойство | Существа |
+| --- | --- |
+| Не тонут | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Не горят | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| Видят под водой | `cecaelia`, `mermaid`, `sharko` |
+| Ночное зрение | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Держат предмет | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| В группе големов | `cobble_golem`, `cobblestone_golem` |
+| Лечатся сырым мясом | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Лечатся растительной пищей | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Лечатся сырой рыбой | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Ограничения
+
+- В игре с установленным модом не проверялось. Только NeoForge 1.21.1: в версии Forge 1.20.1 этих данных нет.
+- Собственные особые атаки и анимации мода не запускаются. Атаки без записи выше используют обычный удар; эффекты при ударе, привязанные модом к своему мобу, могут не срабатывать.
+- Движение и свойства — приближения, выбранные для порта, а не копия ИИ моба.
+- Мод в альфе на обеих версиях, id могут меняться. В торговцев вселиться нельзя.

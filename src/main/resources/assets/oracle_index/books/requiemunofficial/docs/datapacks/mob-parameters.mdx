@@ -22,6 +22,8 @@ This page is a cookbook. Each row answers "I want my mob to ...". All of it is p
 | eat only **certain food** and heal from it | `requiem/mob_items/diets` and `healing` | see [Mob items](mob-items.mdx) |
 | be **left at any time** without Emancipation | tag `possession/frictionless_hosts` | add the mob id |
 | fly, swim, climb, hop, be slow or light | `entity_mobility.json` | see [Entity mobility](mobility.mdx) |
+| do something special on the attack or ability key | `requiem/possession_abilities` | see [Possession abilities](possession-abilities.mdx) |
+| breathe underwater, resist fire, be hurt by water, see underwater | tags `traits/*`, `vision/underwater` | see [Tags](tags.mdx) |
 | see in the dark, or see in two colors | tags `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | add the mob id |
 | be **captured for more energy** by a vessel | tag `soul_capture/soul_aggregates` | add the mob id |
 | **never** be captured | tag `soul_capture/soul_capture_blacklist` | add the mob id |
@@ -80,4 +82,4 @@ Only mobs in `behavior/regular_eaters` (humans, piglins, villagers in the shippe
 - **The tags `behavior/regular_sleepers` and `vision/hemeralopes`.** The files ship in the data, but in this port nothing reads them yet, so adding mobs to them has no effect.
 - **Exact hunger numbers.** A mob either has the normal hunger bar or has none.
 
-Abilities (what a host can do on a key press) are written in Java for each creature. Data packs only give or take the **marker** powers described in [Abilities](abilities.mdx).
+Abilities (what a host does on a key press) are built in for some creatures and can be added or disabled with [possession abilities](possession-abilities.mdx) or the [API](../developers/api.mdx). The Origins powers in [Abilities](abilities.mdx) are only markers.

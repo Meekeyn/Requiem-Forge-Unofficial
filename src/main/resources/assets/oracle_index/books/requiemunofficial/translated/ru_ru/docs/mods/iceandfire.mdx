@@ -1,0 +1,67 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+Id мода `iceandfire`. Необязателен; см. [версии и ссылки](supported.mdx). Существа названы по registry id.
+
+## Вселение
+
+| Группа | Существа |
+| --- | --- |
+| Можно занять сразу (бездушные) | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Можно занять после извлечения души | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Нельзя занять или поймать | `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_swarmer`, `myrmex_queen`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+Душа извлекается [пустым сосудом душ](../vessels.mdx) или `/requiem soul remove`. Мобов, которых нет в списках и блокировке, тоже можно занять после этого, с обычным поведением.
+
+## Движение
+
+| Движение | Существа |
+| --- | --- |
+| всегда летает | `pixie`, `ghost` |
+| может летать | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| может летать, лазает по стенам | `myrmex_royal` |
+| водное существо | `hippocampus` |
+| плавает | `siren` |
+| лазает по стенам | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| тяжёлый (больше инерция) | `troll` |
+
+## Способности
+
+Это [способности из датапака](../datapacks/possession-abilities.mdx), пак может изменить или отключить их.
+
+| Существа | Клавиша | Эффект | Кулдаун, тики |
+| --- | --- | --- | --- |
+| `stymphalian_bird` | способность | стреляет `arrow` | 30 |
+| `troll` | атака | удар, отбрасывание | 30 |
+| `ghost` | способность | прыжок | 60 |
+| `dread_lich` | способность | собственная дальняя атака моба | 50 |
+| `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` | атака | удар, `poison` 1 3.5 с | 20 |
+| `pixie` | способность | `levitation` 1 3 с | 120 |
+| `siren` | способность | притягивание, `nausea` 1 7 с, `slowness` 2 3 с | 120 |
+| `amphithere` | способность | волна перед собой (2 урона) | 80 |
+| `cockatrice` | способность | `wither` 1 4 с | 80 |
+
+## Свойства, инвентарь и еда
+
+| Свойство | Существа |
+| --- | --- |
+| Не тонут | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Не горят | `ghost` |
+| Видят под водой | `siren`, `hippocampus` |
+| Ночное зрение | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Держат предмет | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| Лечатся сырым мясом | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Лечатся растительной пищей | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| Лечатся сырой рыбой | `siren` |
+
+## Ограничения
+
+- В игре с установленным модом не проверялось. Только NeoForge 1.21.1: в версии Forge 1.20.1 этих данных нет.
+- Собственные особые атаки и анимации мода не запускаются. Атаки без записи выше используют обычный удар; эффекты при ударе, привязанные модом к своему мобу, могут не срабатывать.
+- Движение и свойства — приближения, выбранные для порта, а не копия ИИ моба.
+- Id взяты из оригинальных исходников 1.20. В Community Edition нет мирмексов и свои классы; id порта ExtraTortik не проверен. В драконов, гидру, циклопа, морского змея, горгону, червя смерти и королеву мирмексов вселиться нельзя.

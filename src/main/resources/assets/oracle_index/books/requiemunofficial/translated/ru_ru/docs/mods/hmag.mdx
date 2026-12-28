@@ -1,0 +1,67 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Id мода `hmag`. Необязателен; см. [версии и ссылки](supported.mdx). Существа названы по registry id.
+
+## Вселение
+
+| Группа | Существа |
+| --- | --- |
+| Можно занять сразу (бездушные) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Можно занять после извлечения души | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper` |
+| Нельзя занять или поймать | `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+
+Душа извлекается [пустым сосудом душ](../vessels.mdx) или `/requiem soul remove`. Мобов, которых нет в списках и блокировке, тоже можно занять после этого, с обычным поведением.
+
+## Движение
+
+| Движение | Существа |
+| --- | --- |
+| всегда летает | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| медленно падает без урона | `harpy` |
+| водное существо, бьётся на суше | `savagefang` |
+| плавает | `drowned_girl`, `swamper` |
+| держится на поверхности | `melty_monster` |
+| прыгает | `slime_girl`, `magical_slime`, `jiangshi` |
+| тяжёлый (больше инерция) | `ogre`, `giant_mummy` |
+
+## Способности
+
+Это [способности из датапака](../datapacks/possession-abilities.mdx), пак может изменить или отключить их.
+
+| Существа | Клавиша | Эффект | Кулдаун, тики |
+| --- | --- | --- | --- |
+| `ender_executor` | способность | телепорт вперёд | 60 |
+| `ghost`, `wither_ghost`, `banshee` | способность | прыжок | 60 |
+| `ghastly_seeker` | способность | стреляет `fireball` | 60 |
+| `kasha`, `jiangshi`, `savagefang`, `slime_girl` | способность | прыжок | 50 |
+| `alraune`, `jack_frost`, `lich`, `melty_monster`, `nightwalker`, `swamper` | способность | собственная дальняя атака моба | 30 |
+| `ogre` | способность | волна перед собой (6 урона) | 80 |
+
+## Свойства, инвентарь и еда
+
+| Свойство | Существа |
+| --- | --- |
+| Не тонут | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Не горят | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Урон от воды | `ender_executor`, `melty_monster`, `kasha` |
+| Видят под водой | `drowned_girl`, `savagefang`, `swamper` |
+| Ночное зрение | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Держат предмет | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Человекоподобные зомби: полный инвентарь, броня | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Человекоподобные скелеты: полный инвентарь, броня, стрелы не тратятся | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Лечатся сырым мясом | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Лечатся растительной пищей | `hornet`, `catoblepas`, `glaryad` |
+| Лечатся сырой рыбой | `swamper`, `kasha` |
+
+## Ограничения
+
+- В игре с установленным модом не проверялось. Только NeoForge 1.21.1: в версии Forge 1.20.1 этих данных нет.
+- Собственные особые атаки и анимации мода не запускаются. Атаки без записи выше используют обычный удар; эффекты при ударе, привязанные модом к своему мобу, могут не срабатывать.
+- Движение и свойства — приближения, выбранные для порта, а не копия ИИ моба.
+- Id взяты из официальных исходников 1.20.1. Для неофициального порта на 1.21.1 id мода и сущностей не проверены: если они отличаются, ничего из этого не действует.

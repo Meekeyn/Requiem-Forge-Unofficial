@@ -1,0 +1,75 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Id мода `born_in_chaos_v1`. Необов'язковий; див. [версії та посилання](supported.mdx). Істоти названі за registry id.
+
+## Заволодіння
+
+| Група | Істоти |
+| --- | --- |
+| Можна зайняти одразу (бездушні) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Можна зайняти після вилучення душі | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Не можна зайняти чи впіймати | `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `spiritof_chaos`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+Душа вилучається [порожньою посудиною душ](../vessels.mdx) або `/requiem soul remove`. Мобів, яких немає у списках і блокуванні, теж можна зайняти після цього, зі звичайною поведінкою.
+
+## Рух
+
+| Рух | Істоти |
+| --- | --- |
+| завжди літає | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| може літати | `corpse_fly`, `bloody_gadfly` |
+| водяна істота, б'ється на суші | `corpse_fish`, `glutton_fish` |
+| плаває | `thornshell_crab` |
+| лазить по стінах | `baby_spider` |
+| важкий (більша інерція) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## Здібності
+
+Це [здібності з датапаку](../datapacks/possession-abilities.mdx), пак може змінити чи вимкнути їх.
+
+| Істоти | Клавіша | Ефект | Відновлення, тіки |
+| --- | --- | --- | --- |
+| `skeleton_demoman` | здібність | стріляє `fireball` | 120 |
+| `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `pumpkin_dunce` | атака | удар, підпал 4 с | 20 |
+| `felsteed` | здібність | стрибок | 80 |
+| `glutton_fish` | атака | удар, `slowness` 3 3 с | 20 |
+| `glutton_fish` | здібність | стрибок | 60 |
+| `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_lumberjack` | атака | удар, відкидання | 30 |
+| `dread_hound`, `dread_hound_not_despawn` | атака | удар, `slowness` 2 3 с | 20 |
+| `decaying_zombie`, `decaying_zombie_not_despawn`, `swarmer`, `corpse_fly` | атака | удар, `infested` 1 5 с | 20 |
+| `zombie_clown`, `zombie_clown_not_despawn` | атака | удар, `nausea` 1 7 с | 20 |
+| `pumpkin_bruiser` | атака | удар, відкидання | 30 |
+| `bloody_gadfly` | атака | удар, `poison` 1 4 с | 20 |
+| `scarlet_persecutor` | здібність | телепорт за спину цілі | 100 |
+| `thornshell_crab` | атака | удар, відкидання | 20 |
+| `senor_pumpkin` | здібність | стрибок | 60 |
+| `zombie_fisherman` | атака | удар, `hunger` 1 7 с | 20 |
+| `zombie_bruiser` | атака | удар, `slowness` 4 2 с, відкидання | 30 |
+
+## Властивості, інвентар та їжа
+
+| Властивість | Істоти |
+| --- | --- |
+| Не тонуть | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Не горять | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| Бачать під водою | `corpse_fish`, `glutton_fish` |
+| Нічний зір | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Тримають предмет | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| У групі зомбі | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| У групі скелетів | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| Лікуються сирим м'ясом | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| Лікуються рослинною їжею | `diamond_termite` |
+| Лікуються сирою рибою | `thornshell_crab` |
+
+## Обмеження
+
+- У грі зі встановленим модом не перевірялося. Лише NeoForge 1.21.1: у версії Forge 1.20.1 цих даних немає.
+- Власні особливі атаки та анімації мода не запускаються. Атаки без запису вище використовують звичайний удар; ефекти при ударі, прив'язані модом до свого моба, можуть не спрацьовувати.
+- Рух і властивості — наближення, обрані для порту, а не копія ШІ моба.
+- Дані розраховані на id версій 1.7.x; моби, новіші за jar для 1.19.2, описані за вікі та файлами перекладу. Обіцяна переробка 2.0 може змінити id.

@@ -1,0 +1,98 @@
+---
+title: "Разработчикам дополнений: события"
+icon: minecraft:bell
+related_items: []
+---
+
+# События API
+
+Все события находятся в `ua.meekeyn.requiemunofficial.api.event` и отправляются на **сервере** в `NeoForge.EVENT_BUS`.
+
+| Событие | Когда | Доставка | Отменяемое | Данные |
+| --- | --- | --- | --- | --- |
+| `PossessionAttemptEvent` | Призрак собирается вселиться или вернуться в своё тело; также перед переходом души в моба при смерти или через тотем | Сразу | Да | игрок, цель, фаза, сообщение |
+| `PossessedActionEvent` | Нажата клавиша атаки или способности и кулдаун прошёл, до выполнения | Сразу | Да | игрок, тело, клавиша |
+| `PossessionStartedEvent` | Игрок взял моба под управление | Конец тика сервера | Нет | игрок, тело, transfer |
+| `PossessionEndedEvent` | Игрок перестал управлять телом по любой причине | Конец тика сервера | Нет | игрок, тело (может быть `null`), transfer |
+| `SoulStateChangedEvent` | Изменилось состояние души | Конец тика сервера | Нет | игрок, старое и новое состояние |
+
+## Немедленные события
+
+`PossessionAttemptEvent` и `PossessedActionEvent` отправляются в середине игровой логики. **Слушатели попытки не должны менять состояние души или вселение.** Только отменяйте.
+
+- Вселение в игре отправляет попытку дважды: `Phase.START` при клике и `Phase.COMPLETE` прямо перед вселением. Команды, API и возврат в своё тело отправляют только `COMPLETE`. Чтобы запретить, отменяйте в любой фазе; побочные действия выполняйте только на `COMPLETE`.
+- `setMessage` задаёт сообщение в чат при отмене. По умолчанию его нет.
+- Не отправляется при восстановлении вселения после входа и при переносе в моба, в которого превратилось тело.
+- Если отменить при смерти или тотеме, игрок или старое тело умирает обычным образом, тотем не тратится.
+- Отменённое действие не запускает кулдаун. `PossessedActionEvent` отправляется, даже если у моба нет способности на этой клавише.
+
+## Отложенные события
+
+Started, Ended и SoulStateChanged ставятся в очередь и отправляются в **конце тика сервера** (или при выходе игрока раньше). Менять из них состояние души или вселение безопасно. К этому моменту могло произойти что-то ещё: текущее состояние спрашивайте у `RequiemApi`.
+
+- При смерти остатка переход в `VAGRANT` приходит после возрождения, уже с новой сущностью игрока, поэтому здесь можно открыть меню.
+- `transfer` равен true, когда тело превратилось в другого моба, например зомби в утопленника: сначала Ended, затем Started.
+- Выход из игры не прекращает вселение и не отправляет Ended.
+
+## Пример
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+import ua.meekeyn.requiemunofficial.api.event.PossessedActionEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionEndedEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionStartedEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class ExampleEvents {
+
+    // Immediate and cancellable. Only cancel here, do not change soul state or possession.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (event.getTarget().getType() == EntityType.IRON_GOLEM) {
+            event.setMessage(Component.literal("Iron resists your soul."));
+            event.setCanceled(true);
+        }
+    }
+
+    // Immediate and cancellable: the attack or ability key was pressed.
+    @SubscribeEvent
+    public static void onAction(PossessedActionEvent event) {
+        if (event.getKey() == AbilityKey.ABILITY && event.getHost().isInWater()) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Queued to the end of the server tick: safe to change things from here.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT && RequiemApi.isGhost(player)) {
+            player.sendSystemMessage(Component.literal("You are a ghost now."));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStarted(PossessionStartedEvent event) {
+        event.getPlayer().sendSystemMessage(Component.literal("Possessed: ")
+                .append(event.getHost().getDisplayName()));
+    }
+
+    @SubscribeEvent
+    public static void onEnded(PossessionEndedEvent event) {
+        if (!event.isTransfer()) {
+            event.getPlayer().sendSystemMessage(Component.literal("You left the body."));
+        }
+    }
+}
+```

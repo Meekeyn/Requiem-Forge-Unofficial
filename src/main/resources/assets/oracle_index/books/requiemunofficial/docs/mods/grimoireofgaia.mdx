@@ -1,0 +1,68 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Mod id `grimoireofgaia`. Optional; see [versions and links](supported.mdx). Creatures are shown by registry id.
+
+## Possession
+
+| Group | Creatures |
+| --- | --- |
+| Possessable right away (soulless) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Possessable after removing the soul | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Cannot be possessed or captured | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
+
+## Movement
+
+| Movement | Creatures |
+| --- | --- |
+| always flies | `bee`, `ender_eye`, `behender`, `deathword`, `witch` |
+| always flies, passes through walls | `banshee` |
+| falls slowly, no fall damage | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| swims | `cecaelia`, `mermaid`, `sharko` |
+| climbs walls | `arachne` |
+| hops | `toad` |
+| heavy (more inertia) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Abilities
+
+These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack can change or disable them.
+
+| Creatures | Key | Effect | Cooldown, ticks |
+| --- | --- | --- | --- |
+| `minotaur` | ability | leap | 80 |
+| `mandragora`, `matango` | ability | `nausea` 1 7 s | 100 |
+| `behender` | ability | `weakness` 1 5 s, `slowness` 1 5 s | 80 |
+| `banshee` | ability | leap | 60 |
+| `deathword` | ability | `levitation` 1 2.5 s | 120 |
+| `gryphon`, `harpy`, `toad`, `werecat` | ability | leap | 50 |
+| `ant_salvager`, `cecaelia`, `centaur`, `dwarf`, `flesh_lich`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `minotaurus`, `nine_tails`, `orc`, `shaman`, `siren`, `witch`, `wizard_harpy` | ability | the mob's own ranged attack | 30 |
+| `valkyrie` | ability | `strength` 1 8 s on itself, `resistance` 1 8 s on itself | 400 |
+| `arachne` | ability | `slowness` 5 3 s | 100 |
+
+## Traits, inventory and food
+
+| Trait | Creatures |
+| --- | --- |
+| Do not drown | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Fire immune | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| See underwater | `cecaelia`, `mermaid`, `sharko` |
+| Night vision | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Hold one item | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| In the golem group | `cobble_golem`, `cobblestone_golem` |
+| Heal with raw meat | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Heal with plant food | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Heal with raw fish | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Limitations
+
+- Not tested in game with the mod installed. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
+- The mod's own special attacks and animations are not triggered. Attacks without an entry above use the ordinary melee hit; on-hit effects that the mod ties to its own mob may be missing.
+- Movement and traits are approximations chosen for the port, not copies of the mob's AI.
+- The mod is in alpha on both versions, ids may change. Merchants cannot be possessed.

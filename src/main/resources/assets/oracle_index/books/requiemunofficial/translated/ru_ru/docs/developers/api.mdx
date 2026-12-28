@@ -1,0 +1,159 @@
+---
+title: "Разработчикам дополнений: API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# API для дополнений
+
+Дополнение может узнавать и менять состояние души, реагировать на вселение и добавлять мобам способности и профили движения. API есть **только в ветке NeoForge 1.21.1** (Java 21). В версии Forge 1.20.1 API нет.
+
+Публичны только классы из `ua.meekeyn.requiemunofficial.api` и `api.event`. Всё остальное может измениться без предупреждения.
+
+> [!TIP]
+> Если нужно только дать своим мобам способности, движение или свойства, Java не нужна: используйте [датапак](../datapacks/overview.mdx) и [способности через датапак](../datapacks/possession-abilities.mdx).
+
+## Настройка компиляции
+
+Артефакта в Maven нет. Соберите мод из ветки `1.21-neoforge` [репозитория](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge) (`gradlew build`, jar появится в `build/libs/`) и подключите локальный jar. В более старых выпущенных jar пакета `api` может не быть.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+Если зависимость для вашего мода необязательна, укажите `type = "optional"` и держите весь код, импортирующий API, в классах, которые загружаются только при `ModList.get().isLoaded("requiemunofficial")`. Это касается и классов `@EventBusSubscriber`, слушающих события Requiem: регистрируйте их вручную.
+
+## Что входит в API
+
+| Класс | Назначение |
+| --- | --- |
+| `RequiemApi` | Состояние души, список призраков, вселение, выход, смена состояния. |
+| `PossessionAbilities` | Регистрация Java-способности для типа сущности и клавиши. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | Обработчик способности и его входные данные. |
+| `PossessionMobility`, `MobilityProfile` | Полёт, плавание, лазание и скорость тел. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | См. [События API](events.mdx). |
+
+## Способности и движение
+
+Регистрируйте из конструктора мода или common setup. Тип сущности может не существовать, поэтому проверять наличие мода не нужно.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+Правила для способностей:
+
+- Приоритет для каждой клавиши: файл датапака, затем регистрация из Java, затем встроенное поведение. Повторная регистрация того же типа и клавиши заменяет прежний обработчик.
+- `cooldownTicks` от 1 до 72000, `reach` больше 0 и не больше 64, иначе `IllegalArgumentException`.
+- Верните `true`, чтобы начался кулдаун, и `false`, если ничего не произошло. Встроенное поведение в обоих случаях не используется как запасное.
+- `context.target()` может быть `null`. Цель уже проверена через `context.canAffect` и прямую видимость. Используйте `canAffect` и для жертв эффектов по области.
+- Обработчики выполняются в потоке сервера. Исключение пишется в лог, кулдаун всё равно начинается.
+
+Правила для движения:
+
+- Приоритет: запись в `entity_mobility.json`, затем `registerProfile`, затем resolver-ы в порядке регистрации, затем автоопределение.
+- Движение предсказывается клиентом, поэтому регистрируйте на обеих сторонах. Resolver вызывается несколько раз за тик: он должен быть быстрым, без побочных эффектов и использовать только синхронизированные данные.
+- Значения builder по умолчанию совпадают с датапаком. `Mode.AUTO` определяет этот один режим по классу и навигации сущности.
+
+## Запросы и управление
+
+Методы запросов с `Player` работают и на клиенте, но только для локального игрока. `getPossessor` на клиенте возвращает `null`. `release`, `tryPossess` и `setSoulState` нужно вызывать в потоке сервера, иначе будет `IllegalStateException`.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| Метод | Результат |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | Состояние души игрока. |
+| `isGhost` | Блуждает и ни в кого не вселён. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | Кто кем управляет. Тело может быть `null`, пока не загружено. |
+| `getGhosts(level)`, `getGhosts(server)` | Все свободные призраки, включая игроков в креативе и наблюдателях. |
+| `tryPossess(player, target)` | Вселение на любом расстоянии, остальные правила обычные. |
+| `release(player)` | Выход из тела без учёта Освобождения. |
+| `setSoulState(player, state)` | Меняет состояние так же, как сам мод. Возвращает, удалось ли. |
+
+Далее: [события](events.mdx) и набросок [дополнения про охоту на призраков](ghost-addon.mdx).

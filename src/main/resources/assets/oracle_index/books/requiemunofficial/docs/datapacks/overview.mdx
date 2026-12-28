@@ -6,7 +6,7 @@ related_items: []
 
 # Data packs: overview
 
-Requiem is data driven. Anything below can be changed with an ordinary data pack (`data/<namespace>/...`) without Java code. To extend the mod's own tags (for example `possession/soulless`), the folder must be exactly `data/requiemunofficial/...` (or `data/requiem/...`); see [Settings of one creature](mob-parameters.mdx). Packs reload with `/reload`.
+Requiem is data driven. Anything below can be changed with an ordinary data pack (`.../data/<namespace>/...`) without Java code. To extend the mod's own tags (for example `possession/soulless`), the folder must be exactly `data/requiemunofficial/...` (or `data/requiem/...`); see [Settings of one creature](mob-parameters.mdx). Packs reload with `/reload`.
 
 ## What is generic and what is Requiem-specific
 
@@ -27,6 +27,7 @@ These exist only in this mod and are the real configuration surface:
 | Page | Folder or file | Controls |
 | --- | --- | --- |
 | [Abilities](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | What souls and hosts can do. |
+| [Possession abilities](possession-abilities.mdx) | `requiem/possession_abilities` | What a host does on the attack and ability keys. |
 | [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Which mobs are hosts, which carry items, diets, vision, obelisk blocks. |
 | [Creature settings](mob-parameters.mdx) | tags, `entity_mobility.json`, `mob_items` | A cookbook for one creature: possession, inventory, armor, hunger, diet. |
 | [Mob items](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | What possessed mobs eat, heal with, and how undead are cured. |

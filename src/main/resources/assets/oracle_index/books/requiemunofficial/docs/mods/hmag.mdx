@@ -1,0 +1,67 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Mod id `hmag`. Optional; see [versions and links](supported.mdx). Creatures are shown by registry id.
+
+## Possession
+
+| Group | Creatures |
+| --- | --- |
+| Possessable right away (soulless) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Possessable after removing the soul | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper` |
+| Cannot be possessed or captured | `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+
+A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
+
+## Movement
+
+| Movement | Creatures |
+| --- | --- |
+| always flies | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| falls slowly, no fall damage | `harpy` |
+| water creature, flops on land | `savagefang` |
+| swims | `drowned_girl`, `swamper` |
+| floats | `melty_monster` |
+| hops | `slime_girl`, `magical_slime`, `jiangshi` |
+| heavy (more inertia) | `ogre`, `giant_mummy` |
+
+## Abilities
+
+These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack can change or disable them.
+
+| Creatures | Key | Effect | Cooldown, ticks |
+| --- | --- | --- | --- |
+| `ender_executor` | ability | teleport forward | 60 |
+| `ghost`, `wither_ghost`, `banshee` | ability | leap | 60 |
+| `ghastly_seeker` | ability | shoots `fireball` | 60 |
+| `kasha`, `jiangshi`, `savagefang`, `slime_girl` | ability | leap | 50 |
+| `alraune`, `jack_frost`, `lich`, `melty_monster`, `nightwalker`, `swamper` | ability | the mob's own ranged attack | 30 |
+| `ogre` | ability | shockwave in front (6 damage) | 80 |
+
+## Traits, inventory and food
+
+| Trait | Creatures |
+| --- | --- |
+| Do not drown | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Fire immune | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Hurt by water | `ender_executor`, `melty_monster`, `kasha` |
+| See underwater | `drowned_girl`, `savagefang`, `swamper` |
+| Night vision | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Hold one item | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Humanoid zombies: full inventory, armor | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Humanoid skeletons: full inventory, armor, free arrows | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Heal with raw meat | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Heal with plant food | `hornet`, `catoblepas`, `glaryad` |
+| Heal with raw fish | `swamper`, `kasha` |
+
+## Limitations
+
+- Not tested in game with the mod installed. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
+- The mod's own special attacks and animations are not triggered. Attacks without an entry above use the ordinary melee hit; on-hit effects that the mod ties to its own mob may be missing.
+- Movement and traits are approximations chosen for the port, not copies of the mob's AI.
+- Ids come from the official 1.20.1 source. For the unofficial 1.21.1 port the mod id and entity ids are unverified: if they differ, none of this applies.

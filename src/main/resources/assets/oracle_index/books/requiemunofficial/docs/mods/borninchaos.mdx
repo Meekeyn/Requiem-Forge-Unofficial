@@ -1,0 +1,75 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Mod id `born_in_chaos_v1`. Optional; see [versions and links](supported.mdx). Creatures are shown by registry id.
+
+## Possession
+
+| Group | Creatures |
+| --- | --- |
+| Possessable right away (soulless) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Possessable after removing the soul | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Cannot be possessed or captured | `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `spiritof_chaos`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
+
+## Movement
+
+| Movement | Creatures |
+| --- | --- |
+| always flies | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| can fly | `corpse_fly`, `bloody_gadfly` |
+| water creature, flops on land | `corpse_fish`, `glutton_fish` |
+| swims | `thornshell_crab` |
+| climbs walls | `baby_spider` |
+| heavy (more inertia) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## Abilities
+
+These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack can change or disable them.
+
+| Creatures | Key | Effect | Cooldown, ticks |
+| --- | --- | --- | --- |
+| `skeleton_demoman` | ability | shoots `fireball` | 120 |
+| `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `pumpkin_dunce` | attack | melee hit, ignite 4 s | 20 |
+| `felsteed` | ability | leap | 80 |
+| `glutton_fish` | attack | melee hit, `slowness` 3 3 s | 20 |
+| `glutton_fish` | ability | leap | 60 |
+| `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_lumberjack` | attack | melee hit, knockback | 30 |
+| `dread_hound`, `dread_hound_not_despawn` | attack | melee hit, `slowness` 2 3 s | 20 |
+| `decaying_zombie`, `decaying_zombie_not_despawn`, `swarmer`, `corpse_fly` | attack | melee hit, `infested` 1 5 s | 20 |
+| `zombie_clown`, `zombie_clown_not_despawn` | attack | melee hit, `nausea` 1 7 s | 20 |
+| `pumpkin_bruiser` | attack | melee hit, knockback | 30 |
+| `bloody_gadfly` | attack | melee hit, `poison` 1 4 s | 20 |
+| `scarlet_persecutor` | ability | teleport behind the target | 100 |
+| `thornshell_crab` | attack | melee hit, knockback | 20 |
+| `senor_pumpkin` | ability | leap | 60 |
+| `zombie_fisherman` | attack | melee hit, `hunger` 1 7 s | 20 |
+| `zombie_bruiser` | attack | melee hit, `slowness` 4 2 s, knockback | 30 |
+
+## Traits, inventory and food
+
+| Trait | Creatures |
+| --- | --- |
+| Do not drown | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Fire immune | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| See underwater | `corpse_fish`, `glutton_fish` |
+| Night vision | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Hold one item | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| In the zombie group | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| In the skeleton group | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| Heal with raw meat | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| Heal with plant food | `diamond_termite` |
+| Heal with raw fish | `thornshell_crab` |
+
+## Limitations
+
+- Not tested in game with the mod installed. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
+- The mod's own special attacks and animations are not triggered. Attacks without an entry above use the ordinary melee hit; on-hit effects that the mod ties to its own mob may be missing.
+- Movement and traits are approximations chosen for the port, not copies of the mob's AI.
+- Data targets the 1.7.x ids; mobs newer than the 1.19.2 jar were described from a wiki and translation files. The announced 2.0 rewrite may change ids.

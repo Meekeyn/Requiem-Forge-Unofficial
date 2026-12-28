@@ -1,0 +1,56 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Id мода `mowziesmobs`. Необов'язковий; див. [версії та посилання](supported.mdx). Істоти названі за registry id.
+
+## Заволодіння
+
+| Група | Істоти |
+| --- | --- |
+| Можна зайняти одразу (бездушні) | - |
+| Можна зайняти після вилучення душі | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Не можна зайняти чи впіймати | `baby_foliaath`, `ferrous_wroughtnaut`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+
+Душа вилучається [порожньою посудиною душ](../vessels.mdx) або `/requiem soul remove`. Мобів, яких немає у списках і блокуванні, теж можна зайняти після цього, зі звичайною поведінкою.
+
+## Рух
+
+| Рух | Істоти |
+| --- | --- |
+| завжди літає | `lantern` |
+| може літати | `naga`, `bluff` |
+
+## Здібності
+
+Це [здібності з датапаку](../datapacks/possession-abilities.mdx), пак може змінити чи вимкнути їх.
+
+| Істоти | Клавіша | Ефект | Відновлення, тіки |
+| --- | --- | --- | --- |
+| `bluff` | здібність | хвиля перед собою (6 шкоди) | 100 |
+| `elokosa_follower_howler` | здібність | стрибок | 60 |
+| `lantern` | здібність | хвиля перед собою | 60 |
+| `umvuthana_crane` | здібність | `regeneration` 2 5 с на себе | 200 |
+| `naga` | атака | удар, `poison` 1 4 с | 20 |
+| `naga` | здібність | 4 шкоди, `poison` 1 5 с | 80 |
+
+## Властивості, інвентар та їжа
+
+| Властивість | Істоти |
+| --- | --- |
+| Нічний зір | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Нерухомі | `foliaath` |
+| Тримають предмет | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Лікуються сирим м'ясом | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Лікуються рослинною їжею | `lantern` |
+
+## Обмеження
+
+- У грі зі встановленим модом не перевірялося. Лише NeoForge 1.21.1: у версії Forge 1.20.1 цих даних немає.
+- Власні особливі атаки та анімації мода не запускаються. Атаки без запису вище використовують звичайний удар; ефекти при ударі, прив'язані модом до свого моба, можуть не спрацьовувати.
+- Рух і властивості — наближення, обрані для порту, а не копія ШІ моба.
+- Id сутностей взяті з вихідного коду 1.21.1. У босів вселитися не можна.
