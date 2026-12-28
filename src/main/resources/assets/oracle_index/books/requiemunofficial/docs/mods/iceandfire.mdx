@@ -34,37 +34,41 @@ A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul 
 
 Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-| Creature | Attack key | Ability key | Cooldown |
-| --- | --- | --- | --- |
-| Amphithere (`amphithere`) | Bites, whips with the tail or beats with the wings. | Beats its wings, hurting and pushing away everyone in front. | 4 s |
-| Cockatrice (`cockatrice`) | Bites the target or jumps at it. | Stares at the target for 3 seconds: withering, slowness and nausea. | 6 s |
-| Cyclops (`cyclops`) | Kicks or stomps the target. | Grabs a nearby mob and bites it; if there is nobody to lift, stomps and knocks everyone around back. | 8 s |
-| Death Worm (`deathworm`) | Bites the target; a large worm sometimes blows up the ground. | Leaps forward and slams down, throwing everyone nearby into the air. | 5 s |
-| Dread Beast (`dread_beast`) | Bites the target. | — | — |
-| Dread Ghoul (`dread_ghoul`) | Slashes with its claws. | — | — |
-| Dread Knight Horse (`dread_horse`) | Weakly hits the target. | — | — |
-| Dread Knight (`dread_knight`) | Hits with its sword. | — | — |
-| Dread Lich (`dread_lich`) | Weakly hits the target. | Raises two dread thralls for 30 seconds and throws a skull that homes in on the target. | 8 s |
-| Dread Scuttler (`dread_scuttler`) | Bites the target. | — | — |
-| Dread Thrall (`dread_thrall`) | Hits with its weapon. | — | — |
-| Fire Dragon (`fire_dragon`) | Bites, whips with the tail or beats with the wings; tail and wings throw the target back. | Breathes a three-second stream of fire where you look; it burns mobs and chars blocks. | 7 s |
-| Ghost (`ghost`) | Hits the target. | Rushes where you look and hits everyone it touches once. | 4 s |
-| Gorgon (`gorgon`) | Strikes the target. | Stares at the target: a mob with 40 health or less turns into a statue, others take damage and are slowed. | 10 s |
-| Hippocampus (`hippocampus`) | Weakly hits the target. | Dashes where you look in water; on land only makes a short hop. | 3 s |
-| Hippogryph (`hippogryph`) | Bites or claws the target. | Swings its talons upwards and tosses everyone in front into the air. | 3 s |
-| Hydra (`hydra`) | Bites with its heads and poisons the target. | Up to three heads spit poison for 3 seconds where you look. | 6 s |
-| Ice Dragon (`ice_dragon`) | Bites, whips with the tail or beats with the wings; tail and wings throw the target back. | Breathes a three-second stream of frost where you look; it freezes mobs and blocks. | 7 s |
-| Lightning Dragon (`lightning_dragon`) | Bites, whips with the tail or beats with the wings; tail and wings throw the target back. | Breathes a three-second lightning bolt where you look; it slows mobs and cracks blocks. | 7 s |
-| Myrmex Queen (`myrmex_queen`) | Hits the target. | — | — |
-| Myrmex Royal (`myrmex_royal`) | Stings and poisons the target. | — | — |
-| Myrmex Sentinel (`myrmex_sentinel`) | Stings and poisons the target. | — | — |
-| Myrmex Soldier (`myrmex_soldier`) | Stings and poisons the target. | — | — |
-| Myrmex Worker (`myrmex_worker`) | Stings and poisons the target. | — | — |
-| Pixie (`pixie`) | Weakly hits the target. | Curses the target for 10 seconds; the effect depends on the pixie's colour. | 6 s |
-| Sea Serpent (`sea_serpent`) | Bites the target. | Breathes a three-second stream of bubbles where you look. | 7 s |
-| Siren (`siren`) | Bites the target or claws and pulls it closer. | Sings for 5 seconds, charming everyone within 16 blocks and drawing them in. | 10 s |
-| Stymphalian Bird (`stymphalian_bird`) | Pecks the target. | Fires two volleys of four bronze feathers. | 3 s |
-| Troll (`troll`) | Hits with its weapon and knocks the target back. | Smashes the ground in front, hurting and throwing everyone near the blow. | 4 s |
+**Status:** the automated server test only shows that a key does something. Unless a row says the mod's own logic is used, the mod's conditions, cooldowns and animations are not reproduced exactly. Keys checked by hand in game: none confirmed yet. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+
+**No ability of their own:** Dread Beast, Dread Ghoul, Dread Knight Horse, Dread Knight, Dread Scuttler, Dread Thrall, Myrmex Queen, Myrmex Royal, Myrmex Sentinel, Myrmex Soldier, Myrmex Worker.
+
+| Creature | Attack key | Ability key | Cooldown | How it is made |
+| --- | --- | --- | --- | --- |
+| Amphithere (`amphithere`) | Bites, whips with the tail or beats with the wings. | Beats its wings, hurting and pushing away everyone in front. | 4 s | Requiem code, may differ from the mod |
+| Cockatrice (`cockatrice`) | Bites the target or jumps at it. | Stares at the target for 3 seconds: withering, slowness and nausea. | 6 s | Requiem code, may differ from the mod |
+| Cyclops (`cyclops`) | Kicks or stomps the target. | Grabs a nearby mob and bites it; if there is nobody to lift, stomps and knocks everyone around back. | 8 s | Requiem code, may differ from the mod |
+| Death Worm (`deathworm`) | Bites the target; a large worm sometimes blows up the ground. | Leaps forward and slams down, throwing everyone nearby into the air. | 5 s | Requiem code, may differ from the mod |
+| Dread Beast (`dread_beast`) | Bites the target. | — | — | — |
+| Dread Ghoul (`dread_ghoul`) | Slashes with its claws. | — | — | — |
+| Dread Knight Horse (`dread_horse`) | Weakly hits the target. | — | — | — |
+| Dread Knight (`dread_knight`) | Hits with its sword. | — | — | — |
+| Dread Lich (`dread_lich`) | Weakly hits the target. | Raises two dread thralls for 30 seconds and throws a skull that homes in on the target. | 8 s | Requiem code, may differ from the mod |
+| Dread Scuttler (`dread_scuttler`) | Bites the target. | — | — | — |
+| Dread Thrall (`dread_thrall`) | Hits with its weapon. | — | — | — |
+| Fire Dragon (`fire_dragon`) | Bites, whips with the tail or beats with the wings; tail and wings throw the target back. | The mod's own rider breath for 5 seconds: stream or charge, range and damage by dragon stage. Hatchlings cannot breathe. | 5 s | mod's own logic |
+| Ghost (`ghost`) | Hits the target. | Rushes where you look and hits everyone it touches once. | 4 s | Requiem code, may differ from the mod |
+| Gorgon (`gorgon`) | Strikes the target. | Stares at the target: a mob with 40 health or less turns into a statue, others take damage and are slowed. | 10 s | Requiem code, may differ from the mod |
+| Hippocampus (`hippocampus`) | Weakly hits the target. | Dashes where you look in water; on land only makes a short hop. | 3 s | Requiem code, may differ from the mod |
+| Hippogryph (`hippogryph`) | Bites or claws the target. | Swings its talons upwards and tosses everyone in front into the air. | 3 s | Requiem code, may differ from the mod |
+| Hydra (`hydra`) | Bites with its heads and poisons the target. | Up to three heads spit poison for 3 seconds where you look. | 6 s | Requiem code, may differ from the mod |
+| Ice Dragon (`ice_dragon`) | Bites, whips with the tail or beats with the wings; tail and wings throw the target back. | The mod's own rider breath for 5 seconds: stream or charge, range and damage by dragon stage. Hatchlings cannot breathe. | 5 s | mod's own logic |
+| Lightning Dragon (`lightning_dragon`) | Bites, whips with the tail or beats with the wings; tail and wings throw the target back. | The mod's own rider breath for 5 seconds: stream or charge, range and damage by dragon stage. Hatchlings cannot breathe. | 5 s | mod's own logic |
+| Myrmex Queen (`myrmex_queen`) | Hits the target. | — | — | — |
+| Myrmex Royal (`myrmex_royal`) | Stings and poisons the target. | — | — | — |
+| Myrmex Sentinel (`myrmex_sentinel`) | Stings and poisons the target. | — | — | — |
+| Myrmex Soldier (`myrmex_soldier`) | Stings and poisons the target. | — | — | — |
+| Myrmex Worker (`myrmex_worker`) | Stings and poisons the target. | — | — | — |
+| Pixie (`pixie`) | Weakly hits the target. | Curses the target for 10 seconds; the effect depends on the pixie's colour. | 6 s | Requiem code, may differ from the mod |
+| Sea Serpent (`sea_serpent`) | Bites the target. | Breathes a three-second stream of bubbles where you look. | 7 s | Requiem code, may differ from the mod |
+| Siren (`siren`) | Bites the target or claws and pulls it closer. | Sings for 5 seconds, charming everyone within 16 blocks and drawing them in. | 10 s | Requiem code, may differ from the mod |
+| Stymphalian Bird (`stymphalian_bird`) | Pecks the target. | Fires two volleys of four bronze feathers. | 3 s | Requiem code, may differ from the mod |
+| Troll (`troll`) | Hits with its weapon and knocks the target back. | Smashes the ground in front, hurting and throwing everyone near the blow. | 4 s | Requiem code, may differ from the mod |
 
 ## Traits, inventory and food
 
@@ -78,6 +82,8 @@ Both keys act while you possess the creature. Creatures with a dash have no abil
 | Heal with raw meat | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
 | Heal with plant food | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
 | Heal with raw fish | `siren` |
+
+Large dragons have a 3×3 crafting grid and a main inventory while possessed. Jump flies up, Shift flies down; with no input a dragon hovers, as under a rider.
 
 ## Limitations
 

@@ -98,9 +98,11 @@ dependencies {
     runtimeOnly "maven.modrinth:oracle-index:8UTmNa3g"
     runtimeOnly "maven.modrinth:architectury-api:xGfBrBzj" // required by Oracle Index
     runtimeOnly "curse.maven:universal-multiblock-viewer-jei-emi-1716876:10364515"
-    // -PcompatMods: mods with possession integration, only to test their abilities (see CompatModsGameTests):
+    runtimeOnly "maven.modrinth:jade:j3kLnyzH"
+    // Mods with possession integration, dev environment only. devMods=true (gradle.properties) loads them in every run;
+    // -PdevMods=false starts without them. -PcompatMods also runs the ability harness (see CompatModsGameTests):
     // gradlew runGameTestServer -PcompatMods [-PcompatFilter=iceandfire:fire_dragon]; report in build/compat-report.
-    if (project.hasProperty('compatMods')) {
+    if (project.hasProperty('compatMods') || project.findProperty('devMods') == 'true') {
         runtimeOnly "maven.modrinth:borninchaos:ttcWWp3r"
         runtimeOnly "maven.modrinth:mowzies-mobs:xgAXTl17"
         runtimeOnly "maven.modrinth:iceandfire-ce:o6K8vx54"
@@ -110,6 +112,7 @@ dependencies {
         runtimeOnly "maven.modrinth:geckolib:k7D9pAsm" // required by Born in Chaos and Mowzie's Mobs
         runtimeOnly "maven.modrinth:alexs-mobs-1.21.1:KSgki4uc"
         runtimeOnly "maven.modrinth:citadel-1.21.1-port:mIylVpkN" // required by Alex's Mobs
+        runtimeOnly "curse.maven:hmag-unofficial-1738879:9220877"
     }
 }
 

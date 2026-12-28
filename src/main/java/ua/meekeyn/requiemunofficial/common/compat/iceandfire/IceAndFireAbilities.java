@@ -42,6 +42,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jetbrains.annotations.Nullable;
 import ua.meekeyn.requiemunofficial.api.AbilityContext;
 import ua.meekeyn.requiemunofficial.api.event.PossessionStartedEvent;
@@ -61,6 +63,8 @@ import ua.meekeyn.requiemunofficial.common.possession.PossessionManager;
 public final class IceAndFireAbilities {
 
     private static final String MOD = "iceandfire";
+    /** Скільки триває один подих: стільки часу гравець «тримає кнопку вогню», як вершник у моді. */
+    private static final int MOUNTED_BREATH_TICKS = 100;
     /** Скільки дракон розкриває пащу перед струменем. */
     private static final int BREATH_WINDUP = 10;
     /** Горгона перетворює на камінь лише слабших; міцніші жертви отримують шкоду. */
@@ -71,10 +75,12 @@ public final class IceAndFireAbilities {
 
     public static void register(CompatRegistrar registrar) {
         registrar
-                .ability("fire_dragon", 140, 40.0D, ctx -> dragonBreath(ctx, AbilityElement.FIRE, "firedragon_breath"))
-                .ability("ice_dragon", 140, 40.0D, ctx -> dragonBreath(ctx, AbilityElement.FROST, "icedragon_breath"))
-                .ability("lightning_dragon", 140, 40.0D,
-                        ctx -> dragonBreath(ctx, AbilityElement.LIGHTNING, "lightningdragon_breath"))
+                .ability("fire_dragon", MOUNTED_BREATH_TICKS, 40.0D,
+                        ctx -> mountedBreath(ctx, AbilityElement.FIRE, "firedragon_breath"))
+                .ability("ice_dragon", MOUNTED_BREATH_TICKS, 40.0D,
+                        ctx -> mountedBreath(ctx, AbilityElement.FROST, "icedragon_breath"))
+                .ability("lightning_dragon", MOUNTED_BREATH_TICKS, 40.0D,
+                        ctx -> mountedBreath(ctx, AbilityElement.LIGHTNING, "lightningdragon_breath"))
                 .ability("cyclops", 160, 8.0D, IceAndFireAbilities::cyclopsGrab)
                 .ability("hydra", 120, 24.0D, IceAndFireAbilities::hydraBreath)
                 .ability("gorgon", 200, 16.0D, IceAndFireAbilities::gorgonStare)
@@ -105,6 +111,13 @@ public final class IceAndFireAbilities {
                         ctx -> swing(ctx, List.of(new Swing("ANIMATION_PECK", 7, 0.3D)), 3.0D))
                 .attack("gorgon", 20, 4.0D, ctx -> swing(ctx, List.of(new Swing("ANIMATION_HIT", 4, 0.3D)), 3.0D));
 
+        NeoForge.EVENT_BUS.addListener(PlayerTickEvent.Post.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                syncDragonFlight(player);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, IceAndFireAbilities::spareOwnRider);
+
         // Заснути під гравцем дракону не дає IceAndFireDragonMixin; тут будимо того, хто вже спав.
         NeoForge.EVENT_BUS.addListener(PossessionStartedEvent.class, event -> {
             if (isDragon(event.getHost())) {
@@ -114,6 +127,65 @@ public final class IceAndFireAbilities {
     }
 
     // ---------------------------------------------------------------- дракони
+
+    /**
+     * Подих за правилами самого мода: щотіку викликаємо той самий riderShootFire, що й клавіша вогню вершника.
+     * Мод сам вирішує, чи плюнути зарядом чи пустити струмінь, скільки розкривати пащу, яка дальність і шкода
+     * за стадією та чи руйнувати блоки. Маля (стадія 1), як і в моді, не дихає.
+     */
+    private static boolean mountedBreath(AbilityContext ctx, AbilityElement element, String soundId) {
+        LivingEntity host = ctx.host();
+        if (isDeadBody(host) || Boolean.TRUE.equals(CompatReflection.get(host, "isBaby"))) {
+            return false;
+        }
+        wake(host);
+        if (!CompatReflection.call(host, "riderShootFire", ctx.player())) {
+            // Інший порт без такого методу: наш власний струмінь.
+            return dragonBreath(ctx, element, soundId);
+        }
+        AbilityTasks.whilePossessed(ctx, MOUNTED_BREATH_TICKS, 1, elapsed -> {
+            if (isDeadBody(host)) {
+                return false;
+            }
+            wake(host);
+            CompatReflection.call(host, "riderShootFire", ctx.player());
+            CompatReflection.setField(host, "fireStopTicks", 10);
+            // Ледяний подих мода чіпляє ефект замороження і на того, хто сидить у самому драконі.
+            MobEffectInstance chill = element == AbilityElement.FROST ? effect("frozen", 1, 0) : null;
+            if (chill != null) {
+                ctx.player().removeEffect(chill.getEffect());
+            }
+            return true;
+        }, () -> CompatReflection.call(host, "setBreathingFire", false));
+        return true;
+    }
+
+    /**
+     * Зависання й політ мод перемикає лише під вершником, тому робимо це за нього: на землі — ні того, ні
+     * іншого, у повітрі з рухом — політ, на місці — зависання.
+     */
+    private static void syncDragonFlight(ServerPlayer player) {
+        LivingEntity host = PossessionManager.getBeta16PlayerBodyHost(player);
+        if (host == null || !isDragon(host) || !MOD.equals(BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace())) {
+            return;
+        }
+        boolean airborne = !player.onGround() && !player.isInWater() && !player.isInLava();
+        boolean moving = player.getKnownMovement().horizontalDistanceSqr() > 0.01D;
+        CompatReflection.call(host, "setFlying", airborne && moving);
+        CompatReflection.call(host, "setHovering", airborne && !moving);
+    }
+
+    /** Мод не вважає вершником гравця всередині тіла, тож без цього власний подих палив би його самого. */
+    private static void spareOwnRider(LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            LivingEntity host = PossessionManager.getBeta16PlayerBodyHost(player);
+            if (host != null && isDragon(host)
+                    && (event.getSource().getEntity() == host || event.getSource().getDirectEntity() == host)) {
+                player.clearFire();
+                event.setCanceled(true);
+            }
+        }
+    }
 
     private static boolean dragonBreath(AbilityContext ctx, AbilityElement element, String soundId) {
         LivingEntity host = ctx.host();

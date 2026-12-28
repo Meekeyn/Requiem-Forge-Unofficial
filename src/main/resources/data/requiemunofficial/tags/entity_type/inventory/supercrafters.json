@@ -1,1 +1,21 @@
-{"replace": false, "values": [{"id": "#requiem:inventory/supercrafters", "required": false}]}
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#requiem:inventory/supercrafters",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fire_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:ice_dragon",
+      "required": false
+    },
+    {
+      "id": "iceandfire:lightning_dragon",
+      "required": false
+    }
+  ]
+}

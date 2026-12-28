@@ -67,7 +67,10 @@ public final class PossessionMovementController {
 
     public static void updateFlightState(LivingEntity body, EntityMobilityManager.MobilityProfile profile, boolean flying) {
         if (profile.canFly() && !FAILED_FLIGHT_SETTERS.contains(body.getClass())
-                && OWN_FLIGHT_STATE.contains(BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).getNamespace())) {
+                && OWN_FLIGHT_STATE.contains(BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).getNamespace())
+                // Дракони Ice and Fire мають ще й зависання: обидва прапорці веде IceAndFireAbilities.
+                && !(body.getType().builtInRegistryHolder().key().location().getPath().endsWith("_dragon")
+                        && body.getType().builtInRegistryHolder().key().location().getNamespace().equals("iceandfire"))) {
             // Використовуємо власний стан польоту мода для навігації та анімації крил.
             FLIGHT_SETTERS.get(body.getClass()).ifPresent(setter -> {
                 try {

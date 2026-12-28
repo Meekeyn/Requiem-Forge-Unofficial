@@ -29,22 +29,26 @@ A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul 
 
 Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-| Creature | Attack key | Ability key | Cooldown |
-| --- | --- | --- | --- |
-| Bluff (`bluff`) | Melee hit. | Drops to the ground with a slam and sends a fissure forward or at the target. | 5 s |
-| Elokosa (`elokosa_follower_howler`) | Claw swipe with the mod's own animation, landing after a short wind-up. | Leaps and slashes the first enemy it reaches; while sneaking, switches between day and night form. | 3 s |
-| Elokosa Howler (`elokosa_howler`) | Two-hit claw combo up close, or a leaping slash at a target 4 to 12 blocks away. | Howls and calls two elokosas for 30 seconds; in day form it first turns into its night form. | 30 s |
-| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Wide axe swing that hits everything in front and may chain into more swings. | Stomps out a shockwave around itself; against a target within 4.5 blocks it slams the axe down instead, leaving its back vulnerable. | 7 s |
-| Foliaath (`foliaath`) | Snaps at a target within 4 blocks. | Hides in the ground, immune to ordinary damage; pressed again, it bursts out and bites prey within 4 blocks. | 1.5 s |
-| Frostmaw (`frostmaw`) | Heavy claw swipe. | Breathes ice where you look, or throws an ice ball at a target beyond 13.5 blocks; while sneaking or without its crystal it slams the ground. | 12 s |
-| Grottol (`grottol`) | Melee hit. | Burrows into diggable ground and resurfaces up to 12 blocks ahead. | 5 s |
-| Lantern (`lantern`) | Melee hit. | Puffs itself up and forward, pushing away nearby creatures without damage. | 2 s |
-| Naga (`naga`) | Melee hit that poisons. | Charges up and spits a ball of acid that poisons; while sneaking, swoops and hits everyone in its path. | 5 s |
-| Tongbi, the Sculptor (`sculptor`) | Raises a boulder and hurls it at the target. | Raises three boulders and hurls them one after another. | 8 s |
-| Umvuthana (`umvuthana`) | Weapon slash with the mod's own animation, landing after a short wind-up. | Brief invulnerable lunge that knocks the first enemy it reaches far away. | 3 s |
-| Umvuthana Crane (`umvuthana_crane`) | Melee hit. | Heals the creature you aim at and gives it sun block; aimed at nothing or while sneaking, does so to itself. | 8 s |
-| Umvuthana Raptor (`umvuthana_raptor`) | Weapon slash with the mod's own animation, landing after a short wind-up. | Roars and calls two umvuthana for 30 seconds. | 30 s |
-| Umvuthi, the Sunbird (`umvuthi`) | Solar flare that knocks back everyone nearby, or a sunstrike on a distant target under open sky. | Solar beam that follows your look; while sneaking, a supernova. | 12 s |
+**Status:** the automated server test only shows that a key does something. Unless a row says the mod's own logic is used, the mod's conditions, cooldowns and animations are not reproduced exactly. Keys checked by hand in game: none confirmed yet. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+
+**No ability of their own:** —.
+
+| Creature | Attack key | Ability key | Cooldown | How it is made |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Melee hit. | Drops to the ground with a slam and sends a fissure forward or at the target. | 5 s | Requiem code, may differ from the mod |
+| Elokosa (`elokosa_follower_howler`) | Claw swipe with the mod's own animation, landing after a short wind-up. | Leaps and slashes the first enemy it reaches; while sneaking, switches between day and night form. | 3 s | Requiem code, may differ from the mod |
+| Elokosa Howler (`elokosa_howler`) | Two-hit claw combo up close, or a leaping slash at a target 4 to 12 blocks away. | Howls and calls two elokosas for 30 seconds; in day form it first turns into its night form. | 30 s | Requiem code, may differ from the mod |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Wide axe swing that hits everything in front and may chain into more swings. | Stomps out a shockwave around itself; against a target within 4.5 blocks it slams the axe down instead, leaving its back vulnerable. | 7 s | Requiem code, may differ from the mod |
+| Foliaath (`foliaath`) | Snaps at a target within 4 blocks. | Hides in the ground, immune to ordinary damage; pressed again, it bursts out and bites prey within 4 blocks. | 1.5 s | Requiem code, may differ from the mod |
+| Frostmaw (`frostmaw`) | Heavy claw swipe. | Breathes ice where you look, or throws an ice ball at a target beyond 13.5 blocks; while sneaking or without its crystal it slams the ground. | 12 s | Requiem code, may differ from the mod |
+| Grottol (`grottol`) | Melee hit. | Burrows into diggable ground and resurfaces up to 12 blocks ahead. | 5 s | Requiem code, may differ from the mod |
+| Lantern (`lantern`) | Melee hit. | Puffs itself up and forward, pushing away nearby creatures without damage. | 2 s | Requiem code, may differ from the mod |
+| Naga (`naga`) | Melee hit that poisons. | Charges up and spits a ball of acid that poisons; while sneaking, swoops and hits everyone in its path. | 5 s | Requiem code, may differ from the mod |
+| Tongbi, the Sculptor (`sculptor`) | Raises a boulder and hurls it at the target. | Raises three boulders and hurls them one after another. | 8 s | Requiem code, may differ from the mod |
+| Umvuthana (`umvuthana`) | Weapon slash with the mod's own animation, landing after a short wind-up. | Brief invulnerable lunge that knocks the first enemy it reaches far away. | 3 s | Requiem code, may differ from the mod |
+| Umvuthana Crane (`umvuthana_crane`) | Melee hit. | Heals the creature you aim at and gives it sun block; aimed at nothing or while sneaking, does so to itself. | 8 s | Requiem code, may differ from the mod |
+| Umvuthana Raptor (`umvuthana_raptor`) | Weapon slash with the mod's own animation, landing after a short wind-up. | Roars and calls two umvuthana for 30 seconds. | 30 s | Requiem code, may differ from the mod |
+| Umvuthi, the Sunbird (`umvuthi`) | Solar flare that knocks back everyone nearby, or a sunstrike on a distant target under open sky. | Solar beam that follows your look; while sneaking, a supernova. | 12 s | Requiem code, may differ from the mod |
 
 ## Traits, inventory and food
 
