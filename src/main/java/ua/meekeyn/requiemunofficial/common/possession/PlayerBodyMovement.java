@@ -15,7 +15,58 @@ public final class PlayerBodyMovement {
     private static final double DASH_SPEED = 0.5D;
     private static final double DASH_DRAG = 0.87D;
 
+    /** Два натискання стрибка швидше за це вимикають політ. */
+    private static final int DOUBLE_PRESS_TICKS = 7;
+    /** Натискання одразу після землі — це звичайний стрибок, а не зліт (вхід на сервері трохи запізнюється). */
+    private static final int LEFT_GROUND_TICKS = 3;
+    private static final String FLIGHT_ON = "RequiemFlightOn";
+    private static final String JUMP_DOWN = "RequiemJumpDown";
+    private static final String GROUND_TICK = "RequiemGroundTick";
+    private static final String PRESS_TICK = "RequiemJumpPressTick";
+    private static final String CLIENT_STEP = "RequiemExtendedClientBodyStep";
+
     private PlayerBodyMovement() { }
+
+    /** Чи летить зараз гравець у тілі, яке вміє літати. */
+    public static boolean isFlying(Player player) {
+        return player.getPersistentData().getBoolean(FLIGHT_ON);
+    }
+
+    /**
+     * Крилате тіло ходить і падає за звичайною фізикою. Політ вмикає повторне натискання стрибка в повітрі,
+     * вимикають приземлення, вода або подвійне натискання.
+     */
+    private static boolean toggleFlight(Player player, boolean jump) {
+        var state = player.getPersistentData();
+        int now = player.tickCount;
+        boolean flying = state.getBoolean(FLIGHT_ON);
+        if (player.onGround()) {
+            state.putInt(GROUND_TICK, now);
+            flying = false;
+        }
+        if (jump && !state.getBoolean(JUMP_DOWN) && !player.onGround()
+                && Math.abs(now - state.getInt(GROUND_TICK)) > LEFT_GROUND_TICKS) {
+            if (!flying) {
+                flying = true;
+                state.putInt(PRESS_TICK, now);
+            } else if (Math.abs(now - state.getInt(PRESS_TICK)) <= DOUBLE_PRESS_TICKS) {
+                flying = false;
+            } else {
+                state.putInt(PRESS_TICK, now);
+            }
+        }
+        if (player.isInWater() || player.isInLava()) {
+            flying = false;
+        }
+        state.putBoolean(JUMP_DOWN, jump);
+        state.putBoolean(FLIGHT_ON, flying);
+        return flying;
+    }
+
+    /** Крок тіла: як у самого моба, а великі тіла піднімаються на блок, як кінь. */
+    private static float stepHeight(LivingEntity host) {
+        return Math.max(Math.max(StepHeight.get(host), 0.6F), host.getBbHeight() >= 2.0F ? 1.0F : 0.0F);
+    }
 
     public static LivingEntity host(Player player) {
         LivingEntity host = PossessionManager.getBeta16PlayerBodyHost(player);
@@ -43,17 +94,29 @@ public final class PlayerBodyMovement {
                 player.noPhysics = state.getBoolean(active + "NoPhysics");
                 player.setNoGravity(state.getBoolean(active + "NoGravity"));
                 state.remove(active);
+                if (state.contains(CLIENT_STEP)) {
+                    StepHeight.set(player, state.getFloat(CLIENT_STEP));
+                    state.remove(CLIENT_STEP);
+                }
+                state.remove(FLIGHT_ON);
                 state.remove(active + "NoPhysics");
                 state.remove(active + "NoGravity");
                 player.refreshDimensions();
             } else if (host != null && !state.contains(active)) {
                 state.putBoolean(active, true);
+                state.putFloat(CLIENT_STEP, StepHeight.get(player));
                 state.putBoolean(active + "NoPhysics", player.noPhysics);
                 state.putBoolean(active + "NoGravity", player.isNoGravity());
                 player.refreshDimensions();
             }
         }
-        if (host == null) return;
+        if (host == null) {
+            state.remove(FLIGHT_ON);
+            return;
+        }
+        if (StepHeight.get(player) != stepHeight(host)) {
+            StepHeight.set(player, stepHeight(host));
+        }
         var dimensions = host.getDimensions(player.getPose());
         if (player.getBbWidth() != dimensions.width() || player.getBbHeight() != dimensions.height()) {
             player.refreshDimensions();
@@ -68,7 +131,7 @@ public final class PlayerBodyMovement {
         }
         boolean swim = (player.isInWater() || player.isInLava()) && profile.canSwim();
         boolean fly = !player.isInWater() && !player.isInLava() && (profile.forcesFlight()
-                || profile.canFly() && (!player.onGround() || jump));
+                || profile.canFly() && toggleFlight(player, jump));
         boolean anchored = host.getType().is(ModTags.IMMOVABLE);
         player.noPhysics = profile.phasesThroughWalls();
         player.setNoGravity(fly || anchored || swim);

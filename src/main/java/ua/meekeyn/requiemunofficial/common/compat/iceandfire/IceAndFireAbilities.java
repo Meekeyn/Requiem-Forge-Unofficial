@@ -52,6 +52,7 @@ import ua.meekeyn.requiemunofficial.common.compat.CompatRegistrar;
 import ua.meekeyn.requiemunofficial.common.possession.AbilityEffects;
 import ua.meekeyn.requiemunofficial.common.possession.AbilityElement;
 import ua.meekeyn.requiemunofficial.common.possession.AbilityTasks;
+import ua.meekeyn.requiemunofficial.common.possession.PlayerBodyMovement;
 import ua.meekeyn.requiemunofficial.common.possession.PossessionManager;
 
 /**
@@ -169,7 +170,7 @@ public final class IceAndFireAbilities {
         if (host == null || !isDragon(host) || !MOD.equals(BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace())) {
             return;
         }
-        boolean airborne = !player.onGround() && !player.isInWater() && !player.isInLava();
+        boolean airborne = PlayerBodyMovement.isFlying(player) && !player.onGround();
         boolean moving = player.getKnownMovement().horizontalDistanceSqr() > 0.01D;
         CompatReflection.call(host, "setFlying", airborne && moving);
         CompatReflection.call(host, "setHovering", airborne && !moving);
