@@ -103,6 +103,18 @@ public final class CoreDataGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void soullessPlayerKeepsOwnRotation(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setYRot(10.0F);
+        ua.meekeyn.requiemunofficial.common.soul.EntitySoulManager.removeSoul(player);
+        player.setYRot(90.0F);
+        ua.meekeyn.requiemunofficial.common.soul.EntitySoulManager.onLivingTick(
+                new net.neoforged.neoforge.event.tick.EntityTickEvent.Pre(player));
+        helper.assertTrue(player.getYRot() == 90.0F, "A soulless player must not be frozen at the old rotation");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void morticianOffersOriginalSoulTrades(GameTestHelper helper) {
         MorticianEntity mortician = ModEntities.MORTICIAN.get().create(helper.getLevel());
         helper.assertTrue(mortician != null, "Mortician entity must be creatable");
