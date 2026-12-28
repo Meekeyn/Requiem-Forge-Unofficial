@@ -1,0 +1,20 @@
+{
+  "entities": [
+    "hmag:wither_skeleton_girl"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 4.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:wither",
+        "duration": 200,
+        "amplifier": 0
+      }
+    ]
+  }
+}

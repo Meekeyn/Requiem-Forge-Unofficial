@@ -12,6 +12,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
@@ -83,6 +84,11 @@ public final class CompatModsGameTests {
 
     private static final List<String> MODS = List.of(
             "born_in_chaos_v1", "mowziesmobs", "iceandfire", "grimoireofgaia", "hmag", "alexsmobs");
+    /** Здібність цих мобів кличе родичів, тож поруч потрібен хоча б один. */
+    private static final Map<String, String> STATES = Map.of("mowziesmobs:foliaath", "getActivateTarget",
+            "alexsmobs:maned_wolf", "getShakingTime");
+    private static final Set<String> CALLERS = Set.of("grimoireofgaia:ant", "grimoireofgaia:dryad",
+            "grimoireofgaia:mermaid", "grimoireofgaia:sporeling", "grimoireofgaia:yuki_onna");
     private static final int RADIUS = 24;
     private static final int HEIGHT = 20;
 
@@ -99,9 +105,15 @@ public final class CompatModsGameTests {
 
     private enum Press {
         ATTACK_FREE("attack, no target", PossessionActionPacket.Action.ATTACK, AbilityKey.ATTACK, false, 20),
-        ABILITY_FREE("ability, no target", PossessionActionPacket.Action.INTERACT, AbilityKey.ABILITY, false, 40),
+        ABILITY_FREE("ability, no target", PossessionActionPacket.Action.INTERACT, AbilityKey.ABILITY, false, 80),
         ATTACK_TARGET("attack, target", PossessionActionPacket.Action.ATTACK, AbilityKey.ATTACK, true, 30),
-        ABILITY_TARGET("ability, target", PossessionActionPacket.Action.INTERACT, AbilityKey.ABILITY, true, 70);
+        ABILITY_TARGET("ability, target 5 blocks away", PossessionActionPacket.Action.INTERACT, AbilityKey.ABILITY,
+                true, 80),
+        ABILITY_NEAR("ability, target close", PossessionActionPacket.Action.INTERACT, AbilityKey.ABILITY, true, 80),
+        /** Без натискання: опівдні під відкритим небом тіло не має зникати, кам'яніти чи засинати. */
+        NOON("noon", null, null, false, 60),
+        /** Без натискання: поранене тіло лишається тілом або стає новою подобою разом із гравцем. */
+        WOUNDED("wounded", null, null, true, 20);
 
         final String title;
         final PossessionActionPacket.Action action;
@@ -127,6 +139,7 @@ public final class CompatModsGameTests {
         private final List<String> notes = new ArrayList<>();
         private final List<String> rows = new ArrayList<>();
         private final Map<String, List<String>> problems = new TreeMap<>();
+        private final Map<String, int[]> visible = new TreeMap<>();
         private final ErrorCollector errors = new ErrorCollector();
         private final java.util.function.Consumer<ServerTickEvent.Post> listener = event -> tick();
         private Trial trial;
@@ -218,10 +231,22 @@ public final class CompatModsGameTests {
         }
 
         private void resetArena() {
+            clearEntities(null);
+            restoreBlocks();
+        }
+
+        private void clearEntities(Mob body) {
             for (Entity entity : level.getEntities((Entity) null, new AABB(center).inflate(80.0D),
-                    entity -> !(entity instanceof ServerPlayer))) {
-                entity.discard();
+                    entity -> !(entity instanceof ServerPlayer) && entity != body)) {
+                // Сегменти довгого тіла лишаються.
+                if (body == null || trial == null
+                        || !PossessionManager.isPossessorHostCollisionPair(trial.player, entity)) {
+                    entity.discard();
+                }
             }
+        }
+
+        private void restoreBlocks() {
             for (BlockPos pos : BlockPos.betweenClosed(center.offset(-RADIUS, -1, -RADIUS),
                     center.offset(RADIUS, HEIGHT, RADIUS))) {
                 Block wanted = pos.getY() < center.getY() ? Blocks.STONE : Blocks.AIR;
@@ -252,6 +277,8 @@ public final class CompatModsGameTests {
         private void write(String status) {
             StringBuilder text = new StringBuilder("# Possession abilities on real mods\n\n");
             notes.forEach(note -> text.append("- ").append(note).append('\n'));
+            visible.forEach((mod, count) -> text.append("- ").append(mod).append(": ability visibly worked for ")
+                    .append(count[0]).append(" of ").append(count[1]).append(" mobs\n"));
             text.append("- mobs tested: ").append(rows.size()).append(" of ").append(queue.size()).append('\n');
             if (status != null) {
                 text.append("\n**").append(status).append("**\n");
@@ -265,7 +292,7 @@ public final class CompatModsGameTests {
             for (Press press : Press.values()) {
                 text.append(' ').append(press.title).append(" |");
             }
-            text.append(" Errors |\n| --- | --- | --- | --- | --- | --- | --- |\n");
+            text.append(" Errors |\n| --- | --- |" + " --- |".repeat(Press.values().length + 1) + "\n");
             rows.forEach(row -> text.append(row).append('\n'));
             try {
                 Files.createDirectories(file.getParent());
@@ -285,6 +312,15 @@ public final class CompatModsGameTests {
             private ServerPlayer player;
             private Mob host;
             private Mob target;
+            /** Ефекти, які тіло накладає на себе саме, без жодної здібності. */
+            private final Set<MobEffect> passive = new HashSet<>();
+            /** Усі ефекти тіла за час спостереження: короткі встигають скінчитися. */
+            private final Set<MobEffect> hostSeen = new HashSet<>();
+            private Mob kin;
+            /** Стан тіла до натискання для здібностей, що змінюють лише його. */
+            private Object state;
+            private boolean abilityWorked;
+            private int rest;
             private int press = -1;
             private int ticks;
             private Snapshot before;
@@ -303,18 +339,33 @@ public final class CompatModsGameTests {
                         problem("body lost", id + " (before the first press: " + lossReason() + ")");
                         return false;
                     }
-                    return ++ticks < 5 || begin(0);
-                }
-                if (!keepAlive()) {
-                    cells[press] = "body lost: " + lossReason();
-                    problem("body lost", id + " (" + Press.values()[press].title + ": " + lossReason() + ")");
-                    return false;
+                    passive.addAll(Snapshot.effects(host));
+                    return ++ticks < 40 || begin(0);
                 }
                 Press current = Press.values()[press];
+                if (!keepAlive()) {
+                    LivingEntity form = RequiemApi.getPossessedHost(player);
+                    if (form != null && form.isAlive()) {
+                        // Тіло саме стало іншим мобом, і гравець перейшов разом із ним.
+                        cells[press] = lossReason();
+                        problem("became another mob", id + " (" + current.title + ": " + lossReason() + ")");
+                    } else {
+                        cells[press] = "body lost: " + lossReason();
+                        problem("body lost", id + " (" + current.title + ": " + lossReason() + ")");
+                    }
+                    return false;
+                }
+                hostSeen.addAll(Snapshot.effects(host));
                 if (++ticks < current.window) {
                     return true;
                 }
-                evaluate(current);
+                if (ticks == current.window) {
+                    evaluate(current);
+                }
+                // Довга анімація боса ще триває: наступне натискання під час неї нічого не робить.
+                if (host.getPersistentData().getLong("RequiemMowzieBusyUntil") > level.getGameTime() && rest++ < 200) {
+                    return true;
+                }
                 return press + 1 < Press.values().length && begin(press + 1);
             }
 
@@ -328,6 +379,9 @@ public final class CompatModsGameTests {
                 EventHooks.finalizeMobSpawn(host, level, level.getCurrentDifficultyAt(center),
                         MobSpawnType.COMMAND, null);
                 level.addFreshEntity(host);
+                // Вершник чи скакун, із яким моб з'явився, заважає вселенню.
+                host.stopRiding();
+                List.copyOf(host.getPassengers()).forEach(Entity::discard);
                 // Природно з'являються й дитинчата; здібності перевіряємо на дорослому драконі (4-та стадія).
                 if (id.startsWith("iceandfire:") && id.endsWith("_dragon")) {
                     CompatReflection.call(host, "growDragon", 100);
@@ -358,7 +412,7 @@ public final class CompatModsGameTests {
                 LivingEntity current = RequiemApi.getPossessedHost(player);
                 return current != null ? "now in " + BuiltInRegistries.ENTITY_TYPE.getKey(current.getType())
                         : host.isRemoved() ? "host removed, " + host.getRemovalReason()
-                        : host.isAlive() ? "released" : "host died";
+                        : host.isAlive() ? "released" : "host died of " + (host.getLastDamageSource() == null ? "nothing" : host.getLastDamageSource().getMsgId());
             }
 
             /** false, якщо гравець уже не в тілі. */
@@ -367,8 +421,8 @@ public final class CompatModsGameTests {
                 if (host.isRemoved() || RequiemApi.getPossessedHost(player) != host) {
                     return false;
                 }
-                if (host.isAlive()) {
-                    host.setHealth(host.getMaxHealth());
+                if (host.isAlive() && press != Press.WOUNDED.ordinal()) {
+                    host.setHealth(Math.max(host.getHealth(), healthFloor()));
                 }
                 if (target != null && target.isAlive()) {
                     aim();
@@ -376,10 +430,25 @@ public final class CompatModsGameTests {
                 return true;
             }
 
+            /** Під здібністю тіло трохи поранене, щоб лікування було видно; викрадач життя від рани перетворився б. */
+            private float healthFloor() {
+                boolean hurt = press >= 0 && Press.values()[press].key == AbilityKey.ABILITY
+                        && !id.endsWith(":lifestealer");
+                return host.getMaxHealth() * (hurt ? 0.9F : 1.0F);
+            }
+
             private boolean begin(int index) {
                 press = index;
                 ticks = 0;
+                rest = 0;
                 Press current = Press.values()[index];
+                clearEntities(host);
+                restoreBlocks();
+                kin = null;
+                host.removeAllEffects();
+                host.clearFire();
+                level.setDayTime(current == Press.NOON ? 6000L : 18000L);
+                level.setWeatherParameters(6000, 0, false, false);
                 player.absMoveTo(origin.x, origin.y, origin.z, 0.0F, 0.0F);
                 player.setDeltaMovement(Vec3.ZERO);
                 PossessionManager.syncBeta16HostToPlayer(player, host);
@@ -392,15 +461,32 @@ public final class CompatModsGameTests {
                     target.setNoAi(true);
                     target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0D);
                     target.setHealth(1000.0F);
-                    double gap = current.key == AbilityKey.ATTACK ? 1.0D : 5.0D;
+                    double gap = current == Press.ABILITY_TARGET ? 5.0D : 1.0D;
                     target.moveTo(origin.x, origin.y, origin.z + host.getBbWidth() * 0.5D + gap, 180.0F, 0.0F);
                     level.addFreshEntity(target);
                     aim();
                 }
                 host.getPersistentData().remove("RequiemNextHostAttack");
                 host.getPersistentData().remove("RequiemNextHostInteract");
-                before = new Snapshot(host, player, target);
-                PossessionManager.handleAction(player, current.action);
+                if (current == Press.ABILITY_TARGET && CALLERS.contains(id)
+                        && type.create(level) instanceof Mob relative) {
+                    kin = relative;
+                    kin.moveTo(origin.x + 8.0D, origin.y, origin.z, 0.0F, 0.0F);
+                    EventHooks.finalizeMobSpawn(kin, level, level.getCurrentDifficultyAt(center),
+                            MobSpawnType.COMMAND, null);
+                    level.addFreshEntity(kin);
+                }
+                host.setHealth(healthFloor());
+                before = new Snapshot(player, target);
+                state = STATES.containsKey(id) ? CompatReflection.get(host, STATES.get(id)) : null;
+                hostSeen.clear();
+                if (current.action != null) {
+                    PossessionManager.handleAction(player, current.action);
+                } else if (current == Press.WOUNDED) {
+                    host.invulnerableTime = 0;
+                    host.setHealth(Math.max(1.5F, Math.min(10.0F, host.getMaxHealth() * 0.05F)));
+                    host.hurt(level.damageSources().mobAttack(target), 0.5F);
+                }
                 return true;
             }
 
@@ -412,7 +498,33 @@ public final class CompatModsGameTests {
             }
 
             private void evaluate(Press current) {
-                List<String> changes = before.changes(host, player, target);
+                if (host.isSleeping()) {
+                    problem("asleep while possessed", id + " (" + current.title + ")");
+                }
+                if (current.key == null) {
+                    cells[press] = "kept";
+                    return;
+                }
+                List<String> changes = before.changes(player, target);
+                hostSeen.removeAll(passive);
+                hostSeen.forEach(effect -> changes.add("host " + BuiltInRegistries.MOB_EFFECT.getKey(effect)));
+                if (current.key == AbilityKey.ABILITY) {
+                    if (host.getHealth() > host.getMaxHealth() * 0.9F + 0.4F) {
+                        changes.add(String.format(Locale.ROOT, "host healed %.1f",
+                                host.getHealth() - host.getMaxHealth() * 0.9F));
+                    }
+                    if (kin != null && target != null && kin.getTarget() == target) {
+                        changes.add("kin attacks the target");
+                    }
+                    String getter = STATES.get(id);
+                    if (getter != null && !Objects.equals(state, CompatReflection.get(host, getter))) {
+                        changes.add(getter + " " + state + " -> " + CompatReflection.get(host, getter));
+                    }
+                    if (level.getLevelData().isRaining()) {
+                        changes.add("rain");
+                    }
+                    abilityWorked |= !changes.isEmpty();
+                }
                 boolean used = host.getPersistentData().contains(current.key == AbilityKey.ATTACK
                         ? "RequiemNextHostAttack" : "RequiemNextHostInteract");
                 // Власні аури боса не мають діяти на гравця, що ним керує.
@@ -425,13 +537,19 @@ public final class CompatModsGameTests {
                 }
                 String source = PossessionAbilityManager.describeSource(type, current.key);
                 cells[press] = source + ": " + (!changes.isEmpty() ? String.join(", ", changes) : used ? "used" : "-");
-                if (current.target && changes.isEmpty()) {
-                    problem((current.key == AbilityKey.ATTACK ? "attack" : "ability") + (used
-                            ? " started but changed nothing" : " did nothing with a target"), id);
+                if (current == Press.ATTACK_TARGET && changes.isEmpty()) {
+                    problem("attack " + (used ? "started but changed nothing" : "did nothing with a target"), id);
+                }
+                if (current == Press.ABILITY_NEAR && !abilityWorked) {
+                    problem("ability never changed anything", id + " (" + source + (used ? ", used)" : ")"));
                 }
             }
 
             private void close() {
+                int[] count = visible.computeIfAbsent(id.substring(0, id.indexOf(':')), unused -> new int[2]);
+                count[0] += abilityWorked ? 1 : 0;
+                count[1]++;
+                level.setDayTime(18000L);
                 if (host != null) {
                     size = String.format(Locale.ROOT, "%.1fx%.1f", host.getBbWidth(), host.getBbHeight());
                 }
@@ -460,21 +578,19 @@ public final class CompatModsGameTests {
 
         private final class Snapshot {
             private final Set<Integer> entities = new HashSet<>();
-            private final Set<MobEffect> hostEffects;
             private final Vec3 hostAt;
             private final float targetHealth;
             private final Vec3 targetAt;
             private final int blocks = changedBlocks();
 
-            private Snapshot(Mob host, ServerPlayer player, Mob target) {
+            private Snapshot(ServerPlayer player, Mob target) {
                 nearby().forEach(entity -> entities.add(entity.getId()));
-                hostEffects = effects(host);
                 hostAt = player.position();
                 targetHealth = target == null ? 0.0F : target.getHealth();
                 targetAt = target == null ? Vec3.ZERO : target.position();
             }
 
-            private List<String> changes(Mob host, ServerPlayer player, Mob target) {
+            private List<String> changes(ServerPlayer player, Mob target) {
                 List<String> changes = new ArrayList<>();
                 if (target != null) {
                     if (!target.isAlive()) {
@@ -502,11 +618,6 @@ public final class CompatModsGameTests {
                     }
                 }
                 spawned.forEach((name, count) -> changes.add("spawned " + count + " " + name));
-                for (MobEffect effect : effects(host)) {
-                    if (!hostEffects.contains(effect)) {
-                        changes.add("host " + BuiltInRegistries.MOB_EFFECT.getKey(effect));
-                    }
-                }
                 if (player.position().distanceTo(hostAt) > 0.5D || player.getDeltaMovement().horizontalDistance() > 0.2D) {
                     Vec3 moved = player.position().subtract(hostAt);
                     Vec3 speed = player.getDeltaMovement();
@@ -525,7 +636,7 @@ public final class CompatModsGameTests {
             }
 
             /** Пасивні ефекти тіла (подих, вогнестійкість) накладаються самі й здібністю не є. */
-            private Set<MobEffect> effects(LivingEntity entity) {
+            private static Set<MobEffect> effects(LivingEntity entity) {
                 Set<MobEffect> effects = new HashSet<>();
                 for (MobEffectInstance effect : entity.getActiveEffects()) {
                     if (!effect.isAmbient()) {

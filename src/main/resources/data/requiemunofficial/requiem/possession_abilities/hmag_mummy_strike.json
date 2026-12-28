@@ -1,0 +1,26 @@
+{
+  "entities": [
+    "hmag:giant_mummy"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 4.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:hunger",
+        "duration": 300,
+        "amplifier": 0
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 300,
+        "amplifier": 0
+      }
+    ]
+  }
+}

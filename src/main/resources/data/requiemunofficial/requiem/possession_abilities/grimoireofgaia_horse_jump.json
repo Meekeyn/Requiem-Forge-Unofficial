@@ -1,0 +1,16 @@
+{
+  "entities": [
+    "grimoireofgaia:horse"
+  ],
+  "ability": {
+    "cooldown": 50,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "leap",
+        "horizontal": 1.0,
+        "vertical": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "hmag:spider_nest"
+  ],
+  "ability": {
+    "cooldown": 200,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "minecraft:cave_spider",
+        "count": 2,
+        "lifetime": 600
+      }
+    ]
+  }
+}

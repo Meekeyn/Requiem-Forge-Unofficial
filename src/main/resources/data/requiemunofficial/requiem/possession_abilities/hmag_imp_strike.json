@@ -1,0 +1,26 @@
+{
+  "entities": [
+    "hmag:imp"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 4.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:mining_fatigue",
+        "duration": 300,
+        "amplifier": 0
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:weakness",
+        "duration": 300,
+        "amplifier": 0
+      }
+    ]
+  }
+}

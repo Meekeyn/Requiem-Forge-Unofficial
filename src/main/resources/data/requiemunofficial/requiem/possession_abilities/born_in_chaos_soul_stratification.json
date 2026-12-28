@@ -1,0 +1,25 @@
+{
+  "entities": [
+    "born_in_chaos_v1:sir_the_headless"
+  ],
+  "ability": {
+    "cooldown": 160,
+    "reach": 5,
+    "actions": [
+      {
+        "type": "damage",
+        "amount": 6
+      },
+      {
+        "type": "effect",
+        "effect": "born_in_chaos_v1:soul_stratification",
+        "duration": 160,
+        "amplifier": 0
+      },
+      {
+        "type": "sound",
+        "sound": "born_in_chaos_v1:haha"
+      }
+    ]
+  }
+}

@@ -24,7 +24,7 @@ None of these is required.
 
 - **Guide and viewers:** JEI; Oracle Index (shows the in-game guide, needs Architectury API); Universal Multiblock Viewer (3D obelisk guide).
 - **Jade** and **Origins**: integration code exists, but has not been verified in game on this branch.
-- **Mob data:** Born in Chaos, Mowzie's Mobs, Ice and Fire, Grimoire of Gaia 4, Hostile Mobs and Girls, Alex's Mobs and others. The data for the first five is new and **has not been tested in game** with those mods; Alex's Mobs has not been tested in game on 1.21.1 either (only unofficial ports and forks exist for this version).
+- **Mob data:** Born in Chaos, Mowzie's Mobs, Ice and Fire, Grimoire of Gaia 4, Hostile Mobs and Girls, Alex's Mobs and others. Each mod page lists what every mob can do.
 
 Exact versions and links are on the in-game "Supported mods" page: [supported.mdx](src/main/resources/assets/oracle_index/books/requiemunofficial/docs/mods/supported.mdx).
 

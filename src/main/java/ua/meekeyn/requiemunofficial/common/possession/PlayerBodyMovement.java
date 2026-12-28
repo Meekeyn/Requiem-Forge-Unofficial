@@ -12,6 +12,9 @@ import ua.meekeyn.requiemunofficial.mixin.LivingEntityAccessor;
 
 /** Видові параметри застосовуються до фізичного гравця перед єдиним vanilla travel. */
 public final class PlayerBodyMovement {
+    private static final double DASH_SPEED = 0.5D;
+    private static final double DASH_DRAG = 0.87D;
+
     private PlayerBodyMovement() { }
 
     public static LivingEntity host(Player player) {
@@ -111,6 +114,12 @@ public final class PlayerBodyMovement {
             double yaw = Math.toRadians(player.getYRot());
             Vec3 current = player.getDeltaMovement();
             double inertia = Math.max(0.0D, Math.min(1.0D, profile.inertia()));
+            // Ривок здібності швидший за власний хід тіла: його не гасять ні натиснута клавіша, ні інерція виду.
+            if (current.horizontalDistance() > Math.max(DASH_SPEED, speed * 1.25D)) {
+                player.setDeltaMovement(current.scale(Math.max(inertia, DASH_DRAG)));
+                player.fallDistance = 0;
+                return Vec3.ZERO;
+            }
             boolean horizontal = Math.abs(input.x) + Math.abs(input.z) > 1.0E-5D;
             double y = player.yya != 0 ? requested.y * speed : current.y * inertia;
             if (profile.swimMode() == EntityMobilityManager.MobilityMode.FLOATING && player.yya == 0 && fluid) {

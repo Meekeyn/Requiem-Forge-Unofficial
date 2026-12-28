@@ -13,36 +13,103 @@ Mod id `alexsmobs`. Entries apply only when this mod is installed.
 
 Creatures with data: **101**.
 
-## Abilities (from code)
+## Abilities
 
-Alex's Mobs is detected only by registry id, with no compile dependency. Animation calls use reflection and fail silently if names differ. **Attack key** effects:
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-| Group | Creatures | Effect |
-| --- | --- | --- |
-| Fireballs | `sunbird`, `straddler` | Small fireball (sunbird) or large fireball (straddler), also forward without a target (reach 15, cooldown 24) |
-| Gust | `guster` | Knockback, Slowness 50 ticks, 4 damage; gust forward in a 6 block radius without a target |
-| Kick | `kangaroo` | Kick or punch, knockback and lift, 3 damage |
-| Teleporting attackers | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Teleport about 1.8 blocks behind the target, then 3 damage |
-| Poison | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Poison 100 ticks (rattlesnake stronger) |
-| Slowing grabbers | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Pull the target toward you, Slowness 60 ticks (strong) |
-| Cold and dark | `froststalker`, `skreecher` | Slowness plus freezing (froststalker), Darkness plus Slowness (skreecher) |
-| Status | `skunk` Blindness and Nausea; `soul_vulture` Wither; `crimson_mosquito` Weakness and heals you 2 | |
-| Whales | `cachalot_whale`, `orca` | Knockback and push down |
-| Chargers | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Run into the target |
-| Heavy hitters | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Stronger knockback and lift (rhinoceros, elephant, void_worm strongest) |
-
-**Ability key:**
-
-| Creature | Action | Cooldown |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Teleport up to 32 blocks forward | 40 |
-| `guster` | Gust forward | 30 |
-| `kangaroo` | Leap (1.2 forward, 0.7 up) | 30 |
-| `roadrunner`, `gazelle` | Long leap (1.8 forward, 0.25 up) | 40 |
-
-**Passive rules:** fireproof and water-hurt group (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) get Fire Resistance, lava swimming and take water damage. Water breathers (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) breathe water. Night-eyed: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Jump power: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
-
-Healing food (data): herbivores eat plants, carnivores raw meat, fish eaters raw fish.
+| Creature | Attack key | Ability key | Cooldown |
+| --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | Bites or grabs the target, pulls it closer and slows it. | Lunges forward and hits everyone in the way, slowing them. | 4 s |
+| Anaconda (`anaconda`) | Bites or grabs the target, pulls it closer and slows it. | Coils around the target and squeezes it for four seconds. | 8 s |
+| Anteater (`anteater`) | Melee hit. | Slashes twice in front of itself. | 4 s |
+| Bald Eagle (`bald_eagle`) | Melee hit. | Lunges forward and hits everyone in the way. | 3 s |
+| Banana Slug (`banana_slug`) | Melee hit. | Leaves a puddle of slime that slows others for eight seconds. | 8 s |
+| Bison (`bison`) | Heavy melee hit that throws the target back. | Charges where you look and tosses everyone in the way. | 6 s |
+| Blobfish (`blobfish`) | Melee hit. | Dashes forward. | 1.5 s |
+| Blue Jay (`blue_jay`) | Melee hit. | Sings and highlights creatures within 32 blocks for ten seconds, even through walls. | 20 s |
+| Bone Serpent (`bone_serpent`) | Melee hit. | Lunges forward and hits everyone in the way, setting them on fire. | 4 s |
+| Bunfungus (`bunfungus`) | Heavy melee hit that throws the target back. | Leaps and slams down, hurting everyone around the landing spot. | 5 s |
+| Cachalot Whale (`cachalot_whale`) | Melee hit that knocks the target away and drags it down. | Charges where you look and tosses everyone in the way. | 10 s |
+| Caiman (`caiman`) | Melee hit. | Holds the target in its grip and hurts it repeatedly. | 6 s |
+| Capuchin Monkey (`capuchin_monkey`) | Melee hit. | Throws a stone. | 2 s |
+| Catfish (`catfish`) | Melee hit. | Swallows nearby items, or a small weak mob if large; spits them out when full, otherwise dashes forward. | 3 s |
+| Cave Centipede (`centipede_head`) | Melee hit. | Lunges forward and hits everyone in the way, poisoning them. | 4 s |
+| Cockroach (`cockroach`) | Melee hit. | Dashes forward. | 1.5 s |
+| Comb Jelly (`comb_jelly`) | Melee hit. | Dashes forward. | 1.5 s |
+| Cosmaw (`cosmaw`) | Teleports next to the target and hits it. | Teleports up to 32 blocks where you look. | 2 s |
+| Cosmic Cod (`cosmic_cod`) | Melee hit. | Teleports up to 32 blocks where you look. | 2 s |
+| Crimson Mosquito (`crimson_mosquito`) | Melee hit that weakens the target and heals the mosquito. | Spits three drops of blood. | 3 s |
+| Crocodile (`crocodile`) | Bites or grabs the target, pulls it closer and slows it. | Grabs the target in a death roll and bites it for two seconds. | 7 s |
+| Crow (`crow`) | Melee hit. | Lunges forward and hits everyone in the way. | 2.5 s |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | Melee hit. | Dashes forward. | 1.5 s |
+| Dropbear (`dropbear`) | Melee hit. | Leaps and slams down, hurting everyone around the landing spot. | 5 s |
+| Elephant (`elephant`) | Heavy melee hit that throws the target back. | Stomps, hurting and tossing everyone within 6 blocks. | 7 s |
+| Emu (`emu`) | Melee hit. | Dodges to a random side and takes less damage for a moment. | 2 s |
+| Endergrade (`endergrade`) | Teleports next to the target and hits it. | Teleports up to 32 blocks where you look. | 2 s |
+| Enderiophage (`enderiophage`) | Teleports next to the target and hits it. | Teleports up to 32 blocks where you look. | 2 s |
+| Farseer (`farseer`) | Melee hit. | Fires a two-second laser where you look. | 8 s |
+| Flutter (`flutter`) | Melee hit. | Spits three pollen balls that home in on the target. | 3 s |
+| Fly (`fly`) | Melee hit. | Dashes forward. | 1.5 s |
+| Flying Fish (`flying_fish`) | Melee hit. | Leaps up and forward with its fins spread. | 2.5 s |
+| Frilled Shark (`frilled_shark`) | Melee hit. | Lunges forward and hits everyone in the way, making them bleed. | 4 s |
+| Froststalker (`froststalker`) | Melee hit that slows and freezes the target. | Fires four bursts of ice shards forward. | 6 s |
+| Gazelle (`gazelle`) | Melee hit. | Dashes forward. | 2 s |
+| Gelada Monkey (`gelada_monkey`) | Melee hit. | Scares mobs within 8 blocks: they drop their target, flee and weaken. | 8 s |
+| Giant Squid (`giant_squid`) | Bites or grabs the target, pulls it closer and slows it. | Holds the target with its tentacles and hurts it for three seconds. | 8 s |
+| Gorilla (`gorilla`) | Heavy melee hit that throws the target back. | Pounds its chest, throwing back and weakening everyone within 5 blocks. | 8 s |
+| Grizzly Bear (`grizzly_bear`) | Heavy melee hit that throws the target back. | Rears up and strikes three times in front of itself. | 5 s |
+| Guster (`guster`) | Hits the target, throws it back and slows it; without a target blows a gust forward. | Lifts and whirls everyone within 5 blocks, hurting them. | 5 s |
+| Hammerhead Shark (`hammerhead_shark`) | Melee hit. | Lunges forward and hits everyone in the way. | 3 s |
+| Hummingbird (`hummingbird`) | Melee hit. | Pollinates up to three nearby crops or saplings, making them grow; otherwise dashes forward. | 3 s |
+| Jerboa (`jerboa`) | Melee hit. | Jumps high and forward. | 1.5 s |
+| Kangaroo (`kangaroo`) | Heavy melee hit that throws the target back. | Lunges forward and hits everyone in the way. | 2 s |
+| Komodo Dragon (`komodo_dragon`) | Melee hit that poisons the target. | Lunges forward and hits everyone in the way, poisoning them. | 4 s |
+| Laviathan (`laviathan`) | Heavy melee hit that throws the target back. | Lunges forward and hits everyone in the way. | 4 s |
+| Leafcutter Ant (`leafcutter_ant`) | Melee hit. | Lunges with a bite and sends nearby ants at the target. | 4 s |
+| Lobster (`lobster`) | Melee hit. | Holds the target in its grip and hurts it repeatedly. | 4 s |
+| Maned Wolf (`maned_wolf`) | Melee hit. | Shakes for five seconds, attracting nearby animals with its smell. | 10 s |
+| Mantis Shrimp (`mantis_shrimp`) | Heavy melee hit that throws the target back. | Punches with great force, throwing targets far back; out of water it also sets them on fire. | 3 s |
+| Mimic Octopus (`mimic_octopus`) | Bites or grabs the target, pulls it closer and slows it. | On land mimics a creeper and explodes without breaking blocks; in water mimics a guardian and fires a beam. | 8 s |
+| Mimicube (`mimicube`) | Melee hit. | Hops forward; with a trident in hand throws it at the target instead. | 2 s |
+| Moose (`moose`) | Heavy melee hit that throws the target back. | Charges where you look and tosses everyone in the way. | 5 s |
+| Mudskipper (`mudskipper`) | Melee hit. | Spits a ball of mud that slows the target. | 2 s |
+| Mungus (`mungus`) | Melee hit. | Fires a spore beam that hurts mobs and then fertilizes the plant you look at. | 8 s |
+| Murmur (`murmur`) | Melee hit. | Sends its head flying at the target to bite it for up to eight seconds. | 10 s |
+| Murmur (`murmur_head`) | Melee hit. | Lunges forward and hits everyone in the way. | 3 s |
+| Orca (`orca`) | Melee hit that knocks the target away and drags it down. | Lunges forward and hits everyone in the way. | 4 s |
+| Platypus (`platypus`) | Melee hit. | Highlights creatures within 16 blocks for five seconds, even through walls. | 10 s |
+| Potoo (`potoo`) | Melee hit. | Opens its mouth with a call and dashes forward. | 2.5 s |
+| Raccoon (`raccoon`) | Melee hit. | Lunges forward and hits everyone in the way. | 2.5 s |
+| Rain Frog (`rain_frog`) | Melee hit. | Dances for three seconds, then starts or stops the rain. | 300 s |
+| Rattlesnake (`rattlesnake`) | Melee hit that poisons the target. | Scares mobs within 8 blocks: they drop their target, flee and weaken. | 8 s |
+| Rhinoceros (`rhinoceros`) | Heavy melee hit that throws the target back. | Charges where you look and tosses everyone in the way. | 6 s |
+| Roadrunner (`roadrunner`) | Melee hit. | Dashes forward. | 2 s |
+| Rocky Roller (`rocky_roller`) | Heavy melee hit that throws the target back. | Rolls forward, hitting everyone in the way; hitting a wall causes a quake. | 6 s |
+| Sea Bear (`sea_bear`) | Heavy melee hit that throws the target back. | Lunges forward and hits everyone in the way. | 4 s |
+| Seagull (`seagull`) | Melee hit. | Lunges forward and hits everyone in the way. | 2.5 s |
+| Seal (`seal`) | Melee hit. | Dashes forward. | 1.5 s |
+| Shoebill (`shoebill`) | Melee hit. | Lunges forward and hits everyone in the way. | 3 s |
+| Skelewag (`skelewag`) | Melee hit. | Lunges forward and hits everyone in the way. | 3 s |
+| Skreecher (`skreecher`) | Melee hit that slows the target and covers it in darkness. | Claps and shrieks, hurting everyone within 8 blocks and covering them in darkness. | 8 s |
+| Skunk (`skunk`) | Melee hit that blinds and nauseates the target. | Sprays a two-second stream that nauseates everyone it touches. | 8 s |
+| Snow Leopard (`snow_leopard`) | Melee hit. | Lunges forward and hits everyone in the way. | 4 s |
+| Soul Vulture (`soul_vulture`) | Melee hit that withers the target. | Lunges forward and hits everyone in the way, healing itself for each hit. | 4 s |
+| Spectre (`spectre`) | Teleports next to the target and hits it. | Teleports up to 32 blocks where you look. | 2 s |
+| Straddler (`straddler`) | Shoots a large exploding fireball. | Launches a stradpole where you look after a short windup. | 5 s |
+| Stradpole (`stradpole`) | Melee hit. | Lunges forward and hits everyone in the way, setting them on fire. | 3 s |
+| Sugar Glider (`sugar_glider`) | Melee hit. | Leaps forward and falls slowly for five seconds. | 3 s |
+| Sunbird (`sunbird`) | Shoots a small fireball. | Flares up and scorches everyone within 7 blocks with fire and the sunbird curse. | 10 s |
+| Tarantula Hawk (`tarantula_hawk`) | Melee hit that poisons the target. | Lunges forward and hits everyone in the way, giving them a debilitating sting. | 5 s |
+| Tasmanian Devil (`tasmanian_devil`) | Melee hit. | Scares mobs within 16 blocks: they drop their target, flee and weaken. | 10 s |
+| Terrapin (`terrapin`) | Melee hit. | Spins in its shell and slides forward, hitting everyone in the way. | 5 s |
+| Tiger (`tiger`) | Heavy melee hit that throws the target back. | Lunges forward and hits everyone in the way, slowing them. | 5 s |
+| Toucan (`toucan`) | Melee hit. | Lunges forward and hits everyone in the way. | 2.5 s |
+| Triops (`triops`) | Melee hit. | Dashes forward. | 1.5 s |
+| Tusklin (`tusklin`) | Heavy melee hit that throws the target back. | Charges where you look and tosses everyone in the way. | 5 s |
+| Underminer (`underminer`) | Melee hit. | Becomes invisible for six seconds. | 15 s |
+| Void Worm (`void_worm`) | Heavy melee hit that throws the target back. | Spits five void shots that home in on the target. | 8 s |
+| Warped Mosco (`warped_mosco`) | Heavy melee hit that throws the target back. | Slams the ground if the target is close, otherwise spits six blobs of hemolymph. | 7 s |
+| Warped Toad (`warped_toad`) | Melee hit that poisons the target. | Pulls the target in with its tongue and hurts it. | 3 s |
 
 ## Creature table
 

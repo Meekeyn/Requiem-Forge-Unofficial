@@ -13,8 +13,8 @@ Mod id `born_in_chaos_v1`. Optional; see [versions and links](supported.mdx). Cr
 | Group | Creatures |
 | --- | --- |
 | Possessable right away (soulless) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
-| Possessable after removing the soul | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
-| Cannot be possessed or captured | `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `spiritof_chaos`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+| Possessable after removing the soul | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| Cannot be possessed or captured | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
 
 A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
 
@@ -31,26 +31,82 @@ A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul 
 
 ## Abilities
 
-These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack can change or disable them.
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-| Creatures | Key | Effect | Cooldown, ticks |
+| Creature | Attack key | Ability key | Cooldown |
 | --- | --- | --- | --- |
-| `skeleton_demoman` | ability | shoots `fireball` | 120 |
-| `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `pumpkin_dunce` | attack | melee hit, ignite 4 s | 20 |
-| `felsteed` | ability | leap | 80 |
-| `glutton_fish` | attack | melee hit, `slowness` 3 3 s | 20 |
-| `glutton_fish` | ability | leap | 60 |
-| `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_lumberjack` | attack | melee hit, knockback | 30 |
-| `dread_hound`, `dread_hound_not_despawn` | attack | melee hit, `slowness` 2 3 s | 20 |
-| `decaying_zombie`, `decaying_zombie_not_despawn`, `swarmer`, `corpse_fly` | attack | melee hit, `infested` 1 5 s | 20 |
-| `zombie_clown`, `zombie_clown_not_despawn` | attack | melee hit, `nausea` 1 7 s | 20 |
-| `pumpkin_bruiser` | attack | melee hit, knockback | 30 |
-| `bloody_gadfly` | attack | melee hit, `poison` 1 4 s | 20 |
-| `scarlet_persecutor` | ability | teleport behind the target | 100 |
-| `thornshell_crab` | attack | melee hit, knockback | 20 |
-| `senor_pumpkin` | ability | leap | 60 |
-| `zombie_fisherman` | attack | melee hit, `hunger` 1 7 s | 20 |
-| `zombie_bruiser` | attack | melee hit, `slowness` 4 2 s, knockback | 30 |
+| Baby Skeleton (`baby_skeleton`) | Melee hit. | — | — |
+| Baby Spider (`baby_spider`) | Melee hit that poisons the target on hard difficulty. | Leaps forward. | 2 s |
+| Barrel Zombie (`barrel_zombie`) | Melee hit. | Releases two allied maggots for a short time. | 15 s |
+| Bloody Gadfly (`bloody_gadfly`) | Melee hit that poisons the target. | Bites the target, infects it with myiasis and regenerates. | 6 s |
+| Bone Imp (`bone_imp`) | Melee hit. | — | — |
+| Bonescaller (`bonescaller`) | Melee hit. | Summons two allied baby skeletons for a short time. | 20 s |
+| Bonescaller (`bonescaller_not_despawn`) | Melee hit. | Summons two allied baby skeletons for a short time. | 20 s |
+| Corpse Fish (`corpse_fish`) | Melee hit. | — | — |
+| Corpse Fly (`corpse_fly`) | Melee hit that infests the target; decaying zombies get infested with flies. | — | — |
+| Dark Vortex (`dark_vortex`) | Melee hit. | Fires a blinding projectile. | 2.5 s |
+| Decaying Zombie (`decaying_zombie`) | Melee hit that infests the target and leaves a rotten smell on it. | Releases a cloud of flies around the body that hurts and leaves a rotten smell. | 10 s |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | Melee hit that infests the target and leaves a rotten smell on it. | Releases a cloud of flies around the body that hurts and leaves a rotten smell. | 10 s |
+| Decrepit Skeleton (`decrepit_skeleton`) | Melee hit. | — | — |
+| Diamond Termite (`diamond_termite`) | Melee hit that causes mining fatigue. | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | Melee hit that fractures the target's bones. | Calls two allied dread hounds for a short time. | 25 s |
+| Door Knight (`door_knight`) | Melee hit that knocks the target back. | Raises the shield: strong damage resistance for three seconds. | 8 s |
+| Door Knight (`door_knight_not_despawn`) | Melee hit that knocks the target back. | Raises the shield: strong damage resistance for three seconds. | 8 s |
+| Dread Hound (`dread_hound`) | Melee hit that slows the target. | Gains Strength II for five seconds. | 15 s |
+| Dread Hound (`dread_hound_not_despawn`) | Melee hit that slows the target. | Gains Strength II for five seconds. | 15 s |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | Melee hit that puts a cursed mark on players. | Summons two scarlet persecutors for a short time. | 30 s |
+| Felsteed (`felsteed`) | Melee hit. | Charges forward. | 4 s |
+| Firelight (`firelight`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 5 s |
+| Firelight (`firelight_not_despawn`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 5 s |
+| Glutton Fish (`glutton_fish`) | Melee hit that slows the target and fractures its bones. | Lunges forward, then bites everything around and fractures bones. | 4 s |
+| Infernal Spirit (`infernal_spirit`) | Melee hit that sets the target on fire and applies Infernal Flame. | Bursts with infernal fire, burning everything around. | 8 s |
+| Krampus (`krampus`) | Melee hit that sometimes disarms players. | Rages for 12 seconds in a blizzard that damages and chills everything around. | 25 s |
+| Krampus Henchman (`krampus_henchman`) | Melee hit that sometimes disarms players. | Hits the target and knocks the item out of its hand. | 10 s |
+| Lifestealer (`lifestealer`) | Melee hit that applies Lifesteal. | Dark splash around the body: damage, Lifesteal and self-healing. | 15 s |
+| Lifestealer (`lifestealer_true_form`) | Melee hit that applies Lifesteal. | Dark splash around the body: damage, Lifesteal and self-healing. | 15 s |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | Melee hit that puts one of the lord's curses on the target. | Plants a pumpkin bomb where you look; it explodes after 1.5 seconds with Infernal Flame. | 8 s |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Melee hit. | Fires the pumpkin pistol: heavy damage and Infernal Flame around the hit. | 4 s |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Melee hit. | Fires the pumpkin pistol: heavy damage and Infernal Flame around the hit. | 4 s |
+| Lord The Headless (`lord_the_headless`) | Melee hit that puts one of the lord's curses on the target. | Turns the target into a living bomb that explodes after about 13 seconds; the blast can also hurt you. | 25 s |
+| Lord's Felsteed (`lords_felsteed`) | Melee hit that briefly stuns the target. | Charges forward, then hits and stuns everything around. | 5 s |
+| Corpse Maggot (`maggot`) | Melee hit. | — | — |
+| Missionary (`missionary_raider`) | Melee hit. | At range fires a charge that calls up jaws; up close, a stunning strike around the body. | 5 s |
+| Missionary (`missioner`) | Melee hit. | At range fires a charge that calls up jaws; up close, a stunning strike around the body. | 5 s |
+| Spiders Mother (`mother_spider`) | Melee hit that poisons the target and wraps it in a cocoon. | Calls two baby spiders and splashes poisonous web around. | 20 s |
+| Mr. Pumpkin (`mr_pumpkin`) | Melee hit. | Rushes forward in the look direction. | 3 s |
+| Mrs Pumpkin (`mrs_pumpkin`) | Melee hit. | Fires a bursting pumpkin staff projectile. | 2.5 s |
+| Nightmare Stalker (`nightmare_stalker`) | Melee hit that applies Gaze of Terror. | Roars and for 7 seconds damages and withers everything around. | 20 s |
+| Phantom Creeper (`phantom_creeper`) | Swells for about a second and explodes; the body survives. | Creates two temporary phantom copies. | 15 s |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | Melee hit that knocks the target far back and applies Infernal Flame. | Slams the ground and applies Infernal Flame to everything around. | 7 s |
+| Pumpkin Dunce (`pumpkin_dunce`) | Melee hit that sets the target on fire. | Pumpkin burst that applies Infernal Flame around; the body survives. | 6 s |
+| Pumpkin Spirit (`pumpkin_spirit`) | Melee hit. | — | — |
+| Pumpkinhead (`pumpkinhead`) | Melee hit. | Fires a bursting pumpkin staff projectile. | 2.5 s |
+| Restless Spirit (`restless_spirit`) | Melee hit that slows the target. | Rushes forward in the look direction. | 3 s |
+| Scarlet Persecutor (`scarlet_persecutor`) | Melee hit. | Leaps forward with a scream. | 4 s |
+| Seared Spirit (`seared_spirit`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 7 s |
+| Seared Spirit (`seared_spirit_not_despawn`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 7 s |
+| Senor Pumpkin (`senor_pumpkin`) | Melee hit. | Leaps forward. | 3 s |
+| Siamese Skeletons (`siamese_skeletons`) | Melee hit. | Summons a left and a right skeleton half for a short time. | 25 s |
+| Siamese Skeleton (`siamese_skeletonsleft`) | Melee hit. | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | Melee hit. | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | Melee hit that applies Soul Stratification. | Summons two allied Mr. Pumpkins for a short time. | 20 s |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Melee hit. | Fires a bursting pumpkin staff projectile. | 2.5 s |
+| Sir The Headless (`sir_the_headless`) | Melee hit that applies Soul Stratification. | Strikes the target and applies Soul Stratification. | 8 s |
+| Skeleton Demoman (`skeleton_demoman`) | Melee hit. | After a two-second fuse blows up everything around; the body survives. | 10 s |
+| Skeleton Thrasher (`skeleton_thrasher`) | Melee hit that knocks the target back and stuns it. | Raises the shield: strong damage resistance for three seconds. | 8 s |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Melee hit that knocks the target back and stuns it. | Raises the shield: strong damage resistance for three seconds. | 8 s |
+| Spirit Guide (`spirit_guide`) | Melee hit that applies Magic Depletion and hunger. | Summons two spirit assistants for a short time. | 20 s |
+| Spirit of Chaos (`spiritof_chaos`) | Melee hit. | Fills the monster you look at with Obsession for 30 seconds, making it much stronger. | 30 s |
+| Supreme Bonescaller (`supreme_bonescaller`) | Melee hit. | Summons two allied bone imps for a short time. | 20 s |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Melee hit. | Summons two allied bone imps for a short time. | 20 s |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Melee hit. | Summons three allied bone imps and gains Strength. | 25 s |
+| Swarmer (`swarmer`) | Melee hit that infests the target and leaves a rotten smell on it. | Releases two allied corpse flies for a short time. | 15 s |
+| Thornshell Crab (`thornshell_crab`) | Melee hit that knocks the target back slightly. | Releases spikes that hurt everything around. | 5 s |
+| Zombie Bruiser (`zombie_bruiser`) | Melee hit that stuns, slows and knocks back the target. | Slams the ground, damaging and stunning everything around. | 6 s |
+| Zombie Clown (`zombie_clown`) | Melee hit that intoxicates the target. | Stimulates itself: faster movement and attacks for 20 seconds. | 25 s |
+| Zombie Clown (`zombie_clown_not_despawn`) | Melee hit that intoxicates the target. | Stimulates itself: faster movement and attacks for 20 seconds. | 25 s |
+| Zombie Fisherman (`zombie_fisherman`) | Melee hit that causes hunger. | Slaps the target with a fish: damage, strong knockback and a rotten smell. | 4 s |
+| Zombie Lumberjack (`zombie_lumberjack`) | Melee hit that knocks the target back. | Heavy chop that destroys a raised shield. | 5 s |
 
 ## Traits, inventory and food
 
@@ -69,7 +125,7 @@ These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack
 
 ## Limitations
 
-- Not tested in game with the mod installed. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
-- The mod's own special attacks and animations are not triggered. Attacks without an entry above use the ordinary melee hit; on-hit effects that the mod ties to its own mob may be missing.
+- Every ability in the table was run in automated tests with the mod installed; animations and looks were not checked by eye. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
+- When the mod turns the mob into its next form (horse lost, second stage, skeleton from a zombie), you stay in the new body.
 - Movement and traits are approximations chosen for the port, not copies of the mob's AI.
 - Data targets the 1.7.x ids; mobs newer than the 1.19.2 jar were described from a wiki and translation files. The announced 2.0 rewrite may change ids.

@@ -1,0 +1,23 @@
+{
+  "entities": [
+    "born_in_chaos_v1:siamese_skeletons"
+  ],
+  "ability": {
+    "cooldown": 500,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "born_in_chaos_v1:siamese_skeletonsleft",
+        "count": 1,
+        "lifetime": 300
+      },
+      {
+        "type": "summon",
+        "entity": "born_in_chaos_v1:siamese_skeletonsright",
+        "count": 1,
+        "lifetime": 300
+      }
+    ]
+  }
+}

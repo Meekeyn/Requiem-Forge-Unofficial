@@ -1,0 +1,16 @@
+{
+  "entities": [
+    "grimoireofgaia:ender_dragon_girl",
+    "grimoireofgaia:ender_eye"
+  ],
+  "ability": {
+    "cooldown": 50,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "teleport",
+        "distance": 16
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "entities": [
+    "born_in_chaos_v1:spirit_guide"
+  ],
+  "ability": {
+    "cooldown": 400,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "born_in_chaos_v1:spirit_guide_assistant",
+        "count": 2,
+        "lifetime": 400
+      }
+    ]
+  }
+}

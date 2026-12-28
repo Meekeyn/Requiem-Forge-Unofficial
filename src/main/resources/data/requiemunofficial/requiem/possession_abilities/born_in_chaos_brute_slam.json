@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "born_in_chaos_v1:zombie_bruiser"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "slam",
+        "radius": 3.5,
+        "damage": 6,
+        "knockback": 0.8,
+        "lift": 0.4,
+        "sound": "born_in_chaos_v1:brute_zombie_attack",
+        "effect": "born_in_chaos_v1:stun",
+        "effect_duration": 20
+      }
+    ]
+  }
+}

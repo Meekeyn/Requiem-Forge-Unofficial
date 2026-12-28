@@ -1,0 +1,26 @@
+{
+  "entities": [
+    "hmag:lich"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 24,
+    "actions": [
+      {
+        "type": "ranged_attack"
+      }
+    ]
+  },
+  "ability": {
+    "cooldown": 340,
+    "reach": 24,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "minecraft:vex",
+        "count": 3,
+        "lifetime": 600
+      }
+    ]
+  }
+}

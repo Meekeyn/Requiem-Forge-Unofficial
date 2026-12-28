@@ -1,0 +1,23 @@
+{
+  "entities": [
+    "grimoireofgaia:wither_cow"
+  ],
+  "ability": {
+    "cooldown": 240,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "cloud",
+        "element": "generic",
+        "radius": 2.5,
+        "duration_ticks": 160,
+        "interval": 40,
+        "at": "host",
+        "particle": "minecraft:smoke",
+        "sound": "minecraft:entity.wither.ambient",
+        "effect": "minecraft:wither",
+        "effect_duration": 100
+      }
+    ]
+  }
+}

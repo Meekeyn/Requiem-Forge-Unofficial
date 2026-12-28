@@ -1,0 +1,22 @@
+{
+  "entities": [
+    "born_in_chaos_v1:pumpkin_dunce"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "slam",
+        "radius": 2.5,
+        "damage": 3,
+        "knockback": 0.4,
+        "lift": 0.2,
+        "particle": "born_in_chaos_v1:pumpkin_explosion",
+        "sound": "born_in_chaos_v1:pumpkin_hit",
+        "effect": "born_in_chaos_v1:infernal_flame",
+        "effect_duration": 80
+      }
+    ]
+  }
+}

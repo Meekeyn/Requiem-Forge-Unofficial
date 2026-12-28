@@ -240,7 +240,7 @@ public final class PossessionManager {
     private static final Set<UUID> HOST_NIGHT_VISION_OWNED = new HashSet<>();
     private static final int HOST_NIGHT_VISION_DURATION = 260;
     private static final Set<String> ALEX_NIGHT_EYED = Set.of(
-            "cave_centipede",
+            "centipede_head",
             "cockroach",
             "dropbear",
             "endergrade",
@@ -345,7 +345,7 @@ public final class PossessionManager {
             "void_worm"
     );
     private static final Set<String> ALEX_POISON_ATTACKERS = Set.of(
-            "cave_centipede",
+            "centipede_head",
             "komodo_dragon",
             "rattlesnake",
             "tarantula_hawk",
@@ -2761,6 +2761,20 @@ public final class PossessionManager {
         }
     }
 
+    /** Тілом рухає гравець: швидкість самого тіла наступної ж миті замінилася б швидкістю гравця. */
+    private static void launchHost(LivingEntity host, Vec3 motion) {
+        ServerPlayer player = beta16Possessor(host);
+        LivingEntity body = player == null ? host : player;
+        body.setDeltaMovement(motion);
+        body.hasImpulse = true;
+        if (player != null) {
+            player.fallDistance = 0.0F;
+            if (player.connection != null) {
+                player.connection.send(new ClientboundSetEntityMotionPacket(player));
+            }
+        }
+    }
+
     private static void leapForward(LivingEntity host, double horizontal, double vertical) {
         Vec3 look = host.getLookAngle();
         Vec3 flat = new Vec3(look.x, 0.0D, look.z);
@@ -2768,8 +2782,7 @@ public final class PossessionManager {
             return;
         }
         flat = flat.normalize();
-        host.setDeltaMovement(flat.x * horizontal, vertical, flat.z * horizontal);
-        host.hasImpulse = true;
+        launchHost(host, new Vec3(flat.x * horizontal, vertical, flat.z * horizontal));
         host.fallDistance = 0.0F;
     }
 
@@ -3106,8 +3119,7 @@ public final class PossessionManager {
         }
         direction = direction.normalize();
         double speed = type == EntityType.RAVAGER ? 1.6D : type == EntityType.HOGLIN ? 1.25D : 1.05D;
-        host.setDeltaMovement(direction.x * speed, Math.max(host.getDeltaMovement().y, 0.05D), direction.z * speed);
-        host.hasImpulse = true;
+        launchHost(host, new Vec3(direction.x * speed, Math.max(host.getDeltaMovement().y, 0.05D), direction.z * speed));
         if (type == EntityType.GOAT) {
             host.level().playSound(
                     null,

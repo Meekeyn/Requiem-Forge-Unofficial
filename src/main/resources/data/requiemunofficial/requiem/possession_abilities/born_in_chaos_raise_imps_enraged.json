@@ -1,0 +1,23 @@
+{
+  "entities": [
+    "born_in_chaos_v1:supreme_bonescaller_stage_2"
+  ],
+  "ability": {
+    "cooldown": 500,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "born_in_chaos_v1:bone_imp_minion",
+        "count": 3,
+        "lifetime": 400
+      },
+      {
+        "type": "self_effect",
+        "effect": "minecraft:strength",
+        "duration": 200,
+        "amplifier": 0
+      }
+    ]
+  }
+}

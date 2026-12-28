@@ -1,0 +1,20 @@
+{
+  "entities": [
+    "born_in_chaos_v1:firelight",
+    "born_in_chaos_v1:firelight_not_despawn"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "slam",
+        "radius": 2.5,
+        "damage": 2,
+        "knockback": 0.2,
+        "lift": 0.1,
+        "element": "fire"
+      }
+    ]
+  }
+}

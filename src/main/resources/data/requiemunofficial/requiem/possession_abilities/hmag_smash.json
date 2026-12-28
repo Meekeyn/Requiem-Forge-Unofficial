@@ -3,14 +3,18 @@
     "hmag:ogre"
   ],
   "ability": {
-    "cooldown": 80,
+    "cooldown": 100,
     "reach": 6,
     "actions": [
       {
-        "type": "gust",
-        "radius": 5,
-        "strength": 1.2,
-        "damage": 6
+        "type": "slam",
+        "radius": 4,
+        "damage": 10,
+        "knockback": 1.4,
+        "lift": 0.4,
+        "effect": "minecraft:slowness",
+        "effect_duration": 100,
+        "effect_amplifier": 3
       }
     ]
   }

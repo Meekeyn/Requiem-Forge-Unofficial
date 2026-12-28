@@ -1,0 +1,26 @@
+{
+  "entities": [
+    "hmag:catoblepas"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 4.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:blindness",
+        "duration": 300,
+        "amplifier": 0
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 300,
+        "amplifier": 1
+      }
+    ]
+  }
+}

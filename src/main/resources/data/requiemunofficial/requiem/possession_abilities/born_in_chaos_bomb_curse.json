@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "born_in_chaos_v1:lord_the_headless"
+  ],
+  "ability": {
+    "cooldown": 500,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "effect",
+        "effect": "born_in_chaos_v1:living_bomb",
+        "duration": 260,
+        "amplifier": 0
+      },
+      {
+        "type": "sound",
+        "sound": "born_in_chaos_v1:pumpkinhead_bomb_curse"
+      }
+    ]
+  }
+}

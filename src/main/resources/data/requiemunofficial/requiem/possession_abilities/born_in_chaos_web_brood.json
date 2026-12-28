@@ -1,0 +1,28 @@
+{
+  "entities": [
+    "born_in_chaos_v1:mother_spider"
+  ],
+  "ability": {
+    "cooldown": 400,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "born_in_chaos_v1:baby_spider",
+        "count": 2,
+        "lifetime": 400
+      },
+      {
+        "type": "slam",
+        "radius": 3,
+        "damage": 3,
+        "knockback": 0.2,
+        "lift": 0.1,
+        "particle": "born_in_chaos_v1:web_splash",
+        "sound": "born_in_chaos_v1:spider_splash",
+        "effect": "minecraft:poison",
+        "effect_duration": 100
+      }
+    ]
+  }
+}

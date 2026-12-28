@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "born_in_chaos_v1:pumpkin_bruiser"
+  ],
+  "ability": {
+    "cooldown": 140,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "slam",
+        "radius": 3.5,
+        "damage": 6,
+        "knockback": 0.8,
+        "lift": 0.4,
+        "particle": "born_in_chaos_v1:infernal_surge",
+        "effect": "born_in_chaos_v1:infernal_flame",
+        "effect_duration": 120
+      }
+    ]
+  }
+}

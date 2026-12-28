@@ -1,0 +1,27 @@
+{
+  "entities": [
+    "born_in_chaos_v1:bloody_gadfly"
+  ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 3.5,
+    "actions": [
+      {
+        "type": "damage",
+        "amount": 4
+      },
+      {
+        "type": "effect",
+        "effect": "born_in_chaos_v1:myiasis",
+        "duration": 360,
+        "amplifier": 0
+      },
+      {
+        "type": "self_effect",
+        "effect": "minecraft:regeneration",
+        "duration": 80,
+        "amplifier": 1
+      }
+    ]
+  }
+}

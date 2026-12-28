@@ -1,0 +1,23 @@
+{
+  "entities": [
+    "hmag:cursed_doll",
+    "hmag:necrotic_reaper",
+    "hmag:dodomeki",
+    "hmag:glaryad"
+  ],
+  "ability": {
+    "cooldown": 100,
+    "reach": 4.5,
+    "actions": [
+      {
+        "type": "melee"
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:slowness",
+        "duration": 300,
+        "amplifier": 0
+      }
+    ]
+  }
+}

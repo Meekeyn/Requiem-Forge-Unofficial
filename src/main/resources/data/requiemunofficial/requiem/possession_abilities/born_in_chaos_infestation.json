@@ -2,8 +2,7 @@
   "entities": [
     "born_in_chaos_v1:decaying_zombie",
     "born_in_chaos_v1:decaying_zombie_not_despawn",
-    "born_in_chaos_v1:swarmer",
-    "born_in_chaos_v1:corpse_fly"
+    "born_in_chaos_v1:swarmer"
   ],
   "attack": {
     "cooldown": 20,

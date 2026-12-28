@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "born_in_chaos_v1:fallen_chaos_knight"
+  ],
+  "ability": {
+    "cooldown": 600,
+    "reach": 16,
+    "actions": [
+      {
+        "type": "summon",
+        "entity": "born_in_chaos_v1:scarlet_persecutor",
+        "count": 2,
+        "lifetime": 300
+      },
+      {
+        "type": "sound",
+        "sound": "born_in_chaos_v1:persecutor_scream"
+      }
+    ]
+  }
+}

@@ -13,8 +13,8 @@ Mod id `mowziesmobs`. Optional; see [versions and links](supported.mdx). Creatur
 | Group | Creatures |
 | --- | --- |
 | Possessable right away (soulless) | - |
-| Possessable after removing the soul | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
-| Cannot be possessed or captured | `baby_foliaath`, `ferrous_wroughtnaut`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Possessable after removing the soul | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Cannot be possessed or captured | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
 
 A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
 
@@ -27,16 +27,24 @@ A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul 
 
 ## Abilities
 
-These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack can change or disable them.
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-| Creatures | Key | Effect | Cooldown, ticks |
+| Creature | Attack key | Ability key | Cooldown |
 | --- | --- | --- | --- |
-| `bluff` | ability | shockwave in front (6 damage) | 100 |
-| `elokosa_follower_howler` | ability | leap | 60 |
-| `lantern` | ability | shockwave in front | 60 |
-| `umvuthana_crane` | ability | `regeneration` 2 5 s on itself | 200 |
-| `naga` | attack | melee hit, `poison` 1 4 s | 20 |
-| `naga` | ability | 4 damage, `poison` 1 5 s | 80 |
+| Bluff (`bluff`) | Melee hit. | Drops to the ground with a slam and sends a fissure forward or at the target. | 5 s |
+| Elokosa (`elokosa_follower_howler`) | Claw swipe with the mod's own animation, landing after a short wind-up. | Leaps and slashes the first enemy it reaches; while sneaking, switches between day and night form. | 3 s |
+| Elokosa Howler (`elokosa_howler`) | Two-hit claw combo up close, or a leaping slash at a target 4 to 12 blocks away. | Howls and calls two elokosas for 30 seconds; in day form it first turns into its night form. | 30 s |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Wide axe swing that hits everything in front and may chain into more swings. | Stomps out a shockwave around itself; against a target within 4.5 blocks it slams the axe down instead, leaving its back vulnerable. | 7 s |
+| Foliaath (`foliaath`) | Snaps at a target within 4 blocks. | Hides in the ground, immune to ordinary damage; pressed again, it bursts out and bites prey within 4 blocks. | 1.5 s |
+| Frostmaw (`frostmaw`) | Heavy claw swipe. | Breathes ice where you look, or throws an ice ball at a target beyond 13.5 blocks; while sneaking or without its crystal it slams the ground. | 12 s |
+| Grottol (`grottol`) | Melee hit. | Burrows into diggable ground and resurfaces up to 12 blocks ahead. | 5 s |
+| Lantern (`lantern`) | Melee hit. | Puffs itself up and forward, pushing away nearby creatures without damage. | 2 s |
+| Naga (`naga`) | Melee hit that poisons. | Charges up and spits a ball of acid that poisons; while sneaking, swoops and hits everyone in its path. | 5 s |
+| Tongbi, the Sculptor (`sculptor`) | Raises a boulder and hurls it at the target. | Raises three boulders and hurls them one after another. | 8 s |
+| Umvuthana (`umvuthana`) | Weapon slash with the mod's own animation, landing after a short wind-up. | Brief invulnerable lunge that knocks the first enemy it reaches far away. | 3 s |
+| Umvuthana Crane (`umvuthana_crane`) | Melee hit. | Heals the creature you aim at and gives it sun block; aimed at nothing or while sneaking, does so to itself. | 8 s |
+| Umvuthana Raptor (`umvuthana_raptor`) | Weapon slash with the mod's own animation, landing after a short wind-up. | Roars and calls two umvuthana for 30 seconds. | 30 s |
+| Umvuthi, the Sunbird (`umvuthi`) | Solar flare that knocks back everyone nearby, or a sunstrike on a distant target under open sky. | Solar beam that follows your look; while sneaking, a supernova. | 12 s |
 
 ## Traits, inventory and food
 
@@ -50,7 +58,6 @@ These are [datapack abilities](../datapacks/possession-abilities.mdx), so a pack
 
 ## Limitations
 
-- Not tested in game with the mod installed. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
-- The mod's own special attacks and animations are not triggered. Attacks without an entry above use the ordinary melee hit; on-hit effects that the mod ties to its own mob may be missing.
+- Every ability in the table was run in automated tests with the mod installed; animations and looks were not checked by eye. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
 - Movement and traits are approximations chosen for the port, not copies of the mob's AI.
-- Entity ids come from the 1.21.1 source. Bosses cannot be possessed.
+- Entity ids come from the 1.21.1 source. Bosses can be possessed after removing the soul.
