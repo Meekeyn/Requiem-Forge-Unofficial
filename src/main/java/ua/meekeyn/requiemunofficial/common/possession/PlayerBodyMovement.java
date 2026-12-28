@@ -143,6 +143,8 @@ public final class PlayerBodyMovement {
                 && player.onGround() && Math.abs(player.xxa) + Math.abs(player.zza) > 0.0F) {
             player.setJumping(true);
         }
+        // Крилате тіло падає з повною гравітацією, але висота йому не шкодить.
+        if (profile.canFly()) player.fallDistance = 0;
         if (fly && host instanceof Bat bat) bat.setResting(false);
         PossessionMovementController.updateFlightState(host, profile, fly);
     }
@@ -196,7 +198,7 @@ public final class PlayerBodyMovement {
         Vec3 current = player.getDeltaMovement();
         if (fluid && profile.swimMode() == EntityMobilityManager.MobilityMode.SINKING) {
             player.setDeltaMovement(current.x, Math.min(current.y, -Math.max(0.02D, profile.gravity())), current.z);
-        } else if (!player.onGround() && current.y < 0 && profile.fallSpeedModifier() > 0) {
+        } else if (!player.onGround() && current.y < 0 && profile.fallSpeedModifier() > 0 && !profile.canFly()) {
             player.setDeltaMovement(current.x, current.y * Math.max(0, 1 - profile.fallSpeedModifier()), current.z);
             player.fallDistance = 0;
         } else if (profile.flopsOnLand() && !fluid && player.onGround()) {

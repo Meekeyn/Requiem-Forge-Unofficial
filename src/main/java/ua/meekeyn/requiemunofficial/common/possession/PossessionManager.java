@@ -2946,8 +2946,7 @@ public final class PossessionManager {
             host.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 260, 0, true, false, false));
         }
         if (type == EntityType.CHICKEN || type == EntityType.PARROT || type == EntityType.ALLAY
-                || type == EntityType.BAT || type == EntityType.BEE
-                || EntityMobilityManager.get(type).canFly()) {
+                || type == EntityType.BAT || type == EntityType.BEE) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0, true, false, false));
         }
     }

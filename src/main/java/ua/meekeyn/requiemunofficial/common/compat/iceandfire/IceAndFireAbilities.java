@@ -20,6 +20,7 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -199,15 +200,19 @@ public final class IceAndFireAbilities {
         CompatReflection.call(host, "setHovering", airborne && !moving);
     }
 
-    /** Мод не вважає вершником гравця всередині тіла, тож без цього власний подих палив би його самого. */
+    /**
+     * Мод не вважає вершником гравця всередині тіла, тож без цього власний подих палив би і його, і саме тіло:
+     * струмінь під ноги чи впритул зачіпає дракона, який його випускає.
+     */
     private static void spareOwnRider(LivingIncomingDamageEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            LivingEntity host = PossessionManager.getBeta16PlayerBodyHost(player);
-            if (host != null && isDragon(host)
-                    && (event.getSource().getEntity() == host || event.getSource().getDirectEntity() == host)) {
-                player.clearFire();
-                event.setCanceled(true);
-            }
+        LivingEntity victim = event.getEntity();
+        LivingEntity host = victim instanceof ServerPlayer player ? PossessionManager.getBeta16PlayerBodyHost(player)
+                : PossessionManager.getPossessorId(victim) != null ? victim : null;
+        if (host != null && isDragon(host)
+                && (event.getSource().getEntity() == host || event.getSource().getDirectEntity() == host
+                || event.getSource().getDirectEntity() instanceof Projectile shot && shot.getOwner() == host)) {
+            victim.clearFire();
+            event.setCanceled(true);
         }
     }
 
