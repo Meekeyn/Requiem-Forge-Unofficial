@@ -35,6 +35,14 @@ public final class ModTags {
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("vision/night_eyed"));
     public static final TagKey<EntityType<?>> TETRACHROMATS =
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("vision/tetrachromats"));
+    public static final TagKey<EntityType<?>> UNDERWATER_VISION =
+            TagKey.create(Registries.ENTITY_TYPE, ModIds.id("vision/underwater"));
+    public static final TagKey<EntityType<?>> WATER_BREATHING =
+            TagKey.create(Registries.ENTITY_TYPE, ModIds.id("traits/water_breathing"));
+    public static final TagKey<EntityType<?>> FIRE_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, ModIds.id("traits/fire_immune"));
+    public static final TagKey<EntityType<?>> WATER_HURT =
+            TagKey.create(Registries.ENTITY_TYPE, ModIds.id("traits/water_hurt"));
     public static final TagKey<EntityType<?>> IMMOVABLE =
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("behavior/immovable"));
     public static final TagKey<EntityType<?>> REGULAR_EATERS =

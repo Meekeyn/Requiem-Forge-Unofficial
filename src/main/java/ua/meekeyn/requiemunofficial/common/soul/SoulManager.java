@@ -2,7 +2,9 @@ package ua.meekeyn.requiemunofficial.common.soul;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
+import ua.meekeyn.requiemunofficial.common.hook.ApiEvents;
 import ua.meekeyn.requiemunofficial.common.network.ModNetwork;
+import ua.meekeyn.requiemunofficial.common.possession.PossessionManager;
 
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -76,10 +78,12 @@ public final class SoulManager {
     }
 
     public static void setState(Player player, SoulState state) {
+        SoulState previous = getState(player);
         ModCapabilities.soul(player).ifPresent(soul -> soul.setState(state));
         sync(player);
         if (player instanceof ServerPlayer serverPlayer) {
             VagrantEvents.refreshAfterSoulStateChange(serverPlayer);
+            ApiEvents.soulStateChanged(serverPlayer, previous, getState(player));
         }
     }
 
@@ -105,6 +109,16 @@ public final class SoulManager {
     }
 
     public static void clearPossession(Player player) {
+        UUID hostId = getPossessedEntityId(player);
+        clearPossessionSilently(player);
+        if (hostId != null && player instanceof ServerPlayer serverPlayer) {
+            ApiEvents.possessionEnded(serverPlayer, PossessionManager.findPossessedHost(serverPlayer, hostId), false);
+        }
+    }
+
+    /** Без події API про кінець вселення: її надсилає викликач. */
+    public static void clearPossessionSilently(Player player) {
+        SoulState previous = getState(player);
         ModCapabilities.soul(player).ifPresent(soul -> {
             boolean wasLegacyRemnantPossession = soul.getPossessedEntityId() != null
                     && soul.getState() == SoulState.REMNANT;
@@ -114,6 +128,9 @@ public final class SoulManager {
             }
         });
         sync(player);
+        if (player instanceof ServerPlayer serverPlayer) {
+            ApiEvents.soulStateChanged(serverPlayer, previous, getState(player));
+        }
     }
 
     public static UUID getPlayerShellId(Player player) {

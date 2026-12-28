@@ -37,6 +37,7 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
     private static volatile Map<ResourceLocation, MobilityProfile> profiles = Map.of();
     private static volatile Map<ResourceLocation, MobilityProfile> clientProfiles = Map.of();
     private static final List<Function<LivingEntity, MobilityProfile>> resolvers = new CopyOnWriteArrayList<>();
+    private static final Map<ResourceLocation, MobilityProfile> API_PROFILES = new java.util.concurrent.ConcurrentHashMap<>();
 
     private EntityMobilityManager() {
     }
@@ -68,7 +69,41 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
     }
 
     public static MobilityProfile get(net.minecraft.world.entity.EntityType<?> type) {
-        return profiles.getOrDefault(BuiltInRegistries.ENTITY_TYPE.getKey(type), MobilityProfile.DEFAULT);
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        MobilityProfile configured = profiles.get(id);
+        return configured != null ? configured : API_PROFILES.getOrDefault(id, MobilityProfile.DEFAULT);
+    }
+
+    /** Фіксований профіль із публічного API: слабший за datapack, сильніший за адаптери. */
+    public static void registerApiProfile(ResourceLocation type, ua.meekeyn.requiemunofficial.api.MobilityProfile profile) {
+        API_PROFILES.put(java.util.Objects.requireNonNull(type), fromApi(profile));
+    }
+
+    public static void registerApiResolver(
+            Function<LivingEntity, ua.meekeyn.requiemunofficial.api.MobilityProfile> resolver) {
+        java.util.Objects.requireNonNull(resolver);
+        registerResolver(entity -> {
+            ua.meekeyn.requiemunofficial.api.MobilityProfile profile = resolver.apply(entity);
+            return profile == null ? null : fromApi(profile);
+        });
+    }
+
+    private static MobilityProfile fromApi(ua.meekeyn.requiemunofficial.api.MobilityProfile profile) {
+        return new MobilityProfile(fromApi(profile.flight()), fromApi(profile.swim()),
+                profile.jumpyWalk() ? WalkMode.JUMPY : WalkMode.NORMAL,
+                profile.gravity(), profile.inertia(), profile.landSpeedModifier(), profile.waterSpeedModifier(),
+                profile.fallSpeedModifier(), profile.climbsWalls(), profile.phasesThroughWalls(), profile.flopsOnLand());
+    }
+
+    private static MobilityMode fromApi(ua.meekeyn.requiemunofficial.api.MobilityProfile.Mode mode) {
+        return switch (mode) {
+            case AUTO -> MobilityMode.UNSPECIFIED;
+            case DISABLED -> MobilityMode.DISABLED;
+            case ENABLED -> MobilityMode.ENABLED;
+            case FORCED -> MobilityMode.FORCED;
+            case FLOATING -> MobilityMode.FLOATING;
+            case SINKING -> MobilityMode.SINKING;
+        };
     }
 
     /** Адаптер повертає null, якщо не підтримує цей вид; datapack має найвищий пріоритет. */
@@ -77,17 +112,39 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
     }
 
     public static MobilityProfile get(LivingEntity entity) {
-        MobilityProfile configured = (entity.level().isClientSide() && PossessionManager.usesExtendedPlayerBody(entity)
-                ? clientProfiles : profiles).get(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        // На клієнті datapack відомий лише з синхронізації; він сильніший за API для будь-якого тіла.
+        MobilityProfile configured = (entity.level().isClientSide() ? clientProfiles : profiles).get(id);
+        if (configured == null) {
+            configured = API_PROFILES.get(id);
+        }
         if (configured != null) {
-            return configured;
+            return withDetectedModes(entity, configured);
         }
         for (Function<LivingEntity, MobilityProfile> resolver : resolvers) {
             MobilityProfile resolved = resolver.apply(entity);
             if (resolved != null) {
-                return resolved;
+                return withDetectedModes(entity, resolved);
             }
         }
+        return detect(entity);
+    }
+
+    /** UNSPECIFIED у профілі означає автовизначення лише цього режиму; решта полів лишається з профілю. */
+    private static MobilityProfile withDetectedModes(LivingEntity entity, MobilityProfile profile) {
+        if (profile.flightMode() != MobilityMode.UNSPECIFIED && profile.swimMode() != MobilityMode.UNSPECIFIED) {
+            return profile;
+        }
+        MobilityProfile detected = detect(entity);
+        return new MobilityProfile(
+                profile.flightMode() == MobilityMode.UNSPECIFIED ? detected.flightMode() : profile.flightMode(),
+                profile.swimMode() == MobilityMode.UNSPECIFIED ? detected.swimMode() : profile.swimMode(),
+                profile.walkMode(), profile.gravity(), profile.inertia(), profile.landedSpeedModifier(),
+                profile.waterSpeedModifier(), profile.fallSpeedModifier(), profile.climbsWalls(),
+                profile.phasesThroughWalls(), profile.flopsOnLand());
+    }
+
+    private static MobilityProfile detect(LivingEntity entity) {
         boolean flyingNavigation = entity instanceof net.minecraft.world.entity.Mob mob
                 && mob.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
         if (entity instanceof FlyingMob || entity instanceof FlyingAnimal || flyingNavigation) {
@@ -173,7 +230,9 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
         ENABLED,
         FORCED,
         FLOATING,
-        SINKING
+        SINKING,
+        /** Автовизначення за класом і навігацією сутності. */
+        UNSPECIFIED
     }
 
     public enum WalkMode {

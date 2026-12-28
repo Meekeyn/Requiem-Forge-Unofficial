@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import ua.meekeyn.requiemunofficial.RequiemUnofficial;
+import ua.meekeyn.requiemunofficial.common.hook.ApiEvents;
 import ua.meekeyn.requiemunofficial.common.network.ModNetwork;
 import ua.meekeyn.requiemunofficial.common.possession.PossessionManager;
 import ua.meekeyn.requiemunofficial.common.remnant.DroppedVesselTracker;
@@ -71,6 +72,7 @@ public final class PlayerSoulEvents {
                     if (event.getOriginal() instanceof net.minecraft.server.level.ServerPlayer oldPlayer
                             && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer newPlayer) {
                         copyStickySoulEffects(oldPlayer, newPlayer);
+                        ApiEvents.soulStateChanged(newPlayer, oldSoul.getState(), newSoul.getState());
                     }
                 }
             });
