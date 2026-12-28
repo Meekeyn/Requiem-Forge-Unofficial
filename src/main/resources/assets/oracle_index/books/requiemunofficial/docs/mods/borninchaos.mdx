@@ -33,84 +33,84 @@ A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul 
 
 Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-**Status:** the automated server test only shows that a key does something. Unless a row says the mod's own logic is used, the mod's conditions, cooldowns and animations are not reproduced exactly. Keys checked by hand in game: none confirmed yet. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+**Status:** keys run the mod's own mechanics with its conditions (age, health, time of day, item in hand, target distance); when a condition is not met, a hint appears on screen. A creature with no such mechanic in the mod has no ability of its own. Checked by automated server tests; in game only the dragon breath has been confirmed by hand. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
 
-**No ability of their own:** Baby Skeleton, Bone Imp, Corpse Fish, Corpse Fly, Decrepit Skeleton, Diamond Termite, Corpse Maggot, Pumpkin Spirit, Siamese Skeleton, Siamese Skeleton.
+**No ability of their own:** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack.
 
 | Creature | Attack key | Ability key | Cooldown | How it is made |
 | --- | --- | --- | --- | --- |
 | Baby Skeleton (`baby_skeleton`) | Melee hit. | — | — | — |
-| Baby Spider (`baby_spider`) | Melee hit that poisons the target on hard difficulty. | Leaps forward. | 2 s | simplified imitation |
-| Barrel Zombie (`barrel_zombie`) | Melee hit. | Releases two allied maggots for a short time. | 15 s | simplified imitation |
-| Bloody Gadfly (`bloody_gadfly`) | Melee hit that poisons the target. | Bites the target, infects it with myiasis and regenerates. | 6 s | simplified imitation |
+| Baby Spider (`baby_spider`) | Melee hit that poisons the target on hard difficulty. | The spider's own leap at a target 2 to 4 blocks away, from the ground. | 1 s | mod's own logic |
+| Barrel Zombie (`barrel_zombie`) | Melee hit. | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | Melee hit; animals and players get myiasis and this body regenerates. | — | — | — |
 | Bone Imp (`bone_imp`) | Melee hit. | — | — | — |
-| Bonescaller (`bonescaller`) | Melee hit. | Summons two allied baby skeletons for a short time. | 20 s | simplified imitation |
-| Bonescaller (`bonescaller_not_despawn`) | Melee hit. | Summons two allied baby skeletons for a short time. | 20 s | simplified imitation |
+| Bonescaller (`bonescaller`) | Fires a magic arrow, the mod's own ranged attack. | Raises up to two baby skeletons and gains Resistance. Only after losing at least 2 health and while not on fire. | 8 s | mod's own logic |
+| Bonescaller (`bonescaller_not_despawn`) | Fires a magic arrow, the mod's own ranged attack. | Raises up to two baby skeletons and gains Resistance. Only after losing at least 2 health and while not on fire. | 8 s | mod's own logic |
 | Corpse Fish (`corpse_fish`) | Melee hit. | — | — | — |
-| Corpse Fly (`corpse_fly`) | Melee hit that infests the target; decaying zombies get infested with flies. | — | — | — |
-| Dark Vortex (`dark_vortex`) | Melee hit. | Fires a blinding projectile. | 2.5 s | Requiem code, may differ from the mod |
-| Decaying Zombie (`decaying_zombie`) | Melee hit that infests the target and leaves a rotten smell on it. | Releases a cloud of flies around the body that hurts and leaves a rotten smell. | 10 s | simplified imitation |
-| Decaying Zombie (`decaying_zombie_not_despawn`) | Melee hit that infests the target and leaves a rotten smell on it. | Releases a cloud of flies around the body that hurts and leaves a rotten smell. | 10 s | simplified imitation |
+| Corpse Fly (`corpse_fly`) | Melee hit; infests decaying zombies with flies. Your body survives, unlike in the mod. | — | — | — |
+| Dark Vortex (`dark_vortex`) | Fires a blinding projectile, the mod's own ranged attack. | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | Melee hit that causes hunger and a rotten smell. | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | Melee hit that causes hunger and a rotten smell. | — | — | — |
 | Decrepit Skeleton (`decrepit_skeleton`) | Melee hit. | — | — | — |
-| Diamond Termite (`diamond_termite`) | Melee hit that causes mining fatigue. | — | — | — |
-| Dire Hound Leader (`dire_hound_leader`) | Melee hit that fractures the target's bones. | Calls two allied dread hounds for a short time. | 25 s | simplified imitation |
-| Door Knight (`door_knight`) | Melee hit that knocks the target back. | Raises the shield: strong damage resistance for three seconds. | 8 s | Requiem code, may differ from the mod |
-| Door Knight (`door_knight_not_despawn`) | Melee hit that knocks the target back. | Raises the shield: strong damage resistance for three seconds. | 8 s | Requiem code, may differ from the mod |
-| Dread Hound (`dread_hound`) | Melee hit that slows the target. | Gains Strength II for five seconds. | 15 s | simplified imitation |
-| Dread Hound (`dread_hound_not_despawn`) | Melee hit that slows the target. | Gains Strength II for five seconds. | 15 s | simplified imitation |
-| Fallen Chaos Knight (`fallen_chaos_knight`) | Melee hit that puts a cursed mark on players. | Summons two scarlet persecutors for a short time. | 30 s | simplified imitation |
-| Felsteed (`felsteed`) | Melee hit. | Charges forward. | 4 s | simplified imitation |
-| Firelight (`firelight`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 5 s | simplified imitation |
-| Firelight (`firelight_not_despawn`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 5 s | simplified imitation |
-| Glutton Fish (`glutton_fish`) | Melee hit that slows the target and fractures its bones. | Lunges forward, then bites everything around and fractures bones. | 4 s | simplified imitation |
-| Infernal Spirit (`infernal_spirit`) | Melee hit that sets the target on fire and applies Infernal Flame. | Bursts with infernal fire, burning everything around. | 8 s | simplified imitation |
-| Krampus (`krampus`) | Melee hit that sometimes disarms players. | Rages for 12 seconds in a blizzard that damages and chills everything around. | 25 s | Requiem code, may differ from the mod |
-| Krampus Henchman (`krampus_henchman`) | Melee hit that sometimes disarms players. | Hits the target and knocks the item out of its hand. | 10 s | Requiem code, may differ from the mod |
-| Lifestealer (`lifestealer`) | Melee hit that applies Lifesteal. | Dark splash around the body: damage, Lifesteal and self-healing. | 15 s | Requiem code, may differ from the mod |
-| Lifestealer (`lifestealer_true_form`) | Melee hit that applies Lifesteal. | Dark splash around the body: damage, Lifesteal and self-healing. | 15 s | Requiem code, may differ from the mod |
-| Lord Pumpkinhead (`lord_pumpkinhead`) | Melee hit that puts one of the lord's curses on the target. | Plants a pumpkin bomb where you look; it explodes after 1.5 seconds with Infernal Flame. | 8 s | Requiem code, may differ from the mod |
-| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Melee hit. | Fires the pumpkin pistol: heavy damage and Infernal Flame around the hit. | 4 s | Requiem code, may differ from the mod |
-| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Melee hit. | Fires the pumpkin pistol: heavy damage and Infernal Flame around the hit. | 4 s | Requiem code, may differ from the mod |
-| Lord The Headless (`lord_the_headless`) | Melee hit that puts one of the lord's curses on the target. | Turns the target into a living bomb that explodes after about 13 seconds; the blast can also hurt you. | 25 s | simplified imitation |
-| Lord's Felsteed (`lords_felsteed`) | Melee hit that briefly stuns the target. | Charges forward, then hits and stuns everything around. | 5 s | simplified imitation |
+| Diamond Termite (`diamond_termite`) | Melee hit. | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | Melee hit that fractures the target's bones. | Calls up to two dread hounds and gains Resistance. Only after losing at least 20 health. | 7 s | mod's own logic |
+| Door Knight (`door_knight`) | Melee hit. | Blocks with the door: strong Resistance for one second. Needs at least 5 health, not on fire and not on magma. | 1 s | mod's own logic |
+| Door Knight (`door_knight_not_despawn`) | Melee hit. | Blocks with the door: strong Resistance for one second. Needs at least 5 health, not on fire and not on magma. | 1 s | mod's own logic |
+| Dread Hound (`dread_hound`) | Melee hit; hitting undead gives this body Strength. | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | Melee hit; hitting undead gives this body Strength. | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | Melee hit that puts a cursed mark on players. | — | — | — |
+| Felsteed (`felsteed`) | Melee hit. | — | — | — |
+| Firelight (`firelight`) | Melee hit that sets the target on fire. | — | — | — |
+| Firelight (`firelight_not_despawn`) | Melee hit that sets the target on fire. | — | — | — |
+| Glutton Fish (`glutton_fish`) | Melee hit that fractures the target's bones. | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | Melee hit that applies Infernal Flame. | — | — | — |
+| Krampus (`krampus`) | Melee hit that sometimes disarms players. | Ice fury: a snow storm for 40 seconds that damages and chills everything within 3.75 blocks. Only at 60% health or less, not on fire, and after five hits taken since the last storm. | 40 s | mod's own logic |
+| Krampus Henchman (`krampus_henchman`) | Melee hit that sometimes disarms players. | — | — | — |
+| Lifestealer (`lifestealer`) | Melee hit that applies Lifesteal and reveals the true form: you stay in control of it. | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | Melee hit that applies Lifesteal. | Dark splash: charges for 2.5 seconds, then deals 10 damage within 5.5 blocks, applies Lifesteal and heals 10. Only after losing at least 30 health and above 15 health. | 15.5 s | mod's own logic |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | Melee hit that puts one of the lord's curses on the target. | Drops a pumpkin bomb or summons pumpkin servants, then teleports 10 blocks. Needs more than 40 health. | 7 s | mod's own logic |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Fires the pumpkin pistol: heavy damage and Infernal Flame around the hit. | Teleports 13 blocks and sometimes leaves a pumpkin bomb. Needs at least 30 health. | 2 s | mod's own logic |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Fires the pumpkin pistol: heavy damage and Infernal Flame around the hit. | Drops a pumpkin bomb or summons pumpkin servants, then teleports 10 blocks. Only above 20 health and after losing more than 10. | 6 s | mod's own logic |
+| Lord The Headless (`lord_the_headless`) | Melee hit that puts one of the lord's curses on the target. | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | Melee hit that briefly stuns the target. | — | — | — |
 | Corpse Maggot (`maggot`) | Melee hit. | — | — | — |
-| Missionary (`missionary_raider`) | Melee hit. | At range fires a charge that calls up jaws; up close, a stunning strike around the body. | 5 s | Requiem code, may differ from the mod |
-| Missionary (`missioner`) | Melee hit. | At range fires a charge that calls up jaws; up close, a stunning strike around the body. | 5 s | Requiem code, may differ from the mod |
-| Spiders Mother (`mother_spider`) | Melee hit that poisons the target and wraps it in a cocoon. | Calls two baby spiders and splashes poisonous web around. | 20 s | simplified imitation |
-| Mr. Pumpkin (`mr_pumpkin`) | Melee hit. | Rushes forward in the look direction. | 3 s | simplified imitation |
-| Mrs Pumpkin (`mrs_pumpkin`) | Melee hit. | Fires a bursting pumpkin staff projectile. | 2.5 s | Requiem code, may differ from the mod |
-| Nightmare Stalker (`nightmare_stalker`) | Melee hit that applies Gaze of Terror. | Roars and for 7 seconds damages and withers everything around. | 20 s | Requiem code, may differ from the mod |
-| Phantom Creeper (`phantom_creeper`) | Swells for about a second and explodes; the body survives. | Creates two temporary phantom copies. | 15 s | Requiem code, may differ from the mod |
-| Pumpkin Bruiser (`pumpkin_bruiser`) | Melee hit that knocks the target far back and applies Infernal Flame. | Slams the ground and applies Infernal Flame to everything around. | 7 s | simplified imitation |
-| Pumpkin Dunce (`pumpkin_dunce`) | Melee hit that sets the target on fire. | Pumpkin burst that applies Infernal Flame around; the body survives. | 6 s | simplified imitation |
+| Missionary (`missionary_raider`) | Fires a dark charge that calls up jaws under the target. | First press: teleports 8 blocks and raises undead helpers 3 seconds later (every 15 s). Second press within that time: a stunning strike around the body, 9 damage (every 25 s). Only after losing at least 10 health. | 1 s | mod's own logic |
+| Missionary (`missioner`) | Fires a dark charge that calls up jaws under the target. | First press: teleports 8 blocks and raises undead helpers 3 seconds later (every 15 s). Second press within that time: a stunning strike around the body, 9 damage (every 25 s). Only after losing at least 10 health. | 1 s | mod's own logic |
+| Spiders Mother (`mother_spider`) | Melee hit that poisons the target and wraps it in a cocoon. | Calls up to two baby spiders and gains Resistance. Only when wounded. | 5 s | mod's own logic |
+| Mr. Pumpkin (`mr_pumpkin`) | Melee hit. | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | Fires an exploding pumpkin charge, the mod's own ranged attack. | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | Melee hit that applies Gaze of Terror. | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | Lights the fuse like an ordinary creeper, a second press puts it out; the explosion destroys the body. | Splits into two phantom copies: you move into one, the other is your ally for 30 seconds. | 1 s | mod's own logic |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | Melee hit that applies Infernal Flame. | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | Melee hit. | — | — | — |
 | Pumpkin Spirit (`pumpkin_spirit`) | Melee hit. | — | — | — |
-| Pumpkinhead (`pumpkinhead`) | Melee hit. | Fires a bursting pumpkin staff projectile. | 2.5 s | Requiem code, may differ from the mod |
-| Restless Spirit (`restless_spirit`) | Melee hit that slows the target. | Rushes forward in the look direction. | 3 s | simplified imitation |
-| Scarlet Persecutor (`scarlet_persecutor`) | Melee hit. | Leaps forward with a scream. | 4 s | simplified imitation |
-| Seared Spirit (`seared_spirit`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 7 s | simplified imitation |
-| Seared Spirit (`seared_spirit_not_despawn`) | Melee hit that sets the target on fire. | Flares up, burning everything around. | 7 s | simplified imitation |
-| Senor Pumpkin (`senor_pumpkin`) | Melee hit. | Leaps forward. | 3 s | simplified imitation |
-| Siamese Skeletons (`siamese_skeletons`) | Melee hit. | Summons a left and a right skeleton half for a short time. | 25 s | simplified imitation |
+| Pumpkinhead (`pumpkinhead`) | Fires an exploding pumpkin charge, the mod's own ranged attack. | Teleports about 8 blocks in a random direction (90% chance). Needs at least 30 health. | 1 s | mod's own logic |
+| Restless Spirit (`restless_spirit`) | Melee hit that slows the target. | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | Melee hit. | — | — | — |
+| Seared Spirit (`seared_spirit`) | Melee hit that sets the target on fire. | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | Melee hit that sets the target on fire. | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | Melee hit. | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | Melee hit. | — | — | — |
 | Siamese Skeleton (`siamese_skeletonsleft`) | Melee hit. | — | — | — |
 | Siamese Skeleton (`siamese_skeletonsright`) | Melee hit. | — | — | — |
-| Sir Pumpkinhead (`sir_pumpkinhead`) | Melee hit that applies Soul Stratification. | Summons two allied Mr. Pumpkins for a short time. | 20 s | simplified imitation |
-| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Melee hit. | Fires a bursting pumpkin staff projectile. | 2.5 s | Requiem code, may differ from the mod |
-| Sir The Headless (`sir_the_headless`) | Melee hit that applies Soul Stratification. | Strikes the target and applies Soul Stratification. | 8 s | simplified imitation |
-| Skeleton Demoman (`skeleton_demoman`) | Melee hit. | After a two-second fuse blows up everything around; the body survives. | 10 s | Requiem code, may differ from the mod |
-| Skeleton Thrasher (`skeleton_thrasher`) | Melee hit that knocks the target back and stuns it. | Raises the shield: strong damage resistance for three seconds. | 8 s | Requiem code, may differ from the mod |
-| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Melee hit that knocks the target back and stuns it. | Raises the shield: strong damage resistance for three seconds. | 8 s | Requiem code, may differ from the mod |
-| Spirit Guide (`spirit_guide`) | Melee hit that applies Magic Depletion and hunger. | Summons two spirit assistants for a short time. | 20 s | simplified imitation |
-| Spirit of Chaos (`spiritof_chaos`) | Melee hit. | Fills the monster you look at with Obsession for 30 seconds, making it much stronger. | 30 s | Requiem code, may differ from the mod |
-| Supreme Bonescaller (`supreme_bonescaller`) | Melee hit. | Summons two allied bone imps for a short time. | 20 s | simplified imitation |
-| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Melee hit. | Summons two allied bone imps for a short time. | 20 s | simplified imitation |
-| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Melee hit. | Summons three allied bone imps and gains Strength. | 25 s | simplified imitation |
-| Swarmer (`swarmer`) | Melee hit that infests the target and leaves a rotten smell on it. | Releases two allied corpse flies for a short time. | 15 s | simplified imitation |
-| Thornshell Crab (`thornshell_crab`) | Melee hit that knocks the target back slightly. | Releases spikes that hurt everything around. | 5 s | simplified imitation |
-| Zombie Bruiser (`zombie_bruiser`) | Melee hit that stuns, slows and knocks back the target. | Slams the ground, damaging and stunning everything around. | 6 s | simplified imitation |
-| Zombie Clown (`zombie_clown`) | Melee hit that intoxicates the target. | Stimulates itself: faster movement and attacks for 20 seconds. | 25 s | simplified imitation |
-| Zombie Clown (`zombie_clown_not_despawn`) | Melee hit that intoxicates the target. | Stimulates itself: faster movement and attacks for 20 seconds. | 25 s | simplified imitation |
-| Zombie Fisherman (`zombie_fisherman`) | Melee hit that causes hunger. | Slaps the target with a fish: damage, strong knockback and a rotten smell. | 4 s | simplified imitation |
-| Zombie Lumberjack (`zombie_lumberjack`) | Melee hit that knocks the target back. | Heavy chop that destroys a raised shield. | 5 s | simplified imitation |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | Melee hit that applies Soul Stratification. | Summons two Mr. Pumpkins, gains Resistance and teleports 8 blocks. Not while on fire. | 10 s | mod's own logic |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Fires an exploding pumpkin charge, the mod's own ranged attack. | Summons Mr. Pumpkin, gains Resistance and teleports 8 blocks. Only after losing more than 5 health and while not on fire. | 10 s | mod's own logic |
+| Sir The Headless (`sir_the_headless`) | Melee hit that applies Soul Stratification. | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | Melee hit. | Lights the bomb: it explodes in about 3 seconds and usually kills this body too. Only at 15 health or less. | 4 s | mod's own logic |
+| Skeleton Thrasher (`skeleton_thrasher`) | Melee hit that briefly stuns the target. | Blocks with the shield: strong Resistance for one second. Needs at least 5 health, not on fire and not on magma. | 1 s | mod's own logic |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Melee hit that briefly stuns the target. | Blocks with the shield: strong Resistance for one second. Needs at least 5 health, not on fire and not on magma. | 1 s | mod's own logic |
+| Spirit Guide (`spirit_guide`) | Melee hit that applies Magic Depletion and hunger. | Summons up to two spirit assistants and gains Resistance. Only after losing at least 2 health and while not on fire. | 13 s | mod's own logic |
+| Spirit of Chaos (`spiritof_chaos`) | Melee hit. | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | Fires a magic arrow, the mod's own ranged attack. | Raises up to two bone imps and gains Resistance. Only after losing at least 5 health and while not on fire. | 12 s | mod's own logic |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Fires a magic arrow, the mod's own ranged attack. | Raises up to two bone imps and gains Resistance. Only after losing at least 5 health and while not on fire. | 12 s | mod's own logic |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Fires a magic arrow, the mod's own ranged attack. | Raises up to three bone imps, gains Resistance and Strength. Only after losing more than 5 health and while not on fire. | 13 s | mod's own logic |
+| Swarmer (`swarmer`) | Melee hit that causes hunger and a rotten smell. | Releases a corpse fly (80% chance). Not while on fire. | 4 s | mod's own logic |
+| Thornshell Crab (`thornshell_crab`) | Melee hit. | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | Melee hit that briefly stuns the target. | — | — | — |
+| Zombie Clown (`zombie_clown`) | Melee hit that intoxicates the target. | Smashes a stimulant: this body and all monsters within 3.5 blocks get Stimulation for 20 seconds. Only after losing at least 10 health and while not on fire. | 20 s | mod's own logic |
+| Zombie Clown (`zombie_clown_not_despawn`) | Melee hit that intoxicates the target. | Smashes a stimulant: this body and all monsters within 3.5 blocks get Stimulation for 20 seconds. Only after losing at least 10 health and while not on fire. | 20 s | mod's own logic |
+| Zombie Fisherman (`zombie_fisherman`) | Melee hit; players get a rotten smell. | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | Melee hit that breaks a raised shield. | — | — | — |
 
 ## Traits, inventory and food
 

@@ -34,57 +34,55 @@ A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul 
 
 Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
 
-Not tested in game: the mod was not available when these abilities were written.
+**Status:** keys run the mod's own mechanics with its conditions (age, health, time of day, item in hand, target distance); when a condition is not met, a hint appears on screen. A creature with no such mechanic in the mod has no ability of its own. Checked by automated server tests; in game only the dragon breath has been confirmed by hand. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
 
-**Status:** the automated server test only shows that a key does something. Unless a row says the mod's own logic is used, the mod's conditions, cooldowns and animations are not reproduced exactly. Keys checked by hand in game: none confirmed yet. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
-
-**No ability of their own:** Redcap, Zombie Girl.
+**No ability of their own:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
 
 | Creature | Attack key | Ability key | Cooldown | How it is made |
 | --- | --- | --- | --- | --- |
-| Alraune (`alraune`) | Melee hit; on Normal and Hard it also causes poison and weakness and slowness. | Shoots 1-3 poison seeds at the target you aim at. | 1.5 s | simplified imitation |
-| Banshee (`banshee`) | Melee hit; on Normal and Hard it also causes hunger and weakness. | Charges where you look and hits the first mob it touches. | 3 s | Requiem code, may differ from the mod |
-| Catoblepas (`catoblepas`) | Melee hit; on Normal and Hard it also causes blindness and slowness. | Melee strike that causes blindness and slowness on any difficulty. | 5 s | simplified imitation |
-| Creeper Girl (`creeper_girl`) | Starts or stops the fuse; the explosion destroys the body. | Explodes around itself without dying or breaking blocks. | 10 s | simplified imitation |
-| Crimson Slaughterer (`crimson_slaughterer`) | Melee hit; on Normal and Hard it also causes hunger and slowness and mining fatigue. | Melee strike that causes hunger and slowness and mining fatigue on any difficulty. | 5 s | simplified imitation |
-| Cursed Doll (`cursed_doll`) | Melee hit; on Normal and Hard it also causes slowness. | Melee strike that causes slowness on any difficulty. | 5 s | simplified imitation |
-| Dodomeki (`dodomeki`) | Melee hit; on Normal and Hard it also causes slowness. | Melee strike that causes slowness on any difficulty. | 5 s | simplified imitation |
-| Dogu (`dogu`) | Melee hit; on Normal and Hard it also causes slowness and mining fatigue. | Melee strike that causes slowness and mining fatigue on any difficulty. | 5 s | simplified imitation |
-| Drowned Girl (`drowned_girl`) | Melee hit. | Throws a trident at the target you aim at. | 1.5 s | simplified imitation |
-| Dullahan (`dullahan`) | Melee hit; on Normal and Hard it also causes weakness. | Melee strike that causes weakness on any difficulty. | 5 s | simplified imitation |
-| Dyssomnia (`dyssomnia`) | Shoots a magic bullet where you look. | Summons 2 allied phantoms for 30 seconds. | 17 s | simplified imitation |
-| Ender Executor (`ender_executor`) | Melee hit. | With a target: a beam up to 24 blocks; without one: teleports up to 16 blocks forward. | 3 s | Requiem code, may differ from the mod |
-| Fortress Keeper (`fortress_keeper`) | Melee hit; on Normal and Hard it also causes slowness. | Shoots an explosive magma bullet at the target you aim at. | 1.5 s | simplified imitation |
-| Ghastly Seeker (`ghastly_seeker`) | Weak melee hit (1 damage). | Shoots an explosive fireball where you look. | 3 s | simplified imitation |
-| Ghost (`ghost`) | Melee hit. | Charges where you look and hits the first mob it touches. | 3 s | Requiem code, may differ from the mod |
-| Giant Mummy (`giant_mummy`) | Melee hit; on Normal and Hard it also causes hunger and slowness. | Melee strike that causes hunger and slowness on any difficulty. | 5 s | simplified imitation |
-| Glaryad (`glaryad`) | Melee hit; on Normal and Hard it also causes slowness. | Melee strike that causes slowness on any difficulty. | 5 s | simplified imitation |
-| Harpy (`harpy`) | Melee hit. | Leaps forward and hits the first mob it touches. | 2.5 s | Requiem code, may differ from the mod |
-| Hornet (`hornet`) | Melee hit; on Normal and Hard it also causes poison. | Charges where you look and hits the first mob it touches. | 3 s | Requiem code, may differ from the mod |
-| Husk Girl (`husk_girl`) | Melee hit; with an empty hand it can also cause hunger. | Melee strike that causes hunger on any difficulty. | 5 s | simplified imitation |
-| Imp (`imp`) | Melee hit; on Normal and Hard it also causes mining fatigue and weakness. | Melee strike that causes mining fatigue and weakness on any difficulty. | 5 s | simplified imitation |
-| Jack o' Frost (`jack_frost`) | Melee hit. | Throws a volley of 3-5 hard snowballs at the target you aim at. | 1.5 s | simplified imitation |
-| Jiangshi (`jiangshi`) | Melee hit; on Normal and Hard it also causes poison. | Leaps forward and hits the first mob it touches. | 2.5 s | Requiem code, may differ from the mod |
-| Kasha (`kasha`) | Melee hit; on Normal and Hard it also sets the target on fire. | Leaps forward and hits the first mob it touches. | 2.5 s | Requiem code, may differ from the mod |
-| Kobold (`kobold`) | Melee hit; on Normal and Hard it also causes mining fatigue. | Melee strike that causes mining fatigue on any difficulty. | 5 s | simplified imitation |
-| Lich (`lich`) | Shoots a magic bullet at the target you aim at. | Summons 3 allied vexes for 30 seconds. | 17 s | simplified imitation |
-| Magical Slime (`magical_slime`) | Melee hit. | Leaps forward and hits the first mob it touches. | 2.5 s | Requiem code, may differ from the mod |
-| Melty Monster (`melty_monster`) | Melee hit. | Shoots a small fireball at the target you aim at. | 1.5 s | simplified imitation |
-| Monolith (`monolith`) | Fires a weakening beam up to 15 blocks where you look. | Roar that damages, throws back, blinds, slows and weakens everything within 4 blocks. | 6 s | Requiem code, may differ from the mod |
-| Necrostalker (`necrotic_reaper`) | Melee hit; on Normal and Hard it also causes slowness. | Melee strike that causes slowness on any difficulty. | 5 s | simplified imitation |
-| Nightwalker (`nightwalker`) | Melee hit. | Shoots a magic bullet at the target you aim at. | 1.5 s | simplified imitation |
-| Ogre (`ogre`) | Melee hit; on Normal and Hard it also causes slowness. | Ground slam that damages, slows and throws back everything within 4 blocks. | 5 s | simplified imitation |
+| Alraune (`alraune`) | Melee hit; on Normal and Hard it also causes poison and weakness and slowness. | Throws 1-3 poison seeds at a mob within 9 blocks; on Normal and Hard they burst into poison, weakness and slowness. | 3 s | mod's own logic |
+| Banshee (`banshee`) | Melee hit; on Normal and Hard it also causes hunger and weakness. | Charges at the mob you aim at (up to 24 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Catoblepas (`catoblepas`) | Melee hit; on Normal and Hard it also causes blindness and slowness. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Starts or stops the fuse; the explosion destroys the body. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Melee hit; on Normal and Hard it also causes hunger and slowness and mining fatigue. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Dodomeki (`dodomeki`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Dogu (`dogu`) | Melee hit; on Normal and Hard it also causes slowness and mining fatigue. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Melee hit. | Throws a trident at a mob within 10 blocks without losing it; only with a trident in the main hand. | 2 s | mod's own logic |
+| Dullahan (`dullahan`) | Melee hit; on Normal and Hard it also causes weakness. | — | — | — |
+| Dyssomnia (`dyssomnia`) | After 1.5 seconds shoots a magic bullet at a mob within 24 blocks; on Normal and Hard it blinds. | With a target within 16 blocks, summons 1-2 allied phantoms (1-3 on Hard); not in daylight under open sky and not while a phantom is within 32 blocks. | 2.5 s | mod's own logic |
+| Ender Executor (`ender_executor`) | Melee hit. | Holds a magic beam on a mob within 24 blocks; it deals damage after 2 seconds if the target stays in sight. Normal and Hard only. | 2.75 s | mod's own logic |
+| Fortress Keeper (`fortress_keeper`) | Melee hit; on Normal and Hard it also causes slowness. | Aims for a second, then shoots an explosive magma bullet at a mob within 9 blocks. | 3 s | mod's own logic |
+| Ghastly Seeker (`ghastly_seeker`) | Weak melee hit (1 damage). | Charges for a second, then shoots an explosive fireball at a mob within 24 blocks. | 3.5 s | mod's own logic |
+| Ghost (`ghost`) | Melee hit. | Charges at the mob you aim at (up to 32 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Giant Mummy (`giant_mummy`) | Melee hit; on Normal and Hard it also causes hunger and slowness. | — | — | — |
+| Glaryad (`glaryad`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Harpy (`harpy`) | Melee hit. | Leaps at the mob you aim at, 2 to 7 blocks away; only from the ground. The leap itself deals no damage. | 1.2 s | mod's own logic |
+| Hornet (`hornet`) | Melee hit; on Normal and Hard it also causes poison. | Charges at the mob you aim at (up to 24 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Husk Girl (`husk_girl`) | Melee hit; with an empty hand it can also cause hunger. | — | — | — |
+| Imp (`imp`) | Melee hit; on Normal and Hard it also causes mining fatigue and weakness. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Melee hit. | Throws a volley of 3-5 hard snowballs at a mob within 15 blocks. | 2 s | mod's own logic |
+| Jiangshi (`jiangshi`) | Melee hit; on Normal and Hard it also causes poison. | Leaps at the mob you aim at, 2 to 8 blocks away; only from the ground. The leap itself deals no damage. | 0.6 s | mod's own logic |
+| Kasha (`kasha`) | Melee hit; on Normal and Hard it also sets the target on fire. | Leaps at the mob you aim at, 2 to 4 blocks away; only from the ground. The leap itself deals no damage. | 0.25 s | mod's own logic |
+| Kobold (`kobold`) | Melee hit; on Normal and Hard it also causes mining fatigue. | — | — | — |
+| Lich (`lich`) | Shoots a magic bullet at a mob within 15 blocks; on Normal and Hard it causes weakness. | With a target closer than 7.5 blocks tries to summon 3 allied vexes; a failed attempt fires a magic bullet. Not while 3 vexes are within 16 blocks. | 2 s | mod's own logic |
+| Magical Slime (`magical_slime`) | Melee hit. | — | — | — |
+| Melty Monster (`melty_monster`) | Melee hit. | Shoots a small fireball at a mob within 8 blocks. | 2 s | mod's own logic |
+| Monolith (`monolith`) | Charges for a second, then holds a beam on a mob 2-15 blocks away; it deals damage after 3 seconds if the target stays in sight, on Normal and Hard with weakness, slowness or mining fatigue. | With a target within 3 blocks, roars after a second: damages and throws back everything nearby; on Normal and Hard also blinds, slows, weakens and tires. | 1.5 s | mod's own logic |
+| Necrostalker (`necrotic_reaper`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Nightwalker (`nightwalker`) | Melee hit. | Shoots a magic bullet at a mob within 6 blocks; on Normal and Hard it causes mining fatigue. | 3 s | mod's own logic |
+| Ogre (`ogre`) | Melee hit; on Normal and Hard it also causes slowness. | Smashes some of the softer blocks around it. Normal and Hard only, and only if mob griefing is allowed. | 0.6 s | mod's own logic |
 | Redcap (`redcap`) | Melee hit. | — | — | — |
-| Savagefang (`savagefang`) | Melee hit. | Leaps forward and hits the first mob it touches. | 2 s | Requiem code, may differ from the mod |
-| Scorpion (`scorpion`) | Melee hit; on Normal and Hard it also causes poison. | Melee strike that causes poison on any difficulty. | 5 s | simplified imitation |
-| Skeleton Girl (`skeleton_girl`) | Melee hit. | Shoots an arrow where you look, even without a bow. | 1.5 s | Requiem code, may differ from the mod |
-| Slime Girl (`slime_girl`) | Melee hit; on Normal and Hard it also causes slowness. | Leaps forward and hits the first mob it touches. | 2.5 s | Requiem code, may differ from the mod |
-| Snow Canine (`snow_canine`) | Melee hit. | Leaps forward and hits the first mob it touches. | 2.5 s | Requiem code, may differ from the mod |
-| Spider's Nest (`spider_nest`) | Melee hit; on Normal and Hard it also causes poison and slowness. | Summons 2 allied cave spiders for 30 seconds. | 10 s | simplified imitation |
-| Stray Girl (`stray_girl`) | Melee hit. | Shoots a slowness arrow where you look, even without a bow. | 1.5 s | Requiem code, may differ from the mod |
-| Swamper (`swamper`) | Melee hit; on Normal and Hard it also causes poison and slowness. | Spits blinding ink at the target you aim at. | 1.5 s | simplified imitation |
-| Wither Ghost (`wither_ghost`) | Melee hit that causes wither. | Charges where you look and hits the first mob it touches. | 3 s | Requiem code, may differ from the mod |
-| Wither Skeleton Girl (`wither_skeleton_girl`) | Melee hit that causes wither. | Melee strike that causes wither. | 5 s | simplified imitation |
+| Savagefang (`savagefang`) | Melee hit. | — | — | — |
+| Scorpion (`scorpion`) | Melee hit; on Normal and Hard it also causes poison. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Melee hit. | — | — | — |
+| Slime Girl (`slime_girl`) | Melee hit; on Normal and Hard it also causes slowness. | Leaps at the mob you aim at, 2 to 6 blocks away; only from the ground. The leap itself deals no damage. | 0.3 s | mod's own logic |
+| Snow Canine (`snow_canine`) | Melee hit. | Leaps at the mob you aim at, 2 to 5 blocks away; only from the ground. The leap itself deals no damage. | 0.4 s | mod's own logic |
+| Spider's Nest (`spider_nest`) | Melee hit; on Normal and Hard it also causes poison and slowness. | With a target within 10 blocks, releases 1-2 allied cave spiders after a second; not while 6 cave spiders are within 12 blocks. | 7.5 s | mod's own logic |
+| Stray Girl (`stray_girl`) | Melee hit. | — | — | — |
+| Swamper (`swamper`) | Melee hit; on Normal and Hard it also causes poison and slowness. | Spits blinding ink at a mob within 8 blocks. | 3 s | mod's own logic |
+| Wither Ghost (`wither_ghost`) | Melee hit that causes wither. | Charges at the mob you aim at (up to 32 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Melee hit that causes wither. | — | — | — |
 | Zombie Girl (`zombie_girl`) | Melee hit. | — | — | — |
 
 ## Traits, inventory and food
@@ -105,7 +103,7 @@ Not tested in game: the mod was not available when these abilities were written.
 
 ## Limitations
 
-- Not tested in game with the mod installed. NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
-- The abilities recreate the mod's powers; the mod's own animations and visuals may not play.
+- Each ability in the table was run in automated server tests with the unofficial 1.21.1 port (9.0.38). NeoForge 1.21.1 only: the Forge 1.20.1 version has no such data.
+- Animations and visuals have not been checked on a client.
 - Movement and traits are approximations chosen for the port, not copies of the mob's AI.
-- Ids come from the official 1.20.1 source. For the unofficial 1.21.1 port the mod id and entity ids are unverified: if they differ, none of this applies.
+- Another build or port may use other ids; then none of this applies.

@@ -2,7 +2,7 @@ package ua.meekeyn.requiemunofficial.mixin;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TridentItem;
@@ -31,7 +31,7 @@ public abstract class TridentItemMixin {
         }
 
         LivingEntity host = PossessionManager.findPossessedHost(player);
-        if (host != null && host.getType() == EntityType.DROWNED && level.getRandom().nextFloat() < 0.8F) {
+        if (host instanceof Drowned && level.getRandom().nextFloat() < 0.8F) {
             Abilities abilities = player.getAbilities();
             if (!abilities.instabuild) {
                 abilities.instabuild = true;

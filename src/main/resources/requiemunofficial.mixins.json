@@ -6,6 +6,8 @@
   "mixins": [
     "AbstractHorseMixin",
     "AbstractPiglinMixin",
+    "AlexsMobsLaunchMixin",
+    "AlexsMobsPartsMixin",
     "AlexsMobsPushMixin",
     "BlockStateBaseMixin",
     "BornInChaosSunlightMixin",
@@ -16,6 +18,7 @@
     "EntitySelectorMixin",
     "FoodDataMixin",
     "FoxMixin",
+    "FrostmawRoarMixin",
     "HoglinMixin",
     "IceAndFireDragonMixin",
     "IceAndFireTrollMixin",

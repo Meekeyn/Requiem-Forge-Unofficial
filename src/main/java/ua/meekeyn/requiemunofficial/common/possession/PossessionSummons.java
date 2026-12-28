@@ -71,9 +71,7 @@ public final class PossessionSummons {
                 continue;
             }
             mob.moveTo(spot.x, spot.y, spot.z, host.getYRot(), 0.0F);
-            CompoundTag data = mob.getPersistentData();
-            data.putUUID(OWNER, owner);
-            data.putLong(EXPIRES, level.getGameTime() + lifetime);
+            adopt(mob, owner, lifetime);
             EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(BlockPos.containing(spot)),
                     MobSpawnType.MOB_SUMMONED, null);
             setup.accept(mob);
@@ -91,6 +89,20 @@ public final class PossessionSummons {
             AbilityEffects.playSound(host, SoundEvents.EVOKER_PREPARE_SUMMON);
         }
         return created;
+    }
+
+    /**
+     * Робить моба, якого створив код іншого мода, тимчасовим союзником гравця. Найкраще викликати до появи моба
+     * у світі або під час EntityJoinLevelEvent; Integer.MAX_VALUE — практично безстроково.
+     */
+    public static void adopt(Mob mob, UUID owner, int lifetime) {
+        CompoundTag data = mob.getPersistentData();
+        data.putUUID(OWNER, owner);
+        data.putLong(EXPIRES, mob.level().getGameTime() + lifetime);
+        // Тих, хто ще тільки з'являється, додасть onJoin.
+        if (mob.isAddedToLevel() && !ACTIVE.contains(mob)) {
+            ACTIVE.add(mob);
+        }
     }
 
     @Nullable

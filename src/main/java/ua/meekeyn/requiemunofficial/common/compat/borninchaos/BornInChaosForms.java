@@ -72,16 +72,19 @@ public final class BornInChaosForms {
         }
     }
 
-    static void onJoin(EntityJoinLevelEvent event) {
+    /** true, якщо ця істота стає новою подобою одержимого тіла. */
+    static boolean onJoin(EntityJoinLevelEvent event) {
         Change change = CHANGES.peek();
         if (change == null || change.form != null || event.getLevel().isClientSide()
                 || !(event.getEntity() instanceof LivingEntity form) || form == change.body) {
-            return;
+            return false;
         }
         String path = path(form);
-        if (path != null && change.forms.contains(path)) {
-            change.form = form;
+        if (path == null || !change.forms.contains(path)) {
+            return false;
         }
+        change.form = form;
+        return true;
     }
 
     public static void begin(LivingEntity body) {

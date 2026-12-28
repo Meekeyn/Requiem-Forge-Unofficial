@@ -204,6 +204,7 @@
   "item.requiem.shattered_soul_vessel": "Разбитый сосуд души",
   "requiemunofficial:remnant_vessel.curse": "Проклятие",
   "requiemunofficial:remnant_vessel.cure": "Исцеление",
+  "message.requiemunofficial.ability_conditions_not_met": "Условия для этой способности не выполнены",
   "message.requiemunofficial.remnant_vessel.no_change": "Сосуд не действует на текущее состояние вашей души.",
   "message.requiemunofficial.remnant_vessel.became_remnant": "Ваша душа стала остатком.",
   "message.requiemunofficial.remnant_vessel.became_mortal": "Ваша душа снова стала смертной.",

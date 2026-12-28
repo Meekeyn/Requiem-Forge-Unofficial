@@ -360,7 +360,7 @@ final class PossessionAbilityActions implements PossessionAbility {
         }
         PossessionManager.holdTargetForModdedAttack(host, ctx.target());
         boolean hit = host instanceof Mob mob && mob.doHurtTarget(ctx.target())
-                || PossessionManager.tryAttributeAttack(host, ctx.target());
+                || PossessionManager.isVanillaBody(host) && PossessionManager.tryAttributeAttack(host, ctx.target());
         return hit ? Result.HIT : Result.DONE;
     }
 

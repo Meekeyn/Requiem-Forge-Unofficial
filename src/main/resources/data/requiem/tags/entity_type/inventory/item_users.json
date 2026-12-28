@@ -52,6 +52,10 @@
       "required": false
     },
     {
+      "id": "alexsmobs:mimicube",
+      "required": false
+    },
+    {
       "id": "alexsmobs:raccoon",
       "required": false
     },

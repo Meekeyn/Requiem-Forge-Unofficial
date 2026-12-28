@@ -8,7 +8,7 @@ related_items: []
 
 What a possessed mob does on the attack key or the ability key, without Java. **NeoForge 1.21.1 only.**
 
-Folder: `data/<namespace>/requiem/possession_abilities/*.json`. Any namespace works. Reload with `/reload`. The files the mod ships are in `data/requiemunofficial/requiem/possession_abilities/`; a file with the same namespace and name in your pack replaces one of them.
+Folder: `data/<namespace>/requiem/possession_abilities/*.json`. Any namespace works. Reload with `/reload`. The mod ships no such files: its abilities for other mods are written in Java, and a file of yours takes priority over them.
 
 ```json
 {
@@ -48,7 +48,7 @@ For each key separately:
 
 1. files in data packs and other mods;
 2. abilities [registered in Java](../developers/api.mdx) by addons;
-3. this mod's own integration with other mods (Java, then the files it ships);
+3. this mod's own integration with other mods;
 4. built-in behaviour.
 
 Between files of level 1, an exact entity id beats a tag match, even if the tag is in a higher pack. Among equal matches the higher pack wins.

@@ -20,6 +20,7 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -238,6 +239,10 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
             used = true;
         }
         if (!used) {
+            if (key == AbilityKey.ABILITY) {
+                player.displayClientMessage(
+                        Component.translatable("message.requiemunofficial.ability_conditions_not_met"), true);
+            }
             return true;
         }
 

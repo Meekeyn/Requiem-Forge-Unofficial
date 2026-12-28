@@ -332,66 +332,6 @@ public final class PossessionManager {
             "stradpole",
             "sunbird"
     );
-    private static final Set<String> ALEX_LONG_REACH = Set.of(
-            "bone_serpent",
-            "cachalot_whale",
-            "crocodile",
-            "elephant",
-            "giant_squid",
-            "laviathan",
-            "orca",
-            "rhinoceros",
-            "straddler",
-            "void_worm"
-    );
-    private static final Set<String> ALEX_POISON_ATTACKERS = Set.of(
-            "centipede_head",
-            "komodo_dragon",
-            "rattlesnake",
-            "tarantula_hawk",
-            "warped_toad"
-    );
-    private static final Set<String> ALEX_HEAVY_ATTACKERS = Set.of(
-            "bison",
-            "bunfungus",
-            "elephant",
-            "gorilla",
-            "grizzly_bear",
-            "kangaroo",
-            "laviathan",
-            "mantis_shrimp",
-            "moose",
-            "rhinoceros",
-            "rocky_roller",
-            "sea_bear",
-            "tiger",
-            "tusklin",
-            "void_worm",
-            "warped_mosco"
-    );
-    private static final Set<String> ALEX_SLOWING_ATTACKERS = Set.of(
-            "alligator_snapping_turtle",
-            "anaconda",
-            "crocodile",
-            "froststalker",
-            "giant_squid",
-            "mimic_octopus",
-            "skreecher"
-    );
-    private static final Set<String> ALEX_CHARGING_ATTACKERS = Set.of(
-            "bison",
-            "elephant",
-            "gazelle",
-            "moose",
-            "rhinoceros",
-            "tusklin"
-    );
-    private static final Set<String> ALEX_TELEPORTERS = Set.of(
-            "cosmaw",
-            "endergrade",
-            "enderiophage",
-            "spectre"
-    );
 
     private PossessionManager() {
     }
@@ -2151,7 +2091,8 @@ public final class PossessionManager {
         } else if (host instanceof Mob mob && hasAttackDamage(host)) {
             vanillaMobAttack = true;
             holdTargetForModdedAttack(host, target);
-            hit = mob.doHurtTarget(target) || tryAttributeAttack(host, target);
+            // Мод міг лише почати анімацію, яка завдасть шкоди згодом: другого, миттєвого удару не додаємо.
+            hit = mob.doHurtTarget(target) || isVanillaBody(host) && tryAttributeAttack(host, target);
         } else {
             hit = tryAttributeAttack(host, target);
         }
@@ -2210,23 +2151,6 @@ public final class PossessionManager {
             shootSnowballForward(snowGolem);
             return true;
         }
-
-        String alexPath = alexPath(type);
-        if (alexPath == null) {
-            return false;
-        }
-        if (alexPath.equals("sunbird")) {
-            shootSmallFireball(host, 0.2D);
-            return true;
-        }
-        if (alexPath.equals("straddler")) {
-            shootLargeFireball(host, 1);
-            return true;
-        }
-        if (alexPath.equals("guster")) {
-            gustForward(host);
-            return true;
-        }
         return false;
     }
 
@@ -2274,50 +2198,10 @@ public final class PossessionManager {
             host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 20L);
             return;
         }
-
-        String alexPath = alexPath(type);
-        if (alexPath == null) {
-            return;
-        }
-        if (ALEX_TELEPORTERS.contains(alexPath) || alexPath.equals("farseer")) {
-            if (blinkForward(host)) {
-                host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 40L);
-            }
-            return;
-        }
-        if (alexPath.equals("guster")) {
-            gustForward(host);
-            host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 30L);
-            return;
-        }
-        if (alexPath.equals("kangaroo")) {
-            leapForward(host, 1.2D, 0.7D);
-            host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 30L);
-            return;
-        }
-        if (alexPath.equals("roadrunner") || alexPath.equals("gazelle")) {
-            leapForward(host, 1.8D, 0.25D);
-            host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 40L);
-        }
     }
 
     private static long getAttackCooldown(LivingEntity host) {
         EntityType<?> type = host.getType();
-        String alexPath = alexPath(type);
-        if (alexPath != null) {
-            if (alexPath.equals("sunbird")
-                    || alexPath.equals("guster")
-                    || alexPath.equals("straddler")
-                    || ALEX_TELEPORTERS.contains(alexPath)) {
-                return 24L;
-            }
-            if (ALEX_HEAVY_ATTACKERS.contains(alexPath) || ALEX_LONG_REACH.contains(alexPath)) {
-                return 22L;
-            }
-            if (ALEX_POISON_ATTACKERS.contains(alexPath) || ALEX_SLOWING_ATTACKERS.contains(alexPath)) {
-                return 18L;
-            }
-        }
         if (type == EntityType.GHAST || type == EntityType.EVOKER) {
             return 30L;
         }
@@ -2346,21 +2230,6 @@ public final class PossessionManager {
 
     private static double getAttackReach(LivingEntity host) {
         EntityType<?> type = host.getType();
-        String alexPath = alexPath(type);
-        if (alexPath != null) {
-            if (alexPath.equals("sunbird") || alexPath.equals("guster") || alexPath.equals("straddler")) {
-                return 15.0D;
-            }
-            if (alexPath.equals("crimson_mosquito") || alexPath.equals("tarantula_hawk")) {
-                return 5.5D;
-            }
-            if (ALEX_LONG_REACH.contains(alexPath)) {
-                return 6.5D;
-            }
-            if (alexPath.equals("elephant") || alexPath.equals("rhinoceros") || alexPath.equals("void_worm")) {
-                return 7.5D;
-            }
-        }
         if (type == EntityType.GHAST) {
             return 32.0D;
         }
@@ -2389,9 +2258,6 @@ public final class PossessionManager {
 
     private static boolean trySpecialAttack(ServerPlayer player, LivingEntity host, LivingEntity target) {
         EntityType<?> type = host.getType();
-        if (tryAlexMobsSpecialAttack(player, host, target, type)) {
-            return true;
-        }
         if (type == EntityType.BLAZE) {
             startBlazeAttack(host, target);
             return true;
@@ -2464,101 +2330,6 @@ public final class PossessionManager {
         return false;
     }
 
-    private static boolean tryAlexMobsSpecialAttack(ServerPlayer player,
-                                                    LivingEntity host,
-                                                    LivingEntity target,
-                                                    EntityType<?> type) {
-        String path = alexPath(type);
-        if (path == null) {
-            return false;
-        }
-
-        triggerAlexAttackCue(host, path);
-        if (path.equals("sunbird")) {
-            shootSmallFireball(host, 0.2D);
-            return true;
-        }
-        if (path.equals("straddler")) {
-            shootLargeFireball(host, 1);
-            return true;
-        }
-        if (path.equals("guster")) {
-            knockTarget(host, target, 1.6D, 0.6D);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0));
-            return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 4.0F));
-        }
-        if (path.equals("kangaroo")) {
-            triggerAlexAnimation(host, host.getRandom().nextBoolean() ? "ANIMATION_KICK" : "ANIMATION_PUNCH_R");
-            knockTarget(host, target, 1.05D, 0.8D);
-            return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 3.0F));
-        }
-        if (ALEX_TELEPORTERS.contains(path)) {
-            blinkNearTarget(host, target);
-            return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 3.0F));
-        }
-
-        boolean handled = false;
-        if (ALEX_POISON_ATTACKERS.contains(path)) {
-            target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, path.equals("rattlesnake") ? 1 : 0));
-            handled = true;
-        }
-        if (ALEX_SLOWING_ATTACKERS.contains(path)) {
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            handled = true;
-        }
-        if (path.equals("skunk")) {
-            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
-            handled = true;
-        }
-        if (path.equals("soul_vulture")) {
-            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
-            handled = true;
-        }
-        if (path.equals("crimson_mosquito")) {
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-            host.heal(2.0F);
-            handled = true;
-        }
-        if (path.equals("cachalot_whale") || path.equals("orca")) {
-            knockTarget(host, target, 1.2D, 0.15D);
-            target.setDeltaMovement(target.getDeltaMovement().add(0.0D, -0.25D, 0.0D));
-            handled = true;
-        }
-        if (path.equals("alligator_snapping_turtle")
-                || path.equals("anaconda")
-                || path.equals("crocodile")
-                || path.equals("giant_squid")
-                || path.equals("mimic_octopus")) {
-            pullTargetToHost(host, target, 0.85D);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
-            handled = true;
-        }
-        if (path.equals("froststalker")) {
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2));
-            target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze() + 60, target.getTicksFrozen() + 80));
-            handled = true;
-        }
-        if (path.equals("skreecher")) {
-            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            handled = true;
-        }
-        if (ALEX_CHARGING_ATTACKERS.contains(path)) {
-            ramTowardTarget(host, target, type);
-            handled = true;
-        }
-        if (ALEX_HEAVY_ATTACKERS.contains(path)) {
-            knockTarget(host, target, heavyKnockback(path), heavyLift(path));
-            handled = true;
-        }
-
-        if (!handled) {
-            return false;
-        }
-        return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 2.0F));
-    }
-
     // У пасивних мобів (корова тощо) атрибута немає: getAttributeValue кинув би виняток.
     private static boolean hasAttackDamage(LivingEntity host) {
         return host.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE);
@@ -2566,30 +2337,6 @@ public final class PossessionManager {
 
     private static double attackDamageOrDefault(LivingEntity host, double fallback) {
         return hasAttackDamage(host) ? host.getAttributeValue(Attributes.ATTACK_DAMAGE) : fallback;
-    }
-
-    private static float alexAttackDamage(LivingEntity host, float fallback) {
-        return (float) Math.max(fallback, attackDamageOrDefault(host, fallback));
-    }
-
-    private static double heavyKnockback(String path) {
-        if (path.equals("rhinoceros") || path.equals("elephant") || path.equals("void_worm")) {
-            return 1.8D;
-        }
-        if (path.equals("bison") || path.equals("tusklin") || path.equals("laviathan")) {
-            return 1.4D;
-        }
-        return 1.0D;
-    }
-
-    private static double heavyLift(String path) {
-        if (path.equals("kangaroo") || path.equals("mantis_shrimp")) {
-            return 0.8D;
-        }
-        if (path.equals("rhinoceros") || path.equals("elephant")) {
-            return 0.55D;
-        }
-        return 0.35D;
     }
 
     private static void shootSmallFireball(LivingEntity host, double spread) {
@@ -2733,34 +2480,6 @@ public final class PossessionManager {
         host.level().addFreshEntity(fireball);
     }
 
-    private static void gustForward(LivingEntity host) {
-        Vec3 look = host.getLookAngle().normalize();
-        AABB area = host.getBoundingBox().inflate(6.0D);
-        for (LivingEntity target : host.level().getEntitiesOfClass(LivingEntity.class, area, entity -> entity != host && entity.isAlive())) {
-            Vec3 offset = target.position().subtract(host.position());
-            if (offset.lengthSqr() < 1.0E-4D || offset.normalize().dot(look) < 0.45D) {
-                continue;
-            }
-            target.push(look.x * 1.1D, 0.35D, look.z * 1.1D);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
-            target.hasImpulse = true;
-        }
-        host.level().playSound(null, host.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.HOSTILE, 1.0F, 0.75F);
-        if (host.level() instanceof ServerLevel level) {
-            level.sendParticles(
-                    ParticleTypes.CLOUD,
-                    host.getX() + look.x,
-                    host.getY() + host.getBbHeight() * 0.5D,
-                    host.getZ() + look.z,
-                    24,
-                    0.4D,
-                    0.4D,
-                    0.4D,
-                    0.08D
-            );
-        }
-    }
-
     /** Тілом рухає гравець: швидкість самого тіла наступної ж миті замінилася б швидкістю гравця. */
     private static void launchHost(LivingEntity host, Vec3 motion) {
         ServerPlayer player = beta16Possessor(host);
@@ -2772,48 +2491,6 @@ public final class PossessionManager {
             if (player.connection != null) {
                 player.connection.send(new ClientboundSetEntityMotionPacket(player));
             }
-        }
-    }
-
-    private static void leapForward(LivingEntity host, double horizontal, double vertical) {
-        Vec3 look = host.getLookAngle();
-        Vec3 flat = new Vec3(look.x, 0.0D, look.z);
-        if (flat.lengthSqr() < 1.0E-4D) {
-            return;
-        }
-        flat = flat.normalize();
-        launchHost(host, new Vec3(flat.x * horizontal, vertical, flat.z * horizontal));
-        host.fallDistance = 0.0F;
-    }
-
-    private static void pullTargetToHost(LivingEntity host, LivingEntity target, double strength) {
-        Vec3 pull = target.position().vectorTo(host.position());
-        if (pull.lengthSqr() < 1.0E-4D) {
-            return;
-        }
-        Vec3 current = target.getDeltaMovement();
-        Vec3 impulse = pull.normalize().scale(strength);
-        target.setDeltaMovement(current.add(impulse.x, Math.max(0.05D, impulse.y), impulse.z));
-        target.hasImpulse = true;
-    }
-
-    private static void blinkNearTarget(LivingEntity host, LivingEntity target) {
-        if (!(host.level() instanceof ServerLevel level)) {
-            return;
-        }
-        Vec3 away = host.position().subtract(target.position());
-        if (away.lengthSqr() < 1.0E-4D) {
-            away = target.getLookAngle().reverse();
-        }
-        away = away.normalize();
-        BlockPos targetPos = BlockPos.containing(target.position().add(away.scale(1.8D)));
-        for (BlockPos candidate : BlockPos.betweenClosed(targetPos.offset(-1, -1, -1), targetPos.offset(1, 1, 1))) {
-            if (!canStandAt(level, host, candidate)) {
-                continue;
-            }
-            teleportControlledBody(host, candidate.getX() + 0.5D, candidate.getY(), candidate.getZ() + 0.5D);
-            host.level().playSound(null, host.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.0F);
-            return;
         }
     }
 
@@ -3372,63 +3049,6 @@ public final class PossessionManager {
         try {
             host.getClass().getMethod("setMovementSpeed", double.class).invoke(host, speed);
         } catch (ReflectiveOperationException ignored) {
-        }
-    }
-
-    private static void triggerAlexAttackCue(LivingEntity host, String path) {
-        switch (path) {
-            case "anteater" -> triggerAlexAnimation(host, "ANIMATION_SLASH_R", "ANIMATION_SLASH_L");
-            case "bison" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_PREPARE_CHARGE");
-            case "bunfungus" -> triggerAlexAnimation(host, "ANIMATION_SLAM", "ANIMATION_BELLY");
-            case "capuchin_monkey" -> triggerAlexAnimation(host, "ANIMATION_THROW", "ANIMATION_SCRATCH");
-            case "catfish" -> invokeNoArg(host, "spit");
-            case "crimson_mosquito" -> invokeNoArg(host, "setupShooting");
-            case "crocodile" -> triggerAlexAnimation(host, "ANIMATION_LUNGE", "ANIMATION_DEATHROLL");
-            case "dropbear" -> triggerAlexAnimation(host, "ANIMATION_BITE", "ANIMATION_SWIPE_R", "ANIMATION_SWIPE_L");
-            case "elephant" -> triggerAlexAnimation(host, "ANIMATION_STOMP", "ANIMATION_FLING");
-            case "emu" -> triggerAlexAnimation(host, "ANIMATION_SCRATCH");
-            case "endergrade" -> invokeNoArg(host, "bite");
-            case "frilled_shark" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "froststalker" -> triggerAlexAnimation(host, "ANIMATION_BITE", "ANIMATION_SLASH_L", "ANIMATION_SLASH_R", "ANIMATION_SHOVE");
-            case "gelada_monkey" -> triggerAlexAnimation(host, "ANIMATION_SWIPE_R", "ANIMATION_SWIPE_L", "ANIMATION_CHEST");
-            case "gorilla" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_POUNDCHEST");
-            case "grizzly_bear" -> triggerAlexAnimation(host, "ANIMATION_MAUL", "ANIMATION_SWIPE_R", "ANIMATION_SWIPE_L");
-            case "kangaroo" -> triggerAlexAnimation(host, "ANIMATION_KICK", "ANIMATION_PUNCH_R", "ANIMATION_PUNCH_L");
-            case "leafcutter_ant" -> triggerAlexAnimation(host, "ANIMATION_BITE");
-            case "mantis_shrimp" -> invokeNoArg(host, "punch");
-            case "moose" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "orca" -> triggerAlexAnimation(host, "ANIMATION_BITE", "ANIMATION_TAILSWING");
-            case "raccoon" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "rattlesnake" -> triggerAlexAnimation(host, "ANIMATION_BITE");
-            case "rhinoceros" -> triggerAlexAnimation(host, "ANIMATION_FLING", "ANIMATION_SLASH");
-            case "sea_bear" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "shoebill" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_BEAKSHAKE");
-            case "skelewag" -> triggerAlexAnimation(host, "ANIMATION_STAB", "ANIMATION_SLASH");
-            case "straddler" -> triggerAlexAnimation(host, "ANIMATION_LAUNCH");
-            case "tasmanian_devil" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_HOWL");
-            case "tiger" -> triggerAlexAnimation(host, "ANIMATION_PAW_R", "ANIMATION_PAW_L", "ANIMATION_LEAP");
-            case "tusklin" -> triggerAlexAnimation(host, "ANIMATION_GORE_L", "ANIMATION_GORE_R", "ANIMATION_FLING", "ANIMATION_BUCK");
-            case "warped_mosco" -> triggerAlexAnimation(host, "ANIMATION_PUNCH_R", "ANIMATION_PUNCH_L", "ANIMATION_SLAM", "ANIMATION_SPIT");
-            default -> {
-            }
-        }
-    }
-
-    private static void triggerAlexAnimation(LivingEntity host, String animationField) {
-        try {
-            Object animation = host.getClass().getField(animationField).get(null);
-            host.getClass().getMethod("setAnimation", animation.getClass()).invoke(host, animation);
-            host.getClass().getMethod("setAnimationTick", int.class).invoke(host, 0);
-        } catch (ReflectiveOperationException ignored) {
-        }
-    }
-
-    private static void triggerAlexAnimation(LivingEntity host, String firstField, String... fallbackFields) {
-        int index = host.getRandom().nextInt(fallbackFields.length + 1);
-        if (index == 0) {
-            triggerAlexAnimation(host, firstField);
-        } else {
-            triggerAlexAnimation(host, fallbackFields[index - 1]);
         }
     }
 
@@ -4443,9 +4063,13 @@ public final class PossessionManager {
 
     /** Багато модів у doHurtTarget лише запускають анімацію, а шкоду завдають пізніше тому, хто в getTarget(). */
     static void holdTargetForModdedAttack(LivingEntity host, LivingEntity target) {
-        if (!"minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace())) {
+        if (!isVanillaBody(host)) {
             holdTarget(host, target, MODDED_ATTACK_TICKS);
         }
+    }
+
+    static boolean isVanillaBody(LivingEntity host) {
+        return "minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace());
     }
 
     private static LivingEntity heldTarget(LivingEntity host) {

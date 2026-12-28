@@ -204,6 +204,7 @@
   "item.requiem.shattered_soul_vessel": "Розбита судина душі",
   "requiemunofficial:remnant_vessel.curse": "Прокляття",
   "requiemunofficial:remnant_vessel.cure": "Лікування",
+  "message.requiemunofficial.ability_conditions_not_met": "Умови для цієї здібності не виконано",
   "message.requiemunofficial.remnant_vessel.no_change": "Посудина не впливає на поточний стан вашої душі.",
   "message.requiemunofficial.remnant_vessel.became_remnant": "Ваша душа стала залишком.",
   "message.requiemunofficial.remnant_vessel.became_mortal": "Ваша душа знову стала смертною.",

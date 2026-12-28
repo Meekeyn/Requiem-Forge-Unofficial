@@ -204,6 +204,7 @@
   "item.requiem.shattered_soul_vessel": "Shattered Soul Vessel",
   "requiemunofficial:remnant_vessel.curse": "Curse",
   "requiemunofficial:remnant_vessel.cure": "Cure",
+  "message.requiemunofficial.ability_conditions_not_met": "Conditions for this ability are not met",
   "message.requiemunofficial.remnant_vessel.no_change": "The vessel has no effect on your current soul.",
   "message.requiemunofficial.remnant_vessel.became_remnant": "Your soul has become a remnant.",
   "message.requiemunofficial.remnant_vessel.became_mortal": "Your soul has become mortal.",
