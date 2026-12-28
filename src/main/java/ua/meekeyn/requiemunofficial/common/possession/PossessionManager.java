@@ -4134,9 +4134,10 @@ public final class PossessionManager {
         } else if (host.onGround()) {
             multiplier += mobility.landedSpeedModifier();
         }
-        return Math.max(0.02D, host.getAttributeValue(Attributes.MOVEMENT_SPEED))
+        double speed = Math.max(0.02D, host.getAttributeValue(Attributes.MOVEMENT_SPEED))
                 * Math.max(0.05D, multiplier)
                 * SPECIAL_MOBILITY_CONTROL_SCALE;
+        return isModdedBody(host) ? Math.min(speed, MODDED_MAX_SPECIAL_SPEED) : speed;
     }
 
     private static boolean usesVanillaTravel(LivingEntity host,
@@ -4380,6 +4381,21 @@ public final class PossessionManager {
         }
     }
 
+    /** Швидкість гравця в тілі моба з іншого мода: від 0,7 до 1,3 звичайної на землі, до 2 — у польоті й воді. */
+    private static final double MODDED_MIN_SPEED = 0.07D;
+    private static final double MODDED_MAX_GROUND_SPEED = 0.13D;
+    private static final double MODDED_MAX_SPECIAL_SPEED = 0.2D;
+    private static final double MODDED_GROUND_SPEED_SCALE = 0.4D;
+
+    /**
+     * Атрибути модових мобів розраховані на їхні власні цілі з множниками швидкості: Умвутани мають
+     * стандартні 0,7, нага — 12. Напряму на гравця це переносити не можна.
+     */
+    private static boolean isModdedBody(LivingEntity host) {
+        String namespace = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace();
+        return !namespace.equals("minecraft") && !namespace.equals(ua.meekeyn.requiemunofficial.RequiemUnofficial.MODID);
+    }
+
     private static double beta16PlayerBodyMovementSpeed(ServerPlayer player, LivingEntity host) {
         double hostSpeed = Math.max(0.0D, hostMovementSpeedIgnoringWitchDrinking(host));
         if (host.isSprinting()) {
@@ -4390,6 +4406,12 @@ public final class PossessionManager {
         }
         EntityMobilityManager.MobilityProfile mobility = EntityMobilityManager.get(host);
         double targetSpeed;
+        if (isModdedBody(host)) {
+            boolean special = mobility.canFly()
+                    || mobility.canSwim() && (host.isInWater() || isInPossessedLavaFluid(host));
+            return Math.clamp(hostSpeed * MODDED_GROUND_SPEED_SCALE, MODDED_MIN_SPEED,
+                    special ? MODDED_MAX_SPECIAL_SPEED : MODDED_MAX_GROUND_SPEED);
+        }
         if (PlayerBodyMovement.usesGroundMoveControl(host) && !player.isInWater() && !player.isInLava()) {
             // Cat.customServerAiStep selects MoveControl's 1.33 speed modifier when sprinting.
             double controlSpeed = host instanceof net.minecraft.world.entity.npc.Villager

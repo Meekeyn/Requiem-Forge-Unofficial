@@ -53,6 +53,10 @@ Special foods (configured in [Mob items](datapacks/mob-items.mdx)): zombies eat 
 
 What a host can hold depends on tags: `inventory/item_users` (one held item), `inventory/armor_users`, `inventory/inventory_carriers` (whole inventory), `inventory/hotbar_carriers`, `inventory/supercrafters` (portable 3x3 crafting) and `inventory/armor_banned`. The game rule `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controls whether the soul keeps the inventory when it leaves.
 
+Humanoid mobs of the [supported mods](mods/overview.mdx) have a hotbar, armor slots and hands, so an Umvuthana keeps its mask. Worn armor may not show on their models.
+
+The walking speed of a body from another mod is limited to 0.7-1.3 of the normal player speed, and flying and swimming speed is capped too: the mods' own speed values are meant for their AI.
+
 ## Vision
 
 Some hosts see differently: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shaders for these are included.

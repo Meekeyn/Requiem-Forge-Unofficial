@@ -140,6 +140,9 @@
     {"id": "hmag:snow_canine", "required": false},
     {"id": "hmag:glaryad", "required": false},
     {"id": "hmag:swamper", "required": false},
-    {"id": "hmag:crimson_slaughterer", "required": false}
+    {"id": "hmag:crimson_slaughterer", "required": false},
+    {"id": "mowziesmobs:umvuthana_follower_raptor", "required": false},
+    {"id": "mowziesmobs:umvuthana_follower_player", "required": false},
+    {"id": "mowziesmobs:umvuthana_crane_player", "required": false}
   ]
 }
