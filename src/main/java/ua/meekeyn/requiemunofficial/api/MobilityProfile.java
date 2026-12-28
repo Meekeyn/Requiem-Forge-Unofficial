@@ -32,6 +32,7 @@ public final class MobilityProfile {
     private final boolean climbsWalls;
     private final boolean phasesThroughWalls;
     private final boolean flopsOnLand;
+    private final double flightSpeedModifier;
 
     private MobilityProfile(Builder builder) {
         this.flight = builder.flight;
@@ -45,6 +46,7 @@ public final class MobilityProfile {
         this.climbsWalls = builder.climbsWalls;
         this.phasesThroughWalls = builder.phasesThroughWalls;
         this.flopsOnLand = builder.flopsOnLand;
+        this.flightSpeedModifier = builder.flightSpeedModifier;
     }
 
     public static Builder builder() {
@@ -95,6 +97,10 @@ public final class MobilityProfile {
         return flopsOnLand;
     }
 
+    public double flightSpeedModifier() {
+        return flightSpeedModifier;
+    }
+
     public static final class Builder {
         private Mode flight = Mode.DISABLED;
         private Mode swim = Mode.DISABLED;
@@ -107,6 +113,7 @@ public final class MobilityProfile {
         private boolean climbsWalls;
         private boolean phasesThroughWalls;
         private boolean flopsOnLand;
+        private double flightSpeedModifier;
 
         private Builder() {
         }
@@ -174,6 +181,12 @@ public final class MobilityProfile {
         /** {@code flopsOnLand}: flops around and dries out on land like a fish. */
         public Builder flopsOnLand(boolean value) {
             this.flopsOnLand = value;
+            return this;
+        }
+
+        /** {@code flightSpeedModifier}: added to the speed multiplier while flying, e.g. 1.0 doubles the speed. */
+        public Builder flightSpeedModifier(double value) {
+            this.flightSpeedModifier = value;
             return this;
         }
 

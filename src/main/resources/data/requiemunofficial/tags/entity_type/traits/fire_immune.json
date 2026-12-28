@@ -32,6 +32,7 @@
     {"id": "hmag:kasha", "required": false},
     {"id": "hmag:ghastly_seeker", "required": false},
     {"id": "hmag:crimson_slaughterer", "required": false},
-    {"id": "hmag:imp", "required": false}
+    {"id": "hmag:imp", "required": false},
+    {"id": "iceandfire:fire_dragon", "required": false}
   ]
 }

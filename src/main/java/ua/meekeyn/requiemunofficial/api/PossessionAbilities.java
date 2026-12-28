@@ -6,8 +6,9 @@ import ua.meekeyn.requiemunofficial.common.possession.PossessionAbilityManager;
 /**
  * Registry of abilities written in Java.
  *
- * <p>Priority for each key: datapack files in {@code data/<namespace>/requiem/possession_abilities/} first, then the
- * abilities registered here, then the mod's built-in behaviour.
+ * <p>Priority for each key: files in {@code data/<namespace>/requiem/possession_abilities/} of data packs and other
+ * mods first, then the abilities registered here, then everything this mod ships itself (its integration with other
+ * mods and its built-in behaviour).
  */
 public final class PossessionAbilities {
 

@@ -101,7 +101,7 @@ public final class PlayerBodyMovement {
         boolean fly = !fluid && player.isNoGravity() && profile.canFly();
         double modifier = fluid ? profile.waterSpeedModifier()
                 : player.onGround() ? profile.landedSpeedModifier() : 0.0D;
-        double multiplier = Math.max(0.05D, 1.0D + modifier);
+        double multiplier = Math.max(0.05D, 1.0D + modifier + (fly ? profile.flightSpeedModifier() : 0.0D));
         if (fly || swim) {
             // Нахил камери ванільного плавця не додає друге вертикальне керування.
             player.setSwimming(false);

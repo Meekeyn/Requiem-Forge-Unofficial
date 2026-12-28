@@ -2,6 +2,7 @@ package ua.meekeyn.requiemunofficial.common.possession;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -13,6 +14,7 @@ import com.google.gson.JsonParseException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
@@ -34,6 +36,7 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -63,7 +66,7 @@ final class PossessionAbilityActions implements PossessionAbility {
             JsonObject object = GsonHelper.convertToJsonObject(element, "action");
             String type = GsonHelper.getAsString(object, "type");
             try {
-                entries.add(parseEntry(type, object));
+                entries.add(withTiming(parseEntry(type, object), object));
             } catch (MissingObjectException exception) {
                 if (warnAboutMissing) {
                     RequiemUnofficial.LOGGER.warn("Skipping action '{}' in {}: {}", type, source, exception.getMessage());
@@ -142,18 +145,169 @@ final class PossessionAbilityActions implements PossessionAbility {
                 if (!(ctx.host() instanceof RangedAttackMob ranged)) {
                     return Result.SKIPPED;
                 }
+                PossessionManager.holdTargetForModdedAttack(ctx.host(), ctx.target());
                 ranged.performRangedAttack(ctx.target(), 1.0F);
                 return Result.HIT;
             });
             case "sound" -> {
                 Holder<SoundEvent> sound = registered(json, "sound", BuiltInRegistries.SOUND_EVENT);
-                yield new Entry(type, false, true, ctx -> {
+                yield new Entry(type, false, true, 0, ctx -> {
                     playSound(ctx.host(), sound.value());
                     return Result.DONE;
                 });
             }
+            case "breath" -> {
+                AbilityEffects.Style style = style(json, AbilityElement.GENERIC);
+                float range = number(json, "range", 8.0F, 1.0F, 64.0F);
+                float angle = number(json, "angle", 40.0F, 1.0F, 180.0F);
+                float damage = number(json, "damage", 2.0F, 0.0F, 1.0E6F);
+                int duration = integer(json, "duration_ticks", 40, 1, 600);
+                int interval = integer(json, "interval", 10, 1, 600);
+                boolean blocks = GsonHelper.getAsBoolean(json, "block_effects", false);
+                yield new Entry(type, false, false, duration, ctx -> {
+                    AbilityEffects.breath(ctx, style, range, angle, damage, duration, interval, blocks);
+                    return Result.DONE;
+                });
+            }
+            case "beam" -> {
+                AbilityEffects.Style style = style(json, AbilityElement.GENERIC);
+                float range = number(json, "range", 16.0F, 1.0F, 64.0F);
+                float radius = number(json, "radius", 0.4F, 0.0F, 8.0F);
+                float damage = number(json, "damage", 4.0F, 0.0F, 1.0E6F);
+                int duration = integer(json, "duration_ticks", 1, 1, 600);
+                int interval = integer(json, "interval", 10, 1, 600);
+                boolean pierce = GsonHelper.getAsBoolean(json, "pierce", false);
+                yield new Entry(type, false, false, duration, ctx -> {
+                    AbilityEffects.beam(ctx, style, range, radius, damage, duration, interval, pierce);
+                    return Result.DONE;
+                });
+            }
+            case "explosion" -> {
+                float power = number(json, "power", 2.0F, 0.1F, 16.0F);
+                boolean blocks = GsonHelper.getAsBoolean(json, "block_damage", false);
+                boolean fire = GsonHelper.getAsBoolean(json, "fire", false);
+                yield atPlace(type, json, Place.HOST, (ctx, center) -> {
+                    AbilityEffects.explosion(ctx, center, power, blocks, fire);
+                    return Result.DONE;
+                });
+            }
+            case "slam" -> {
+                AbilityEffects.Style style = style(json, AbilityElement.GENERIC);
+                float radius = number(json, "radius", 4.0F, 0.5F, 32.0F);
+                float damage = number(json, "damage", 6.0F, 0.0F, 1.0E6F);
+                float knockback = number(json, "knockback", 0.8F, -10.0F, 10.0F);
+                float lift = number(json, "lift", 0.4F, -10.0F, 10.0F);
+                yield atPlace(type, json, Place.HOST, (ctx, center) -> {
+                    AbilityEffects.slam(ctx, style, center, radius, damage, knockback, lift);
+                    return Result.DONE;
+                });
+            }
+            case "cloud" -> {
+                AbilityEffects.Style style = style(json, AbilityElement.POISON);
+                float radius = number(json, "radius", 3.0F, 0.5F, 16.0F);
+                float damage = number(json, "damage", 0.0F, 0.0F, 1.0E6F);
+                int duration = integer(json, "duration_ticks", 100, 1, 1200);
+                int interval = integer(json, "interval", 20, 1, 600);
+                yield atPlace(type, json, Place.LOOK, (ctx, center) -> {
+                    AbilityEffects.cloud(ctx, style, center, radius, damage, duration, interval);
+                    return Result.DONE;
+                });
+            }
+            case "summon" -> {
+                EntityType<?> entity = registered(json, "entity", BuiltInRegistries.ENTITY_TYPE).value();
+                int count = integer(json, "count", 2, 1, 12);
+                int lifetime = integer(json, "lifetime", 600, 20, 72000);
+                yield atPlace(type, json, Place.HOST, (ctx, center) ->
+                        AbilityEffects.summon(ctx, entity, center, count, lifetime) > 0
+                                ? Result.DONE : Result.SKIPPED);
+            }
+            case "place_block" -> {
+                BlockState state = registered(json, "block", BuiltInRegistries.BLOCK).value().defaultBlockState();
+                int radius = integer(json, "radius", 0, 0, 3);
+                int lifetime = integer(json, "lifetime", 200, 1, 12000);
+                yield atPlace(type, json, Place.TARGET, (ctx, center) ->
+                        AbilityEffects.placeBlocks(ctx, state, center, radius, lifetime) > 0
+                                ? Result.DONE : Result.SKIPPED);
+            }
             default -> throw new JsonParseException("Unknown action type '" + type + "'");
         };
+    }
+
+    /** delay і repeat є в кожної дії: з них складаються серії та комбінації. */
+    private static Entry withTiming(Entry entry, JsonObject json) {
+        int delay = integer(json, "delay", 0, 0, 200);
+        int repeat = integer(json, "repeat", 1, 1, 20);
+        int interval = integer(json, "repeat_interval", 5, 1, 100);
+        if (delay == 0 && repeat == 1) {
+            return entry;
+        }
+        int channel = delay + (repeat - 1) * interval + entry.channelTicks();
+        return new Entry(entry.type(), entry.needsTarget(), entry.cosmetic(), channel, ctx -> {
+            Result first = delay == 0 ? entry.action().run(ctx) : Result.DONE;
+            for (int i = delay == 0 ? 1 : 0; i < repeat; i++) {
+                AbilityTasks.later(ctx, delay + i * interval, () -> runLater(entry, ctx));
+            }
+            return first == Result.SKIPPED ? Result.DONE : first;
+        });
+    }
+
+    private static void runLater(Entry entry, AbilityContext ctx) {
+        if (entry.needsTarget() && !AbilityEffects.targetValid(ctx)) {
+            return;
+        }
+        if (entry.action().run(ctx) == Result.HIT && AbilityEffects.targetValid(ctx)) {
+            PossessionAbilityManager.markHit(ctx.player(), ctx.host(), ctx.target());
+        }
+    }
+
+    private static Entry atPlace(String type, JsonObject json, Place fallback, PlacedAction action) {
+        String name = GsonHelper.getAsString(json, "at", fallback.name().toLowerCase(Locale.ROOT));
+        Place place = switch (name) {
+            case "host" -> Place.HOST;
+            case "target" -> Place.TARGET;
+            case "look" -> Place.LOOK;
+            default -> throw new JsonParseException("'at' must be host, target or look: " + name);
+        };
+        return new Entry(type, place == Place.TARGET, false, 0, ctx -> {
+            Vec3 center = switch (place) {
+                case HOST -> ctx.host().position();
+                case TARGET -> ctx.target().position();
+                case LOOK -> AbilityEffects.lookPoint(ctx, ctx.reach());
+            };
+            Result result = action.run(ctx, center);
+            return result == Result.DONE && place == Place.TARGET ? Result.HIT : result;
+        });
+    }
+
+    private static AbilityEffects.Style style(JsonObject json, AbilityElement fallback) {
+        String name = GsonHelper.getAsString(json, "element", fallback.name().toLowerCase(Locale.ROOT));
+        AbilityElement element = switch (name) {
+            case "generic" -> AbilityElement.GENERIC;
+            case "fire" -> AbilityElement.FIRE;
+            case "frost" -> AbilityElement.FROST;
+            case "lightning" -> AbilityElement.LIGHTNING;
+            case "poison" -> AbilityElement.POISON;
+            case "water" -> AbilityElement.WATER;
+            default -> throw new JsonParseException("Unknown element '" + name + "'");
+        };
+        int duration = integer(json, "effect_duration", 100, 1, 1000000);
+        int amplifier = integer(json, "effect_amplifier", 0, 0, 255);
+        ParticleOptions particle = null;
+        if (json.has("particle")) {
+            if (!(registered(json, "particle", BuiltInRegistries.PARTICLE_TYPE).value() instanceof ParticleOptions simple)) {
+                throw new JsonParseException("'particle' must be a particle without parameters");
+            }
+            particle = simple;
+        }
+        return new AbilityEffects.Style(element, particle,
+                json.has("sound") ? registered(json, "sound", BuiltInRegistries.SOUND_EVENT).value() : null,
+                json.has("effect") ? new MobEffectInstance(
+                        registered(json, "effect", BuiltInRegistries.MOB_EFFECT), duration, amplifier) : null);
+    }
+
+    /** Скільки тіків триває найдовша дія: кулдаун не може бути коротшим, інакше подихи накладалися б. */
+    int channelTicks() {
+        return entries.stream().mapToInt(Entry::channelTicks).max().orElse(0);
     }
 
     @Override
@@ -204,6 +358,7 @@ final class PossessionAbilityActions implements PossessionAbility {
         if (host.getAttribute(Attributes.ATTACK_DAMAGE) == null) {
             return hurt(ctx, ctx.target(), 1.0F);
         }
+        PossessionManager.holdTargetForModdedAttack(host, ctx.target());
         boolean hit = host instanceof Mob mob && mob.doHurtTarget(ctx.target())
                 || PossessionManager.tryAttributeAttack(host, ctx.target());
         return hit ? Result.HIT : Result.DONE;
@@ -421,7 +576,7 @@ final class PossessionAbilityActions implements PossessionAbility {
         return offset.normalize();
     }
 
-    private static void push(LivingEntity victim, Vec3 impulse) {
+    static void push(LivingEntity victim, Vec3 impulse) {
         double scale = 1.0D - victim.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
         if (scale > 0.0D) {
             ServerPlayer driver = PossessionManager.beta16Possessor(victim);
@@ -446,11 +601,11 @@ final class PossessionAbilityActions implements PossessionAbility {
     }
 
     private static Entry onTarget(String type, Action action) {
-        return new Entry(type, true, false, action);
+        return new Entry(type, true, false, 0, action);
     }
 
     private static Entry onSelf(String type, Action action) {
-        return new Entry(type, false, false, action);
+        return new Entry(type, false, false, 0, action);
     }
 
     private static EffectSpec effect(JsonObject json) {
@@ -502,7 +657,18 @@ final class PossessionAbilityActions implements PossessionAbility {
         Result run(AbilityContext context);
     }
 
-    private record Entry(String type, boolean needsTarget, boolean cosmetic, Action action) {
+    @FunctionalInterface
+    private interface PlacedAction {
+        Result run(AbilityContext context, Vec3 center);
+    }
+
+    private enum Place {
+        HOST,
+        TARGET,
+        LOOK
+    }
+
+    private record Entry(String type, boolean needsTarget, boolean cosmetic, int channelTicks, Action action) {
     }
 
     private record EffectSpec(Holder<MobEffect> holder, int duration, int amplifier) {

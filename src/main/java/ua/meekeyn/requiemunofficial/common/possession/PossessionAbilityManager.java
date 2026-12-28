@@ -11,6 +11,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiPredicate;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -47,7 +49,8 @@ import ua.meekeyn.requiemunofficial.common.soul.VagrantRules;
 
 /**
  * Здібності одержимих тіл із датапаків (data/&lt;ns&gt;/requiem/possession_abilities/*.json) та з Java API.
- * Пріоритет: датапак, потім Java-реєстрація, потім вбудована поведінка PossessionManager.
+ * Пріоритет: сторонній датапак, Java доповнень (публічний API), Java сумісності з модами (common/compat),
+ * власні JSON цього мода, вбудована поведінка PossessionManager.
  */
 @EventBusSubscriber(modid = RequiemUnofficial.MODID)
 public final class PossessionAbilityManager implements ResourceManagerReloadListener {
@@ -59,6 +62,9 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
     /** Відсортовано за спаданням пріоритету паку. */
     private static volatile List<Definition> definitions = List.of();
     private static final Map<JavaKey, KeyAbility> JAVA_ABILITIES = new ConcurrentHashMap<>();
+    private static final Map<JavaKey, KeyAbility> COMPAT_ABILITIES = new ConcurrentHashMap<>();
+    private static final List<BiPredicate<LivingEntity, LivingEntity>> SAME_BODY = new CopyOnWriteArrayList<>();
+    private static final String OWN_PACK = "mod/" + RequiemUnofficial.MODID;
 
     private PossessionAbilityManager() {
     }
@@ -75,7 +81,8 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
         for (Map.Entry<ResourceLocation, Resource> entry : FILES.listMatchingResources(resourceManager).entrySet()) {
             Resource resource = entry.getValue();
             try (Reader reader = resource.openAsReader()) {
-                Definition definition = parse(entry.getKey().toString(), JsonParser.parseReader(reader));
+                Definition definition = parse(entry.getKey().toString(), JsonParser.parseReader(reader),
+                        OWN_PACK.equals(resource.sourcePackId()));
                 loaded.add(new LoadedFile(packOrder.indexOf(resource.sourcePackId()), entry.getKey(), definition));
             } catch (Exception exception) {
                 RequiemUnofficial.LOGGER.error("Failed to load possession abilities {} from pack {}",
@@ -84,10 +91,15 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
         }
         loaded.sort(Comparator.comparingInt(LoadedFile::packIndex).reversed().thenComparing(LoadedFile::file));
         definitions = loaded.stream().map(LoadedFile::definition).toList();
-        RequiemUnofficial.LOGGER.info("Loaded {} possession ability files", definitions.size());
+        RequiemUnofficial.LOGGER.info("Loaded {} possession ability files, {} of them bundled", definitions.size(),
+                definitions.stream().filter(Definition::bundled).count());
     }
 
     public static Definition parse(String source, JsonElement json) {
+        return parse(source, json, false);
+    }
+
+    private static Definition parse(String source, JsonElement json, boolean bundled) {
         JsonObject root = GsonHelper.convertToJsonObject(json, "possession abilities");
         Set<ResourceLocation> ids = new HashSet<>();
         List<TagKey<EntityType<?>>> tags = new ArrayList<>();
@@ -109,7 +121,7 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
         Map<AbilityKey, KeyAbility> abilities = new EnumMap<>(AbilityKey.class);
         parseKey(source, root, "attack", AbilityKey.ATTACK, 20, 4.5D, relevant, abilities);
         parseKey(source, root, "ability", AbilityKey.ABILITY, 40, 16.0D, relevant, abilities);
-        return new Definition(Set.copyOf(ids), List.copyOf(tags), abilities);
+        return new Definition(Set.copyOf(ids), List.copyOf(tags), abilities, bundled);
     }
 
     private static void parseKey(String source, JsonObject root, String name, AbilityKey key, int defaultCooldown,
@@ -125,7 +137,9 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
         // null: усі дії посилаються на відсутні моди, тож лишається поведінка нижчого пріоритету.
         if (ability != null) {
             try {
-                output.put(key, new KeyAbility(cooldown, reach, ability));
+                KeyAbility keyAbility = new KeyAbility(cooldown, reach, ability);
+                output.put(key, cooldown >= ability.channelTicks() ? keyAbility
+                        : new KeyAbility(ability.channelTicks(), reach, ability));
             } catch (IllegalArgumentException exception) {
                 throw new JsonParseException(name + ": " + exception.getMessage());
             }
@@ -138,12 +152,56 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
                 new KeyAbility(cooldown, reach, Objects.requireNonNull(ability)));
     }
 
+    /** Для {@link ua.meekeyn.requiemunofficial.common.compat.CompatRegistrar}: слабше за публічний API. */
+    public static void registerCompat(ResourceLocation entityType, AbilityKey key, int cooldown, double reach,
+                                      PossessionAbility ability) {
+        COMPAT_ABILITIES.put(new JavaKey(entityType, key), new KeyAbility(cooldown, reach, ability));
+    }
+
+    /** Частини багатоскладового тіла (сегменти хробака), що є окремими LivingEntity: вони не цілі для тіла. */
+    public static void registerSameBody(BiPredicate<LivingEntity, LivingEntity> predicate) {
+        SAME_BODY.add(Objects.requireNonNull(predicate));
+    }
+
+    static boolean isSameBody(LivingEntity host, LivingEntity entity) {
+        for (BiPredicate<LivingEntity, LivingEntity> predicate : SAME_BODY) {
+            if (predicate.test(host, entity)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Здібність із датапаку або Java; null означає вбудовану поведінку. */
     @Nullable
     public static KeyAbility find(EntityType<?> type, AbilityKey key) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        KeyAbility ability = findDefined(type, id, key, false);
+        if (ability == null) {
+            ability = JAVA_ABILITIES.get(new JavaKey(id, key));
+        }
+        if (ability == null) {
+            ability = COMPAT_ABILITIES.get(new JavaKey(id, key));
+        }
+        return ability != null ? ability : findDefined(type, id, key, true);
+    }
+
+    /** Звідки взялася здібність; для звіту тестів сумісності. */
+    public static String describeSource(EntityType<?> type, AbilityKey key) {
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        return findDefined(type, id, key, false) != null ? "datapack"
+                : JAVA_ABILITIES.containsKey(new JavaKey(id, key)) ? "addon Java"
+                : COMPAT_ABILITIES.containsKey(new JavaKey(id, key)) ? "Java"
+                : findDefined(type, id, key, true) != null ? "JSON" : "built-in";
+    }
+
+    @Nullable
+    private static KeyAbility findDefined(EntityType<?> type, ResourceLocation id, AbilityKey key, boolean bundled) {
         KeyAbility byTag = null;
         for (Definition definition : definitions) {
+            if (definition.bundled() != bundled) {
+                continue;
+            }
             KeyAbility ability = definition.abilities().get(key);
             if (ability == null) {
                 continue;
@@ -155,7 +213,7 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
                 byTag = ability;
             }
         }
-        return byTag != null ? byTag : JAVA_ABILITIES.get(new JavaKey(id, key));
+        return byTag;
     }
 
     /**
@@ -200,7 +258,8 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
 
     public static boolean canAffect(ServerPlayer player, LivingEntity host, LivingEntity entity) {
         if (entity == host || entity == player || !entity.isAlive() || entity.isSpectator()
-                || entity.isPassengerOfSameVehicle(player) || entity.isPassengerOfSameVehicle(host)) {
+                || entity.isPassengerOfSameVehicle(player) || entity.isPassengerOfSameVehicle(host)
+                || isSameBody(host, entity) || PossessionSummons.isSummonOf(entity, player)) {
             return false;
         }
         Team team = player.getTeam();
@@ -231,7 +290,7 @@ public final class PossessionAbilityManager implements ResourceManagerReloadList
     }
 
     public record Definition(Set<ResourceLocation> ids, List<TagKey<EntityType<?>>> tags,
-                             Map<AbilityKey, KeyAbility> abilities) {
+                             Map<AbilityKey, KeyAbility> abilities, boolean bundled) {
     }
 
     public record KeyAbility(int cooldown, double reach, PossessionAbility handler) {

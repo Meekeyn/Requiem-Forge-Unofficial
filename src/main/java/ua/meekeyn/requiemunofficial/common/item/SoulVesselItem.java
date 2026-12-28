@@ -308,7 +308,7 @@ public class SoulVesselItem extends Item {
         if (target.getType().is(ModTags.SOUL_AGGREGATES)) {
             return Optional.of(CaptureType.AGGREGATE);
         }
-        if (!target.getType().is(ModTags.SOUL_CAPTURE_BLACKLIST)) {
+        if (!ModTags.isSoulCaptureBlocked(target.getType())) {
             return Optional.of(CaptureType.NORMAL);
         }
         return Optional.empty();

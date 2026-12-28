@@ -9,6 +9,7 @@
     {"id": "grimoireofgaia:siren", "required": false},
     {"id": "grimoireofgaia:werecat", "required": false},
     {"id": "hmag:swamper", "required": false},
-    {"id": "hmag:kasha", "required": false}
+    {"id": "hmag:kasha", "required": false},
+    {"id": "iceandfire:sea_serpent", "required": false}
   ]
 }

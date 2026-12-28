@@ -333,7 +333,8 @@
     {"id": "hmag:jiangshi", "required": false},
     {"id": "hmag:giant_mummy", "required": false},
     {"id": "hmag:nightwalker", "required": false},
-    {"id": "hmag:swamper", "required": false}
+    {"id": "hmag:swamper", "required": false},
+    {"id": "#requiemunofficial:possession/possessable_bosses", "required": false}
   ]
 }
-
+

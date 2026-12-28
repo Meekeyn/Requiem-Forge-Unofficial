@@ -49,6 +49,7 @@ public class RequiemUnofficial {
 
         modEventBus.addListener(ModNetwork::register);
         ModEntityAttributes.init(modEventBus);
+        ua.meekeyn.requiemunofficial.common.compat.CompatAbilities.registerAll();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ClientSetup.init(modEventBus, modContainer);
         }

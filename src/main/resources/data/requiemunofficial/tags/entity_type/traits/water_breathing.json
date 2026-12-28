@@ -62,6 +62,8 @@
     {"id": "hmag:husk_girl", "required": false},
     {"id": "hmag:skeleton_girl", "required": false},
     {"id": "hmag:stray_girl", "required": false},
-    {"id": "hmag:wither_skeleton_girl", "required": false}
+    {"id": "hmag:wither_skeleton_girl", "required": false},
+    {"id": "iceandfire:sea_serpent", "required": false},
+    {"id": "iceandfire:ice_dragon", "required": false}
   ]
 }

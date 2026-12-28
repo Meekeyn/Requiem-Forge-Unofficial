@@ -102,7 +102,7 @@ public final class ExampleAddon {
 
 Rules for abilities:
 
-- Priority per key: datapack file, then Java registration, then the built-in behaviour. Registering the same type and key again replaces the old handler.
+- Priority per key: files of data packs and other mods, then Java registration, then everything this mod ships itself (integration with other mods and built-in behaviour). Registering the same type and key again replaces the old handler.
 - `cooldownTicks` is 1 to 72000, `reach` is above 0 and at most 64, otherwise `IllegalArgumentException`.
 - Return `true` to start the cooldown. Return `false` if nothing happened. The built-in behaviour is not used as a fallback in either case.
 - `context.target()` can be `null`. It is already filtered by `context.canAffect` and line of sight. Use `canAffect` to filter victims of area effects too.

@@ -11,6 +11,9 @@ public final class ModTags {
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("possession/possessables"));
     public static final TagKey<EntityType<?>> POSSESSION_BLACKLIST =
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("possession/possession_blacklist"));
+    /** Боси, в яких дозволено вселятися: сильніше за обидва чорні списки (моди самі додають босів до c:bosses). */
+    public static final TagKey<EntityType<?>> POSSESSABLE_BOSSES =
+            TagKey.create(Registries.ENTITY_TYPE, ModIds.id("possession/possessable_bosses"));
     public static final TagKey<EntityType<?>> SOULLESS =
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("possession/soulless"));
     public static final TagKey<EntityType<?>> FRICTIONLESS_HOSTS =
@@ -83,5 +86,13 @@ public final class ModTags {
             TagKey.create(Registries.BLOCK, ModIds.id("wandering_soul_traversable"));
 
     private ModTags() {
+    }
+
+    public static boolean isPossessionBlocked(EntityType<?> type) {
+        return type.is(POSSESSION_BLACKLIST) && !type.is(POSSESSABLE_BOSSES);
+    }
+
+    public static boolean isSoulCaptureBlocked(EntityType<?> type) {
+        return type.is(SOUL_CAPTURE_BLACKLIST) && !type.is(POSSESSABLE_BOSSES);
     }
 }

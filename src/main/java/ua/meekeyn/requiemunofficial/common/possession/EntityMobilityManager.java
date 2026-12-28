@@ -92,7 +92,8 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
         return new MobilityProfile(fromApi(profile.flight()), fromApi(profile.swim()),
                 profile.jumpyWalk() ? WalkMode.JUMPY : WalkMode.NORMAL,
                 profile.gravity(), profile.inertia(), profile.landSpeedModifier(), profile.waterSpeedModifier(),
-                profile.fallSpeedModifier(), profile.climbsWalls(), profile.phasesThroughWalls(), profile.flopsOnLand());
+                profile.fallSpeedModifier(), profile.climbsWalls(), profile.phasesThroughWalls(), profile.flopsOnLand(),
+                profile.flightSpeedModifier());
     }
 
     private static MobilityMode fromApi(ua.meekeyn.requiemunofficial.api.MobilityProfile.Mode mode) {
@@ -141,7 +142,7 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
                 profile.swimMode() == MobilityMode.UNSPECIFIED ? detected.swimMode() : profile.swimMode(),
                 profile.walkMode(), profile.gravity(), profile.inertia(), profile.landedSpeedModifier(),
                 profile.waterSpeedModifier(), profile.fallSpeedModifier(), profile.climbsWalls(),
-                profile.phasesThroughWalls(), profile.flopsOnLand());
+                profile.phasesThroughWalls(), profile.flopsOnLand(), profile.flightSpeedModifier());
     }
 
     private static MobilityProfile detect(LivingEntity entity) {
@@ -197,7 +198,8 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
                     value.has("fallSpeedModifier") ? value.get("fallSpeedModifier").getAsDouble() : 0.0D,
                     value.has("climbsWalls") && value.get("climbsWalls").getAsBoolean(),
                     value.has("phasesThroughWalls") && value.get("phasesThroughWalls").getAsBoolean(),
-                    value.has("flopsOnLand") && value.get("flopsOnLand").getAsBoolean()
+                    value.has("flopsOnLand") && value.get("flopsOnLand").getAsBoolean(),
+                    value.has("flightSpeedModifier") ? value.get("flightSpeedModifier").getAsDouble() : 0.0D
             ));
         }
         return parsed;
@@ -251,8 +253,17 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
             double fallSpeedModifier,
             boolean climbsWalls,
             boolean phasesThroughWalls,
-            boolean flopsOnLand
+            boolean flopsOnLand,
+            double flightSpeedModifier
     ) {
+        public MobilityProfile(MobilityMode flightMode, MobilityMode swimMode, WalkMode walkMode, double gravity,
+                               double inertia, double landedSpeedModifier, double waterSpeedModifier,
+                               double fallSpeedModifier, boolean climbsWalls, boolean phasesThroughWalls,
+                               boolean flopsOnLand) {
+            this(flightMode, swimMode, walkMode, gravity, inertia, landedSpeedModifier, waterSpeedModifier,
+                    fallSpeedModifier, climbsWalls, phasesThroughWalls, flopsOnLand, 0.0D);
+        }
+
         public static final MobilityProfile DEFAULT =
                 new MobilityProfile(
                         MobilityMode.DISABLED,

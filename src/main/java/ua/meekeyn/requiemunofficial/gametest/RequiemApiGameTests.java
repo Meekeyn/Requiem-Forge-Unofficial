@@ -211,6 +211,84 @@ public final class RequiemApiGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "api_ability_areas")
+    public static void areaActionsSummonsAndTiming(GameTestHelper helper) {
+        for (String bad : new String[] {
+                "{\"type\": \"breath\", \"element\": \"lava\"}", "{\"type\": \"slam\", \"at\": \"moon\"}",
+                "{\"type\": \"beam\", \"range\": 1000}", "{\"type\": \"melee\", \"delay\": -1}",
+                "{\"type\": \"cloud\", \"particle\": \"minecraft:dust\"}"}) {
+            try {
+                parse("{\"entities\": [\"a:b\"], \"attack\": {\"actions\": [" + bad + "]}}");
+            } catch (JsonParseException expected) {
+                continue;
+            }
+            helper.fail("Must be rejected: " + bad);
+        }
+        helper.assertTrue(parse("{\"entities\": [\"a:b\"], \"attack\": {\"cooldown\": 5, \"actions\": ["
+                        + "{\"type\": \"breath\", \"duration_ticks\": 30, \"delay\": 10}]}}")
+                        .abilities().get(AbilityKey.ATTACK).cooldown() == 40,
+                "The cooldown must not be shorter than the breath");
+
+        Fixture f = possess(helper, EntityType.HUSK);
+        Mob target = target(helper, f);
+        float hostHealth = f.host.getHealth();
+        var previous = PossessionAbilityManager.replaceDefinitionsForTest(List.of());
+        BlockPos web = helper.absolutePos(new BlockPos(2, 2, 3));
+        try {
+            for (String action : new String[] {
+                    "{\"type\": \"breath\", \"element\": \"frost\", \"range\": 6, \"damage\": 3}",
+                    "{\"type\": \"beam\", \"element\": \"lightning\", \"range\": 10, \"damage\": 3}",
+                    "{\"type\": \"explosion\", \"power\": 1.5}",
+                    "{\"type\": \"slam\", \"radius\": 4, \"damage\": 3}",
+                    "{\"type\": \"cloud\", \"at\": \"target\", \"element\": \"generic\", \"damage\": 3,"
+                            + " \"duration_ticks\": 1}"}) {
+                target.setHealth(target.getMaxHealth());
+                target.invulnerableTime = 0;
+                target.setPos(Vec3.atBottomCenterOf(web));
+                use(f, action);
+                helper.assertTrue(target.getHealth() < target.getMaxHealth(), "Must hurt the target: " + action);
+                helper.assertTrue(f.host.getHealth() == hostHealth, "Must not hurt the host: " + action);
+            }
+            helper.assertTrue(target.getTicksFrozen() > 0, "Frost must freeze");
+            helper.assertBlockPresent(Blocks.STONE, new BlockPos(2, 1, 1));
+
+            use(f, "{\"type\": \"summon\", \"entity\": \"minecraft:zombie\", \"count\": 2, \"lifetime\": 20}");
+            List<net.minecraft.world.entity.monster.Zombie> summons = helper.getLevel().getEntitiesOfClass(
+                    net.minecraft.world.entity.monster.Zombie.class, f.host.getBoundingBox().inflate(6.0D),
+                    ua.meekeyn.requiemunofficial.common.possession.PossessionSummons::isSummon);
+            helper.assertTrue(summons.size() == 2, "Two zombies must be summoned: " + summons);
+            Mob summon = summons.get(0);
+            summon.setTarget(f.host);
+            helper.assertTrue(summon.getTarget() != f.host, "A summon must not target the host");
+            f.host.invulnerableTime = 0;
+            summon.doHurtTarget(f.host);
+            helper.assertTrue(f.host.getHealth() == hostHealth, "A summon must not hurt the host");
+            f.host.setTarget(target);
+            helper.assertTrue(f.host.getTarget() == null, "A possessed body must not choose its own target");
+
+            target.setPos(Vec3.atBottomCenterOf(web).add(0.0D, 0.0D, 0.0D));
+            use(f, "{\"type\": \"place_block\", \"block\": \"minecraft:cobweb\", \"lifetime\": 10}");
+            helper.assertBlockPresent(Blocks.COBWEB, new BlockPos(2, 2, 3));
+
+            target.setHealth(target.getMaxHealth());
+            target.invulnerableTime = 0;
+            use(f, "{\"type\": \"damage\", \"amount\": 2, \"delay\": 5}");
+            helper.assertTrue(target.getHealth() == target.getMaxHealth(), "A delayed action must wait");
+            helper.runAfterDelay(30, () -> {
+                try {
+                    helper.assertTrue(target.getHealth() < target.getMaxHealth(), "A delayed action must run");
+                    helper.assertTrue(summons.stream().allMatch(Entity::isRemoved), "Summons must expire");
+                    helper.assertBlockPresent(Blocks.AIR, new BlockPos(2, 2, 3));
+                } finally {
+                    close(f);
+                }
+                helper.succeed();
+            });
+        } finally {
+            PossessionAbilityManager.replaceDefinitionsForTest(previous);
+        }
+    }
+
     @GameTest(template = "empty", batch = "api_events")
     public static void possessionAndSoulEvents(GameTestHelper helper) {
         floor(helper);

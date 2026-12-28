@@ -28,6 +28,7 @@ Tag files go in `data/<namespace>/tags/entity_type/...`, `tags/block/...` or `ta
 | `possession/soulless` | Mobs with no soul (zombies, skeletons, golems, phantoms, zoglins). Always valid hosts. |
 | `possession/possessables` | Intended hosts (about 150 entries). Does **not** block possession of any mob that is soulless; see [Possession](../possession.mdx). |
 | `possession/possession_blacklist` | Never possessable: `bosses`, `ghosts`, Mortician. Checked first. |
+| `possession/possessable_bosses` | Exceptions to both blacklists: bosses of the supported mods. Remove an entry with NeoForge's `"remove"` list to forbid a boss again. |
 | `possession/frictionless_hosts` | Can be left at any time without Emancipation (golems, immovable mobs). |
 
 ### Behaviour

@@ -1368,5 +1368,126 @@
     "gravity": 0.08,
     "inertia": 0.55,
     "required": false
+  },
+  "iceandfire:fire_dragon": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.8,
+    "fallSpeedModifier": 0.75,
+    "flightSpeedModifier": 3.0,
+    "required": false
+  },
+  "iceandfire:lightning_dragon": {
+    "flightMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.8,
+    "fallSpeedModifier": 0.75,
+    "flightSpeedModifier": 3.0,
+    "required": false
+  },
+  "iceandfire:ice_dragon": {
+    "flightMode": "ENABLED",
+    "swimMode": "ENABLED",
+    "gravity": 0.01,
+    "inertia": 0.8,
+    "fallSpeedModifier": 0.75,
+    "waterSpeedModifier": 1.5,
+    "flightSpeedModifier": 3.0,
+    "required": false
+  },
+  "iceandfire:sea_serpent": {
+    "swimMode": "FORCED",
+    "flopsOnLand": true,
+    "waterSpeedModifier": 1.0,
+    "landedSpeedModifier": -0.6,
+    "required": false
+  },
+  "iceandfire:hydra": {
+    "swimMode": "ENABLED",
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "iceandfire:myrmex_queen": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "born_in_chaos_v1:mother_spider": {
+    "climbsWalls": true,
+    "gravity": 0.08,
+    "inertia": 0.25,
+    "required": false
+  },
+  "born_in_chaos_v1:dark_vortex": {
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "fallSpeedModifier": 0.6,
+    "required": false
+  },
+  "born_in_chaos_v1:pumpkinhead": {
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "fallSpeedModifier": 0.6,
+    "required": false
+  },
+  "born_in_chaos_v1:lord_pumpkinhead_head": {
+    "gravity": 0.08,
+    "inertia": 0.35,
+    "fallSpeedModifier": 0.6,
+    "required": false
+  },
+  "hmag:monolith": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "hmag:dyssomnia": {
+    "flightMode": "FORCED",
+    "gravity": 0.004,
+    "inertia": 0.85,
+    "required": false
+  },
+  "iceandfire:cyclops": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "iceandfire:deathworm": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "mowziesmobs:ferrous_wroughtnaut": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "mowziesmobs:frostmaw": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:krampus": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:lords_felsteed": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "born_in_chaos_v1:fallen_chaos_knight": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
+  },
+  "hmag:fortress_keeper": {
+    "gravity": 0.08,
+    "inertia": 0.55,
+    "required": false
   }
 }

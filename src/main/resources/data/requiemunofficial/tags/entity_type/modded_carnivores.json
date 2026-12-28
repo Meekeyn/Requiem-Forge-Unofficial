@@ -67,6 +67,22 @@
     {"id": "hmag:harpy", "required": false},
     {"id": "hmag:savagefang", "required": false},
     {"id": "hmag:dodomeki", "required": false},
-    {"id": "hmag:imp", "required": false}
+    {"id": "hmag:imp", "required": false},
+    {"id": "iceandfire:fire_dragon", "required": false},
+    {"id": "iceandfire:ice_dragon", "required": false},
+    {"id": "iceandfire:lightning_dragon", "required": false},
+    {"id": "iceandfire:gorgon", "required": false},
+    {"id": "iceandfire:cyclops", "required": false},
+    {"id": "iceandfire:deathworm", "required": false},
+    {"id": "iceandfire:hydra", "required": false},
+    {"id": "mowziesmobs:frostmaw", "required": false},
+    {"id": "mowziesmobs:umvuthi", "required": false},
+    {"id": "mowziesmobs:elokosa_howler", "required": false},
+    {"id": "born_in_chaos_v1:dire_hound_leader", "required": false},
+    {"id": "born_in_chaos_v1:krampus", "required": false},
+    {"id": "born_in_chaos_v1:mother_spider", "required": false},
+    {"id": "born_in_chaos_v1:nightmare_stalker", "required": false},
+    {"id": "hmag:spider_nest", "required": false},
+    {"id": "hmag:dyssomnia", "required": false}
   ]
 }

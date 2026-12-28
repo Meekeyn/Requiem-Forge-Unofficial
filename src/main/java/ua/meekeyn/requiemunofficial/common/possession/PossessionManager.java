@@ -205,6 +205,8 @@ public final class PossessionManager {
     // власне тіло гравця.
     private static final int OWN_BODY_SPLIT_AFTER_RELEASE_GUARD_TICKS = 10;
     private static final Map<UUID, Long> LAST_HOST_RELEASE_AT = new HashMap<>();
+    private static final int MODDED_ATTACK_TICKS = 30;
+    private static final Map<UUID, HeldTarget> HELD_TARGETS = new HashMap<>();
     /** Тіло після входу може з'явитися лише коли довантажиться його чанк: не викидаємо душу одразу. */
     private static final Map<UUID, Integer> RECONNECT_HOST_GRACE = new HashMap<>();
     private static final int RECONNECT_HOST_GRACE_TICKS = 100;
@@ -667,10 +669,25 @@ public final class PossessionManager {
     }
 
     public static boolean isPossessorHostCollisionPair(Entity first, Entity second) {
-        if (first instanceof Player player && isBeta16HostForPlayer(player, second)) {
+        if (first instanceof Player player && isOwnBody(player, second)) {
             return true;
         }
-        return second instanceof Player player && isBeta16HostForPlayer(player, first);
+        return second instanceof Player player && isOwnBody(player, first);
+    }
+
+    /** Тіло гравця або його окремий сегмент (хробак порожнечі, багатоніжка): вони не штовхають власника. */
+    private static boolean isOwnBody(Player player, Entity entity) {
+        if (isBeta16HostForPlayer(player, entity)) {
+            return true;
+        }
+        // Окремі сегменти є лише в модів; перевірка дешева, бо викликається на кожне зіткнення.
+        if (!(entity instanceof LivingEntity part) || SoulManager.getPossessedEntityId(player) == null
+                || "minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace())) {
+            return false;
+        }
+        LivingEntity host = player instanceof ServerPlayer serverPlayer
+                ? findPossessedHost(serverPlayer) : getBeta16PlayerBodyHost(player);
+        return host != null && usesBeta16PlayerBody(host) && PossessionAbilityManager.isSameBody(host, part);
     }
 
     public static LivingEntity findPossessedHost(ServerPlayer player) {
@@ -998,6 +1015,11 @@ public final class PossessionManager {
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST);
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST_UNTIL);
         }
+        // Тілом керує гравець: власні цілі тіла (зокрема боса) дозволені лише через holdTarget.
+        if (target != null && getPossessor(attacker) != null && heldTarget(attacker) != target) {
+            event.setCanceled(true);
+            return;
+        }
         if (target != null && shouldCancelPossessedTarget(attacker, target)) {
             event.setCanceled(true);
             event.setNewAboutToBeSetTarget(null);
@@ -1204,6 +1226,7 @@ public final class PossessionManager {
      */
     @SubscribeEvent
     public static void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        HELD_TARGETS.clear();
         for (ServerPlayer player : List.copyOf(event.getServer().getPlayerList().getPlayers())) {
             if (SoulManager.getPossessedEntityId(player) == null) {
                 continue;
@@ -2127,6 +2150,7 @@ public final class PossessionManager {
             hit = true;
         } else if (host instanceof Mob mob && hasAttackDamage(host)) {
             vanillaMobAttack = true;
+            holdTargetForModdedAttack(host, target);
             hit = mob.doHurtTarget(target) || tryAttributeAttack(host, target);
         } else {
             hit = tryAttributeAttack(host, target);
@@ -3498,8 +3522,9 @@ public final class PossessionManager {
         return findAttackTarget(player, host, reach, entity -> true);
     }
 
-    static LivingEntity findAttackTarget(ServerPlayer player, LivingEntity host, double reach,
+    static LivingEntity findAttackTarget(ServerPlayer player, LivingEntity host, double baseReach,
                                          java.util.function.Predicate<LivingEntity> filter) {
+        double reach = baseReach + largeBodyReach(host);
         Vec3 origin = host.getEyePosition();
         Vec3 look = player.getLookAngle().normalize();
         AABB searchBox = host.getBoundingBox().expandTowards(look.scale(reach)).inflate(1.0D);
@@ -3510,6 +3535,7 @@ public final class PossessionManager {
                         && entity != player
                         && entity.isAlive()
                         && !entity.isPassengerOfSameVehicle(player)
+                        && !PossessionAbilityManager.isSameBody(host, entity)
                         && filter.test(entity)
         );
 
@@ -3534,6 +3560,12 @@ public final class PossessionManager {
                 .filter(entity -> isInAttackCone(origin, look, entity, reach))
                 .min(Comparator.comparingDouble(entity -> origin.distanceToSqr(entity.getEyePosition())))
                 .orElse(null);
+    }
+
+    /** Очі дракона чи гідри далеко від краю тіла: без поправки ближній бій не дістав би навіть впритул. */
+    private static double largeBodyReach(LivingEntity host) {
+        return host.getBbWidth() <= 2.5F || host.getType() == EntityType.GHAST ? 0.0D
+                : host.getBbWidth() * 0.5D + host.getEyeHeight() * 0.5D;
     }
 
     public static boolean isInAttackCone(Vec3 origin, Vec3 look, LivingEntity target, double reach) {
@@ -3710,6 +3742,7 @@ public final class PossessionManager {
         // Physics first, so nothing below can leave the released body hanging in the air.
         restoreHostPhysics(host);
         PossessionMovementController.restoreFlightState(host);
+        HELD_TARGETS.remove(host.getUUID());
         host.xxa = host.yya = host.zza = 0.0F;
         host.setShiftKeyDown(false);
         host.setJumping(false);
@@ -3943,7 +3976,7 @@ public final class PossessionManager {
         if (!target.isAlive()) {
             return Component.translatable("message.requiemunofficial.possession.dead");
         }
-        if (target.getType().is(ModTags.POSSESSION_BLACKLIST)) {
+        if (ModTags.isPossessionBlocked(target.getType())) {
             return Component.translatable("message.requiemunofficial.possession.blacklisted");
         }
         if (isActivelyPossessed(target)) {
@@ -4380,9 +4413,40 @@ public final class PossessionManager {
 
     private static void suppressControlledMobAi(LivingEntity entity) {
         if (entity instanceof Mob mob) {
-            mob.setTarget(null);
+            mob.setTarget(heldTarget(entity));
             mob.getNavigation().stop();
         }
+    }
+
+    /**
+     * Дозволяє тілу певний час мати ціль: атаки інших модів, розтягнуті на кілька тіків, читають getTarget().
+     * Без цього ціль одержимого тіла завжди порожня, і його власний ШІ нікого не атакує.
+     */
+    public static void holdTarget(LivingEntity host, LivingEntity target, int ticks) {
+        HELD_TARGETS.put(host.getUUID(), new HeldTarget(target, host.level().getGameTime() + ticks));
+        if (host instanceof Mob mob) {
+            mob.setTarget(target);
+        }
+    }
+
+    /** Багато модів у doHurtTarget лише запускають анімацію, а шкоду завдають пізніше тому, хто в getTarget(). */
+    static void holdTargetForModdedAttack(LivingEntity host, LivingEntity target) {
+        if (!"minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace())) {
+            holdTarget(host, target, MODDED_ATTACK_TICKS);
+        }
+    }
+
+    private static LivingEntity heldTarget(LivingEntity host) {
+        HeldTarget held = HELD_TARGETS.get(host.getUUID());
+        if (held == null) {
+            return null;
+        }
+        if (host.level().getGameTime() >= held.until() || !held.target().isAlive()
+                || held.target().level() != host.level()) {
+            HELD_TARGETS.remove(host.getUUID());
+            return null;
+        }
+        return held.target();
     }
 
     private static boolean tryDismountControlledSpider(LivingEntity host, PossessionInput input) {
@@ -4922,6 +4986,9 @@ public final class PossessionManager {
 
     private static boolean isFinite(float value) {
         return !Float.isNaN(value) && !Float.isInfinite(value);
+    }
+
+    private record HeldTarget(LivingEntity target, long until) {
     }
 
     private record PendingPossession(UUID targetId, long completeGameTime) {

@@ -26,7 +26,7 @@ public final class SoulHarvestEvents {
         LivingEntity entity = event.getEntity();
         if (!(event.getSource().getEntity() instanceof Player player)
                 || !(entity instanceof Mob)
-                || (entity.getType().is(ModTags.SOUL_CAPTURE_BLACKLIST)
+                || (ModTags.isSoulCaptureBlocked(entity.getType())
                 && !entity.getType().is(ModTags.SOUL_AGGREGATES))) {
             return;
         }

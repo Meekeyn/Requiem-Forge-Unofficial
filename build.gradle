@@ -37,8 +37,18 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
-            gameDirectory = project.file('run')
-            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            if (project.hasProperty('compatMods')) {
+                // Only CompatModsGameTests runs; own folder per filter, so several filters can run side by side.
+                var compatFilter = project.findProperty('compatFilter') ?: ''
+                var compatName = compatFilter ? compatFilter.replaceAll('[^A-Za-z0-9_.-]', '_') : 'all'
+                gameDirectory = project.file("build/compat-run/${compatName}")
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft'
+                systemProperty 'requiem.compatFilter', compatFilter
+                systemProperty 'requiem.compatReport', project.file("build/compat-report/${compatName}.md").absolutePath
+            } else {
+                gameDirectory = project.file('run')
+                systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            }
         }
         data {
             data()
@@ -88,6 +98,19 @@ dependencies {
     runtimeOnly "maven.modrinth:oracle-index:8UTmNa3g"
     runtimeOnly "maven.modrinth:architectury-api:xGfBrBzj" // required by Oracle Index
     runtimeOnly "curse.maven:universal-multiblock-viewer-jei-emi-1716876:10364515"
+    // -PcompatMods: mods with possession integration, only to test their abilities (see CompatModsGameTests):
+    // gradlew runGameTestServer -PcompatMods [-PcompatFilter=iceandfire:fire_dragon]; report in build/compat-report.
+    if (project.hasProperty('compatMods')) {
+        runtimeOnly "maven.modrinth:borninchaos:ttcWWp3r"
+        runtimeOnly "maven.modrinth:mowzies-mobs:xgAXTl17"
+        runtimeOnly "maven.modrinth:iceandfire-ce:o6K8vx54"
+        runtimeOnly "maven.modrinth:uranus:1YdU56pR" // required by Ice and Fire CE
+        runtimeOnly "maven.modrinth:jupiter:Jpcw76rq" // required by Ice and Fire CE
+        runtimeOnly "maven.modrinth:grimoire-of-gaia:Lbca7WrK"
+        runtimeOnly "maven.modrinth:geckolib:k7D9pAsm" // required by Born in Chaos and Mowzie's Mobs
+        runtimeOnly "maven.modrinth:alexs-mobs-1.21.1:KSgki4uc"
+        runtimeOnly "maven.modrinth:citadel-1.21.1-port:mIylVpkN" // required by Alex's Mobs
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {
