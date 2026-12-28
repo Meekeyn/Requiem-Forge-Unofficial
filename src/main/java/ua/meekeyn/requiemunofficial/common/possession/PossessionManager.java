@@ -948,9 +948,21 @@ public final class PossessionManager {
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity attacker = event.getEntity();
         LivingEntity target = event.getNewAboutToBeSetTarget();
+        // Тіло гравця стоїть там само, де й хост, тож розлючений монстр легко «перемикається» на нього.
+        // Це та сама ціль: лишаємо злість на тілі моба, а не стираємо її нижче.
+        if (attacker instanceof Monster monster && target instanceof ServerPlayer possessorPlayer) {
+            UUID bodyId = SoulManager.getPossessedEntityId(possessorPlayer);
+            LivingEntity body = bodyId == null ? null : findHost(possessorPlayer, bodyId);
+            if (body != null && wasProvokedByPossessedHost(monster, body)) {
+                event.setNewAboutToBeSetTarget(body);
+                target = body;
+            }
+        }
         if (attacker instanceof Monster monster
                 && monster.getPersistentData().getLong(PROVOKED_BY_POSSESSED_HOST_UNTIL) == Long.MAX_VALUE
-                && (target == null || !monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
+                // ШІ лука тощо на мить скидає ціль одразу після удару: поки моб пам'ятає кривдника, злість лишається.
+                && (target == null ? !isLastAttackedByProvoker(monster)
+                : !monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
                 || !monster.getPersistentData().getUUID(PROVOKED_BY_POSSESSED_HOST).equals(target.getUUID()))) {
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST);
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST_UNTIL);
@@ -2724,6 +2736,12 @@ public final class PossessionManager {
 
     public static void markProvokedByPossessedHostForTest(LivingEntity host, LivingEntity target) {
         markProvokedByPossessedHost(host, target);
+    }
+
+    private static boolean isLastAttackedByProvoker(Monster monster) {
+        LivingEntity attacker = monster.getLastHurtByMob();
+        return attacker != null && attacker.isAlive() && monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
+                && monster.getPersistentData().getUUID(PROVOKED_BY_POSSESSED_HOST).equals(attacker.getUUID());
     }
 
     private static boolean wasProvokedByPossessedHost(Monster monster, LivingEntity host) {
