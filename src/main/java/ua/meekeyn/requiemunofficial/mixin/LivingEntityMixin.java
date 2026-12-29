@@ -138,4 +138,16 @@ public abstract class LivingEntityMixin {
         }
     }
 
+    // Взмах руки игрока (добыча блоков, использование предметов) повторяет тело, которым он управляет:
+    // иначе другие игроки и F5 видят «просто смотрящего» моба, а анимация есть только у скрытой души.
+    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At("HEAD"))
+    private void requiemunofficial$mirrorSwingToPossessedBody(net.minecraft.world.InteractionHand hand,
+                                                              boolean updateSelf, CallbackInfo ci) {
+        if ((Object) this instanceof net.minecraft.server.level.ServerPlayer player) {
+            LivingEntity host = PossessionManager.findPossessedHost(player);
+            if (host != null && host != (Object) this && host.isAlive()) {
+                host.swing(hand, true);
+            }
+        }
+    }
 }

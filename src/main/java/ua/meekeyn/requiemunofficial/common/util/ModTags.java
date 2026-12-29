@@ -28,6 +28,9 @@ public final class ModTags {
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("inventory/supercrafters"));
     public static final TagKey<EntityType<?>> ARMOR_USERS =
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("inventory/armor_users"));
+    /** Тела, способные носить аксессуары Curios (гуманоиды) в режиме CuriosHostMode.HUMANOID_ONLY. */
+    public static final TagKey<EntityType<?>> ACCESSORY_CARRIERS =
+            TagKey.create(Registries.ENTITY_TYPE, ModIds.id("inventory/accessory_carriers"));
     public static final TagKey<EntityType<?>> ARMOR_BANNED =
             TagKey.create(Registries.ENTITY_TYPE, ModIds.id("inventory/armor_banned"));
     public static final TagKey<EntityType<?>> DICHROMATS =

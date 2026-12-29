@@ -5,7 +5,37 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class RequiemConfig {
     public static final ModConfigSpec SPEC;
 
-    public static final ModConfigSpec.DoubleValue SOUL_CAPTURE_CHANCE;
+    /** Что делают враждебные мобы, преследовавшие тело, когда душа его покидает. */
+    public enum AggroOnRelease {
+        /** Мобы продолжают атаковать брошенное тело (моб или оболочка игрока). */
+        HOST,
+        /** Мобы переключаются на игрока (раньше так и было; душа-бродяга для обычного таргетинга невидима). */
+        PLAYER,
+        /** Агро просто снимается. */
+        NONE
+    }
+
+    /** Какие тела могут носить аксессуары Curios (и слоты других модов поверх Curios, например Aether). */
+    public enum CuriosHostMode {
+        /** Старое поведение: аксессуары всегда остаются на душе и не зависят от тела. */
+        LEGACY,
+        /** Аксессуары принадлежат телу; носят их только гуманоиды (#requiem:inventory/accessory_carriers). */
+        HUMANOID_ONLY,
+        /** Аксессуары принадлежат телу; носят их любые мобы. */
+        ALL_MOBS
+    }
+
+    public static final ModConfigSpec.EnumValue<AggroOnRelease> AGGRO_ON_RELEASE;
+    public static final ModConfigSpec.BooleanValue AGGRO_REMEMBER_PLAYER_HOSTILITY;
+    public static final ModConfigSpec.EnumValue<CuriosHostMode> CURIOS_HOST_MODE;
+    public static final ModConfigSpec.BooleanValue CURIOS_RESPECT_DROP_RULES;
+    public static final ModConfigSpec.BooleanValue CURIOS_DROP_ON_HOST_DEATH;
+    public static final ModConfigSpec.BooleanValue POSSESS_ANY_MOB;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> EXTRA_POSSESSABLE_ENTITIES;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> EXTRA_UNPOSSESSABLE_ENTITIES;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> EXTRA_ACCESSORY_CARRIERS;
+
+    public static final ModConfigSpec.DoubleValue SOUL_CAPTURE_MULTIPLIER;
     public static final ModConfigSpec.IntValue RIFT_TELEPORT_ENERGY_COST;
     public static final ModConfigSpec.IntValue RUNE_EFFECT_BASE_DURATION_TICKS;
     public static final ModConfigSpec.IntValue RUNE_EFFECT_WIDTH_DURATION_BONUS_TICKS;
@@ -26,9 +56,12 @@ public final class RequiemConfig {
         builder.push("requiemunofficial");
 
         builder.push("soul");
-        SOUL_CAPTURE_CHANCE = builder
-                .comment("Chance from 0.0 to 1.0 to capture a killed mob soul into an empty soul vessel.")
-                .defineInRange("soulCaptureChance", 1.0D, 0.0D, 1.0D);
+        SOUL_CAPTURE_MULTIPLIER = builder
+                .comment("Multiplier for the chance to capture a soul. The base chance is NOT a setting: as in original",
+                        "Requiem it depends on the soul itself (the target's resistance against your soul strength).",
+                        "1.0 = original behaviour, 2.0 = twice as likely, 0.5 = half as likely, 0 = souls cannot be captured.",
+                        "A soul that was already certain to be captured stays certain at any value of 1.0 or more.")
+                .defineInRange("soulCaptureChanceMultiplier", 1.0D, 0.0D, 10.0D);
         builder.pop();
 
         builder.push("rift");
@@ -89,6 +122,52 @@ public final class RequiemConfig {
                         "the mod's own recharge. A target is still required where the attack needs one.",
                         "Some animations may stop early outside their natural environment.")
                 .define("ignoreAbilityConditions", false);
+        POSSESS_ANY_MOB = builder
+                .comment("Allow possession of every living mob that is not in the possession blacklist.",
+                        "Useful for modpacks: mobs from other mods become possessable without writing a datapack.",
+                        "Default movement/inventory profiles still apply (see data/requiem/entity_mobility.json).")
+                .define("possessAnyMob", false);
+        EXTRA_POSSESSABLE_ENTITIES = builder
+                .comment("Extra entity type ids that can be possessed, e.g. [\"somemod:ghoul\", \"#somemod:undead\"].",
+                        "Same effect as adding them to the datapack tag requiemunofficial:possession/possessables.")
+                .defineListAllowEmpty("extraPossessableEntities", java.util.List.of(), o -> o instanceof String);
+        EXTRA_UNPOSSESSABLE_ENTITIES = builder
+                .comment("Entity type ids (or #tags) that can never be possessed, even if a datapack allows them.")
+                .defineListAllowEmpty("extraUnpossessableEntities", java.util.List.of(), o -> o instanceof String);
+        builder.pop();
+
+        builder.push("aggro");
+        AGGRO_ON_RELEASE = builder
+                .comment("What hostile mobs hunting a possessed body do when the soul leaves it.",
+                        "HOST: they keep attacking the abandoned body (mob or player shell). PLAYER: they switch to the",
+                        "player (the ethereal soul is usually untargetable, so this tends to drop the aggro). NONE: aggro is cleared.")
+                .defineEnum("aggroOnRelease", AggroOnRelease.HOST);
+        AGGRO_REMEMBER_PLAYER_HOSTILITY = builder
+                .comment("Monsters that were already hunting the player when possession starts switch to the possessed body",
+                        "(so they do not forget the player just because the player changed bodies).")
+                .define("rememberPlayerHostility", true);
+        builder.pop();
+
+        builder.push("compat");
+        builder.push("curios");
+        CURIOS_HOST_MODE = builder
+                .comment("How Curios accessories (and slots other mods add through Curios, e.g. The Aether) follow bodies.",
+                        "LEGACY: accessories always stay on the soul. HUMANOID_ONLY: accessories belong to the body and only",
+                        "humanoid bodies can wear them (others stash them until release). ALL_MOBS: every body can wear them.")
+                .defineEnum("hostMode", CuriosHostMode.HUMANOID_ONLY);
+        EXTRA_ACCESSORY_CARRIERS = builder
+                .comment("Extra entity type ids (or #tags) treated as humanoid for accessories (HUMANOID_ONLY mode).",
+                        "Datapack alternative: tag requiemunofficial:inventory/accessory_carriers.")
+                .defineListAllowEmpty("extraAccessoryCarriers", java.util.List.of(), o -> o instanceof String);
+        CURIOS_RESPECT_DROP_RULES = builder
+                .comment("Honor drop rules defined by Curios and other mods (ICurio#getDropRule, slot drop rules, DropRulesEvent,",
+                        "CurioDropsEvent, vanishing curse). When false, every accessory of a dying body drops.")
+                .define("respectDropRules", true);
+        CURIOS_DROP_ON_HOST_DEATH = builder
+                .comment("Accessories worn by a possessed body drop when that body dies (subject to drop rules and the",
+                        "requiem:possessionKeepInventory game rule). When false the soul keeps them.")
+                .define("dropOnHostDeath", true);
+        builder.pop();
         builder.pop();
 
         builder.pop();

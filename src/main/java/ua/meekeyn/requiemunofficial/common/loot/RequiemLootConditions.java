@@ -29,6 +29,9 @@ public final class RequiemLootConditions {
             "possessor", () -> new LootItemConditionType(
                     HostLootCondition.codec(HostLootCondition.CheckedEntity.POSSESSOR)));
 
+    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> SOUL_STATE = LOOT_CONDITION_TYPES.register(
+            "soul_state", () -> new LootItemConditionType(SoulStateLootCondition.CODEC));
+
     private RequiemLootConditions() {
     }
 

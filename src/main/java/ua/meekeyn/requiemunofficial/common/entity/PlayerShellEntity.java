@@ -23,6 +23,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import ua.meekeyn.requiemunofficial.common.compat.CuriosCompat;
+import ua.meekeyn.requiemunofficial.common.config.RequiemConfig;
+import ua.meekeyn.requiemunofficial.common.init.ModGameRules;
 import ua.meekeyn.requiemunofficial.common.soul.SoulLifecycleManager;
 
 import java.util.Optional;
@@ -42,6 +45,7 @@ public class PlayerShellEntity extends PathfinderMob {
     private static final String BODY_INVENTORY = "RequiemBodyInventory";
     private static final String BODY_INVENTORY_CAPTURED = "RequiemBodyInventoryCaptured";
     private static final String BODY_SELECTED_SLOT = "RequiemBodySelectedSlot";
+    private static final String BODY_CURIOS = "RequiemBodyCurios";
     private static final String DISPLAY_ID = "DisplayId";
     private static final String DISPLAY_NAME = "DisplayName";
     private static final String PROFILE_NAME_TAG = "ProfileName";
@@ -54,6 +58,8 @@ public class PlayerShellEntity extends PathfinderMob {
     private ListTag bodyInventory = new ListTag();
     private boolean bodyInventoryCaptured;
     private int bodySelectedSlot;
+    /** Аксессуары Curios, оставленные душой в теле (см. CuriosCompat). */
+    private ListTag bodyCurios = new ListTag();
 
     public PlayerShellEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -136,6 +142,14 @@ public class PlayerShellEntity extends PathfinderMob {
     }
 
     public void captureBody(ServerPlayer player) {
+        captureBody(player, true);
+    }
+
+    /**
+     * @param detach {@code true} - душа покидает тело (аксессуары и Origin остаются в оболочке, у игрока их нет);
+     *               {@code false} - оболочка-копия (команда /requiem shell create): игрок ничего не теряет.
+     */
+    public void captureBody(ServerPlayer player, boolean detach) {
         setOwner(player.getUUID(), player.getDisplayName());
         GameProfile profile = player.getGameProfile();
         this.entityData.set(PROFILE_NAME, profile.getName() == null ? "" : profile.getName());
@@ -154,6 +168,9 @@ public class PlayerShellEntity extends PathfinderMob {
         bodyInventory = player.getInventory().save(new ListTag());
         bodyInventoryCaptured = true;
         bodySelectedSlot = player.getInventory().selected;
+        if (CuriosCompat.isActive()) {
+            bodyCurios = detach ? CuriosCompat.take(player) : CuriosCompat.copyOf(player);
+        }
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = player.getItemBySlot(slot);
             if (!stack.isEmpty()) {
@@ -181,6 +198,10 @@ public class PlayerShellEntity extends PathfinderMob {
         player.setDeltaMovement(getDeltaMovement());
         player.stopUsingItem();
         restoreCapturedInventory(player);
+        if (!bodyCurios.isEmpty()) {
+            CuriosCompat.give(player, bodyCurios);
+            bodyCurios = new ListTag();
+        }
         bodyInventory.clear();
         bodyInventoryCaptured = false;
         player.getInventory().selected = bodySelectedSlot;
@@ -214,6 +235,17 @@ public class PlayerShellEntity extends PathfinderMob {
             }
         }
         bodyInventory = remaining;
+        if (!bodyCurios.isEmpty()) {
+            ListTag staying = new ListTag();
+            ListTag returning = new ListTag();
+            for (Tag rawEntry : bodyCurios) {
+                CompoundTag entry = (CompoundTag) rawEntry;
+                ItemStack stack = ua.meekeyn.requiemunofficial.common.util.ItemNbt.read(entry.getCompound("Stack"));
+                (transferAll || SoulLifecycleManager.isSoulboundStack(stack, -1) ? returning : staying).add(entry);
+            }
+            bodyCurios = staying;
+            CuriosCompat.give(player, returning);
+        }
     }
 
     public boolean hasCapturedStackMatching(net.minecraft.world.item.Item item) {
@@ -294,6 +326,7 @@ public class PlayerShellEntity extends PathfinderMob {
     protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         dropCapturedBodyInventory();
+        dropBodyCurios(source);
     }
 
     @Override
@@ -317,6 +350,9 @@ public class PlayerShellEntity extends PathfinderMob {
         tag.put(BODY_INVENTORY, bodyInventory.copy());
         tag.putBoolean(BODY_INVENTORY_CAPTURED, bodyInventoryCaptured);
         tag.putInt(BODY_SELECTED_SLOT, bodySelectedSlot);
+        if (!bodyCurios.isEmpty()) {
+            tag.put(BODY_CURIOS, bodyCurios.copy());
+        }
     }
 
     @Override
@@ -333,6 +369,7 @@ public class PlayerShellEntity extends PathfinderMob {
                 ? tag.getBoolean(BODY_INVENTORY_CAPTURED)
                 : !bodyInventory.isEmpty();
         bodySelectedSlot = tag.getInt(BODY_SELECTED_SLOT);
+        bodyCurios = tag.getList(BODY_CURIOS, Tag.TAG_COMPOUND);
     }
 
     private void restoreBodyEffects(ServerPlayer player) {
@@ -446,6 +483,26 @@ public class PlayerShellEntity extends PathfinderMob {
         }
         if (slot != null) {
             setItemSlot(slot, ItemStack.EMPTY);
+        }
+    }
+
+    /** Аксессуары погибшей оболочки: правила дропа Curios/других модов соблюдаются, оставшееся уходит владельцу. */
+    private void dropBodyCurios(DamageSource source) {
+        if (bodyCurios.isEmpty() || !(level() instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+            return;
+        }
+        ListTag worn = bodyCurios;
+        bodyCurios = new ListTag();
+        ServerPlayer owner = ownerId != null && serverLevel.getServer() != null
+                ? serverLevel.getServer().getPlayerList().getPlayer(ownerId)
+                : null;
+        boolean keep = !ModGameRules.shouldTransferPossessionInventory(serverLevel.getGameRules(), false);
+        ListTag kept = CuriosCompat.dropByRules(serverLevel, position(), this, owner, worn, source, keep);
+        if (owner != null) {
+            CuriosCompat.give(owner, kept);
+        } else {
+            // Владельца нет онлайн, держать предметы негде: они выпадают (правило ALWAYS_KEEP не к кому применить).
+            CuriosCompat.dropByRules(serverLevel, position(), this, null, kept, source, false);
         }
     }
 

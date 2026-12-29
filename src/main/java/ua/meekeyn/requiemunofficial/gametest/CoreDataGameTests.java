@@ -238,8 +238,8 @@ public final class CoreDataGameTests {
 
     @GameTest(template = "empty")
     public static void morticianCanStealSoulsLikeOriginal(GameTestHelper helper) {
-        double oldChance = ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.get();
-        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.set(1.0D);
+        double oldChance = ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get();
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.set(1.0D);
 
         MorticianEntity mortician = ModEntities.MORTICIAN.get().create(helper.getLevel());
         helper.assertTrue(mortician != null, "Mortician entity must be creatable");
@@ -256,14 +256,14 @@ public final class CoreDataGameTests {
         helper.assertTrue(!EntitySoulManager.hasSoul(chicken), "Stolen soul should leave the body soulless");
         helper.assertTrue(chicken.isNoAi(), "Soul-stripped body should become inert");
 
-        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.set(oldChance);
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.set(oldChance);
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void morticianCapturedSoulStoresBodyRecordIdentity(GameTestHelper helper) {
-        double oldChance = ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.get();
-        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.set(1.0D);
+        double oldChance = ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get();
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.set(1.0D);
 
         MorticianEntity mortician = ModEntities.MORTICIAN.get().create(helper.getLevel());
         helper.assertTrue(mortician != null, "Mortician entity must be creatable");
@@ -280,7 +280,7 @@ public final class CoreDataGameTests {
                 "Captured soul record should be the stripped body's own record");
         helper.assertTrue(!EntitySoulManager.hasSoul(cow), "Captured body should be soulless");
 
-        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.set(oldChance);
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.set(oldChance);
         helper.succeed();
     }
 

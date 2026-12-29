@@ -45,6 +45,7 @@ public final class ClientSetup {
         modEventBus.addListener(ClientSetup::registerScreens);
         modEventBus.addListener(ClientSetup::registerEntityRenderers);
         modEventBus.addListener(ClientSetup::registerLayerDefinitions);
+        modEventBus.addListener(ClientSetup::addLayers);
         modEventBus.addListener(ClientSetup::registerParticleProviders);
         modEventBus.addListener(ModKeyMappings::register);
     }
@@ -71,6 +72,13 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.CURED_PIGLIN.get(), CuredPiglinRenderer::new);
         event.registerEntityRenderer(ModEntities.CURED_PIGLIN_BRUTE.get(), CuredPiglinBruteRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RUNESTONE.get(), RunestoneBlockEntityRenderer::new);
+    }
+
+    private static void addLayers(EntityRenderersEvent.AddLayers event) {
+        // Проверка до обращения к классу слоя: он ссылается на Curios.
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
+            ua.meekeyn.requiemunofficial.client.compat.PossessorCuriosLayer.install(event);
+        }
     }
 
     private static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

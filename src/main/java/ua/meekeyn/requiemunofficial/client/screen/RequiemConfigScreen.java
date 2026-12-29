@@ -3,7 +3,9 @@ package ua.meekeyn.requiemunofficial.client.screen;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.client.gui.components.StringWidget;
@@ -90,11 +92,11 @@ public class RequiemConfigScreen extends Screen {
         y += HEADER_HEIGHT;
 
         addNumericRow(left, rowWidth, y, "screen.requiemunofficial.config.soul_capture_chance",
-                () -> Math.round(RequiemConfig.SOUL_CAPTURE_CHANCE.get() * 100.0D) + "%",
-                () -> setDouble(RequiemConfig.SOUL_CAPTURE_CHANCE, 0.0D, 1.0D,
-                        RequiemConfig.SOUL_CAPTURE_CHANCE.get() - 0.05D),
-                () -> setDouble(RequiemConfig.SOUL_CAPTURE_CHANCE, 0.0D, 1.0D,
-                        RequiemConfig.SOUL_CAPTURE_CHANCE.get() + 0.05D));
+                () -> "x" + String.format(java.util.Locale.ROOT, "%.2f", RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get()),
+                () -> setDouble(RequiemConfig.SOUL_CAPTURE_MULTIPLIER, 0.0D, 10.0D,
+                        Math.round((RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get() - 0.1D) * 100.0D) / 100.0D),
+                () -> setDouble(RequiemConfig.SOUL_CAPTURE_MULTIPLIER, 0.0D, 10.0D,
+                        Math.round((RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get() + 0.1D) * 100.0D) / 100.0D));
         y += ROW_HEIGHT;
 
         addNumericRow(left, rowWidth, y, "screen.requiemunofficial.config.rift_cost",
@@ -139,6 +141,25 @@ public class RequiemConfigScreen extends Screen {
 
         addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.obelisk_soul_blocks",
                 RequiemConfig.OBELISK_REQUIRE_SOUL_BLOCKS);
+        y += ROW_HEIGHT;
+
+        addSectionHeader(left, rowWidth, y, "screen.requiemunofficial.config.section_compat");
+        y += HEADER_HEIGHT;
+        addEnumRow(left, rowWidth, y, "screen.requiemunofficial.config.aggro_on_release", RequiemConfig.AGGRO_ON_RELEASE);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.aggro_remember",
+                RequiemConfig.AGGRO_REMEMBER_PLAYER_HOSTILITY);
+        y += ROW_HEIGHT;
+        addEnumRow(left, rowWidth, y, "screen.requiemunofficial.config.curios_mode", RequiemConfig.CURIOS_HOST_MODE);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.curios_drop_rules",
+                RequiemConfig.CURIOS_RESPECT_DROP_RULES);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.curios_drop_death",
+                RequiemConfig.CURIOS_DROP_ON_HOST_DEATH);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.possess_any_mob",
+                RequiemConfig.POSSESS_ANY_MOB);
         y += ROW_HEIGHT;
 
         this.contentHeight = y + scroll - listTop;
@@ -206,6 +227,31 @@ public class RequiemConfigScreen extends Screen {
         boolean visible = isRowVisible(y);
         button.visible = visible;
         button.active = visible;
+        describe(button, rule.labelKey());
+        addRenderableWidget(button);
+    }
+
+    /** Подсказка при наведении: ключ "<label>.desc" в lang-файле (если есть) - что делает настройка и пример. */
+    private static void describe(Button button, String labelKey) {
+        String key = labelKey + ".desc";
+        if (I18n.exists(key)) {
+            button.setTooltip(Tooltip.create(Component.translatable(key)));
+        }
+    }
+
+    private <E extends Enum<E>> void addEnumRow(int left, int rowWidth, int y, String labelKey,
+                                                ModConfigSpec.EnumValue<E> value) {
+        WrappedButton button = new WrappedButton(left, y, rowWidth, BUTTON_HEIGHT,
+                Component.translatable(labelKey, value.get().name()), pressed -> {
+            E[] all = value.get().getDeclaringClass().getEnumConstants();
+            value.set(all[(value.get().ordinal() + 1) % all.length]);
+            RequiemConfig.SPEC.save();
+            rebuildWidgets();
+        });
+        boolean visible = isRowVisible(y);
+        button.visible = visible;
+        button.active = visible;
+        describe(button, labelKey);
         addRenderableWidget(button);
     }
 
@@ -229,6 +275,7 @@ public class RequiemConfigScreen extends Screen {
         for (WrappedButton widget : new WrappedButton[]{minus, label, plus}) {
             widget.visible = visible;
             widget.active = visible;
+            describe(widget, labelKey);
             addRenderableWidget(widget);
         }
     }
@@ -258,6 +305,7 @@ public class RequiemConfigScreen extends Screen {
                 });
         toggle.visible = visible;
         toggle.active = visible;
+        describe(toggle, labelKey);
         addRenderableWidget(toggle);
     }
 

@@ -31,7 +31,7 @@ public final class SoulHarvestEvents {
             return;
         }
 
-        if (player.getRandom().nextDouble() > RequiemConfig.SOUL_CAPTURE_CHANCE.get()) {
+        if (player.getRandom().nextDouble() >= Math.min(1.0D, RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get())) {
             return;
         }
 
