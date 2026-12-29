@@ -40,6 +40,9 @@ public class PlayerShellEntity extends PathfinderMob {
             SynchedEntityData.defineId(PlayerShellEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> PROFILE_TEXTURES =
             SynchedEntityData.defineId(PlayerShellEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Byte> SKIN_PARTS =
+            SynchedEntityData.defineId(PlayerShellEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BYTE);
+    private static final String SKIN_PARTS_TAG = "SkinParts";
     private static final String PROFILE_TEXTURES_PROPERTY = "textures";
     private static final String POSSESSED_DATA = "RequiemPossessed";
     private static final String BODY_INVENTORY = "RequiemBodyInventory";
@@ -156,6 +159,14 @@ public class PlayerShellEntity extends PathfinderMob {
         String textures = getTexturesProperty(profile);
         this.entityData.set(PROFILE_TEXTURES, textures == null ? "" : textures);
         // Оболонка без AI ніколи не рухається, тож BodyRotationControl не повертає тіло: задаємо поворот явно.
+        int skinParts = 0;
+        for (net.minecraft.world.entity.player.PlayerModelPart part
+                : net.minecraft.world.entity.player.PlayerModelPart.values()) {
+            if (player.isModelPartShown(part)) {
+                skinParts |= part.getMask();
+            }
+        }
+        this.entityData.set(SKIN_PARTS, (byte) skinParts);
         float yaw = player.getYRot();
         setYRot(yaw);
         setXRot(player.getXRot());
@@ -283,6 +294,12 @@ public class PlayerShellEntity extends PathfinderMob {
         builder.define(OWNER_ID, Optional.empty());
         builder.define(PROFILE_NAME, "");
         builder.define(PROFILE_TEXTURES, "");
+        builder.define(SKIN_PARTS, (byte) 0x7F);
+    }
+
+    /** Маска шарів скіна власника (біти {@link net.minecraft.world.entity.player.PlayerModelPart#getMask()}). */
+    public int getSkinPartsMask() {
+        return this.entityData.get(SKIN_PARTS) & 0x7F;
     }
 
     /**
@@ -332,6 +349,7 @@ public class PlayerShellEntity extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putByte(SKIN_PARTS_TAG, this.entityData.get(SKIN_PARTS));
         if (ownerId != null) {
             tag.putUUID("Owner", ownerId);
         }
@@ -358,6 +376,7 @@ public class PlayerShellEntity extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        this.entityData.set(SKIN_PARTS, tag.contains(SKIN_PARTS_TAG) ? tag.getByte(SKIN_PARTS_TAG) : (byte) 0x7F);
         ownerId = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
         displayId = tag.hasUUID(DISPLAY_ID) ? tag.getUUID(DISPLAY_ID) : null;
         displayName = tag.contains(DISPLAY_NAME, Tag.TAG_STRING) ? tag.getString(DISPLAY_NAME) : null;
