@@ -23,7 +23,9 @@ An unofficial port of Ladysnake's [Requiem](https://github.com/Ladysnake/Requiem
 None of these is required.
 
 - **Guide and viewers:** JEI; Oracle Index (shows the in-game guide, needs Architectury API); Universal Multiblock Viewer (3D obelisk guide).
-- **Jade** and **Origins**: integration code exists, but has not been verified in game on this branch.
+- **Curios**: accessories belong to the body, not the soul (config `compat.curios`).
+- **Jade**: integration code exists, but has not been verified in game on this branch.
+- **Origins**: no NeoForge 1.21.1 build, so body-bound origins exist only in the 1.20.1 version.
 - **Mob data:** Born in Chaos, Mowzie's Mobs, Ice and Fire, Grimoire of Gaia 4, Hostile Mobs and Girls, Alex's Mobs and others. Each mod page lists what every mob can do.
 
 Exact versions and links are on the in-game "Supported mods" page: [supported.mdx](src/main/resources/assets/oracle_index/books/requiemunofficial/docs/mods/supported.mdx).
