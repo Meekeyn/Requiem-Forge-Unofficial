@@ -52,6 +52,7 @@ public final class RequiemConfig {
     public static final ForgeConfigSpec.IntValue RUNE_EFFECT_WIDTH_DURATION_BONUS_TICKS;
     public static final ForgeConfigSpec.IntValue RUNE_EFFECT_LEVEL_DURATION_BONUS_TICKS;
     public static final ForgeConfigSpec.BooleanValue ALLOW_UNCONDITIONAL_POSSESSION_EXIT;
+    public static final ForgeConfigSpec.BooleanValue ALLOW_OWN_BODY_EXIT_WITHOUT_EMANCIPATION;
     public static final ForgeConfigSpec.BooleanValue IGNORE_ABILITY_CONDITIONS;
     public static final ForgeConfigSpec.BooleanValue OBELISK_REQUIRE_SOUL_BLOCKS;
     public static final ForgeConfigSpec.BooleanValue OBELISK_STORED_ENERGY_BONUS;
@@ -118,9 +119,14 @@ public final class RequiemConfig {
 
         builder.push("possession");
         ALLOW_UNCONDITIONAL_POSSESSION_EXIT = builder
-                .comment("Test option: the exit key (M) always leaves the body (own or possessed).",
-                        "When false, exit follows the original beta.16 conditions (Emancipation, or a frictionless host).")
-                .define("allowUnconditionalPossessionExit", true);
+                .comment("Allow port-only unconditional possession exit (bound to its own key).",
+                        "When false, dissociation follows the original beta.16 conditions.")
+                .define("allowUnconditionalPossessionExit", false);
+        ALLOW_OWN_BODY_EXIT_WITHOUT_EMANCIPATION = builder
+                .comment("Allow a living remnant to leave their own body with the dissociation key (',')",
+                        "without the Emancipation effect. When false, the original beta.16 rule applies",
+                        "(Emancipation required), unless allowUnconditionalPossessionExit is enabled.")
+                .define("allowOwnBodyExitWithoutEmancipation", false);
         IGNORE_ABILITY_CONDITIONS = builder
                 .comment("Let abilities of bodies from other mods activate without their conditions:",
                         "health threshold, water, ground or sky, minimum distance, stored resource, food,",

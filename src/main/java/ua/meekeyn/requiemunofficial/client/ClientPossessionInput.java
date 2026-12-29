@@ -72,6 +72,12 @@ public final class ClientPossessionInput {
             return;
         }
 
+        while (ModKeyMappings.DISSOCIATION.consumeClick()) {
+            ModNetwork.CHANNEL.sendToServer(
+                    new PossessionActionPacket(PossessionActionPacket.Action.RELEASE)
+            );
+        }
+
         boolean controllingHost = minecraft.getCameraEntity() != minecraft.player
                 || SoulManager.getPossessedEntityId(minecraft.player) != null;
         if (!controllingHost) {

@@ -2710,39 +2710,44 @@ public final class CoreDataGameTests {
      */
     @GameTest(template = "empty")
     public static void unconditionalReleaseConfigAllowsExit(GameTestHelper helper) {
-        // Enable unconditional exit config
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(true);
+        try {
+            // Enable unconditional exit config
 
-        net.minecraft.server.level.ServerPlayer player = new net.minecraft.server.level.ServerPlayer(
-                helper.getLevel().getServer(),
-                helper.getLevel(),
-                new com.mojang.authlib.GameProfile(UUID.randomUUID(), "unconditional-release-test")
-        );
-        player.moveTo(helper.absolutePos(new BlockPos(2, 2, 2)), 0.0F, 0.0F);
-        GameTestSupport.attachConnection(helper, player);
+            net.minecraft.server.level.ServerPlayer player = new net.minecraft.server.level.ServerPlayer(
+                    helper.getLevel().getServer(),
+                    helper.getLevel(),
+                    new com.mojang.authlib.GameProfile(UUID.randomUUID(), "unconditional-release-test")
+            );
+            player.moveTo(helper.absolutePos(new BlockPos(2, 2, 2)), 0.0F, 0.0F);
+            GameTestSupport.attachConnection(helper, player);
 
-        net.minecraft.world.entity.monster.Skeleton skeleton =
-                new net.minecraft.world.entity.monster.Skeleton(EntityType.SKELETON, helper.getLevel());
-        skeleton.moveTo(helper.absolutePos(new BlockPos(3, 2, 3)).getX() + 0.5D,
-                helper.absolutePos(new BlockPos(3, 2, 3)).getY(),
-                helper.absolutePos(new BlockPos(3, 2, 3)).getZ() + 0.5D, 0.0F, 0.0F);
-        helper.getLevel().addFreshEntity(skeleton);
+            net.minecraft.world.entity.monster.Skeleton skeleton =
+                    new net.minecraft.world.entity.monster.Skeleton(EntityType.SKELETON, helper.getLevel());
+            skeleton.moveTo(helper.absolutePos(new BlockPos(3, 2, 3)).getX() + 0.5D,
+                    helper.absolutePos(new BlockPos(3, 2, 3)).getY(),
+                    helper.absolutePos(new BlockPos(3, 2, 3)).getZ() + 0.5D, 0.0F, 0.0F);
+            helper.getLevel().addFreshEntity(skeleton);
 
-        SoulManager.setState(player, SoulState.VAGRANT);
-        EntitySoulManager.removeSoul(skeleton);
-        helper.assertTrue(PossessionManager.tryPossess(player, skeleton),
-                "A vagrant should possess a soulless skeleton");
+            SoulManager.setState(player, SoulState.VAGRANT);
+            EntitySoulManager.removeSoul(skeleton);
+            helper.assertTrue(PossessionManager.tryPossess(player, skeleton),
+                    "A vagrant should possess a soulless skeleton");
 
-        // Ensure no Emancipation effect
-        helper.assertTrue(!player.hasEffect(
-                ua.meekeyn.requiemunofficial.common.init.ModEffects.EMANCIPATION.get()),
-                "Player must not have Emancipation effect");
+            // Ensure no Emancipation effect
+            helper.assertTrue(!player.hasEffect(
+                    ua.meekeyn.requiemunofficial.common.init.ModEffects.EMANCIPATION.get()),
+                    "Player must not have Emancipation effect");
 
-        // Simulate UNCONDITIONAL_RELEASE action
-        PossessionManager.handleAction(player,
-                ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
+            // Simulate UNCONDITIONAL_RELEASE action
+            PossessionManager.handleAction(player,
+                    ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
 
-        helper.assertTrue(SoulManager.getPossessedEntityId(player) == null,
-                "Unconditional release config should allow exit without Emancipation");
+            helper.assertTrue(SoulManager.getPossessedEntityId(player) == null,
+                    "Unconditional release config should allow exit without Emancipation");
+        } finally {
+            ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(false);
+        }
         helper.succeed();
     }
 
@@ -2752,47 +2757,54 @@ public final class CoreDataGameTests {
      */
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void unconditionalReleaseDoubleTapDoesNotSplitOwnBody(GameTestHelper helper) {
-        net.minecraft.server.level.ServerPlayer player = new net.minecraft.server.level.ServerPlayer(
-                helper.getLevel().getServer(),
-                helper.getLevel(),
-                new com.mojang.authlib.GameProfile(UUID.randomUUID(), "double-v-test")
-        );
-        player.moveTo(helper.absolutePos(new BlockPos(2, 2, 2)), 0.0F, 0.0F);
-        GameTestSupport.attachConnection(helper, player);
-
-        net.minecraft.world.entity.monster.Skeleton skeleton =
-                new net.minecraft.world.entity.monster.Skeleton(EntityType.SKELETON, helper.getLevel());
-        BlockPos skeletonPos = helper.absolutePos(new BlockPos(3, 2, 3));
-        skeleton.moveTo(skeletonPos.getX() + 0.5D, skeletonPos.getY(), skeletonPos.getZ() + 0.5D, 0.0F, 0.0F);
-        helper.getLevel().addFreshEntity(skeleton);
-
-        SoulManager.setState(player, SoulState.VAGRANT);
-        EntitySoulManager.removeSoul(skeleton);
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(true);
         try {
-            helper.assertTrue(PossessionManager.tryPossess(player, skeleton),
-                    "A vagrant should possess a soulless skeleton");
-            PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
-            helper.assertTrue(SoulManager.getPossessedEntityId(player) == null, "First V should release the host");
+            net.minecraft.server.level.ServerPlayer player = new net.minecraft.server.level.ServerPlayer(
+                    helper.getLevel().getServer(),
+                    helper.getLevel(),
+                    new com.mojang.authlib.GameProfile(UUID.randomUUID(), "double-v-test")
+            );
+            player.moveTo(helper.absolutePos(new BlockPos(2, 2, 2)), 0.0F, 0.0F);
+            GameTestSupport.attachConnection(helper, player);
 
-            // Стан, у якому друге V могло б розколоти живе власне тіло.
-            SoulManager.setState(player, SoulState.REMNANT);
-            PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
-            helper.assertTrue(SoulManager.getState(player) == SoulState.REMNANT,
-                    "A second V right after a host release must not split the player's own body");
-        } catch (RuntimeException e) {
-            throw e;
-        }
+            net.minecraft.world.entity.monster.Skeleton skeleton =
+                    new net.minecraft.world.entity.monster.Skeleton(EntityType.SKELETON, helper.getLevel());
+            BlockPos skeletonPos = helper.absolutePos(new BlockPos(3, 2, 3));
+            skeleton.moveTo(skeletonPos.getX() + 0.5D, skeletonPos.getY(), skeletonPos.getZ() + 0.5D, 0.0F, 0.0F);
+            helper.getLevel().addFreshEntity(skeleton);
 
-        helper.runAfterDelay(12, () -> {
-            // Конфіг спільний для паралельних тестів - вмикаємо повторно перед перевіркою.
+            SoulManager.setState(player, SoulState.VAGRANT);
+            EntitySoulManager.removeSoul(skeleton);
             try {
+                helper.assertTrue(PossessionManager.tryPossess(player, skeleton),
+                        "A vagrant should possess a soulless skeleton");
                 PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
-                helper.assertTrue(SoulManager.getState(player) == SoulState.VAGRANT,
-                        "After the guard window V should split the own body again");
-            } finally {
+                helper.assertTrue(SoulManager.getPossessedEntityId(player) == null, "First V should release the host");
+
+                // Стан, у якому друге V могло б розколоти живе власне тіло.
+                SoulManager.setState(player, SoulState.REMNANT);
+                PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
+                helper.assertTrue(SoulManager.getState(player) == SoulState.REMNANT,
+                        "A second V right after a host release must not split the player's own body");
+            } catch (RuntimeException e) {
+                throw e;
             }
-            helper.succeed();
-        });
+
+            helper.runAfterDelay(12, () -> {
+                // Конфіг спільний для паралельних тестів - вмикаємо повторно перед перевіркою.
+                ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(true);
+                try {
+                    PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
+                    helper.assertTrue(SoulManager.getState(player) == SoulState.VAGRANT,
+                            "After the guard window V should split the own body again");
+                } finally {
+                    ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(false);
+                }
+                helper.succeed();
+            });
+        } finally {
+            ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(false);
+        }
     }
 
     /**
@@ -2800,29 +2812,34 @@ public final class CoreDataGameTests {
      */
     @GameTest(template = "empty")
     public static void deadPlayerPossessionActionsAreIgnored(GameTestHelper helper) {
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(true);
         try {
-            net.minecraft.server.level.ServerPlayer player = new net.minecraft.server.level.ServerPlayer(
-                    helper.getLevel().getServer(),
-                    helper.getLevel(),
-                    new com.mojang.authlib.GameProfile(UUID.randomUUID(), "dead-action-test")
-            );
-            player.moveTo(helper.absolutePos(new BlockPos(2, 2, 2)), 0.0F, 0.0F);
-            GameTestSupport.attachConnection(helper, player);
-            net.minecraft.world.entity.monster.Skeleton skeleton =
-                    new net.minecraft.world.entity.monster.Skeleton(EntityType.SKELETON, helper.getLevel());
-            BlockPos skeletonPos = helper.absolutePos(new BlockPos(3, 2, 3));
-            skeleton.moveTo(skeletonPos.getX() + 0.5D, skeletonPos.getY(), skeletonPos.getZ() + 0.5D, 0.0F, 0.0F);
-            helper.getLevel().addFreshEntity(skeleton);
-            SoulManager.setState(player, SoulState.VAGRANT);
-            EntitySoulManager.removeSoul(skeleton);
-            helper.assertTrue(PossessionManager.tryPossess(player, skeleton),
-                    "A vagrant should possess a soulless skeleton");
+            try {
+                net.minecraft.server.level.ServerPlayer player = new net.minecraft.server.level.ServerPlayer(
+                        helper.getLevel().getServer(),
+                        helper.getLevel(),
+                        new com.mojang.authlib.GameProfile(UUID.randomUUID(), "dead-action-test")
+                );
+                player.moveTo(helper.absolutePos(new BlockPos(2, 2, 2)), 0.0F, 0.0F);
+                GameTestSupport.attachConnection(helper, player);
+                net.minecraft.world.entity.monster.Skeleton skeleton =
+                        new net.minecraft.world.entity.monster.Skeleton(EntityType.SKELETON, helper.getLevel());
+                BlockPos skeletonPos = helper.absolutePos(new BlockPos(3, 2, 3));
+                skeleton.moveTo(skeletonPos.getX() + 0.5D, skeletonPos.getY(), skeletonPos.getZ() + 0.5D, 0.0F, 0.0F);
+                helper.getLevel().addFreshEntity(skeleton);
+                SoulManager.setState(player, SoulState.VAGRANT);
+                EntitySoulManager.removeSoul(skeleton);
+                helper.assertTrue(PossessionManager.tryPossess(player, skeleton),
+                        "A vagrant should possess a soulless skeleton");
 
-            player.setHealth(0.0F);
-            PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
-            helper.assertTrue(skeleton.getUUID().equals(SoulManager.getPossessedEntityId(player)),
-                    "A dead player's possession action packets must be ignored");
+                player.setHealth(0.0F);
+                PossessionManager.handleAction(player, ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.UNCONDITIONAL_RELEASE);
+                helper.assertTrue(skeleton.getUUID().equals(SoulManager.getPossessedEntityId(player)),
+                        "A dead player's possession action packets must be ignored");
+            } finally {
+            }
         } finally {
+            ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(false);
         }
         helper.succeed();
     }
@@ -2991,7 +3008,7 @@ public final class CoreDataGameTests {
                 "Emancipated release action should split an embodied remnant into vagrant state");
         helper.assertTrue(SoulManager.getPlayerShellId(player) != null,
                 "Release action should leave an abandoned player shell");
-        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(true);
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.set(false);
         helper.succeed();
     }
 
@@ -3011,12 +3028,14 @@ public final class CoreDataGameTests {
         helper.assertTrue(!player.hasEffect(ModEffects.EMANCIPATION.get()),
                 "Player must not have Emancipation effect");
 
+        ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_OWN_BODY_EXIT_WITHOUT_EMANCIPATION.set(true);
         try {
             PossessionManager.handleAction(
                     player,
                     ua.meekeyn.requiemunofficial.common.network.PossessionActionPacket.Action.RELEASE
             );
         } finally {
+            ua.meekeyn.requiemunofficial.common.config.RequiemConfig.ALLOW_OWN_BODY_EXIT_WITHOUT_EMANCIPATION.set(false);
         }
 
         helper.assertTrue(SoulManager.getState(player) == SoulState.VAGRANT,

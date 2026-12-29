@@ -1503,20 +1503,33 @@ public final class PossessionManager {
         if (!player.isAlive() || player.isSpectator()) {
             return;
         }
-        if (action == PossessionActionPacket.Action.RELEASE
-                || action == PossessionActionPacket.Action.UNCONDITIONAL_RELEASE) {
-            // Клавіша M. allowUnconditionalPossessionExit (тестовий конфіг) знімає умови beta.16.
-            if (action == PossessionActionPacket.Action.RELEASE && isWithinReleaseInputGrace(player)) {
+        if (action == PossessionActionPacket.Action.RELEASE) {
+            if (isWithinReleaseInputGrace(player)) {
                 return;
             }
-            boolean unconditional = RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.get();
-            boolean emancipated = player.hasEffect(ModEffects.EMANCIPATION.get());
             LivingEntity host = getControlledHost(player);
             if (host != null) {
-                if (unconditional || emancipated || host.getType().is(ModTags.FRICTIONLESS_HOSTS)) {
+                // Оригінальна beta.16 умова виходу з тіла за клавішею дисоціації.
+                if (canDissociateFrom(player, host)) {
                     release(player, host);
                 }
-            } else if ((unconditional || emancipated) && !isWithinOwnBodySplitGuard(player)
+                return;
+            }
+            // Оригінальний beta.16 раскол вимагає стану remnant та ефекту Емансипації.
+            if (canSplitFromKey(player) && !isWithinOwnBodySplitGuard(player)) {
+                SoulLifecycleManager.splitPlayer(player);
+            }
+            return;
+        }
+        if (action == PossessionActionPacket.Action.UNCONDITIONAL_RELEASE) {
+            // Port-only: серверно-авторитетна перевірка конфігу.
+            if (!RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.get()) {
+                return;
+            }
+            LivingEntity host = getControlledHost(player);
+            if (host != null) {
+                release(player, host);
+            } else if (!isWithinOwnBodySplitGuard(player)
                     && SoulManager.getState(player) == SoulState.REMNANT) {
                 SoulLifecycleManager.splitPlayer(player);
             }
@@ -1549,6 +1562,36 @@ public final class PossessionManager {
             case RELEASE, EMERGENCY_RELEASE, UNCONDITIONAL_RELEASE -> {
             }
         }
+    }
+
+    /**
+     * Оригінальна beta.16 логіка {@code canDissociateFrom}: вихід із тіла за клавішею дисоціації
+     * дозволений для «frictionless» тіл (шалкер) або за наявності Емансипації.
+     */
+    private static boolean canDissociateFrom(ServerPlayer player, LivingEntity host) {
+        return host.getType().is(ModTags.FRICTIONLESS_HOSTS)
+                || player.hasEffect(ModEffects.EMANCIPATION.get())
+                // Port-only: вселення у власну оболонку — це теж «власне тіло».
+                || (host instanceof PlayerShellEntity shell
+                        && shell.belongsTo(player.getUUID())
+                        && allowsOwnBodyExitWithoutEmancipation());
+    }
+
+    /**
+     * Оригінальний beta.16 {@code DemonRemnantState.canSplit(false)}: раскол із клавіші можливий
+     * лише для remnant-стану за наявності Емансипації.
+     */
+    private static boolean canSplitFromKey(ServerPlayer player) {
+        // beta.16: потрібна Емансипація. Розширення порту: з увімкненим allowUnconditionalPossessionExit — і без неї.
+        return SoulManager.getState(player) == SoulState.REMNANT
+                && (player.hasEffect(ModEffects.EMANCIPATION.get())
+                        || allowsOwnBodyExitWithoutEmancipation());
+    }
+
+    /** Port-only: вихід із власного тіла на ',' без Емансипації (окремий конфіг або безумовний вихід). */
+    private static boolean allowsOwnBodyExitWithoutEmancipation() {
+        return RequiemConfig.ALLOW_OWN_BODY_EXIT_WITHOUT_EMANCIPATION.get()
+                || RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT.get();
     }
 
     public static void updatePossessionInput(ServerPlayer player, PossessionInputPacket packet) {

@@ -137,6 +137,10 @@ public class RequiemConfigScreen extends Screen {
                 RequiemConfig.ALLOW_UNCONDITIONAL_POSSESSION_EXIT);
         y += ROW_HEIGHT;
 
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.own_body_exit",
+                RequiemConfig.ALLOW_OWN_BODY_EXIT_WITHOUT_EMANCIPATION);
+        y += ROW_HEIGHT;
+
         addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.obelisk_soul_blocks",
                 RequiemConfig.OBELISK_REQUIRE_SOUL_BLOCKS);
         y += ROW_HEIGHT;
