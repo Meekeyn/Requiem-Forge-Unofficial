@@ -141,6 +141,13 @@ repositories {
         }
     }
     maven {
+        name = "Illusive Soulworks"
+        url = "https://maven.theillusivec4.top/"
+        content {
+            includeGroup "top.theillusivec4.curios"
+        }
+    }
+    maven {
         name = "Jared's Maven"
         url = "https://maven.blamejared.com/"
         content {
@@ -187,7 +194,15 @@ dependencies {
     runtimeOnly fg.deobf("maven.modrinth:citadel:2.6.3")
     runtimeOnly fg.deobf("maven.modrinth:alexs-mobs:1.22.9")
     runtimeOnly fg.deobf("maven.modrinth:caelus:3.2.0+1.20.1")
+    // Origins: нужен на compile-time для OriginsCompat (IOriginContainer и т.д.), в рантайме - опциональная зависимость.
+    compileOnly fg.deobf("maven.modrinth:origins-forge:1.20.1-1.10.0.9")
     runtimeOnly fg.deobf("maven.modrinth:origins-forge:1.20.1-1.10.0.9")
+
+    // Curios API: опциональная интеграция аксессуаров (CuriosCompat). Aether добавляет свои слоты поверх Curios,
+    // поэтому он нужен в dev-окружении, чтобы проверять поведение со сторонними слотами и правилами дропа.
+    compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
+    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
+    runtimeOnly fg.deobf("maven.modrinth:aether:1.20.1-1.5.2-neoforge")
 
 }
 

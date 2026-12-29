@@ -534,7 +534,7 @@ public final class PossessionManager {
         }
         syncPossessorNameTag(player, target);
         SoulManager.setPossessedEntity(player, target.getUUID());
-        rememberExistingHostility(target);
+        rememberExistingHostility(target, player);
         ACTIVE_POSSESSORS.put(player.getUUID(), player);
         POSSESSION_STARTED_AT.put(player.getUUID(), player.level().getGameTime());
         ModNetwork.sendToConnectedPlayer(
@@ -2901,31 +2901,57 @@ public final class PossessionManager {
         }
     }
 
-    /** Монстри, що полювали на тіло, після виходу душі переключаються на самого гравця, а не втрачають агро. */
+    /**
+     * Монстри, що полювали на тіло (або були викликані ним), після виходу душі не втрачають агро.
+     * Раніше вони перемикалися на гравця, але душа-бродяга невидима для звичайного таргетингу, тож агро зникало.
+     * Тепер за {@code aggro.aggroOnRelease} вони лишаються на покинутому тілі (моб або оболонка гравця).
+     */
     private static void passProvokedAggroToPlayer(ServerPlayer player, LivingEntity host) {
-        if (!player.isAlive() || player.isCreative() || player.isSpectator() || !(host.level() instanceof ServerLevel)) {
+        if (!(host.level() instanceof ServerLevel)) {
             return;
         }
+        RequiemConfig.AggroOnRelease mode = RequiemConfig.AGGRO_ON_RELEASE.get();
         for (Monster monster : host.level().getEntitiesOfClass(Monster.class,
                 host.getBoundingBox().inflate(32.0D), mob -> mob != host && mob.isAlive())) {
-            if (monster.getTarget() != host) {
+            boolean hunting = monster.getTarget() == host || monster.getTarget() == player
+                    || wasProvokedByPossessedHost(monster, host);
+            if (!hunting) {
                 continue;
             }
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST);
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST_UNTIL);
-            monster.setTarget(player);
+            switch (mode) {
+                case HOST -> {
+                    if (host.isAlive()) {
+                        monster.setLastHurtByMob(host);
+                        monster.setTarget(host);
+                    }
+                }
+                case PLAYER -> {
+                    if (player.isAlive() && !player.isCreative() && !player.isSpectator()) {
+                        monster.setTarget(player);
+                    }
+                }
+                case NONE -> monster.setTarget(null);
+            }
         }
     }
 
-    private static void rememberExistingHostility(LivingEntity host) {
+    private static void rememberExistingHostility(LivingEntity host, ServerPlayer possessor) {
+        boolean rememberPlayer = RequiemConfig.AGGRO_REMEMBER_PLAYER_HOSTILITY.get();
         for (Monster monster : host.level().getEntitiesOfClass(Monster.class,
                 host.getBoundingBox().inflate(32.0D), mob -> mob != host && mob.isAlive())) {
             LivingEntity previousTarget = monster.getTarget();
-            if (previousTarget != host) {
+            boolean huntsHost = previousTarget == host;
+            boolean huntsPlayer = rememberPlayer && possessor != null && previousTarget == possessor;
+            if (!huntsHost && !huntsPlayer) {
                 continue;
             }
             monster.getPersistentData().putUUID(PROVOKED_BY_POSSESSED_HOST, host.getUUID());
             monster.getPersistentData().putLong(PROVOKED_BY_POSSESSED_HOST_UNTIL, Long.MAX_VALUE);
+            if (huntsPlayer) {
+                monster.setTarget(host);
+            }
         }
     }
 
@@ -3553,6 +3579,7 @@ public final class PossessionManager {
                 if (transferInventory) {
                     PossessionInventoryManager.onPossessionEnded(player, host);
                 }
+                PossessionInventoryManager.onCuriosPossessionEnded(player, host, transferInventory);
                 clearPossessorNameTag(host);
             } catch (RuntimeException exception) {
                 RequiemUnofficial.LOGGER.error("Failed to finish releasing possessed host {}", host, exception);
@@ -3626,9 +3653,12 @@ public final class PossessionManager {
         Vec3 deathPosition = host.position();
         float yRot = host.getYRot();
         float xRot = host.getXRot();
+        // Спрятанные аксессуары души изымаем до release: их судьбу решает смерть тела (правила дропа).
+        net.minecraft.nbt.ListTag curiosStash = PossessionInventoryManager.detachSoulCuriosStash(host);
         // When host dies with player inside, inventory must stay with the player.
         // Use releaseWithoutInventoryTransfer to avoid transferring items to the dying host.
         releaseWithoutInventoryTransfer(player, host);
+        PossessionInventoryManager.handleCuriosOnHostDeath(player, host, level, deathPosition, curiosStash);
         // Clear visual equipment mirrors from the dying host so they don't drop with dropChance=2.0
         PossessionInventoryManager.clearVisualMirrors(host);
         // Тіло, що носило речі, загинуло: усе випадає на місці смерті (крім possessionKeepInventory=ALWAYS).
@@ -3926,7 +3956,9 @@ public final class PossessionManager {
         if (!target.isAlive()) {
             return Component.translatable("message.requiemunofficial.possession.dead");
         }
-        if (target.getType().is(ModTags.POSSESSION_BLACKLIST)) {
+        if (target.getType().is(ModTags.POSSESSION_BLACKLIST)
+                || ua.meekeyn.requiemunofficial.common.config.EntityTypeMatcher.matches(
+                        target.getType(), RequiemConfig.EXTRA_UNPOSSESSABLE_ENTITIES.get())) {
             return Component.translatable("message.requiemunofficial.possession.blacklisted");
         }
         if (isActivelyPossessed(target)) {
@@ -3935,7 +3967,10 @@ public final class PossessionManager {
         if (!target.getPassengers().isEmpty()) {
             return Component.translatable("message.requiemunofficial.possession.occupied");
         }
-        boolean listedPossessable = target.getType().is(ModTags.POSSESSABLES);
+        boolean listedPossessable = target.getType().is(ModTags.POSSESSABLES)
+                || RequiemConfig.POSSESS_ANY_MOB.get()
+                || ua.meekeyn.requiemunofficial.common.config.EntityTypeMatcher.matches(
+                        target.getType(), RequiemConfig.EXTRA_POSSESSABLE_ENTITIES.get());
         boolean soullessHost = EntitySoulManager.canBePossessionHost(target);
         if (!listedPossessable && !soullessHost) {
             return Component.translatable("message.requiemunofficial.possession.invalid_host");

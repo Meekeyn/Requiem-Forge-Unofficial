@@ -235,5 +235,9 @@
   "origins:power.requiemunofficial.soul_mending.name": "Soul Mending",
   "origins:power.requiemunofficial.soul_mending.description": "Your soul slowly mends itself during possession.",
   "attribute.name.remnant.requiemunofficial.soul_offense": "Сила душі",
-  "attribute.name.remnant.requiemunofficial.soul_defense": "Захист душі"
+  "attribute.name.remnant.requiemunofficial.soul_defense": "Захист душі",
+  "requiemunofficial:state.mortal": "Смертний",
+  "requiemunofficial:state.remnant": "Реліквія у своєму тілі",
+  "requiemunofficial:state.free_soul": "Вільна душа",
+  "requiemunofficial:state.possessing": "Керує чужим тілом"
 }

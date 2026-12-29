@@ -400,20 +400,21 @@ public class SoulVesselItem extends Item {
     }
 
     private static boolean wins(LivingEntity user, LivingEntity target, CaptureType captureType) {
-        // Формула beta.16 (EmptySoulVesselItem.wins); конфіг множить шанс, за типового 1.0 поведінка як в оригіналі.
-        double configChance = ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_CHANCE.get();
-        if (configChance <= 0.0D) {
+        // Формула beta.16 (EmptySoulVesselItem.wins): шанс задаёт сама душа (сила против сопротивления).
+        // Конфиг лишь множит этот шанс: 1.0 = оригинал, 2.0 = вдвое чаще, 0.5 = вдвое реже.
+        double multiplier = ua.meekeyn.requiemunofficial.common.config.RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get();
+        if (multiplier <= 0.0D) {
             return false;
         }
         int soulOffense = Math.max(1, computeSoulOffense(user));
         int soulDefense = Math.max(1, computeSoulDefense(target, captureType));
 
         if (soulOffense > soulDefense) {
-            return configChance >= 1.0D || user.getRandom().nextDouble() < configChance;
+            return multiplier >= 1.0D || user.getRandom().nextDouble() < multiplier;
         }
 
         float strengthRatio = (float) soulOffense / soulDefense;
-        return user.getRandom().nextFloat() < (strengthRatio * strengthRatio * configChance);
+        return user.getRandom().nextDouble() < Math.min(1.0D, strengthRatio * strengthRatio * multiplier);
     }
 
     private static int computeSoulOffense(LivingEntity user) {

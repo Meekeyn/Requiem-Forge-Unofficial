@@ -1,0 +1,5 @@
+{
+  "condition": "requiem:soul_state",
+  "entity": "this",
+  "state": "corporeal"
+}

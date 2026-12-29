@@ -29,6 +29,9 @@ public final class RequiemLootConditions {
             "possessor", () -> new LootItemConditionType(
                     new HostLootCondition.Serializer(HostLootCondition.CheckedEntity.POSSESSOR)));
 
+    public static final RegistryObject<LootItemConditionType> SOUL_STATE = LOOT_CONDITION_TYPES.register(
+            "soul_state", () -> new LootItemConditionType(new SoulStateLootCondition.Serializer()));
+
     private RequiemLootConditions() {
     }
 

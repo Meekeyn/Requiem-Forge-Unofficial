@@ -113,6 +113,7 @@ public final class RequiemCommands {
         event.getDispatcher().register(Commands.literal("requiem")
                 .requires(ModPermissions::checkRoot)
                 .then(vagrantSubcommand())
+                .then(stateSubcommand())
                 .then(possessionSubcommand())
                 .then(remnantSubcommand())
                 .then(shellSubcommand())
@@ -134,6 +135,47 @@ public final class RequiemCommands {
                                 context.getSource(),
                                 EntityArgument.getPlayers(context, "target")
                         )));
+    }
+
+    /**
+     * /requiem state query [target] — единый запрос состояния души, различающий все случаи:
+     * 0 = смертный, 1 = реликт в своём теле, 2 = свободная душа, 3 = душа в чужом теле.
+     * (В /requiem vagrant query и /requiem remnant query материальный и эфирный игроки неразличимы по успеху.)
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> stateSubcommand() {
+        return Commands.literal("state")
+                .requires(ModPermissions.require(ModPermissions.REMNANT_QUERY_SELF))
+                .then(Commands.literal("query")
+                        .executes(context -> queryState(
+                                context.getSource(),
+                                context.getSource().getPlayerOrException()
+                        ))
+                        .then(Commands.argument("target", EntityArgument.player())
+                                .requires(ModPermissions.require(ModPermissions.REMNANT_QUERY))
+                                .executes(context -> queryState(
+                                        context.getSource(),
+                                        EntityArgument.getPlayer(context, "target")
+                                ))));
+    }
+
+    private static int queryState(CommandSourceStack source, ServerPlayer player) {
+        SoulState state = SoulManager.getState(player);
+        int result;
+        String key;
+        if (state == SoulState.VAGRANT) {
+            boolean possessing = SoulManager.getPossessedEntityId(player) != null;
+            result = possessing ? 3 : 2;
+            key = possessing ? "possessing" : "free_soul";
+        } else if (state == SoulState.REMNANT) {
+            result = 1;
+            key = "remnant";
+        } else {
+            result = 0;
+            key = "mortal";
+        }
+        Component name = Component.translatable("requiemunofficial:state." + key);
+        source.sendSuccess(() -> queryComponent(source, player, name), true);
+        return result;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> soulSubcommand() {
@@ -485,7 +527,7 @@ public final class RequiemCommands {
                 player.getYRot(), player.getXRot());
         // Оригінал: PlayerSplitter.createShell(player) копіює дані гравця разом з інвентарем,
         // а сам гравець нічого не втрачає (без finishBodySplit і без прив'язки оболонки).
-        shell.captureBody(player);
+        shell.captureBody(player, false);
         player.serverLevel().addFreshEntity(shell);
     }
 

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#requiem:humanoid_skeletons",
+      "required": false
+    },
+    {
+      "id": "#requiem:humanoid_zombies",
+      "required": false
+    },
+    {
+      "id": "#requiem:humans",
+      "required": false
+    },
+    {
+      "id": "#requiem:illagers",
+      "required": false
+    },
+    {
+      "id": "#requiem:piglins",
+      "required": false
+    },
+    {
+      "id": "#requiem:villagers",
+      "required": false
+    },
+    "requiemunofficial:player_shell",
+    "requiemunofficial:cured_villager",
+    "requiemunofficial:cured_piglin",
+    "requiemunofficial:cured_piglin_brute",
+    "requiemunofficial:mortician",
+    "minecraft:witch",
+    "minecraft:wandering_trader",
+    "minecraft:zombified_piglin"
+  ]
+}

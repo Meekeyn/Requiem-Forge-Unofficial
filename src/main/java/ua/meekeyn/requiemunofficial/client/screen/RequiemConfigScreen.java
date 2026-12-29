@@ -4,6 +4,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -52,6 +54,9 @@ public class RequiemConfigScreen extends Screen {
     private int contentHeight;
     private int listTop;
     private int listBottom;
+    private int listLeft;
+    private int listWidth;
+    private boolean draggingScrollbar;
 
     public RequiemConfigScreen(Screen parent) {
         super(Component.translatable("screen.requiemunofficial.config.title"));
@@ -62,6 +67,8 @@ public class RequiemConfigScreen extends Screen {
     protected void init() {
         int rowWidth = Math.min(this.width - 24, 380);
         int left = (this.width - rowWidth) / 2;
+        this.listLeft = left;
+        this.listWidth = rowWidth;
         this.listTop = 36;
         this.listBottom = this.height - 62;
         int y = listTop - scroll;
@@ -87,11 +94,11 @@ public class RequiemConfigScreen extends Screen {
         y += HEADER_HEIGHT;
 
         addNumericRow(left, rowWidth, y, "screen.requiemunofficial.config.soul_capture_chance",
-                () -> Math.round(RequiemConfig.SOUL_CAPTURE_CHANCE.get() * 100.0D) + "%",
-                () -> setDouble(RequiemConfig.SOUL_CAPTURE_CHANCE, 0.0D, 1.0D,
-                        RequiemConfig.SOUL_CAPTURE_CHANCE.get() - 0.05D),
-                () -> setDouble(RequiemConfig.SOUL_CAPTURE_CHANCE, 0.0D, 1.0D,
-                        RequiemConfig.SOUL_CAPTURE_CHANCE.get() + 0.05D));
+                () -> "x" + String.format(java.util.Locale.ROOT, "%.2f", RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get()),
+                () -> setDouble(RequiemConfig.SOUL_CAPTURE_MULTIPLIER, 0.0D, 10.0D,
+                        Math.round((RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get() - 0.1D) * 100.0D) / 100.0D),
+                () -> setDouble(RequiemConfig.SOUL_CAPTURE_MULTIPLIER, 0.0D, 10.0D,
+                        Math.round((RequiemConfig.SOUL_CAPTURE_MULTIPLIER.get() + 0.1D) * 100.0D) / 100.0D));
         y += ROW_HEIGHT;
 
         addNumericRow(left, rowWidth, y, "screen.requiemunofficial.config.rift_cost",
@@ -132,6 +139,33 @@ public class RequiemConfigScreen extends Screen {
 
         addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.obelisk_soul_blocks",
                 RequiemConfig.OBELISK_REQUIRE_SOUL_BLOCKS);
+        y += ROW_HEIGHT;
+
+        addSectionHeader(left, rowWidth, y, "screen.requiemunofficial.config.section_compat");
+        y += HEADER_HEIGHT;
+        addEnumRow(left, rowWidth, y, "screen.requiemunofficial.config.aggro_on_release", RequiemConfig.AGGRO_ON_RELEASE);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.aggro_remember",
+                RequiemConfig.AGGRO_REMEMBER_PLAYER_HOSTILITY);
+        y += ROW_HEIGHT;
+        addEnumRow(left, rowWidth, y, "screen.requiemunofficial.config.curios_mode", RequiemConfig.CURIOS_HOST_MODE);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.curios_drop_rules",
+                RequiemConfig.CURIOS_RESPECT_DROP_RULES);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.curios_drop_death",
+                RequiemConfig.CURIOS_DROP_ON_HOST_DEATH);
+        y += ROW_HEIGHT;
+        addEnumRow(left, rowWidth, y, "screen.requiemunofficial.config.origins_mode", RequiemConfig.ORIGINS_MODE);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.origins_shell_origin",
+                RequiemConfig.ORIGINS_SHELLS_KEEP_ORIGIN);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.origins_generated",
+                RequiemConfig.ORIGINS_GENERATED_SHELLS_USE_INITIAL);
+        y += ROW_HEIGHT;
+        addToggleRow(left, rowWidth, y, "screen.requiemunofficial.config.possess_any_mob",
+                RequiemConfig.POSSESS_ANY_MOB);
         y += ROW_HEIGHT;
 
         this.contentHeight = y + scroll - listTop;
@@ -195,6 +229,31 @@ public class RequiemConfigScreen extends Screen {
         boolean visible = isRowVisible(y);
         button.visible = visible;
         button.active = visible;
+        describe(button, rule.labelKey());
+        addRenderableWidget(button);
+    }
+
+    /** Подсказка при наведении: ключ "<label>.desc" в lang-файле (если есть) - что делает настройка и пример. */
+    private static void describe(Button button, String labelKey) {
+        String key = labelKey + ".desc";
+        if (I18n.exists(key)) {
+            button.setTooltip(Tooltip.create(Component.translatable(key)));
+        }
+    }
+
+    private <E extends Enum<E>> void addEnumRow(int left, int rowWidth, int y, String labelKey,
+                                                ForgeConfigSpec.EnumValue<E> value) {
+        WrappedButton button = new WrappedButton(left, y, rowWidth, BUTTON_HEIGHT,
+                Component.translatable(labelKey, value.get().name()), pressed -> {
+            E[] all = value.get().getDeclaringClass().getEnumConstants();
+            value.set(all[(value.get().ordinal() + 1) % all.length]);
+            RequiemConfig.SPEC.save();
+            rebuildWidgets();
+        });
+        boolean visible = isRowVisible(y);
+        button.visible = visible;
+        button.active = visible;
+        describe(button, labelKey);
         addRenderableWidget(button);
     }
 
@@ -222,6 +281,7 @@ public class RequiemConfigScreen extends Screen {
         for (WrappedButton widget : new WrappedButton[]{minus, label, plus}) {
             widget.visible = visible;
             widget.active = visible;
+            describe(widget, labelKey);
             addRenderableWidget(widget);
         }
     }
@@ -251,6 +311,7 @@ public class RequiemConfigScreen extends Screen {
                 });
         toggle.visible = visible;
         toggle.active = visible;
+        describe(toggle, labelKey);
         addRenderableWidget(toggle);
     }
 
@@ -278,11 +339,69 @@ public class RequiemConfigScreen extends Screen {
         return super.mouseScrolled(mouseX, mouseY, delta);
     }
 
+    private int maxScroll() {
+        return Math.max(0, contentHeight - (listBottom - listTop));
+    }
+
+    private int trackX() {
+        return listLeft + listWidth + 6;
+    }
+
+    private int thumbHeight() {
+        int trackHeight = listBottom - listTop;
+        return Math.max(20, trackHeight * trackHeight / Math.max(trackHeight, contentHeight));
+    }
+
+    private void scrollFromMouse(double mouseY) {
+        int trackHeight = listBottom - listTop;
+        int thumb = thumbHeight();
+        double fraction = (mouseY - listTop - thumb / 2.0D) / Math.max(1, trackHeight - thumb);
+        int next = (int) Math.round(Math.max(0.0D, Math.min(1.0D, fraction)) * maxScroll());
+        if (next != scroll) {
+            scroll = next;
+            rebuildWidgets();
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && maxScroll() > 0 && mouseX >= trackX() - 2 && mouseX <= trackX() + 8
+                && mouseY >= listTop && mouseY <= listBottom) {
+            draggingScrollbar = true;
+            scrollFromMouse(mouseY);
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (draggingScrollbar) {
+            scrollFromMouse(mouseY);
+            return true;
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        draggingScrollbar = false;
+        return super.mouseReleased(mouseX, mouseY, button);
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, 14, 0xFFFFFF);
+        if (maxScroll() > 0) {
+            int x = trackX();
+            int trackHeight = listBottom - listTop;
+            int thumb = thumbHeight();
+            int thumbY = listTop + (int) ((long) (trackHeight - thumb) * scroll / maxScroll());
+            graphics.fill(x, listTop, x + 6, listBottom, 0x80000000);
+            graphics.fill(x, thumbY, x + 6, thumbY + thumb, draggingScrollbar ? 0xFFFFFFFF : 0xFFA0A0A0);
+        }
         graphics.drawCenteredString(
                 this.font,
                 Component.translatable("screen.requiemunofficial.config.restart_hint"),

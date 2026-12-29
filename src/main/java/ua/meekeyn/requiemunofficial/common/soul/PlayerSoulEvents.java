@@ -140,6 +140,12 @@ public final class PlayerSoulEvents {
         if (event.phase == TickEvent.Phase.END
                 && event.player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             ua.meekeyn.requiemunofficial.common.effect.PenanceMobEffect.tickPlayer(serverPlayer);
+            // Запоминаем стартовый Origin игрока (нужен оболочкам без реального тела).
+            if (serverPlayer.tickCount % 100 == 20
+                    && ua.meekeyn.requiemunofficial.common.compat.OriginsCompat.isActive()
+                    && SoulManager.getState(serverPlayer) != SoulState.VAGRANT) {
+                ua.meekeyn.requiemunofficial.common.compat.OriginsCompat.recordInitial(serverPlayer);
+            }
         }
     }
 

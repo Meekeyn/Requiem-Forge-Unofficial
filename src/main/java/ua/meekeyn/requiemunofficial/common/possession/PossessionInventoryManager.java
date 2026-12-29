@@ -19,6 +19,8 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import ua.meekeyn.requiemunofficial.RequiemUnofficial;
+import ua.meekeyn.requiemunofficial.common.compat.CuriosCompat;
+import ua.meekeyn.requiemunofficial.common.config.RequiemConfig;
 import ua.meekeyn.requiemunofficial.common.init.ModGameRules;
 import ua.meekeyn.requiemunofficial.common.soul.SoulManager;
 import ua.meekeyn.requiemunofficial.common.util.ModTags;
@@ -32,6 +34,10 @@ import java.util.WeakHashMap;
 public final class PossessionInventoryManager {
 
     private static final String STORED_INVENTORY = "RequiemPossessionInventory";
+    /** Аксессуары Curios, которые носит тело (принадлежат телу, как основной инвентарь). */
+    private static final String STORED_CURIOS = "RequiemPossessionCurios";
+    /** Аксессуары души, спрятанные в теле, которое не может их носить; возвращаются при выходе. */
+    private static final String SOUL_CURIOS_STASH = "RequiemSoulCuriosStash";
     private static final String LAST_SYNCED_EQUIPMENT = "RequiemLastSyncedEquipment";
     private static final String VISUAL_MIRROR_SLOTS = "RequiemVisualMirrorSlots";
     /** Слоти 9..35 основного інвентаря гравця (вузол MAIN_INVENTORY beta.16). */
@@ -162,6 +168,14 @@ public final class PossessionInventoryManager {
     /** Переносить збережений інвентар тіла з {@code from} на {@code to} і прибирає його з {@code from}. */
     public static void copyStoredInventory(LivingEntity from, LivingEntity to) {
         CompoundTag source = from.getPersistentData();
+        if (to != null && to != from) {
+            for (String key : new String[]{STORED_CURIOS, SOUL_CURIOS_STASH}) {
+                if (source.contains(key, Tag.TAG_LIST)) {
+                    to.getPersistentData().put(key, source.getList(key, Tag.TAG_COMPOUND).copy());
+                    source.remove(key);
+                }
+            }
+        }
         if (to == null || to == from || !source.contains(STORED_INVENTORY, Tag.TAG_LIST)) {
             return;
         }
@@ -186,6 +200,7 @@ public final class PossessionInventoryManager {
             return;
         }
         CompoundTag data = host.getPersistentData();
+        dropStoredCuriosOfDeadBody(host, event.getSource());
         if (!data.contains(STORED_INVENTORY, Tag.TAG_LIST)) {
             return;
         }
@@ -207,7 +222,119 @@ public final class PossessionInventoryManager {
         data.remove(STORED_INVENTORY);
     }
 
+    /** Тело без души погибло: его аксессуары (если есть) выпадают по правилам Curios и других модов. */
+    private static void dropStoredCuriosOfDeadBody(LivingEntity host, net.minecraft.world.damagesource.DamageSource source) {
+        CompoundTag data = host.getPersistentData();
+        if (!CuriosCompat.isLoaded() || !(host.level() instanceof ServerLevel level)) {
+            return;
+        }
+        ListTag worn = new ListTag();
+        for (String key : new String[]{STORED_CURIOS, SOUL_CURIOS_STASH}) {
+            if (data.contains(key, Tag.TAG_LIST)) {
+                worn.addAll(data.getList(key, Tag.TAG_COMPOUND));
+                data.remove(key);
+            }
+        }
+        if (worn.isEmpty()) {
+            return;
+        }
+        // Владельца у брошенного тела нет, поэтому то, что должно «остаться» (ALWAYS_KEEP), выпадает вторым
+        // проходом: иначе предметы просто пропали бы.
+        ListTag kept = CuriosCompat.dropByRules(level, host.position(), host, null, worn, source, false);
+        CuriosCompat.dropByRules(level, host.position(), host, null, kept, source, false);
+    }
+
+    /** Вход в тело: забираем аксессуары, принадлежащие телу, либо прячем аксессуары души, если тело их не носит. */
+    public static void onCuriosPossessionStarted(ServerPlayer player, LivingEntity host) {
+        if (!CuriosCompat.isActive()) {
+            return;
+        }
+        CompoundTag data = host.getPersistentData();
+        if (CuriosCompat.canCarry(host)) {
+            if (data.contains(STORED_CURIOS, Tag.TAG_LIST)) {
+                CuriosCompat.give(player, data.getList(STORED_CURIOS, Tag.TAG_COMPOUND));
+                data.remove(STORED_CURIOS);
+            }
+        } else {
+            ListTag stash = CuriosCompat.take(player);
+            if (!stash.isEmpty()) {
+                data.put(SOUL_CURIOS_STASH, stash);
+            }
+        }
+    }
+
+    /**
+     * Выход из тела: спрятанные аксессуары души возвращаются ей; аксессуары, надетые в теле, остаются в нём
+     * (по тому же правилу possessionKeepInventory, что и основной инвентарь).
+     */
+    public static void onCuriosPossessionEnded(ServerPlayer player, LivingEntity host, boolean transferInventory) {
+        if (!CuriosCompat.isLoaded()) {
+            return;
+        }
+        CompoundTag data = host.getPersistentData();
+        if (data.contains(SOUL_CURIOS_STASH, Tag.TAG_LIST)) {
+            CuriosCompat.give(player, data.getList(SOUL_CURIOS_STASH, Tag.TAG_COMPOUND));
+            data.remove(SOUL_CURIOS_STASH);
+        }
+        if (!transferInventory || !CuriosCompat.isActive() || !CuriosCompat.canCarry(host)) {
+            return;
+        }
+        if (!ModGameRules.shouldTransferPossessionInventory(player.level().getGameRules(), host.isAlive())) {
+            return;
+        }
+        ListTag worn = CuriosCompat.take(player);
+        if (worn.isEmpty()) {
+            return;
+        }
+        if (host.isAlive()) {
+            data.put(STORED_CURIOS, worn);
+        } else if (host.level() instanceof ServerLevel level) {
+            ListTag kept = CuriosCompat.dropByRules(level, host.position(), host, player, worn,
+                    host.damageSources().generic(), false);
+            CuriosCompat.give(player, kept);
+        }
+    }
+
+    /** Изымает спрятанные аксессуары души из тела (до release), чтобы решить их судьбу при смерти тела. */
+    public static ListTag detachSoulCuriosStash(LivingEntity host) {
+        CompoundTag data = host.getPersistentData();
+        if (!data.contains(SOUL_CURIOS_STASH, Tag.TAG_LIST)) {
+            return new ListTag();
+        }
+        ListTag stash = data.getList(SOUL_CURIOS_STASH, Tag.TAG_COMPOUND).copy();
+        data.remove(SOUL_CURIOS_STASH);
+        return stash;
+    }
+
+    /**
+     * Тело погибло с душой внутри: аксессуары, которые оно носило (и спрятанные аксессуары души), выпадают
+     * по правилам drop-rule; то, что должно остаться (ALWAYS_KEEP либо keepInventory), возвращается душе.
+     */
+    public static void handleCuriosOnHostDeath(ServerPlayer player, LivingEntity host, ServerLevel level,
+                                               Vec3 deathPos, ListTag stash) {
+        if (!CuriosCompat.isLoaded()) {
+            return;
+        }
+        ListTag affected = stash.copy();
+        if (CuriosCompat.isActive() && CuriosCompat.canCarry(host)) {
+            affected.addAll(CuriosCompat.take(player));
+        }
+        if (affected.isEmpty()) {
+            return;
+        }
+        if (!RequiemConfig.CURIOS_DROP_ON_HOST_DEATH.get()) {
+            CuriosCompat.give(player, affected);
+            return;
+        }
+        boolean keep = !ModGameRules.shouldTransferPossessionInventory(level.getGameRules(), false);
+        net.minecraft.world.damagesource.DamageSource source = host.getLastDamageSource() != null
+                ? host.getLastDamageSource() : host.damageSources().generic();
+        ListTag kept = CuriosCompat.dropByRules(level, deathPos, host, player, affected, source, keep);
+        CuriosCompat.give(player, kept);
+    }
+
     public static void onPossessionStarted(ServerPlayer player, LivingEntity host) {
+        onCuriosPossessionStarted(player, host);
         if (canUseEquipmentSlot(host, EquipmentSlot.MAINHAND)
                 || canUseEquipmentSlot(host, EquipmentSlot.OFFHAND)
                 || canUseArmor(host)) {
