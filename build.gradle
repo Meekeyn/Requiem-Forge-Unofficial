@@ -204,6 +204,19 @@ dependencies {
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.14.1+1.20.1")
     runtimeOnly fg.deobf("maven.modrinth:aether:1.20.1-1.5.2-neoforge")
 
+    // Mods with possession integration, dev environment only; none of them is a dependency of the mod.
+    // devMods=true (gradle.properties) loads them in every run; -PcompatMods also runs the ability harness.
+    if (project.hasProperty('compatMods') || project.findProperty('devMods') == 'true') {
+        runtimeOnly fg.deobf("maven.modrinth:borninchaos:8wmEhUSt")
+        runtimeOnly fg.deobf("maven.modrinth:mowzies-mobs:acYEfsJa")
+        runtimeOnly fg.deobf("maven.modrinth:iceandfire-ce:er2PNtdp")
+        runtimeOnly fg.deobf("maven.modrinth:uranus:py0cld87") // required by Ice and Fire CE
+        runtimeOnly fg.deobf("maven.modrinth:jupiter:m0j5CMqc") // required by Ice and Fire CE
+        runtimeOnly fg.deobf("maven.modrinth:grimoire-of-gaia:6xKPZ72l")
+        runtimeOnly fg.deobf("maven.modrinth:geckolib:l8N3pwg6") // required by Born in Chaos and Mowzie's Mobs
+        runtimeOnly fg.deobf("maven.modrinth:hostile-mobs-and-girls:1zP4n6rq")
+    }
+
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
