@@ -73,12 +73,24 @@ public final class PlayerBodyMovement {
         return PossessionManager.usesExtendedPlayerBody(host) ? host : null;
     }
 
+    /** Атрибут 0,1 дає гравцеві на землі приблизно 0,216 блока за тік. */
+    private static final double ATTRIBUTE_TO_VELOCITY = 2.16D;
+    /** Приблизна швидкість креативного польоту: тіло не повинно сповільнювати креатив. */
+    private static final double CREATIVE_FLIGHT_VELOCITY = 0.55D;
+
+    private static boolean isIceAndFireDragon(LivingEntity host) {
+        var id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(host.getType());
+        return id.getNamespace().equals("iceandfire") && id.getPath().endsWith("_dragon");
+    }
+
     public static boolean usesGroundMoveControl(LivingEntity host) {
         if (!(host instanceof net.minecraft.world.entity.Mob mob)
                 || !PossessionManager.usesExtendedPlayerBody(host)
                 || host.getType().is(ModTags.HUMANOID_ZOMBIES)
                 || mob.getMoveControl().getClass() != net.minecraft.world.entity.ai.control.MoveControl.class
-                || host.getType().is(ModTags.IMMOVABLE)) return false;
+                || host.getType().is(ModTags.IMMOVABLE)
+                // Швидкість модового тіла вже обрахована в шкалі гравця: тут вона піднеслася б до квадрата.
+                || PossessionManager.isModdedBody(host)) return false;
         var profile = EntityMobilityManager.get(host);
         return !profile.canFly()
                 && profile.walkMode() == EntityMobilityManager.WalkMode.NORMAL
@@ -159,7 +171,7 @@ public final class PlayerBodyMovement {
             return Vec3.ZERO;
         }
         boolean fluid = player.isInWater() || player.isInLava();
-        if (!fluid && usesGroundMoveControl(host)) {
+        if (!fluid && !player.getAbilities().flying && usesGroundMoveControl(host)) {
             // Mob.setSpeed feeds both acceleration and input; keep vanilla input normalization and air control.
             player.setSpeed((float) player.getAttributeValue(Attributes.MOVEMENT_SPEED));
             double length = input.horizontalDistance();
@@ -176,6 +188,13 @@ public final class PlayerBodyMovement {
             Vec3 requested = new Vec3(input.x, player.yya, input.z);
             if (requested.lengthSqr() > 1.0D) requested = requested.normalize();
             double speed = Math.max(0.02D, player.getAttributeValue(Attributes.MOVEMENT_SPEED)) * multiplier;
+            // Тут швидкість іде прямо у вектор руху, а не в розгін, як на землі. Драконів налаштовано профілем.
+            if (PossessionManager.isModdedBody(host) && !isIceAndFireDragon(host)) {
+                speed *= ATTRIBUTE_TO_VELOCITY;
+                if (player.getAbilities().flying && player.isCreative()) {
+                    speed = Math.max(speed, CREATIVE_FLIGHT_VELOCITY);
+                }
+            }
             double yaw = Math.toRadians(player.getYRot());
             Vec3 current = player.getDeltaMovement();
             double inertia = Math.max(0.0D, Math.min(1.0D, profile.inertia()));

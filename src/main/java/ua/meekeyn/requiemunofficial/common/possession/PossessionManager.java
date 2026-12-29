@@ -944,10 +944,30 @@ public final class PossessionManager {
         host.hasImpulse = true;
     }
 
+    /**
+     * Фантоми полюють лише на гравців, не на мобів. Гравець у чужому тілі для них — цей моб, тож його не чіпають.
+     */
+    private static boolean isPossessing(LivingEntity target) {
+        return target instanceof Player player && SoulManager.getPossessedEntityId(player) != null;
+    }
+
+    /** Фантом, що вже пікірував на гравця до вселення, кидає його. */
+    @SubscribeEvent
+    public static void onPhantomTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre event) {
+        if (event.getEntity() instanceof net.minecraft.world.entity.monster.Phantom phantom
+                && !phantom.level().isClientSide && isPossessing(phantom.getTarget())) {
+            phantom.setTarget(null);
+        }
+    }
+
     @SubscribeEvent
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity attacker = event.getEntity();
         LivingEntity target = event.getNewAboutToBeSetTarget();
+        if (attacker instanceof net.minecraft.world.entity.monster.Phantom && isPossessing(target)) {
+            event.setCanceled(true);
+            return;
+        }
         // Тіло гравця стоїть там само, де й хост, тож розлючений монстр легко «перемикається» на нього.
         // Це та сама ціль: лишаємо злість на тілі моба, а не стираємо її нижче.
         if (attacker instanceof Monster monster && target instanceof ServerPlayer possessorPlayer) {
@@ -4409,7 +4429,7 @@ public final class PossessionManager {
      * Атрибути модових мобів розраховані на їхні власні цілі з множниками швидкості: Умвутани мають
      * стандартні 0,7, нага — 12. Напряму на гравця це переносити не можна.
      */
-    private static boolean isModdedBody(LivingEntity host) {
+    static boolean isModdedBody(LivingEntity host) {
         String namespace = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace();
         return !namespace.equals("minecraft") && !namespace.equals(ua.meekeyn.requiemunofficial.RequiemUnofficial.MODID);
     }

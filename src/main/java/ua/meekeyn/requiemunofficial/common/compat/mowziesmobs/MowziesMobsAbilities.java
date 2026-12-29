@@ -1,5 +1,6 @@
 package ua.meekeyn.requiemunofficial.common.compat.mowziesmobs;
 
+import ua.meekeyn.requiemunofficial.common.compat.CompatRules;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -287,10 +288,10 @@ public final class MowziesMobsAbilities {
         LivingEntity host = ctx.host();
         stopRoar(host);
         if (ctx.player().isShiftKeyDown()) {
-            return healthRatio(host) < 0.6F && animateOnCooldown(ctx, "SLAM_ANIMATION", false, "slamCooldown", 500);
+            return !CompatRules.blocks(healthRatio(host) >= 0.6F) && animateOnCooldown(ctx, "SLAM_ANIMATION", false, "slamCooldown", 500);
         }
-        if (!Boolean.TRUE.equals(CompatReflection.get(host, "getHasCrystal"))
-                || !host.onGround() && !host.isInWater()) {
+        if (CompatRules.blocks(!Boolean.TRUE.equals(CompatReflection.get(host, "getHasCrystal"))
+                || !host.onGround() && !host.isInWater())) {
             return false;
         }
         return ctx.target() != null && host.distanceTo(ctx.target()) >= 14.5F
@@ -324,7 +325,7 @@ public final class MowziesMobsAbilities {
         }
         // Сонячний удар падає з неба: під дахом він одразу зникає.
         if (counter(host, "timeUntilSunstrike") > 0
-                || !target.level().canSeeSkyFromBelowWater(target.blockPosition())
+                || CompatRules.blocks(!target.level().canSeeSkyFromBelowWater(target.blockPosition()))
                 || !useAbility(ctx, "SUNSTRIKE_ABILITY", true, 40, NOTHING)) {
             return false;
         }
@@ -340,9 +341,9 @@ public final class MowziesMobsAbilities {
     private static boolean umvuthiPower(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         boolean sunblock = BuiltInRegistries.MOB_EFFECT.getHolder(id("sunblock")).map(host::hasEffect).orElse(false);
-        if (healthRatio(host) <= 0.6F) {
+        if (CompatRules.free() || healthRatio(host) <= 0.6F) {
             if (ctx.player().isShiftKeyDown()) {
-                return !sunblock && !AbilityEffects.inRadius(ctx, host.position(), 10.5D).isEmpty()
+                return !sunblock && !CompatRules.blocks(AbilityEffects.inRadius(ctx, host.position(), 10.5D).isEmpty())
                         && useOnCooldown(ctx, "SUPERNOVA_ABILITY", 110, "timeUntilSupernova", 230, tick -> {
                             if (tick < 30) {
                                 // Чорна діра втягує всіх поруч, тож тягнула б угору й гравця в самому Умвуті.
@@ -359,7 +360,7 @@ public final class MowziesMobsAbilities {
             return MOD_ID.equals(type.getNamespace()) && type.getPath().startsWith("umvuthana");
         }).size();
         boolean cornered = ctx.target() != null && host.distanceTo(ctx.target()) <= 5.5F && !sunblock;
-        return servants < 4 && !cornered
+        return !CompatRules.blocks(servants >= 4 || cornered)
                 && useOnCooldown(ctx, "SPAWN_ABILITY", 60, "timeUntilUmvuthana", 200, NOTHING);
     }
 
@@ -380,7 +381,7 @@ public final class MowziesMobsAbilities {
 
     /** Мод дозволяє журавлю захищати лише Умвуті. */
     private static boolean craneSunblock(AbilityContext ctx) {
-        return ctx.target() != null && Boolean.TRUE.equals(CompatReflection.get(ctx.host(), "canHeal", ctx.target()))
+        return ctx.target() != null && !CompatRules.blocks(!Boolean.TRUE.equals(CompatReflection.get(ctx.host(), "canHeal", ctx.target())))
                 && useAbility(ctx, "HEAL_ABILITY", true, 100, NOTHING);
     }
 
@@ -389,7 +390,7 @@ public final class MowziesMobsAbilities {
     /** Нічна подоба б'є одним ударом або серією (чверть серій — із ревом); денна в моді не б'ється, а тікає. */
     private static boolean elokosaAttack(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (ctx.target() == null || !isNightForm(host)) {
+        if (ctx.target() == null || CompatRules.blocks(!isNightForm(host))) {
             return false;
         }
         CompatReflection.call(host, "setStalking", false);
@@ -413,7 +414,7 @@ public final class MowziesMobsAbilities {
     /** Упритул — сальто назад, здалеку — стрибок до цілі; обидва в моді лише для нічної подоби. */
     private static boolean elokosaDodgeOrLeap(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (ctx.target() == null || !isNightForm(host) || !host.onGround() && !host.isInWater()) {
+        if (ctx.target() == null || CompatRules.blocks(!isNightForm(host) || !host.onGround() && !host.isInWater())) {
             return false;
         }
         CompatReflection.call(host, "setStalking", false);

@@ -1,5 +1,6 @@
 package ua.meekeyn.requiemunofficial.common.compat.alexsmobs;
 
+import ua.meekeyn.requiemunofficial.common.compat.CompatRules;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -187,7 +188,7 @@ public final class AlexsMobsAbilities {
                 .attack("guster", 60, 16.0D, ctx -> ctx.target() != null && !isBusy(ctx.host())
                         && CompatReflection.call(ctx.host(), "spit", ctx.target()))
                 .attack("flutter", 15, 24.0D, ctx -> {
-                    if (ctx.target() == null || ctx.host().isBaby()) {
+                    if (ctx.target() == null || CompatRules.blocks(ctx.host().isBaby())) {
                         return false;
                     }
                     hold(ctx, 10);
@@ -230,7 +231,7 @@ public final class AlexsMobsAbilities {
                 .ability("warped_mosco", 60, 20.0D, AlexsMobsAbilities::moscoAbility)
                 .ability("crimson_mosquito", 20, 16.0D, ctx -> {
                     LivingEntity host = ctx.host();
-                    if (ctx.target() == null || flag(host, "isSick") || intValue(host, "getBloodLevel") <= 0) {
+                    if (ctx.target() == null || CompatRules.blocks(flag(host, "isSick") || intValue(host, "getBloodLevel") <= 0)) {
                         return false;
                     }
                     hold(ctx, 8);
@@ -323,7 +324,7 @@ public final class AlexsMobsAbilities {
 
     /** Черепаха сама розкриває пащу, щойно має ціль, і клацає нею за мить. */
     private static boolean snap(AbilityContext ctx) {
-        if (ctx.target() == null || ctx.host().distanceTo(ctx.target()) >= 2.3F) {
+        if (ctx.target() == null || CompatRules.blocks(ctx.host().distanceTo(ctx.target()) >= 2.3F)) {
             return false;
         }
         hold(ctx, 20);
@@ -356,7 +357,7 @@ public final class AlexsMobsAbilities {
     /** Один ковток комара: у моді він робить їх щосекунди, сидячи на жертві; тіло гравця нікуди не сідає. */
     private static boolean sip(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (ctx.target() == null || flag(host, "isSick")) {
+        if (ctx.target() == null || CompatRules.blocks(flag(host, "isSick"))) {
             return false;
         }
         int blood = intValue(host, "getBloodLevel");
@@ -412,7 +413,7 @@ public final class AlexsMobsAbilities {
     /** Стрибок тигра: збиває здобич і до п'яти секунд рве її під собою. Присідання відпускає. */
     private static boolean tigerLeap(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = ctx.target() == null || !host.onGround() || flag(host, "isHolding") ? null : goal(ctx, "AIMelee");
+        Goal goal = ctx.target() == null || CompatRules.blocks(!host.onGround()) || flag(host, "isHolding") ? null : goal(ctx, "AIMelee");
         if (goal == null) {
             return false;
         }
@@ -424,7 +425,7 @@ public final class AlexsMobsAbilities {
 
     private static boolean leopardLeap(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = ctx.target() == null || !host.onGround() || host.distanceTo(ctx.target()) <= 4.0F
+        Goal goal = ctx.target() == null || CompatRules.blocks(!host.onGround() || host.distanceTo(ctx.target()) <= 4.0F)
                 ? null : goal(ctx, "SnowLeopardAIMelee");
         return goal != null && runGoal(ctx, goal, 30, () -> {
             // Підкрадається гравець сам, тож одразу друга частина стрибка.
@@ -438,8 +439,8 @@ public final class AlexsMobsAbilities {
     /** Розгін бивня рахує tick() слона, доки є ціль: замах, швидкість, удари всім поруч і фінальний кидок. */
     private static boolean elephantCharge(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (ctx.target() == null || host.isBaby() || !flag(host, "isTusked") || isBusy(host)
-                || intField(host, "chargeCooldown") > 0) {
+        if (ctx.target() == null || isBusy(host)
+                || CompatRules.blocks(host.isBaby() || !flag(host, "isTusked") || intField(host, "chargeCooldown") > 0)) {
             return false;
         }
         setBusy(host, 125);
@@ -457,8 +458,9 @@ public final class AlexsMobsAbilities {
     private static boolean bisonCharge(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         LivingEntity target = ctx.target();
-        if (target == null || host.isBaby() || host.isInWaterOrBubble() || isBusy(host)
-                || host.distanceTo(target) < host.getBbWidth() + 3.0F) {
+        if (target == null || isBusy(host)
+                || CompatRules.blocks(host.isBaby() || host.isInWaterOrBubble()
+                || host.distanceTo(target) < host.getBbWidth() + 3.0F)) {
             return false;
         }
         setBusy(host, 165);
@@ -491,8 +493,8 @@ public final class AlexsMobsAbilities {
     private static boolean bunfungusLeap(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         LivingEntity target = ctx.target();
-        Goal goal = target == null || !host.onGround() || host.isInWaterOrBubble()
-                || host.distanceTo(target) - target.getBbWidth() < 5.0F ? null : goal(ctx, "BunfungusAIMelee");
+        Goal goal = target == null || CompatRules.blocks(!host.onGround() || host.isInWaterOrBubble()
+                || host.distanceTo(target) - target.getBbWidth() < 5.0F) ? null : goal(ctx, "BunfungusAIMelee");
         return goal != null && CompatReflection.setField(goal, "jumpCooldown", 0)
                 && runGoal(ctx, goal, 30, null, elapsed -> {
                     // Другого стрибка поспіль ціль ШІ не робить: одне натискання — один стрибок.
@@ -506,8 +508,8 @@ public final class AlexsMobsAbilities {
     private static boolean whaleCharge(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         LivingEntity target = ctx.target();
-        if (target == null || isBusy(host) || !host.isInWater() || !target.isInWater() || flag(host, "isBeached")
-                || intField(host, "chargeCooldown") > 0) {
+        if (target == null || isBusy(host) || CompatRules.blocks(!host.isInWater() || !target.isInWater() || flag(host, "isBeached")
+                || intField(host, "chargeCooldown") > 0)) {
             return false;
         }
         setBusy(host, 105);
@@ -525,7 +527,7 @@ public final class AlexsMobsAbilities {
     /** Кочення: шкоду мод завдає, лише коли моб сердитий, тобто має ціль поблизу. */
     private static boolean roll(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (isBusy(host) || flag(host, "isRolling") || intField(host, "rollCooldown") > 0 || !host.onGround()) {
+        if (isBusy(host) || flag(host, "isRolling") || CompatRules.blocks(intField(host, "rollCooldown") > 0 || !host.onGround())) {
             return false;
         }
         setBusy(host, 75);
@@ -542,7 +544,7 @@ public final class AlexsMobsAbilities {
 
     private static boolean spin(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (isBusy(host) || flag(host, "isSpinning") || host.isInWaterOrBubble()) {
+        if (isBusy(host) || flag(host, "isSpinning") || CompatRules.blocks(host.isInWaterOrBubble())) {
             return false;
         }
         int ticks = 100 + host.getRandom().nextInt(100);
@@ -568,7 +570,7 @@ public final class AlexsMobsAbilities {
             host.ejectPassengers();
             return true;
         }
-        Goal goal = ctx.target() == null || !flag(host, "isFlying") ? null : goal(ctx, "AITackle");
+        Goal goal = ctx.target() == null || CompatRules.blocks(!flag(host, "isFlying")) ? null : goal(ctx, "AITackle");
         return goal != null && runGoal(ctx, goal, 60, null, elapsed -> !host.isVehicle()
                         && CompatReflection.field(host, "orbitPos") == null,
                 () -> CompatReflection.call(host, "setTackling", false));
@@ -576,7 +578,7 @@ public final class AlexsMobsAbilities {
 
     private static boolean vultureDive(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = ctx.target() == null || !flag(host, "isFlying") || intField(host, "tackleCooldown") > 0
+        Goal goal = ctx.target() == null || CompatRules.blocks(!flag(host, "isFlying") || intField(host, "tackleCooldown") > 0)
                 ? null : goal(ctx, "AITackleMelee");
         return goal != null && runGoal(ctx, goal, 60, null, elapsed -> intField(host, "tackleCooldown") == 0, null);
     }
@@ -606,7 +608,7 @@ public final class AlexsMobsAbilities {
     /** Смертельне обертання: мод виконує його у воді з тим, кого крокодил уже тримає в пащі. */
     private static boolean deathRoll(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (!host.isInWater() || isBusy(host) || !(host.getFirstPassenger() instanceof LivingEntity prey)) {
+        if (CompatRules.blocks(!host.isInWater()) || isBusy(host) || !(host.getFirstPassenger() instanceof LivingEntity prey)) {
             return false;
         }
         setBusy(host, 40);
@@ -617,7 +619,7 @@ public final class AlexsMobsAbilities {
     /** Великий сом ковтає дрібного моба, менші — предмети; якщо ковтати нічого, випльовує проковтнуте. */
     private static boolean swallow(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (host.isInWaterOrBubble() && !flag(host, "isFull") && intField(host, "eatCooldown") <= 0) {
+        if (!CompatRules.blocks(!host.isInWaterOrBubble() || flag(host, "isFull") || intField(host, "eatCooldown") > 0)) {
             float reach = host.getBbWidth() * 0.65F;
             if (intValue(host, "getCatfishSize") == 2) {
                 if (ctx.target() instanceof Mob prey && canSwallow(host, prey)
@@ -668,7 +670,7 @@ public final class AlexsMobsAbilities {
     /** Черга лазера: ціль ШІ сама рахує заряджання, шість пострілів і паузу. */
     private static boolean laser(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = ctx.target() == null || host.distanceTo(ctx.target()) <= 2.0F
+        Goal goal = ctx.target() == null || CompatRules.blocks(host.distanceTo(ctx.target()) <= 2.0F)
                 || host.hasEffect(MobEffects.BLINDNESS) ? null : goal(ctx, "AttackGoal");
         if (goal == null) {
             return false;
@@ -687,7 +689,7 @@ public final class AlexsMobsAbilities {
     /** Те саме, чим морозний сталкер відповідає на удар: трясе шипами й може їх утратити. */
     private static boolean shakeSpikes(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (!flag(host, "hasSpikes") || flag(host, "isSpikeShaking")) {
+        if (CompatRules.blocks(!flag(host, "hasSpikes")) || flag(host, "isSpikeShaking")) {
             return false;
         }
         int time = 20 + host.getRandom().nextInt(60);
@@ -717,7 +719,8 @@ public final class AlexsMobsAbilities {
         if (target == null || isBusy(host)) {
             return false;
         }
-        if (host.getHealth() < Math.floor(host.getMaxHealth() * 0.25F)) {
+        if (host.getHealth() < Math.floor(host.getMaxHealth() * 0.25F)
+                || CompatRules.free() && (flag(host, "isFlying") || host.distanceTo(target) >= 4.0F + target.getBbWidth())) {
             setBusy(host, 42);
             hold(ctx, 42);
             animate(host, "ANIMATION_SPIT");
@@ -758,7 +761,7 @@ public final class AlexsMobsAbilities {
     /** Скунс бризкає назад, тож до ворога треба повернутися спиною. */
     private static boolean spray(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = host.isBaby() || intField(host, "sprayCooldown") > 0 || intValue(host, "getSprayTime") > 0
+        Goal goal = CompatRules.blocks(host.isBaby() || intField(host, "sprayCooldown") > 0) || intValue(host, "getSprayTime") > 0
                 ? null : goal(ctx, "SprayGoal");
         if (goal == null) {
             return false;
@@ -838,7 +841,7 @@ public final class AlexsMobsAbilities {
     private static boolean lickAnts(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         ResourceLocation ant = id("leafcutter_ant");
-        if (isBusy(host) || intField(host, "antsEatenRecently") >= 3
+        if (isBusy(host) || CompatRules.blocks(intField(host, "antsEatenRecently") >= 3)
                 || host.level().getEntitiesOfClass(Mob.class, host.getBoundingBox().inflate(2.6D), mob ->
                 BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).equals(ant)).isEmpty()) {
             return false;
@@ -849,7 +852,7 @@ public final class AlexsMobsAbilities {
     /** Китоголов рибалить, стоячи у воді; рух зриває спробу. */
     private static boolean fish(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = flag(host, "isFlying") || !host.isInWater() || intField(host, "fishingCooldown") > 0
+        Goal goal = CompatRules.blocks(flag(host, "isFlying") || !host.isInWater() || intField(host, "fishingCooldown") > 0)
                 ? null : goal(ctx, "ShoebillAIFish");
         if (goal == null) {
             return false;
@@ -876,7 +879,7 @@ public final class AlexsMobsAbilities {
     /** Колібрі секунду висить над квіткою; кожне четверте запилення мод підганяє ріст культури. */
     private static boolean pollinate(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        Goal goal = host.isBaby() || intField(host, "pollinateCooldown") > 0 ? null
+        Goal goal = CompatRules.blocks(host.isBaby() || intField(host, "pollinateCooldown") > 0) ? null
                 : goal(ctx, "HummingbirdAIPollinate");
         BlockPos flower = lookedAtBlock(ctx, 4.0D);
         if (goal == null || flower == null || !flag(goal, "isValidTarget", host.level(), flower)) {
@@ -902,8 +905,8 @@ public final class AlexsMobsAbilities {
     private static boolean fungalBeam(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         BlockPos mushroom = lookedAtBlock(ctx, 20.0D);
-        if (mushroom == null || isBusy(host) || intValue(host, "getMushroomCount") <= 0
-                || intField(host, "beamCounter") < 0 || !flag(host, "isMushroomTarget", mushroom)
+        if (mushroom == null || isBusy(host) || CompatRules.blocks(intValue(host, "getMushroomCount") <= 0
+                || intField(host, "beamCounter") < 0) || !flag(host, "isMushroomTarget", mushroom)
                 || !flag(host, "hasLineOfSightMushroom", mushroom)) {
             return false;
         }
@@ -1141,6 +1144,11 @@ public final class AlexsMobsAbilities {
                 item.setItem(left);
             }
             return food;
+        }
+        if (CompatRules.free()) {
+            // Без умов їжа не потрібна: механіці досить будь-якого предмета з її тегу.
+            return BuiltInRegistries.ITEM.getTag(tag).flatMap(items -> items.stream().findFirst())
+                    .map(ItemStack::new).orElse(ItemStack.EMPTY);
         }
         return ItemStack.EMPTY;
     }

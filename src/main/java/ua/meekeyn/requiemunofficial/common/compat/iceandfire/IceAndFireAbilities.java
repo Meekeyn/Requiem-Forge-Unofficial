@@ -1,5 +1,6 @@
 package ua.meekeyn.requiemunofficial.common.compat.iceandfire;
 
+import ua.meekeyn.requiemunofficial.common.compat.CompatRules;
 import java.util.Arrays;
 import java.util.List;
 
@@ -279,7 +280,7 @@ public final class IceAndFireAbilities {
     private static boolean hydraBreath(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         ServerPlayer player = ctx.player();
-        if (ctx.target() == null || within(ctx, 36.0D)) {
+        if (ctx.target() == null || CompatRules.blocks(within(ctx, 36.0D))) {
             return false;
         }
         PossessionManager.holdTarget(host, ctx.target(), 60);
@@ -339,8 +340,8 @@ public final class IceAndFireAbilities {
         if (stopSong(host, ctx.player())) {
             return true;
         }
-        if (host.isInWater() || !(host instanceof Mob siren)
-                || !(CompatReflection.field(host, "singCooldown") instanceof Integer cooldown) || cooldown > 2) {
+        if (CompatRules.blocks(host.isInWater()) || !(host instanceof Mob siren)
+                || !(CompatReflection.field(host, "singCooldown") instanceof Integer cooldown) || CompatRules.blocks(cooldown > 2)) {
             return false;
         }
         CompatReflection.setField(host, "singCooldown", 0);
@@ -382,8 +383,8 @@ public final class IceAndFireAbilities {
     /** Утриманий погляд: промінь, позу, в'янення, сповільнення та нудоту робить aiStep кокатриса. */
     private static boolean cockatriceStare(AbilityContext ctx) {
         // Ближче 4 блоків мод переходить на дзьоб.
-        if (ctx.target() == null || within(ctx, 16.0D) || gazeBlocked(ctx)
-                || !Boolean.TRUE.equals(CompatReflection.get(ctx.host(), "canUseStareOn", ctx.target()))) {
+        if (ctx.target() == null || gazeBlocked(ctx) || CompatRules.blocks(within(ctx, 16.0D)
+                || !Boolean.TRUE.equals(CompatReflection.get(ctx.host(), "canUseStareOn", ctx.target())))) {
             return false;
         }
         PossessionManager.holdTarget(ctx.host(), ctx.target(), 80);
@@ -397,15 +398,15 @@ public final class IceAndFireAbilities {
     private static boolean seaSerpentBreach(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         Object goal = goal(host, "SeaSerpentAIJumpGoal");
-        if (goal == null || !Integer.valueOf(0).equals(CompatReflection.field(host, "jumpCooldown"))
+        if (goal == null || CompatRules.blocks(!Integer.valueOf(0).equals(CompatReflection.field(host, "jumpCooldown")))
                 || !(CompatReflection.field(goal, "JUMP_DISTANCES") instanceof int[] distances)) {
             return false;
         }
         Direction direction = host.getMotionDirection();
         for (int distance : distances) {
             for (String check : List.of("canJumpTo", "isAirAbove")) {
-                if (!Boolean.TRUE.equals(CompatReflection.get(goal, check, host.blockPosition(),
-                        direction.getStepX(), direction.getStepZ(), distance))) {
+                if (CompatRules.blocks(!Boolean.TRUE.equals(CompatReflection.get(goal, check, host.blockPosition(),
+                        direction.getStepX(), direction.getStepZ(), distance)))) {
                     return false;
                 }
             }
@@ -424,8 +425,8 @@ public final class IceAndFireAbilities {
         LivingEntity host = ctx.host();
         LivingEntity target = ctx.target();
         Object goal = goal(host, "DeathWormAIAttackGoal");
-        if (goal == null || target == null || within(ctx, 4.0D) || !within(ctx, 144.0D)
-                || !ctx.player().onGround() && !host.onGround() || !onSand(host)) {
+        if (goal == null || target == null || CompatRules.blocks(within(ctx, 4.0D) || !within(ctx, 144.0D)
+                || !ctx.player().onGround() && !host.onGround() || !onSand(host))) {
             return false;
         }
         PossessionManager.holdTarget(host, target, 45);
@@ -454,7 +455,7 @@ public final class IceAndFireAbilities {
 
     /** Удар кийком згори з вибухом, який не ламає блоків: троль б'є так ціль, до якої не дістає рукою. */
     private static boolean trollSmash(AbilityContext ctx) {
-        if (within(ctx, 3.0D) || !within(ctx, 30.0D) || !AbilityEffects.canGrief(ctx.host())) {
+        if (ctx.target() == null || CompatRules.blocks(within(ctx, 3.0D) || !within(ctx, 30.0D)) || !AbilityEffects.canGrief(ctx.host())) {
             return false;
         }
         PossessionManager.holdTarget(ctx.host(), ctx.target(), 12);
@@ -464,7 +465,7 @@ public final class IceAndFireAbilities {
 
     /** Порив крил: половина шкоди атаки, доки ціль не далі 5 блоків; рахує tick самого амфітера. */
     private static boolean amphithereWingBlast(AbilityContext ctx) {
-        if (ctx.host().isBaby() || !within(ctx, 25.0D)) {
+        if (ctx.target() == null || CompatRules.blocks(ctx.host().isBaby() || !within(ctx, 25.0D))) {
             return false;
         }
         PossessionManager.holdTarget(ctx.host(), ctx.target(), 22);
@@ -475,7 +476,7 @@ public final class IceAndFireAbilities {
     /** Два залпи по чотири пера на 7-му і 14-му тіках анімації випускає aiStep птаха, але лише у стані польоту. */
     private static boolean stymphalianFeathers(AbilityContext ctx) {
         LivingEntity host = ctx.host();
-        if (within(ctx, 3.0D) || !within(ctx, 225.0D)) {
+        if (ctx.target() == null || CompatRules.blocks(within(ctx, 3.0D) || !within(ctx, 225.0D))) {
             return false;
         }
         // Ватажок на землі садив би й нашого птаха посеред залпу, тому той веде власну зграю.
@@ -511,8 +512,8 @@ public final class IceAndFireAbilities {
                 || !BuiltInRegistries.ITEM.getKey(host.getMainHandItem().getItem()).equals(id("lich_staff"))) {
             return false;
         }
-        if (!Integer.valueOf(0).equals(CompatReflection.field(host, "minionCooldown"))
-                || !(CompatReflection.get(host, "getMinionCount") instanceof Integer count) || count >= 5) {
+        if (CompatRules.blocks(!Integer.valueOf(0).equals(CompatReflection.field(host, "minionCooldown"))
+                || !(CompatReflection.get(host, "getMinionCount") instanceof Integer count) || count >= 5)) {
             return false;
         }
         lich.performRangedAttack(ctx.target(), 0.0F);

@@ -114,6 +114,10 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
 
     public static MobilityProfile get(LivingEntity entity) {
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        // Відьма Grimoire of Gaia літає лише з мітлою в руці (байдуже, в якій), без неї ходить.
+        if (id.toString().equals("grimoireofgaia:witch") && !hasBroom(entity)) {
+            return detect(entity);
+        }
         // На клієнті datapack відомий лише з синхронізації; він сильніший за API для будь-якого тіла.
         MobilityProfile configured = (entity.level().isClientSide() ? clientProfiles : profiles).get(id);
         if (configured == null) {
@@ -129,6 +133,29 @@ public final class EntityMobilityManager implements ResourceManagerReloadListene
             }
         }
         return detect(entity);
+    }
+
+    /** Мітла в руках тіла або гравця в ньому: на клієнті речі гравця відомі одразу, речі тіла — із запізненням. */
+    private static boolean hasBroom(LivingEntity body) {
+        if (holdsBroom(body)) {
+            return true;
+        }
+        for (net.minecraft.world.entity.player.Player player : body.level().players()) {
+            if (body.getUUID().equals(ua.meekeyn.requiemunofficial.common.soul.SoulManager.getPossessedEntityId(player))) {
+                return holdsBroom(player);
+            }
+        }
+        return false;
+    }
+
+    static boolean holdsBroom(LivingEntity entity) {
+        for (net.minecraft.world.InteractionHand hand : net.minecraft.world.InteractionHand.values()) {
+            if (BuiltInRegistries.ITEM.getKey(entity.getItemInHand(hand).getItem()).toString()
+                    .equals("grimoireofgaia:broom")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** UNSPECIFIED у профілі означає автовизначення лише цього режиму; решта полів лишається з профілю. */

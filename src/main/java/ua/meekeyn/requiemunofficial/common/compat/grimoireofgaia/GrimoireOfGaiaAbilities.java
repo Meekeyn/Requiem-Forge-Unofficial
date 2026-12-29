@@ -1,5 +1,6 @@
 package ua.meekeyn.requiemunofficial.common.compat.grimoireofgaia;
 
+import ua.meekeyn.requiemunofficial.common.compat.CompatRules;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -104,8 +105,7 @@ public final class GrimoireOfGaiaAbilities {
         registrar.ability("goblin", 20, 15.0D, ctx -> rangedAttack(ctx, THROWN_AIM));
         registrar.ability("shaman", 60, 15.0D, ctx -> rangedAttack(ctx, THROWN_AIM));
         // П'ючи зілля, відьма не кидає: performRangedAttack тоді мовчки нічого не робить.
-        registrar.ability("witch", 60, 10.0D, ctx -> !Boolean.TRUE.equals(CompatReflection.get(ctx.host(),
-                "isDrinkingPotion")) && rangedAttack(ctx, THROWN_AIM));
+        registrar.ability("witch", 60, 10.0D, GrimoireOfGaiaAbilities::witchThrow);
         for (String archer : List.of("centaur", "dwarf", "goblin_feral", "hunter", "kobold", "minotaurus", "siren")) {
             registrar.ability(archer, 40, 15.0D, GrimoireOfGaiaAbilities::bowAttack);
         }
@@ -263,7 +263,7 @@ public final class GrimoireOfGaiaAbilities {
     private static boolean bansheeCharge(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         LivingEntity target = ctx.target();
-        if (target == null || host.isPassenger() || host.distanceToSqr(target) <= 4.0D
+        if (target == null || host.isPassenger() || CompatRules.blocks(host.distanceToSqr(target) <= 4.0D)
                 || Boolean.TRUE.equals(CompatReflection.get(host, "isCharging"))
                 || !CompatReflection.call(host, "setIsCharging", true)) {
             return false;
@@ -301,7 +301,7 @@ public final class GrimoireOfGaiaAbilities {
     private static boolean teleportTowards(AbilityContext ctx) {
         LivingEntity host = ctx.host();
         LivingEntity target = ctx.target();
-        if (target == null || host.isPassenger() || host.distanceToSqr(target) <= 256.0D
+        if (target == null || host.isPassenger() || CompatRules.blocks(host.distanceToSqr(target) <= 256.0D)
                 || host.distanceTo(target) > host.getAttributeValue(Attributes.FOLLOW_RANGE)) {
             return false;
         }
@@ -437,6 +437,19 @@ public final class GrimoireOfGaiaAbilities {
         }
         boolean archer = activeGoal(mob, RangedBowAttackGoal.class) != null;
         player.setItemInHand(InteractionHand.MAIN_HAND, archer ? new ItemStack(Items.BOW) : ItemStack.EMPTY);
+    }
+
+    /** Метання не чекає на зілля в руці: під час нього мод нічого не кидає, тож прапорець знімається на мить. */
+    private static boolean witchThrow(AbilityContext ctx) {
+        boolean holding = Boolean.TRUE.equals(CompatReflection.get(ctx.host(), "isDrinkingPotion"));
+        if (holding) {
+            CompatReflection.call(ctx.host(), "setUsingItem", false);
+        }
+        boolean thrown = rangedAttack(ctx, THROWN_AIM);
+        if (holding) {
+            CompatReflection.call(ctx.host(), "setUsingItem", true);
+        }
+        return thrown;
     }
 
     /**
