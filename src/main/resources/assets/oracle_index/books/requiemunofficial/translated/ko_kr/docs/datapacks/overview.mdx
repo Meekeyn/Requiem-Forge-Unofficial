@@ -6,7 +6,7 @@ related_items: []
 
 # 데이터 팩: 개요
 
-레퀴엠은 데이터 기반입니다. 아래의 모든 것은 자바 코드 없이 일반 데이터 팩(`data/<namespace>/...`)으로 바꿀 수 있습니다. 팩은 `/reload`로 다시 불러옵니다.
+레퀴엠은 데이터 기반입니다. 아래의 모든 것은 자바 코드 없이 일반 데이터 팩(`.../data/<namespace>/...`)으로 바꿀 수 있습니다. 모드 자체의 태그(예: `possession/soulless`)를 확장하려면 폴더가 정확히 `data/requiemunofficial/...`(또는 `data/requiem/...`)여야 합니다. [생물 하나의 설정](mob-parameters.mdx)을 참고하세요. 팩은 `/reload`로 다시 불러옵니다.
 
 ## 일반적인 것과 레퀴엠 전용인 것
 
@@ -27,7 +27,9 @@ related_items: []
 | 문서 | 폴더 또는 파일 | 제어하는 것 |
 | --- | --- | --- |
 | [능력](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | 영혼과 숙주가 할 수 있는 일. |
+| [빙의 능력](possession-abilities.mdx) | `requiem/possession_abilities` | 공격 키와 능력 키를 눌렀을 때 숙주가 하는 일. |
 | [태그](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | 어떤 몹이 숙주인지, 누가 아이템을 지니는지, 식단, 시야, 오벨리스크 블록. |
+| [생물 설정](mob-parameters.mdx) | 태그, `entity_mobility.json`, `mob_items` | 생물 하나를 위한 요리책: 빙의, 인벤토리, 방어구, 허기, 식단. |
 | [몹 아이템](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | 빙의한 몹이 먹는 것, 회복 수단, 언데드의 치료 방법. |
 | [부활](resurrections.mdx) | `requiem_resurrections` | 죽어 가는 잔재가 좀비, 허스크, 드라운드, 스켈레톤이 되는 방식. |
 | [개체 이동성](mobility.mdx) | `entity_mobility.json` | 숙주의 비행, 수영, 오르기, 중력. |

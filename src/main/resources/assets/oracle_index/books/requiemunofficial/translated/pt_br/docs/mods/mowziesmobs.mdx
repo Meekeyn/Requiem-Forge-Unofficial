@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Id do mod `mowziesmobs`. Opcional; veja [versões e links](supported.mdx). As criaturas são mostradas pelo id de registro.
+
+## Possessão
+
+| Grupo | Criaturas |
+| --- | --- |
+| Podem ser possuídas de imediato (sem alma) | - |
+| Podem ser possuídas depois que a alma é removida | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Não podem ser possuídas nem capturadas | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+Uma alma é removida com um [Recipiente de alma vazio](../vessels.mdx) ou `/requiem soul remove`. Mobs que não estão listados nem bloqueados também podem ser possuídos depois disso, com o comportamento padrão.
+
+## Movimento
+
+| Movimento | Criaturas |
+| --- | --- |
+| sempre voa | `lantern` |
+| pode voar | `naga`, `bluff` |
+
+## Habilidades
+
+As duas teclas funcionam enquanto você possui a criatura. Criaturas com um traço não têm habilidade própria. Um pacote de dados pode mudar ou desativar qualquer uma delas ([habilidades por pacote de dados](../datapacks/possession-abilities.mdx)).
+
+**Estado:** as teclas executam a mecânica do próprio mod com as condições dele (idade, vida, hora do dia, item na mão, distância do alvo); quando uma condição não é atendida, uma dica aparece na tela. Uma criatura sem essa mecânica no mod não tem habilidade própria. Verificado por testes automatizados no servidor; no jogo, somente o sopro de dragão foi confirmado manualmente. A tecla de habilidade usa o mesmo botão direito do mouse: ela exige a mão principal vazia e nenhum bloco sob a mira, ou associe-a a outra tecla nos Controles.
+
+**Sem habilidade própria:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Criatura | Tecla de ataque | Tecla de habilidade | Recarga | Como é feita |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Ataque corpo a corpo comum. | Paralisa por meio segundo, cai no chão e envia uma fissura contra o alvo em um raio de 12 blocos, ou em linha reta. | 3.5 s | lógica do próprio mod |
+| Elokosa (`elokosa_follower_howler`) | Somente na forma noturna: um único golpe de garra ou uma sequência contra um alvo a até 4,75 blocos. | Somente na forma noturna, a partir do chão: dá um salto mortal para trás para se afastar de um alvo a até 4,5 blocos, ou salta sobre um mais distante que consiga alcançar e golpeia ao pousar. | 5 s | lógica do próprio mod |
+| Elokosa Howler (`elokosa_howler`) | Somente na forma noturna: um único golpe de garra ou uma sequência que pode terminar com uma foiçada de cauda, contra um alvo a até 4,75 blocos. | Somente na forma noturna, a partir do chão: dá um salto mortal para trás para se afastar de um alvo a até 4,5 blocos, ou salta sobre um mais distante que consiga alcançar e golpeia ao pousar. | 5 s | lógica do próprio mod |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Golpe largo de machado que pode se encadear quando ferido, ou às vezes um golpe de cima para baixo que deixa suas costas vulneráveis. | Pisa no chão criando uma onda de choque que atinge tudo que está de pé em um raio de 6 blocos. | 10 s | lógica do próprio mod |
+| Foliaath (`foliaath`) | Morde um alvo a até 4 blocos, somente quando está totalmente fora do chão. | Esconde-se no chão, onde o dano comum não o alcança; pressionado de novo, emerge e morde o alvo se ele estiver a até 4 blocos. | 1.5 s | lógica do próprio mod |
+| Frostmaw (`frostmaw`) | Varrida de garras em 6,5 blocos, uma vez em cada quatro em dose dupla. | Com seu cristal de gelo, no chão ou na água: sopro de gelo na direção do olhar (13 s), ou uma bola de gelo contra um alvo a 14,5 blocos ou mais (10 s); agachado e com menos de 60% de vida, um impacto no chão (25 s). | 13 s | lógica do próprio mod |
+| Grottol (`grottol`) | Ataque corpo a corpo comum. | — | — | — |
+| Lantern (`lantern`) | Ataque corpo a corpo comum. | — | — | — |
+| Naga (`naga`) | Ataque corpo a corpo comum. | Contra um alvo abaixo: cospe uma bola de veneno de pelo menos 2 blocos acima (6 s), ou mergulha sobre ele agachado (4,5 s); ser ferido durante a preparação derruba a naga. | 6 s | lógica do próprio mod |
+| Tongbi, the Sculptor (`sculptor`) | Ataque corpo a corpo comum. | — | — | — |
+| Umvuthana (`umvuthana`) | Corta um alvo a até 3,75 blocos com uma investida curta, uma vez a cada 4 segundos; bloqueia e contra-ataca sozinho quando atingido, se a máscara permitir. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Corta um alvo a até 3,75 blocos com uma investida curta, uma vez a cada 4 segundos. | Somente para Umvuthi: dá Sunblock a quem você olha e o cura lentamente por 5 segundos. | 5 s | lógica do próprio mod |
+| Umvuthana Raptor (`umvuthana_raptor`) | Corta um alvo a até 3,75 blocos com uma investida curta, a cada 2 segundos mais 0,4 por membro do bando; bloqueia e contra-ataca sozinho quando atingido. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Explosão solar quando o alvo está a até 4 blocos, ou 6 se estiver se aproximando; caso contrário, um raio de sol sobre um alvo a céu aberto (a cada 1,5-2,5 s). | Com 60% de vida ou menos: raio solar na direção do olhar (11,5 s), ou uma supernova agachado se houver um inimigo a até 10,5 blocos e não houver Sunblock (11,5 s); caso contrário, chama três Umvuthana se houver menos de quatro por perto (10 s). | 11.5 s | lógica do próprio mod |
+
+## Características, inventário e comida
+
+| Característica | Criaturas |
+| --- | --- |
+| Visão noturna | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Imóvel | `foliaath` |
+| Seguram um item | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Curam-se com carne crua | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Curam-se com comida vegetal | `lantern` |
+
+## Limitações
+
+- Todas as habilidades da tabela foram executadas em testes automatizados com o mod instalado; as animações e a aparência não foram conferidas visualmente. Somente NeoForge 1.21.1: a versão Forge 1.20.1 não tem esses dados.
+- O movimento e as características são aproximações escolhidas para o port, não cópias da IA do mob.
+- Os ids de entidade vêm do código-fonte da 1.21.1. Chefes podem ser possuídos depois que a alma é removida.

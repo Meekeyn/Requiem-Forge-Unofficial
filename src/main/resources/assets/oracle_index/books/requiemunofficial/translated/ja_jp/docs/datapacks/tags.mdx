@@ -28,6 +28,7 @@ related_items: []
 | `possession/soulless` | 魂のないモブ(ゾンビ、スケルトン、ゴーレム、ファントム、ゾグリン)。常に有効な宿主。 |
 | `possession/possessables` | 宿主として想定されたモブ(約150項目)。魂のないモブへの憑依を妨げ**ない**。[憑依](../possession.mdx)を参照。 |
 | `possession/possession_blacklist` | 憑依できない: `bosses`、`ghosts`、モーティシャン。最初に判定される。 |
+| `possession/possessable_bosses` | 両方のブラックリストの例外: 対応Modのボス。ボスを再び禁止するには、NeoForgeの `"remove"` リストで項目を削除する。 |
 | `possession/frictionless_hosts` | 解放なしで、いつでも出られる(ゴーレム、動けないモブ)。 |
 
 ### 行動
@@ -37,7 +38,7 @@ related_items: []
 | `behavior/immovable` | 通常は移動できない(シュルカー、Biomes Makeoverのストーンゴーレム)。 |
 | `behavior/regular_eaters` | 通常の空腹ゲージを使う(人間、ピグリン)。 |
 | `behavior/arrow_generators` | 弓とクロスボウが矢弾を消費しない(デフォルト: 人型のスケルトン、ストーンゴーレム)。 |
-| `behavior/regular_sleepers` | 憑依中でも眠れる。 |
+| `behavior/regular_sleepers` | 憑依中でも眠れる。この移植版ではまだ読み込まれない。 |
 
 ### インベントリ
 
@@ -51,7 +52,20 @@ related_items: []
 
 ### 視界
 
-`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`(暗視)、`vision/hemeralopes`(夜盲症)。
+`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`(暗視)、`vision/hemeralopes`(夜盲症。この移植版ではまだ読み込まれない)。
+
+### 特性と水中の視界(NeoForge 1.21.1)
+
+この4つは、Modが `requiemunofficial:` の下でのみ読み込みます。
+
+| タグ(`requiemunofficial:`) | 憑依中の体への効果 |
+| --- | --- |
+| `traits/water_breathing` | 体が溺れない。 |
+| `traits/fire_immune` | 体とプレイヤーが火炎耐性を得る。 |
+| `traits/water_hurt` | ブレイズのように、水が体にダメージを与える。 |
+| `vision/underwater` | プレイヤーが水中をはっきり見通せる(水中呼吸とコンジットパワー)。 |
+
+ファイルは `data/requiemunofficial/tags/entity_type/` に置きます。
 
 ### 変容
 
@@ -70,6 +84,8 @@ related_items: []
 ### グループ
 
 再利用できるグループ: `undead`、`zombies`、`humanoid_zombies`、`skeletons`、`humanoid_skeletons`、`humans`、`villagers`、`villager_folk`、`illagers`、`piglins`、`witches`、`mushroom_folk`、`golems`、`bosses`、`ghosts`、`curable_undead`、およびAlex's Mobsのグループ `alexsmobs_herbivores`、`alexsmobs_carnivores`、`alexsmobs_fish_eaters`。これらは食事と治療のルールに使われます。
+
+食事グループ `modded_carnivores`、`modded_herbivores`、`modded_fish_eaters`(名前空間 `requiemunofficial`)により、[対応Mod](../mods/supported.mdx)のモブは生肉、植物、生魚で回復できます。
 
 ## ブロックタグ
 

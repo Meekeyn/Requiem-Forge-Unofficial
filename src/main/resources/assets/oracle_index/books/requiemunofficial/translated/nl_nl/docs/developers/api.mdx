@@ -1,0 +1,159 @@
+---
+title: "Voor addon-ontwikkelaars: de API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# Addon-API
+
+Addons kunnen zielen opvragen en besturen, reageren op bezit en vaardigheden en bewegingsprofielen voor mobs toevoegen. De API bestaat **alleen op de NeoForge 1.21.1-branch** (Java 21). De Forge 1.20.1-versie heeft geen API.
+
+Alleen de klassen in `ua.meekeyn.requiemunofficial.api` en `api.event` zijn openbaar. Al het andere kan zonder aankondiging veranderen.
+
+> [!TIP]
+> Als je alleen wilt dat je mobs vaardigheden, beweging of eigenschappen hebben, heb je geen Java nodig: gebruik een [datapack](../datapacks/overview.mdx) en [datapackvaardigheden](../datapacks/possession-abilities.mdx).
+
+## Compileerinstellingen
+
+Er is geen gepubliceerd Maven-artefact. Bouw de mod vanaf de branch `1.21-neoforge` van de [broncoderepository](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge) (`gradlew build`, de jar verschijnt in `build/libs/`) en verwijs naar de lokale jar. Oudere uitgebrachte jars bevatten mogelijk het pakket `api` niet.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+Als de afhankelijkheid voor jouw mod optioneel is, stel dan `type = "optional"` in en houd alle code die de API importeert in klassen die alleen worden geladen wanneer `ModList.get().isLoaded("requiemunofficial")` waar is. Dit geldt ook voor `@EventBusSubscriber`-klassen die naar Requiem-events luisteren: registreer die in plaats daarvan handmatig.
+
+## Wat er in de API zit
+
+| Klasse | Doel |
+| --- | --- |
+| `RequiemApi` | Zieltoestand opvragen, lijst van spoken, bezitten, vrijlaten, zieltoestand wijzigen. |
+| `PossessionAbilities` | Een Java-vaardigheid registreren voor een entiteitstype en toets. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | De vaardigheidshandler en zijn invoer. |
+| `PossessionMobility`, `MobilityProfile` | Vliegen, zwemmen, klimmen en snelheid van gastheren. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | Zie [API-events](events.mdx). |
+
+## Vaardigheden en beweging
+
+Registreer vanuit de modconstructor of common setup. Het entiteitstype hoeft niet te bestaan, dus je hoeft niet te controleren of de mod geladen is.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+Regels voor vaardigheden:
+
+- Prioriteit per toets: bestanden van datapacks en andere mods, dan Java-registratie, dan alles wat deze mod zelf meelevert (integratie met andere mods en ingebouwd gedrag). Hetzelfde type en dezelfde toets opnieuw registreren vervangt de oude handler.
+- `cooldownTicks` is 1 tot 72000, `reach` is boven 0 en hoogstens 64, anders volgt `IllegalArgumentException`.
+- Geef `true` terug om de afkoeltijd te starten. Geef `false` terug als er niets is gebeurd. Het ingebouwde gedrag wordt in geen van beide gevallen als terugval gebruikt.
+- `context.target()` kan `null` zijn. Het is al gefilterd door `context.canAffect` en de zichtlijn. Gebruik `canAffect` ook om slachtoffers van gebiedseffecten te filteren.
+- Handlers draaien op de serverthread. Een uitzondering wordt gelogd en de afkoeltijd start toch.
+
+Regels voor beweging:
+
+- Prioriteit: item in `entity_mobility.json`, dan `registerProfile`, dan resolvers in volgorde van registratie, dan automatische detectie.
+- Beweging wordt door de client voorspeld, dus registreer aan beide kanten. Een resolver wordt meerdere keren per tick aangeroepen: houd hem snel, zonder neveneffecten en gebruik alleen gesynchroniseerde data.
+- De standaardwaarden van de builder zijn die van het datapack. `Mode.AUTO` detecteert die ene modus uit de entiteitsklasse en navigatie.
+
+## Opvragen en besturen
+
+Opvraagmethoden met een `Player` werken ook op de client, maar alleen voor de lokale speler. `getPossessor` geeft op de client `null` terug. `release`, `tryPossess` en `setSoulState` moeten op de serverthread draaien, anders gooien ze `IllegalStateException`.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| Methode | Resultaat |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | Zieltoestand van de speler. |
+| `isGhost` | Zwerver die niets bezit. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | Wie wat bezit. De gastheer kan `null` zijn terwijl hij nog laadt. |
+| `getGhosts(level)`, `getGhosts(server)` | Alle vrije spoken, ook spelers in creatief en toeschouwers. |
+| `tryPossess(player, target)` | Bezitten op elke afstand, verder gelden de normale regels. |
+| `release(player)` | De gastheer verlaten, zonder rekening te houden met Emancipatie. |
+| `setSoulState(player, state)` | Wijzig de zieltoestand zoals de mod dat doet. Geeft terug of de toestand is bereikt. |
+
+Verder: [events](events.mdx) en een schets van een [addon voor spokenjacht](ghost-addon.mdx).

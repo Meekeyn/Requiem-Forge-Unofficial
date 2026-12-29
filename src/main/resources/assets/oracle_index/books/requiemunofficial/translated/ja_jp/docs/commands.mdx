@@ -77,5 +77,16 @@ Modの共通設定ファイル(`config` フォルダ内の `requiemunofficial-co
 | `extras.ichorVesselUseConditions` | false | **移植版限定。** 奪還には失われた体力が必要で、消耗と贖罪のイコルは飲めない。 |
 | `possession.allowUnconditionalPossessionExit` | false | **移植版限定。** `V` キーを有効にする。 |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **移植版限定。** 生きているレムナントは `,` で自分の体から出られる。 |
+| `possession.ignoreAbilityConditions` | false | **移植版限定。** ほかのModの体の能力が、条件(体力のしきい値、水中、地上か空中、最小距離、蓄えた資源、食べ物、Mod独自の再充填)なしで発動する。攻撃に対象が必要な場合は引き続き対象が必要で、本来の環境の外では一部のアニメーションが途中で止まることがある。 |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | 魂の捕獲確率の倍率。 |
+| `possession.possessAnyMob` | false | 憑依ブラックリストにないすべての生きたモブに憑依できる。 |
+| `possession.extraPossessableEntities` | [] | 追加で憑依できるエンティティIDまたは `#tags`。 |
+| `possession.extraUnpossessableEntities` | [] | 絶対に憑依できないエンティティIDまたは `#tags`。 |
+| `aggro.aggroOnRelease` | HOST | 憑依中の体を狙っていた敵対モブが、魂が体を離れたときにどうするか。 |
+| `aggro.rememberPlayerHostility` | true | すでにプレイヤーを狙っていたモンスターが、憑依した体に狙いを移す。 |
+| `compat.curios.hostMode` | HUMANOID_ONLY | どの体がCuriosのアクセサリーを装備するか。 |
+| `compat.curios.extraAccessoryCarriers` | [] | アクセサリーで人型として扱う追加のIDまたは `#tags`。 |
+| `compat.curios.respectDropRules` | true | CuriosやほかのModのドロップルールに従う。 |
+| `compat.curios.dropOnHostDeath` | true | 憑依中の体が死ぬと、そのアクセサリーがドロップする。 |
 
 クライアント専用のオプション**高品質な非実体シェーダー描画**(`fancyDemonRender`、デフォルトはオン)は、同じ設定画面にあります。非実体の魂に表示される特殊な視覚効果を切り替えるもので、フレームレートが下がる場合はオフにできます。

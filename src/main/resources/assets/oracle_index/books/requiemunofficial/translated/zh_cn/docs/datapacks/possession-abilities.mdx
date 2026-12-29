@@ -1,0 +1,133 @@
+---
+title: "数据包：附身能力"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# 数据包：附身能力
+
+无需 Java，定义被附身的生物在按下攻击键或能力键时做什么。**仅限 NeoForge 1.21.1。**
+
+文件夹：`data/<namespace>/requiem/possession_abilities/*.json`。任何命名空间都可以。用 `/reload` 重新加载。模组不附带此类文件：它为其他模组提供的能力是用 Java 编写的，而你的文件优先于它们。
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `entities` | 必填，实体 id 和 `#entity_type_tags` 的列表。 |
+| `attack`、`ability` | 可选，每个按键一个对象。 |
+| `cooldown` | 刻，1 到 72000。`attack` 默认 20，`ability` 默认 40。 |
+| `reach` | 瞄准距离，大于 0 且最多 64。`attack` 默认 4.5，`ability` 默认 16。 |
+| `actions` | 必填列表，按一次键时依次执行。 |
+
+## 优先级
+
+每个按键分别按以下顺序：
+
+1. 数据包和其他模组中的文件；
+2. 附属模组[在 Java 中注册](../developers/api.mdx)的能力；
+3. 本模组自带的与其他模组的联动；
+4. 内置行为。
+
+在第 1 级的文件之间，精确的实体 id 胜过标签匹配，即使标签位于优先级更高的数据包中。同等匹配时，优先级更高的数据包胜出。
+
+`"actions": []` 会禁用该按键：什么都不发生，连内置行为也不触发（对 `attack` 来说也没有普通近战）。
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## 动作
+
+| 类型 | 参数与默认值 | 需要目标 | 效果 |
+| --- | --- | --- | --- |
+| `melee` | - | 是 | 宿主自身的近战攻击；若没有攻击属性则造成 1 点伤害 |
+| `damage` | `amount`（0 - 1000000） | 是 | 来自宿主的固定伤害 |
+| `effect` | `effect`；`duration` 100（1 - 1000000）；`amplifier` 0（0 - 255） | 是 | 给目标施加状态效果 |
+| `self_effect` | `effect`；`duration` 100；`amplifier` 0 | 否 | 给宿主施加状态效果 |
+| `knockback` | `horizontal` 1.0（0 - 10）；`vertical` 0.35（-10 - 10） | 是 | 将目标推开 |
+| `pull` | `strength` 0.85（0 - 10） | 是 | 将目标拖向宿主 |
+| `ignite` | `seconds` 4（0 - 3600） | 是 | 点燃目标 |
+| `freeze` | `ticks` 100（1 - 72000） | 是 | 增加冰冻 |
+| `leap` | `horizontal` 1.2（-10 - 10）；`vertical` 0.5（-10 - 10） | 否 | 朝视线方向跳跃 |
+| `teleport` | `distance` 16（1 - 64） | 否 | 向前传送到空闲位置 |
+| `teleport_behind` | - | 是 | 传送到目标身后 |
+| `projectile` | `entity`；`speed` 1.5（0.01 - 20）；`inaccuracy` 1.0（0 - 100） | 否 | 沿视线方向发射一个弹射物实体 |
+| `gust` | `radius` 6（0.5 - 32）；`strength` 1.1（0 - 10）；`damage` 0 | 否 | 在宿主前方锥形范围内推开（并造成伤害） |
+| `ranged_attack` | - | 是 | 生物自身的远程攻击；生物没有则跳过 |
+| `sound` | `sound` | 否 | 播放声音；仅装饰 |
+| `breath` | `range` 8（1 - 64）；`angle` 40（1 - 180，完整锥角）；每次命中 `damage` 2；`duration_ticks` 40（1 - 600）；`interval` 10（两次命中间隔刻数）；`block_effects` false；样式 | 否 | 跟随玩家视线的持续锥形吐息。开启 `block_effects` 时，火焰会点燃火，寒霜会冻结水或留下雪 |
+| `beam` | `range` 16（1 - 64）；`radius` 0.4（0 - 8）；每次命中 `damage` 4；`duration_ticks` 1（1 - 600）；`interval` 10；`pierce` false；样式 | 否 | 沿视线的射线，被方块阻挡。命中第一个生物，开启 `pierce` 时命中全部 |
+| `explosion` | `power` 2（0.1 - 16）；`block_damage` false；`fire` false；`at` `host` | 见 `at` | 不伤及宿主和玩家的爆炸 |
+| `slam` | `radius` 4（0.5 - 32）；`damage` 6；`knockback` 0.8（-10 - 10，负值为拉近）；`lift` 0.4（-10 - 10）；`at` `host`；样式 | 见 `at` | 击中并抛飞某点周围的一切 |
+| `cloud` | `radius` 3（0.5 - 16）；`damage` 0；`duration_ticks` 100（1 - 1200）；`interval` 20；`at` `look`；样式（默认元素 `poison`） | 见 `at` | 持续存在的区域；即使玩家离开身体也会保留 |
+| `summon` | `entity`；`count` 2（1 - 12）；`lifetime` 600（20 - 72000）；`at` `host` | 见 `at` | 临时盟友：从不攻击玩家、宿主或彼此，经过 `lifetime` 后消失且不掉落任何物品。每名玩家最多 24 个 |
+| `place_block` | `block`；`radius` 0（0 - 3）；`lifetime` 200（1 - 12000）；`at` `target` | 见 `at` | 临时方块，只能放在空气中，例如蜘蛛网 |
+
+### 通用参数
+
+**样式**（`breath`、`beam`、`slam`、`cloud`），全部可选：
+
+| 参数 | 含义 |
+| --- | --- |
+| `element` | `generic`（默认）、`fire`、`frost`、`lightning`、`poison`、`water`。决定粒子、声音和命中效果：燃烧、冰冻与缓慢、短暂眩晕、中毒、灭火。火焰不伤害免疫火焰的生物；水对怕水的生物造成两倍伤害 |
+| `particle` | 用指定粒子 id 代替元素的粒子；只能使用无参数的粒子 |
+| `sound` | 用指定声音 id 代替元素的声音 |
+| `effect`、`effect_duration` 100、`effect_amplifier` 0 | 给每个受害者附加的状态效果 |
+
+**`at`**：`host`；`target`（此时该动作需要目标）；`look`（目标，或玩家在 `reach` 范围内注视的点）。
+
+**时机**，适用于每个动作：`delay` 0（0 - 200 刻）、`repeat` 1（1 - 20 次）、`repeat_interval` 5（1 - 100 刻）。如果玩家已离开身体或目标消失，延迟动作会被丢弃。冷却时间永远不短于整个序列。
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## 规则
+
+- 只有当游戏规则 `mobGriefing` 允许时方块才会改变，包括火焰、寒霜、蜘蛛网和爆炸。
+- 区域、射线和吐息需要宿主有视线，并遵循与目标相同的 PvP 和队伍规则。
+- 目标是在 `reach` 范围内瞄准的可见生物。会遵循 PvP、队伍规则、创造模式玩家和自由幽灵。
+- 如果没有目标，且所有非声音动作都需要目标，则什么都不发生，也不开始冷却。如果所有动作都被跳过，同样不开始冷却。
+- 引用未注册的效果、实体或声音的动作会被跳过并给出警告。如果某个按键的所有动作都这样被跳过，该按键会回退到下一优先级。这样文件就可以写上未安装模组的生物和效果。
+- 未知的 `type` 或超出范围的值会使整个文件被拒绝；错误记录在日志中。
+- 带有缓降、飘浮、海豚的恩惠或夜视的 `self_effect` 也会给予玩家。
+
+> [!NOTE]
+> 能力键默认是鼠标右键，与使用物品共用。如果能力没有触发，请在选项、控制、安魂曲中重新绑定**能力**。这是从代码中读出的结论，尚未在游戏中测试。

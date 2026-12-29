@@ -78,5 +78,15 @@ summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"remov
 | `possession.allowUnconditionalPossessionExit` | false | **Только порт.** Включает клавишу `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Только порт.** Живой остаток может покинуть своё тело клавишей `,`. |
 | `possession.ignoreAbilityConditions` | false | **Только порт.** Способности тел из других модов срабатывают без своих условий (порог здоровья, вода, земля или небо, минимальная дистанция, накопленный ресурс, еда, собственная перезарядка мода). Цель по-прежнему нужна, если без неё атаковать некого; вне родной среды часть анимаций может прерываться. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Множитель шанса захватить душу. |
+| `possession.possessAnyMob` | false | Вселяться можно в любого живого моба вне чёрного списка вселения. |
+| `possession.extraPossessableEntities` | [] | Дополнительные id сущностей или `#теги`, в которые можно вселяться. |
+| `possession.extraUnpossessableEntities` | [] | Id сущностей или `#теги`, в которые вселяться нельзя никогда. |
+| `aggro.aggroOnRelease` | HOST | Что делают враждебные мобы, охотившиеся на занятое тело, когда душа его покидает. |
+| `aggro.rememberPlayerHostility` | true | Монстры, уже охотившиеся на игрока, переключаются на занятое тело. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Какие тела носят аксессуары Curios. |
+| `compat.curios.extraAccessoryCarriers` | [] | Дополнительные id или `#теги`, считающиеся гуманоидами для аксессуаров. |
+| `compat.curios.respectDropRules` | true | Соблюдать правила выпадения Curios и других модов. |
+| `compat.curios.dropOnHostDeath` | true | Аксессуары занятого тела выпадают при его гибели. |
 
 Клиентская опция **Fancy incorporeal shader render** (`fancyDemonRender`, по умолчанию включена) находится на том же экране настроек. Она переключает особый визуальный эффект бестелесной души; её можно выключить, если просаживается FPS.

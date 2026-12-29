@@ -6,40 +6,114 @@ related_items: []
 
 # Alex's Mobs
 
+> [!IMPORTANT]
+> Versiuni și linkuri: [Moduri compatibile](supported.mdx). Ramura Forge 1.20.1 este dezvoltată cu Alex's Mobs 1.22.9 și Citadel 2.6.3. Pe NeoForge 1.21.1 există doar portări și ramificații neoficiale și **niciuna nu a fost testată în joc** cu Requiem. O portare cu metode redenumite păstrează efectele, dar pierde animațiile fără niciun mesaj; o portare cu alt id de mod nu primește nimic.
+
 Id-ul modului `alexsmobs`. Intrările se aplică doar când acest mod este instalat.
 
 Creaturi cu date: **101**.
 
-## Abilități (din cod)
+## Abilități
 
-Alex's Mobs este detectat doar după id-ul din registru, fără dependență la compilare. Apelurile de animație folosesc reflecție și eșuează silențios dacă numele diferă. Efectele **tastei de atac**:
+Ambele taste acționează cât timp posedezi creatura. Creaturile cu o liniuță nu au o abilitate proprie. Un pachet de date poate modifica sau dezactiva oricare dintre ele ([abilități din pachete de date](../datapacks/possession-abilities.mdx)).
 
-| Grup | Creaturi | Efect |
-| --- | --- | --- |
-| Mingi de foc | `sunbird`, `straddler` | Minge de foc mică (sunbird) sau mare (straddler), și înainte fără țintă (rază 15, reîncărcare 24) |
-| Rafală | `guster` | Recul, Încetinire 50 de ticuri, 4 daune; rafală înainte pe o rază de 6 blocuri fără țintă |
-| Lovitură cu piciorul | `kangaroo` | Lovitură cu piciorul sau cu pumnul, recul și ridicare, 3 daune |
-| Atacatori care se teleportează | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Se teleportează cam 1.8 blocuri în spatele țintei, apoi 3 daune |
-| Otravă | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Otrăvire 100 de ticuri (rattlesnake mai puternic) |
-| Prinzători care încetinesc | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Trage ținta spre tine, Încetinire 60 de ticuri (puternică) |
-| Frig și întuneric | `froststalker`, `skreecher` | Încetinire plus înghețare (froststalker), Întuneric plus Încetinire (skreecher) |
-| Stare | `skunk` Orbire și Greață; `soul_vulture` Wither; `crimson_mosquito` Slăbiciune și te vindecă cu 2 | |
-| Balene | `cachalot_whale`, `orca` | Recul și împingere în jos |
-| Atacatori în plin | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Se năpustesc asupra țintei |
-| Lovitori grei | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Recul și ridicare mai puternice (rhinoceros, elephant, void_worm cele mai puternice) |
+**Stare:** tastele rulează mecanicile proprii ale modului, cu condițiile lui (vârstă, sănătate, ora din zi, obiectul din mână, distanța până la țintă); când o condiție nu este îndeplinită, pe ecran apare un indiciu. O creatură care nu are o astfel de mecanică în mod nu are o abilitate proprie. Verificat prin teste automate pe server; în joc doar suflarea dragonilor a fost confirmată manual. Tasta de abilitate folosește tot butonul din dreapta al mouse-ului: necesită mâna principală goală și niciun bloc sub țintă, sau asociază-o altei taste în Controale.
 
-**Tasta de abilitate:**
+**Fără abilitate proprie:** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad.
 
-| Creatură | Acțiune | Reîncărcare |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Se teleportează până la 32 de blocuri înainte | 40 |
-| `guster` | Rafală înainte | 30 |
-| `kangaroo` | Salt (1.2 înainte, 0.7 în sus) | 30 |
-| `roadrunner`, `gazelle` | Salt lung (1.8 înainte, 0.25 în sus) | 40 |
-
-**Reguli pasive:** grupul rezistent la foc și vătămat de apă (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) primesc Rezistență la foc, înot în lavă și suferă daune de la apă. Cei care respiră sub apă (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) respiră apă. Cu ochi de noapte: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Putere de salt: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
-
-Hrană de vindecare (date): ierbivorele mănâncă plante, carnivorele carne crudă, consumatoarele de pește pește crud.
+| Creatură | Tasta de atac | Tasta de abilitate | Reîncărcare | Cum este realizat |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | Deschide fălcile și mușcă brusc; ținta trebuie să fie foarte aproape. | — | — | — |
+| Anaconda (`anaconda`) | Atac corp la corp obișnuit. | Se încolăcește în jurul unei ținte de lângă el și o sugrumă; ghemuiește-te pentru a-i da drumul. Nu pentru ținte foarte late. | 1 s | logica proprie a modului |
+| Anteater (`anteater`) | Sfâșie cu ghearele și aruncă ținta într-o parte. | Linge o furnică tăietoare de frunze din apropiere și se vindecă; până la trei la rând. | 2 s | logica proprie a modului |
+| Bald Eagle (`bald_eagle`) | Atac corp la corp obișnuit. | Se năpustește în zbor: lovește ținta sau ia cu el o pradă mică; apasă din nou pentru a o scăpa. | 3 s | logica proprie a modului |
+| Banana Slug (`banana_slug`) | Atac corp la corp obișnuit. | — | — | — |
+| Bison (`bison`) | Împunge ținta și o aruncă înapoi. | Scurmă pământul, apoi șarjează și aruncă ținta în aer. Adulți pe uscat, ținta la cel puțin 5 blocuri. | 2 s | logica proprie a modului |
+| Blobfish (`blobfish`) | Atac corp la corp obișnuit. | — | — | — |
+| Blue Jay (`blue_jay`) | Atac corp la corp obișnuit. | Cântă și evidențiază monștrii din jur. Necesită semințe în mână sau căzute în apropiere. | 2 s | logica proprie a modului |
+| Bone Serpent (`bone_serpent`) | Atac corp la corp obișnuit. | Sare din lavă sau apă asupra țintei. | 4 s | logica proprie a modului |
+| Bunfungus (`bunfungus`) | Izbește sau lovește cu burta ținta și monștrii din apropiere. | Sare de pe sol asupra unei ținte aflate la cel puțin 5 blocuri și o lovește în aer. | 0.5 s | logica proprie a modului |
+| Cachalot Whale (`cachalot_whale`) | Atac corp la corp obișnuit. | Izbește ținta spre care privești, înșfăcând un calmar uriaș. Amândoi trebuie să fie în apă. | 5 s | logica proprie a modului |
+| Caiman (`caiman`) | Mușcă, scutură și trage ținta. | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | Zgârie și aruncă ținta înapoi. | Aruncă o piatră în țintă sau o săgeată antică, dacă are una. | 1 s | logica proprie a modului |
+| Catfish (`catfish`) | Atac corp la corp obișnuit. | Înghite un mob mic dacă e mare sau obiecte dacă e mai mic și le scuipă mai târziu. Înghite doar în apă. | 3 s | logica proprie a modului |
+| Cave Centipede (`centipede_head`) | Mușcă și otrăvește puternic ținta. | — | — | — |
+| Cockroach (`cockroach`) | Atac corp la corp obișnuit. | — | — | — |
+| Comb Jelly (`comb_jelly`) | Atac corp la corp obișnuit. | — | — | — |
+| Cosmaw (`cosmaw`) | Mușcă ținta. | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | Atac corp la corp obișnuit. | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | Suge sânge din țintă, stocând până la patru picături. | Scuipă o picătură din sângele stocat în țintă. Necesită sânge obținut din atacul său. | 1 s | logica proprie a modului |
+| Crocodile (`crocodile`) | Se repede cu fălcile și ține prada mai îngustă decât el. | Rostogolirea morții: sfâșie prada deja prinsă în fălci. Doar în apă. | 2 s | logica proprie a modului |
+| Crow (`crow`) | Atac corp la corp obișnuit. | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | Atac corp la corp obișnuit. | — | — | — |
+| Dropbear (`dropbear`) | Mușcă ținta sau o lovește cu laba; căderea de la peste 3 blocuri îi izbește pe toți din jur la aterizare. | — | — | — |
+| Elephant (`elephant`) | Aruncă ținta cu trompa sau o calcă în picioare. | Șarjează ținta, lovind pe oricine îi iese în cale. Doar adulții cu fildeși. | 20 s | logica proprie a modului |
+| Emu (`emu`) | Zgârie ținta de două ori. | — | — | — |
+| Endergrade (`endergrade`) | Atac corp la corp obișnuit. | — | — | — |
+| Enderiophage (`enderiophage`) | Atac corp la corp obișnuit. | — | — | — |
+| Farseer (`farseer`) | Lovește cu mâinile o țintă din apropiere. | Trage o serie de focuri laser într-o țintă vizibilă aflată la peste 2 blocuri. Nu cât timp e orbit. | 5 s | logica proprie a modului |
+| Flutter (`flutter`) | Trage o minge de polen în țintă. Doar adulții. | — | — | — |
+| Fly (`fly`) | Atac corp la corp obișnuit. | — | — | — |
+| Flying Fish (`flying_fish`) | Atac corp la corp obișnuit. | — | — | — |
+| Frilled Shark (`frilled_shark`) | Mușcă și provoacă exsanguinare. | — | — | — |
+| Froststalker (`froststalker`) | Mușcă, sfâșie sau împinge ținta. | Scutură țurțuri în toate direcțiile și își poate pierde țepii. Necesită țepi. | 4 s | logica proprie a modului |
+| Gazelle (`gazelle`) | Atac corp la corp obișnuit. | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | Lovește ținta cu laba. | — | — | — |
+| Giant Squid (`giant_squid`) | Atac corp la corp obișnuit. | Înșfacă o țintă aflată la cel mult 7 blocuri și o zdrobește timp de până la 10 secunde. Doar în apă. | 2 s | logica proprie a modului |
+| Gorilla (`gorilla`) | Lovește ținta cu pumnii. | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | Lovește cu ghearele și aruncă ținta într-o parte. | — | — | — |
+| Guster (`guster`) | Trage cu nisip în țintă. | Ridică o țintă de lângă el și o învârte în aer. | 3.25 s | logica proprie a modului |
+| Hammerhead Shark (`hammerhead_shark`) | Atac corp la corp obișnuit. | — | — | — |
+| Hummingbird (`hummingbird`) | Atac corp la corp obișnuit. | Polenizează floarea sau cultura la care privești; la fiecare a patra oară o cultură crește. Doar adulții. | 10 s | logica proprie a modului |
+| Jerboa (`jerboa`) | Atac corp la corp obișnuit. | — | — | — |
+| Kangaroo (`kangaroo`) | Lovește ținta cu piciorul sau cu pumnul. | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | Mușcă și otrăvește ținta. | — | — | — |
+| Laviathan (`laviathan`) | Atac corp la corp obișnuit. | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | Mușcă ținta. | — | — | — |
+| Lobster (`lobster`) | Atac corp la corp obișnuit. | — | — | — |
+| Maned Wolf (`maned_wolf`) | Atac corp la corp obișnuit. | Scutură din corp și ademenește animalele cu mirosul. Necesită un măr în mână sau căzut în apropiere. | 6.5 s | logica proprie a modului |
+| Mantis Shrimp (`mantis_shrimp`) | Lovește cu pumnul cu un recul uriaș; aprinde țintele aflate în afara apei. | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | Atac corp la corp obișnuit. | Se camuflează ca blocul de dedesubt; una îmblânzită sperie o țintă imitând alți mobi. | 10 s | logica proprie a modului |
+| Mimicube (`mimicube`) | Atac corp la corp obișnuit. | Aruncă un trident în țintă. Necesită un trident în mână. | 1.5 s | logica proprie a modului |
+| Moose (`moose`) | Lovește cu coarnele. | — | — | — |
+| Mudskipper (`mudskipper`) | Scuipă un bulgăre de noroi într-o țintă aflată la cel mult 8 blocuri. | — | — | — |
+| Mungus (`mungus`) | Atac corp la corp obișnuit. | Luminează cu o rază o ciupercă de același fel cu ale sale timp de 10 secunde și o răspândește, consumând o ciupercă de pe spate. | 60 s | logica proprie a modului |
+| Murmur (`murmur`) | Atac corp la corp obișnuit. | Își trimite capul să muște ținta timp de 8 secunde. | 3 s | logica proprie a modului |
+| Murmur (`murmur_head`) | Atac corp la corp obișnuit. | — | — | — |
+| Orca (`orca`) | Mușcă ținta; în apă poate lovi și cu coada. | Sare din apă asupra unei ținte de lângă suprafață. | 4 s | logica proprie a modului |
+| Platypus (`platypus`) | Atac corp la corp obișnuit. | Scoate obiecte de pe fund cât timp stai pe loc. În apă, necesită praf de piatră roșie în mână sau căzut în apropiere. | 5 s | logica proprie a modului |
+| Potoo (`potoo`) | Atac corp la corp obișnuit. | — | — | — |
+| Raccoon (`raccoon`) | Zgârie ținta. | — | — | — |
+| Rain Frog (`rain_frog`) | Atac corp la corp obișnuit. | — | — | — |
+| Rattlesnake (`rattlesnake`) | Mușcă de aproape și otrăvește. | — | — | — |
+| Rhinoceros (`rhinoceros`) | Taie sau aruncă țintele cu cornul, aplicând poțiunea cu care a fost uns. | — | — | — |
+| Roadrunner (`roadrunner`) | Atac corp la corp obișnuit. | — | — | — |
+| Rocky Roller (`rocky_roller`) | Atac corp la corp obișnuit. | Se rostogolește înainte; cu o țintă, îi rănește pe toți cei atinși și provoacă un cutremur când lovește un perete. | 1 s | logica proprie a modului |
+| Sea Bear (`sea_bear`) | Sfârtecă o țintă aflată în apă; un cerc de nisip protejează de el. | — | — | — |
+| Seagull (`seagull`) | Atac corp la corp obișnuit. | — | — | — |
+| Seal (`seal`) | Atac corp la corp obișnuit. | — | — | — |
+| Shoebill (`shoebill`) | Ciugulește ținta. | Prinde pradă de pescuit stând nemișcat în apă aproximativ 2 secunde, o dată la 1-2 minute. | 90 s | logica proprie a modului |
+| Skelewag (`skelewag`) | Înjunghie ținta sau taie în jurul ei de mai multe ori. | — | — | — |
+| Skreecher (`skreecher`) | Atac corp la corp obișnuit. | — | — | — |
+| Skunk (`skunk`) | Atac corp la corp obișnuit. | Pulverizează în spatele său, provocând Greață și lăsând pete; întoarce-te cu spatele la inamic. Doar adulții. | 15 s | logica proprie a modului |
+| Snow Leopard (`snow_leopard`) | Lovește cu laba și aruncă ținta într-o parte. | Sare asupra unei ținte aflate la peste 4 blocuri, pentru daune de 2,5 ori mai mari. Doar adulții. | 1 s | logica proprie a modului |
+| Soul Vulture (`soul_vulture`) | Atac corp la corp obișnuit. | Se repede în zbor asupra țintei; se vindecă dacă e rănit și nu e plin de suflete. | 10 s | logica proprie a modului |
+| Spectre (`spectre`) | Atac corp la corp obișnuit. | — | — | — |
+| Straddler (`straddler`) | Lansează un stradpole în țintă. | — | — | — |
+| Stradpole (`stradpole`) | Atac corp la corp obișnuit. | — | — | — |
+| Sugar Glider (`sugar_glider`) | Atac corp la corp obișnuit. | — | — | — |
+| Sunbird (`sunbird`) | Atac corp la corp obișnuit. | Arde mort-viii din jur cu lumină solară și blestemă phantomii. Funcționează doar când sunt aproape. | 5 s | logica proprie a modului |
+| Tarantula Hawk (`tarantula_hawk`) | Înțeapă și provoacă o înțepătură care slăbește; o țintă deja înțepată este doar mușcată. | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | Mușcă și aruncă ținta înapoi. | Urlă și sperie monștrii. Necesită carne putredă în mână sau căzută în apropiere. | 4 s | logica proprie a modului |
+| Terrapin (`terrapin`) | Atac corp la corp obișnuit. | Se învârte în carapace, ricoșând din pereți; adulții rănesc pe oricine ating. Doar pe uscat. | 5 s | logica proprie a modului |
+| Tiger (`tiger`) | Lovește ținta cu laba. | Sare de pe sol asupra unei ținte aflate la cel mult 12 blocuri, o țintuiește și o sfârtecă timp de până la 5 secunde; ghemuiește-te pentru a-i da drumul. | 3.5 s | logica proprie a modului |
+| Toucan (`toucan`) | Atac corp la corp obișnuit. | — | — | — |
+| Triops (`triops`) | Atac corp la corp obișnuit. | — | — | — |
+| Tusklin (`tusklin`) | Împunge sau aruncă ținta cu colții. | — | — | — |
+| Underminer (`underminer`) | Atac corp la corp obișnuit. | — | — | — |
+| Void Worm (`void_worm`) | Mușcă și aruncă ținta departe. | Scuipă patru proiectile care urmăresc ținta. | 2 s | logica proprie a modului |
+| Warped Mosco (`warped_mosco`) | Lovește cu pumnul cu un recul puternic; în zbor izbește ținta. | Izbește pământul lângă o țintă apropiată; sub un sfert din sănătate scuipă în schimb hemolimfă. | 3 s | logica proprie a modului |
+| Warped Toad (`warped_toad`) | Prinde cu limba o țintă aflată la cel mult 8 blocuri și o trage spre sine. | — | — | — |
 
 ## Tabelul creaturilor
 

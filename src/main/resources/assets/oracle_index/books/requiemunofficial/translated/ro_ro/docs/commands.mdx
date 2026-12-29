@@ -77,5 +77,16 @@ Fișierul de configurare comun al modului (`requiemunofficial-common.toml` în f
 | `extras.ichorVesselUseConditions` | false | **Doar în portare.** Recuperarea necesită sănătate lipsă; ichorul Atriției și al Penitenței nu poate fi băut. |
 | `possession.allowUnconditionalPossessionExit` | false | **Doar în portare.** Activează tasta `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Doar în portare.** O rămășiță vie își poate părăsi propriul corp cu `,`. |
+| `possession.ignoreAbilityConditions` | false | **Doar în portare.** Abilitățile corpurilor din alte moduri se activează fără condițiile lor (prag de sănătate, apă, sol sau cer, distanță minimă, resursă stocată, hrană, reîncărcarea proprie a modului). O țintă este în continuare necesară unde atacul o cere; unele animații se pot opri devreme în afara mediului lor natural. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Multiplicator pentru șansa de capturare a sufletului. |
+| `possession.possessAnyMob` | false | Orice mob viu din afara listei negre de posedare poate fi posedat. |
+| `possession.extraPossessableEntities` | [] | Id-uri de entități sau `#tags` suplimentare care pot fi posedate. |
+| `possession.extraUnpossessableEntities` | [] | Id-uri de entități sau `#tags` care nu pot fi posedate niciodată. |
+| `aggro.aggroOnRelease` | HOST | Ce fac mobii ostili care vânează un corp posedat când sufletul îl părăsește. |
+| `aggro.rememberPlayerHostility` | true | Monștrii care vânează deja jucătorul trec la corpul posedat. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Ce corpuri poartă accesoriile Curios. |
+| `compat.curios.extraAccessoryCarriers` | [] | Id-uri sau `#tags` suplimentare tratate ca umanoide pentru accesorii. |
+| `compat.curios.respectDropRules` | true | Respectă regulile de pierdere a obiectelor din Curios și alte moduri. |
+| `compat.curios.dropOnHostDeath` | true | Accesoriile unui corp posedat cad când acesta moare. |
 
 Opțiunea exclusiv pentru client **Randare elaborată prin shader incorporal** (`fancyDemonRender`, implicit activată) se află în același ecran de setări. Comută efectul vizual special afișat pe sufletul incorporal și poate fi oprită dacă scade rata de cadre.

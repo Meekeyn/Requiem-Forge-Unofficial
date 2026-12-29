@@ -28,6 +28,7 @@ related_items: []
 | `possession/soulless` | 没有灵魂的生物（僵尸、骷髅、傀儡、幻翼、僵尸疣猪兽）。始终是有效宿主。 |
 | `possession/possessables` | 预期的宿主（约 150 项）。**不会**阻止附身任何无魂的生物；参见[附身](../possession.mdx)。 |
 | `possession/possession_blacklist` | 永远无法被附身：`bosses`、`ghosts`、唤魂师。最先检查。 |
+| `possession/possessable_bosses` | 两个黑名单的例外：受支持模组的首领。用 NeoForge 的 `"remove"` 列表移除某个条目即可重新禁止该首领。 |
 | `possession/frictionless_hosts` | 无需解放即可随时离开（傀儡、不可移动的生物）。 |
 
 ### 行为
@@ -37,7 +38,7 @@ related_items: []
 | `behavior/immovable` | 无法正常移动（潜影贝、Biomes Makeover 的石傀儡）。 |
 | `behavior/regular_eaters` | 使用普通饥饿条（人类、猪灵）。 |
 | `behavior/arrow_generators` | 弓和弩不消耗弹药（默认：类人骷髅、石傀儡）。 |
-| `behavior/regular_sleepers` | 被附身时可以入睡。 |
+| `behavior/regular_sleepers` | 被附身时可以入睡。本移植版尚未读取该标签。 |
 
 ### 物品栏
 
@@ -51,7 +52,20 @@ related_items: []
 
 ### 视觉
 
-`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`（夜视）、`vision/hemeralopes`（夜盲）。
+`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`（夜视）、`vision/hemeralopes`（夜盲；本移植版尚未读取）。
+
+### 特性与水下视觉（NeoForge 1.21.1）
+
+这四个标签模组只在 `requiemunofficial:` 下读取。
+
+| 标签（`requiemunofficial:`） | 对被附身身体的效果 |
+| --- | --- |
+| `traits/water_breathing` | 身体不会溺水。 |
+| `traits/fire_immune` | 身体和玩家获得抗火效果。 |
+| `traits/water_hurt` | 水会伤害身体，如同烈焰人。 |
+| `vision/underwater` | 玩家在水下视野清晰（水下呼吸和潮涌能量）。 |
+
+这些文件放在 `data/requiemunofficial/tags/entity_type/` 中。
 
 ### 转化
 
@@ -70,6 +84,8 @@ related_items: []
 ### 分组
 
 可复用的分组：`undead`、`zombies`、`humanoid_zombies`、`skeletons`、`humanoid_skeletons`、`humans`、`villagers`、`villager_folk`、`illagers`、`piglins`、`witches`、`mushroom_folk`、`golems`、`bosses`、`ghosts`、`curable_undead`，以及 Alex's Mobs 分组 `alexsmobs_herbivores`、`alexsmobs_carnivores`、`alexsmobs_fish_eaters`。它们为饮食和治愈规则提供数据。
+
+饮食分组 `modded_carnivores`、`modded_herbivores` 和 `modded_fish_eaters`（命名空间 `requiemunofficial`）让[受支持模组](../mods/supported.mdx)的生物可以用生肉、植物和生鱼恢复生命。
 
 ## 方块标签
 

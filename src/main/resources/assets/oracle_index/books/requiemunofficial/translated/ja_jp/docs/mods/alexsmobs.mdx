@@ -6,40 +6,114 @@ related_items: []
 
 # Alex's Mobs
 
+> [!IMPORTANT]
+> バージョンとリンク: [対応Mod](supported.mdx)。Forge 1.20.1ブランチはAlex's Mobs 1.22.9とCitadel 2.6.3で開発しています。NeoForge 1.21.1には非公式の移植版とフォークしかなく、Requiemと合わせて**ゲーム内でテストしたものはありません**。メソッド名を変えた移植版では効果は残りますがアニメーションが黙って失われ、Mod IDが異なる移植版には何も適用されません。
+
 Mod ID `alexsmobs`。項目は、このModが導入されている場合にのみ適用されます。
 
 データのある生物: **101**
 
-## 能力(コードより)
+## 能力
 
-Alex's MobsはレジストリIDだけで検出しており、コンパイル時の依存関係はありません。アニメーションの呼び出しはリフレクションを使うため、名前が異なると何も表示されずに失敗します。**攻撃キー**の効果:
+どちらのキーも、その生物に憑依している間に使えます。ダッシュ(—)の生物には固有の能力がありません。データパックでどれも変更や無効化ができます([データパックの能力](../datapacks/possession-abilities.mdx))。
 
-| グループ | 生物 | 効果 |
-| --- | --- | --- |
-| 火の玉 | `sunbird`, `straddler` | 小さな火の玉(sunbird)または大きな火の玉(straddler)。対象がなくても前方に発射できる(射程15、クールダウン24) |
-| 突風 | `guster` | ノックバック、鈍化50ティック、4ダメージ。対象がなければ、半径6ブロックの前方に突風を起こす |
-| キック | `kangaroo` | キックまたはパンチ。ノックバックと打ち上げ、3ダメージ |
-| テレポートする攻撃者 | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | 対象の約1.8ブロック後ろにテレポートし、3ダメージ |
-| 毒 | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | 毒100ティック(rattlesnakeはより強力) |
-| 動きを鈍らせる捕獲者 | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | 対象を自分のほうへ引き寄せ、鈍化60ティック(強力) |
-| 冷気と闇 | `froststalker`, `skreecher` | 鈍化と凍結(froststalker)、暗闇と鈍化(skreecher) |
-| 状態異常 | `skunk` は盲目と吐き気、`soul_vulture` はウィザー、`crimson_mosquito` は弱体化で、自分は2回復する | |
-| クジラ類 | `cachalot_whale`, `orca` | ノックバックと押し下げ |
-| 突進する者 | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | 対象に突っ込む |
-| 強打する者 | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | より強いノックバックと打ち上げ(rhinoceros、elephant、void_wormが最強) |
+**状況:** キーは、そのMod自身の仕組みを、その条件(年齢、体力、時間帯、手持ちアイテム、対象との距離)とともに実行します。条件を満たさないと、画面にヒントが表示されます。Modにそうした仕組みがない生物には、固有の能力はありません。サーバーの自動テストで確認しています。ゲーム内で手作業で確認できたのはドラゴンのブレスだけです。能力キーは右マウスボタンを共有しています。メインハンドが空で、照準の先にブロックがない必要があります。または操作設定で別のキーに割り当ててください。
 
-**能力キー:**
+**固有の能力がない生物:** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad。
 
-| 生物 | アクション | クールダウン |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | 前方に最大32ブロックテレポートする | 40 |
-| `guster` | 前方に突風を起こす | 30 |
-| `kangaroo` | 跳躍する(前方1.2、上方0.7) | 30 |
-| `roadrunner`, `gazelle` | 長く跳躍する(前方1.8、上方0.25) | 40 |
-
-**パッシブのルール:** 耐火で水にダメージを受けるグループ(`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`)は、耐火を得て、溶岩を泳げ、水でダメージを受けます。水中で呼吸するもの(`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`)は水中で呼吸します。暗視を持つもの: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`。ジャンプ力: kangaroo 0.78、bunfungus、rocky_roller、warped_toad 0.62、jerboa、rain_frog、mudskipper 0.55、elephant、rhinoceros、moose 0.36。
-
-回復する食べ物(データ): 草食動物は植物、肉食動物は生肉、魚食動物は生魚を食べます。
+| 生物 | 攻撃キー | 能力キー | クールダウン | 仕組み |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | 顎を開いて噛み合わせる。対象はごく近くにいる必要がある。 | — | — | — |
+| Anaconda (`anaconda`) | 通常の近接攻撃。 | 隣の対象に巻きついて締め上げる。スニークで離す。幅の広すぎる対象には不可。 | 1秒 | Mod自身のロジック |
+| Anteater (`anteater`) | 爪で切り裂き、対象を弾き飛ばす。 | 近くのハキリアリを舐め取って回復する。連続3匹まで。 | 2秒 | Mod自身のロジック |
+| Bald Eagle (`bald_eagle`) | 通常の近接攻撃。 | 飛行中に急降下する: 対象を攻撃するか、小さな獲物を連れ去る。もう一度押すと落とす。 | 3秒 | Mod自身のロジック |
+| Banana Slug (`banana_slug`) | 通常の近接攻撃。 | — | — | — |
+| Bison (`bison`) | 対象に頭突きして吹き飛ばす。 | 地面を掻いてから突進し、対象を放り投げる。陸上の成体のみで、対象は5ブロック以上離れている必要がある。 | 2秒 | Mod自身のロジック |
+| Blobfish (`blobfish`) | 通常の近接攻撃。 | — | — | — |
+| Blue Jay (`blue_jay`) | 通常の近接攻撃。 | 歌って周囲のモンスターを発光させる。手に種を持つか、近くに落ちている必要がある。 | 2秒 | Mod自身のロジック |
+| Bone Serpent (`bone_serpent`) | 通常の近接攻撃。 | 溶岩や水から対象に向かって跳び出す。 | 4秒 | Mod自身のロジック |
+| Bunfungus (`bunfungus`) | 対象と近くのモンスターを叩きつけるか、腹でぶつかる。 | 地面から5ブロック以上離れた対象に飛びかかり、空中で攻撃する。 | 0.5秒 | Mod自身のロジック |
+| Cachalot Whale (`cachalot_whale`) | 通常の近接攻撃。 | 正面の対象に体当たりし、ダイオウイカなら捕らえる。両者とも水中にいる必要がある。 | 5秒 | Mod自身のロジック |
+| Caiman (`caiman`) | 噛みつき、振り回し、対象を引っ張る。 | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | 引っかいて対象を吹き飛ばす。 | 対象に石を投げる。古代の矢を持っていればそれを投げる。 | 1秒 | Mod自身のロジック |
+| Catfish (`catfish`) | 通常の近接攻撃。 | 大きければ小さなモブを、小さければアイテムを飲み込み、後で吐き出す。飲み込めるのは水中のみ。 | 3秒 | Mod自身のロジック |
+| Cave Centipede (`centipede_head`) | 噛みついて対象に強い毒を与える。 | — | — | — |
+| Cockroach (`cockroach`) | 通常の近接攻撃。 | — | — | — |
+| Comb Jelly (`comb_jelly`) | 通常の近接攻撃。 | — | — | — |
+| Cosmaw (`cosmaw`) | 対象に噛みつく。 | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | 通常の近接攻撃。 | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | 対象から血を吸い、最大4滴ためる。 | ためた血を対象に吐きかける。攻撃で得た血が必要。 | 1秒 | Mod自身のロジック |
+| Crocodile (`crocodile`) | 顎で飛びかかり、自分より幅の狭い獲物をくわえる。 | デスロール: すでにくわえている獲物を引き裂く。水中のみ。 | 2秒 | Mod自身のロジック |
+| Crow (`crow`) | 通常の近接攻撃。 | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | 通常の近接攻撃。 | — | — | — |
+| Dropbear (`dropbear`) | 対象に噛みつくか爪で払う。3ブロックを超えて落下すると、着地時に周囲全員を叩きつける。 | — | — | — |
+| Elephant (`elephant`) | 鼻で対象を放り投げるか、踏みつける。 | 対象に突進し、途中の全員を攻撃する。牙のある成体のみ。 | 20秒 | Mod自身のロジック |
+| Emu (`emu`) | 対象を2回引っかく。 | — | — | — |
+| Endergrade (`endergrade`) | 通常の近接攻撃。 | — | — | — |
+| Enderiophage (`enderiophage`) | 通常の近接攻撃。 | — | — | — |
+| Farseer (`farseer`) | 近くの対象を手で打つ。 | 2ブロックより離れた視界内の対象にレーザーを連射する。盲目状態では不可。 | 5秒 | Mod自身のロジック |
+| Flutter (`flutter`) | 対象に花粉の弾を撃つ。成体のみ。 | — | — | — |
+| Fly (`fly`) | 通常の近接攻撃。 | — | — | — |
+| Flying Fish (`flying_fish`) | 通常の近接攻撃。 | — | — | — |
+| Frilled Shark (`frilled_shark`) | 噛みついて失血させる。 | — | — | — |
+| Froststalker (`froststalker`) | 噛みつく、切りつける、または突き飛ばす。 | 全方向に氷の破片を振り飛ばす。トゲを失うことがある。トゲが必要。 | 4秒 | Mod自身のロジック |
+| Gazelle (`gazelle`) | 通常の近接攻撃。 | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | 対象を手で払う。 | — | — | — |
+| Giant Squid (`giant_squid`) | 通常の近接攻撃。 | 7ブロック以内の対象を掴み、最大10秒間締めつける。水中のみ。 | 2秒 | Mod自身のロジック |
+| Gorilla (`gorilla`) | 拳で対象を殴る。 | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | 爪で薙ぎ払い、対象を弾き飛ばす。 | — | — | — |
+| Guster (`guster`) | 対象に砂を撃つ。 | 隣の対象を持ち上げて振り回す。 | 3.25秒 | Mod自身のロジック |
+| Hammerhead Shark (`hammerhead_shark`) | 通常の近接攻撃。 | — | — | — |
+| Hummingbird (`hummingbird`) | 通常の近接攻撃。 | 見ている花や作物に授粉する。4回ごとに作物が成長する。成体のみ。 | 10秒 | Mod自身のロジック |
+| Jerboa (`jerboa`) | 通常の近接攻撃。 | — | — | — |
+| Kangaroo (`kangaroo`) | 対象を蹴るか殴る。 | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | 噛みついて対象に毒を与える。 | — | — | — |
+| Laviathan (`laviathan`) | 通常の近接攻撃。 | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | 対象に噛みつく。 | — | — | — |
+| Lobster (`lobster`) | 通常の近接攻撃。 | — | — | — |
+| Maned Wolf (`maned_wolf`) | 通常の近接攻撃。 | 体を振って匂いで動物を引き寄せる。手にリンゴを持つか、近くに落ちている必要がある。 | 6.5秒 | Mod自身のロジック |
+| Mantis Shrimp (`mantis_shrimp`) | 強烈なノックバックのパンチ。水の外の対象には火をつける。 | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | 通常の近接攻撃。 | 下のブロックに擬態する。手懐けた個体は、他のモブを真似て対象を怯えさせる。 | 10秒 | Mod自身のロジック |
+| Mimicube (`mimicube`) | 通常の近接攻撃。 | 対象にトライデントを投げる。手にトライデントが必要。 | 1.5秒 | Mod自身のロジック |
+| Moose (`moose`) | 角で打つ。 | — | — | — |
+| Mudskipper (`mudskipper`) | 8ブロック以内の対象に泥の塊を吐く。 | — | — | — |
+| Mungus (`mungus`) | 通常の近接攻撃。 | 自分と同じ種類のキノコに10秒間光線を当てて広げる。背中のキノコを1つ消費する。 | 60秒 | Mod自身のロジック |
+| Murmur (`murmur`) | 通常の近接攻撃。 | 頭を飛ばして8秒間対象に噛みつかせる。 | 3秒 | Mod自身のロジック |
+| Murmur (`murmur_head`) | 通常の近接攻撃。 | — | — | — |
+| Orca (`orca`) | 対象に噛みつく。水中では尾でも攻撃することがある。 | 水面近くの対象に向かって水から跳び出す。 | 4秒 | Mod自身のロジック |
+| Platypus (`platypus`) | 通常の近接攻撃。 | その場に留まっている間、水底からアイテムを掘り出す。水中で、手にレッドストーンを持つか、近くに落ちている必要がある。 | 5秒 | Mod自身のロジック |
+| Potoo (`potoo`) | 通常の近接攻撃。 | — | — | — |
+| Raccoon (`raccoon`) | 対象を引っかく。 | — | — | — |
+| Rain Frog (`rain_frog`) | 通常の近接攻撃。 | — | — | — |
+| Rattlesnake (`rattlesnake`) | 至近距離で噛みつき、毒を与える。 | — | — | — |
+| Rhinoceros (`rhinoceros`) | 角で切り裂くか放り投げ、角に塗ったポーションの効果を与える。 | — | — | — |
+| Roadrunner (`roadrunner`) | 通常の近接攻撃。 | — | — | — |
+| Rocky Roller (`rocky_roller`) | 通常の近接攻撃。 | 前方に転がる。対象がいると触れた全員を傷つけ、壁にぶつかると地響きを起こす。 | 1秒 | Mod自身のロジック |
+| Sea Bear (`sea_bear`) | 水中の対象を襲う。砂の輪で防げる。 | — | — | — |
+| Seagull (`seagull`) | 通常の近接攻撃。 | — | — | — |
+| Seal (`seal`) | 通常の近接攻撃。 | — | — | — |
+| Shoebill (`shoebill`) | 対象をつつく。 | 水中で約2秒静止すると、釣りの戦利品を捕る。1〜2分に1回。 | 90秒 | Mod自身のロジック |
+| Skelewag (`skelewag`) | 対象を刺すか、周囲を何度も切りつける。 | — | — | — |
+| Skreecher (`skreecher`) | 通常の近接攻撃。 | — | — | — |
+| Skunk (`skunk`) | 通常の近接攻撃。 | 後方に噴射して吐き気を与え、染みを残す。敵に背を向けること。成体のみ。 | 15秒 | Mod自身のロジック |
+| Snow Leopard (`snow_leopard`) | 前足で払い、対象を弾き飛ばす。 | 4ブロックより離れた対象に飛びかかり、2.5倍のダメージを与える。成体のみ。 | 1秒 | Mod自身のロジック |
+| Soul Vulture (`soul_vulture`) | 通常の近接攻撃。 | 飛行中に対象へ急降下する。負傷していて魂が満ちていなければ回復する。 | 10秒 | Mod自身のロジック |
+| Spectre (`spectre`) | 通常の近接攻撃。 | — | — | — |
+| Straddler (`straddler`) | 対象にストラドポールを撃ち出す。 | — | — | — |
+| Stradpole (`stradpole`) | 通常の近接攻撃。 | — | — | — |
+| Sugar Glider (`sugar_glider`) | 通常の近接攻撃。 | — | — | — |
+| Sunbird (`sunbird`) | 通常の近接攻撃。 | 周囲のアンデッドを日光で焼き、ファントムを呪う。近くにいるときのみ効果がある。 | 5秒 | Mod自身のロジック |
+| Tarantula Hawk (`tarantula_hawk`) | 刺して衰弱の一刺しを与える。すでに刺された対象には噛みつくだけ。 | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | 噛みついて対象を吹き飛ばす。 | 遠吠えでモンスターを追い払う。手に腐った肉を持つか、近くに落ちている必要がある。 | 4秒 | Mod自身のロジック |
+| Terrapin (`terrapin`) | 通常の近接攻撃。 | 甲羅の中で回転し、壁で跳ね返る。成体は触れた全員を傷つける。陸上のみ。 | 5秒 | Mod自身のロジック |
+| Tiger (`tiger`) | 前足で対象を打つ。 | 地面から12ブロック以内の対象に飛びかかって押さえつけ、最大5秒間襲う。スニークで離す。 | 3.5秒 | Mod自身のロジック |
+| Toucan (`toucan`) | 通常の近接攻撃。 | — | — | — |
+| Triops (`triops`) | 通常の近接攻撃。 | — | — | — |
+| Tusklin (`tusklin`) | 牙で対象を突き刺すか放り投げる。 | — | — | — |
+| Underminer (`underminer`) | 通常の近接攻撃。 | — | — | — |
+| Void Worm (`void_worm`) | 噛みついて対象を投げ飛ばす。 | 対象を追尾する弾を4発吐く。 | 2秒 | Mod自身のロジック |
+| Warped Mosco (`warped_mosco`) | 強いノックバックのパンチ。飛行中は対象に体当たりする。 | 近くの対象のそばの地面を叩きつける。体力が4分の1未満では、代わりに体液を吐く。 | 3秒 | Mod自身のロジック |
+| Warped Toad (`warped_toad`) | 8ブロック以内の対象を舌で捕らえて引き寄せる。 | — | — | — |
 
 ## 生物の一覧
 

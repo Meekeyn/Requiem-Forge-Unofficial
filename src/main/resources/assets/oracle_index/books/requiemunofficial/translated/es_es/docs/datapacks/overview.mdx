@@ -6,7 +6,7 @@ related_items: []
 
 # Paquetes de datos: resumen
 
-Requiem se basa en datos. Todo lo que aparece a continuación se puede cambiar con un paquete de datos normal (`data/<namespace>/...`) sin código Java. Los paquetes se recargan con `/reload`.
+Requiem se basa en datos. Todo lo que aparece a continuación se puede cambiar con un paquete de datos normal (`.../data/<namespace>/...`) sin código Java. Para ampliar las etiquetas propias del mod (por ejemplo `possession/soulless`), la carpeta debe ser exactamente `data/requiemunofficial/...` (o `data/requiem/...`); consulta [Ajustes de una criatura](mob-parameters.mdx). Los paquetes se recargan con `/reload`.
 
 ## Qué es genérico y qué es específico de Requiem
 
@@ -27,7 +27,9 @@ Estos existen solo en este mod y son la verdadera superficie de configuración:
 | Página | Carpeta o archivo | Controla |
 | --- | --- | --- |
 | [Habilidades](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Lo que pueden hacer las almas y los huéspedes. |
+| [Habilidades de posesión](possession-abilities.mdx) | `requiem/possession_abilities` | Lo que hace un huésped con las teclas de ataque y de habilidad. |
 | [Etiquetas](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Qué mobs son huéspedes, cuáles llevan objetos, dietas, visión, bloques del obelisco. |
+| [Ajustes de una criatura](mob-parameters.mdx) | etiquetas, `entity_mobility.json`, `mob_items` | Un recetario para una criatura: posesión, inventario, armadura, hambre, dieta. |
 | [Objetos de mobs](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Qué comen los mobs poseídos, con qué se curan y cómo se curan los no-muertos. |
 | [Resurrecciones](resurrections.mdx) | `requiem_resurrections` | Cómo un remanente moribundo se convierte en zombi, husk, ahogado o esqueleto. |
 | [Movilidad de entidades](mobility.mdx) | `entity_mobility.json` | Vuelo, natación, escalada y gravedad de los huéspedes. |

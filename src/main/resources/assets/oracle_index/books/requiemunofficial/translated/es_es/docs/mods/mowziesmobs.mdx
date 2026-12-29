@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Id del mod `mowziesmobs`. Opcional; consulta [versiones y enlaces](supported.mdx). Las criaturas se muestran por su id de registro.
+
+## Posesión
+
+| Grupo | Criaturas |
+| --- | --- |
+| Poseíbles de inmediato (sin alma) | - |
+| Poseíbles después de quitarles el alma | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| No se pueden poseer ni capturar | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+El alma se quita con una [Vasija de alma vacía](../vessels.mdx) o `/requiem soul remove`. Los mobs que no están listados ni bloqueados también se pueden poseer después, con el comportamiento por defecto.
+
+## Movimiento
+
+| Movimiento | Criaturas |
+| --- | --- |
+| siempre vuela | `lantern` |
+| puede volar | `naga`, `bluff` |
+
+## Habilidades
+
+Ambas teclas actúan mientras posees a la criatura. Las criaturas con un guion no tienen habilidad propia. Un paquete de datos puede cambiar o desactivar cualquiera de ellas ([habilidades por paquete de datos](../datapacks/possession-abilities.mdx)).
+
+**Estado:** las teclas ejecutan las mecánicas propias del mod con sus condiciones (edad, salud, hora del día, objeto en la mano, distancia al objetivo); cuando no se cumple una condición, aparece un aviso en pantalla. Una criatura sin una mecánica así en el mod no tiene habilidad propia. Comprobado con pruebas automáticas de servidor; en el juego solo se ha confirmado a mano el aliento de dragón. La tecla de habilidad comparte el botón derecho del ratón: necesita la mano principal vacía y ningún bloque bajo la mira, o bien asígnala a otra tecla en Controles.
+
+**Sin habilidad propia:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Criatura | Tecla de ataque | Tecla de habilidad | Enfriamiento | Cómo se hace |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Ataque cuerpo a cuerpo normal. | Se congela durante medio segundo, cae al suelo y envía una fisura al objetivo en un radio de 12 bloques, o recta hacia delante. | 3.5 s | lógica propia del mod |
+| Elokosa (`elokosa_follower_howler`) | Solo en forma nocturna: un único zarpazo o un combo contra un objetivo a menos de 4.75 bloques. | Solo en forma nocturna, desde el suelo: da una voltereta hacia atrás lejos de un objetivo a menos de 4.5 bloques, o salta sobre uno más lejano al que pueda llegar y corta al aterrizar. | 5 s | lógica propia del mod |
+| Elokosa Howler (`elokosa_howler`) | Solo en forma nocturna: un único zarpazo o un combo que puede acabar con una guadaña de cola, contra un objetivo a menos de 4.75 bloques. | Solo en forma nocturna, desde el suelo: da una voltereta hacia atrás lejos de un objetivo a menos de 4.5 bloques, o salta sobre uno más lejano al que pueda llegar y corta al aterrizar. | 5 s | lógica propia del mod |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Amplio tajo de hacha que puede encadenarse cuando está herido, o a veces un golpe desde arriba que deja su espalda expuesta al daño. | Pisotea el suelo con una onda de choque que golpea todo lo que esté de pie en un radio de 6 bloques. | 10 s | lógica propia del mod |
+| Foliaath (`foliaath`) | Muerde a un objetivo a menos de 4 bloques, solo cuando está totalmente fuera del suelo. | Se esconde en el suelo, donde el daño normal no le alcanza; al pulsar de nuevo, emerge y muerde a su objetivo si está a menos de 4 bloques. | 1.5 s | lógica propia del mod |
+| Frostmaw (`frostmaw`) | Zarpazo amplio de 6.5 bloques, uno de cada cuatro veces doble. | Con su cristal de hielo, en el suelo o en el agua: aliento de hielo en la dirección de tu mirada (13 s), o una bola de hielo a un objetivo a 14.5 bloques o más (10 s); agachado y por debajo del 60% de salud, un golpe contra el suelo (25 s). | 13 s | lógica propia del mod |
+| Grottol (`grottol`) | Ataque cuerpo a cuerpo normal. | — | — | — |
+| Lantern (`lantern`) | Ataque cuerpo a cuerpo normal. | — | — | — |
+| Naga (`naga`) | Ataque cuerpo a cuerpo normal. | Contra un objetivo por debajo de él: escupe una bola de veneno desde al menos 2 bloques de altura (6 s), o se lanza en picado sobre él si te agachas (4.5 s); si recibe daño durante la preparación, la naga cae. | 6 s | lógica propia del mod |
+| Tongbi, the Sculptor (`sculptor`) | Ataque cuerpo a cuerpo normal. | — | — | — |
+| Umvuthana (`umvuthana`) | Corta a un objetivo a menos de 3.75 bloques con una embestida corta, una vez cada 4 segundos; bloquea y contraataca solo al ser golpeado, si su máscara lo permite. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Corta a un objetivo a menos de 3.75 bloques con una embestida corta, una vez cada 4 segundos. | Solo para Umvuthi: da Protector solar al que miras y lo cura lentamente durante 5 segundos. | 5 s | lógica propia del mod |
+| Umvuthana Raptor (`umvuthana_raptor`) | Corta a un objetivo a menos de 3.75 bloques con una embestida corta, cada 2 segundos más 0.4 por cada miembro de la manada; bloquea y contraataca solo al ser golpeado. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Llamarada solar cuando el objetivo está a menos de 4 bloques, o 6 si se acerca; en otro caso, un rayo solar sobre un objetivo a cielo abierto (cada 1.5-2.5 s). | Con un 60% de salud o menos: rayo solar en la dirección de tu mirada (11.5 s), o una supernova agachado si hay un enemigo a menos de 10.5 bloques y no hay Protector solar (11.5 s); en otro caso llama a tres Umvuthana si hay menos de cuatro cerca (10 s). | 11.5 s | lógica propia del mod |
+
+## Rasgos, inventario y comida
+
+| Rasgo | Criaturas |
+| --- | --- |
+| Visión nocturna | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Inmóviles | `foliaath` |
+| Sostienen un objeto | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Se curan con carne cruda | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Se curan con comida vegetal | `lantern` |
+
+## Limitaciones
+
+- Todas las habilidades de la tabla se ejecutaron en pruebas automáticas con el mod instalado; las animaciones y el aspecto no se comprobaron a ojo. Solo en NeoForge 1.21.1: la versión para Forge 1.20.1 no tiene estos datos.
+- El movimiento y los rasgos son aproximaciones elegidas para el port, no copias de la IA del mob.
+- Los ids de entidad vienen del código fuente de 1.21.1. Los jefes se pueden poseer después de quitarles el alma.

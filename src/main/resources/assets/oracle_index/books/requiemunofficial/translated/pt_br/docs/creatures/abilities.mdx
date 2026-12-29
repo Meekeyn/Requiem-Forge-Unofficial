@@ -6,6 +6,8 @@ related_items: []
 
 # Habilidades por criatura
 
+No NeoForge 1.21.1, um [pacote de dados](../datapacks/possession-abilities.mdx) ou um [complemento](../developers/api.mdx) pode substituir ou desativar qualquer uma das ações abaixo.
+
 Estas ações estão escritas no código do mod, não em pacotes de dados. Gatilhos: **Tecla de ataque** é o botão de ataque normal, **Tecla de habilidade** é a tecla separada do Requiem (botão direito do mouse por padrão), **Passivo** não precisa de nenhuma entrada. Os números (alcance, recarga em ticks, 20 ticks = 1 segundo) são lidos de `PossessionManager`.
 
 > [!WARNING]
@@ -26,7 +28,7 @@ Aqui estão apenas as criaturas vanilla. As habilidades do Alex's Mobs estão na
 | `snow_golem` | Tecla de ataque | Arremessa uma bola de neve (alcance 10, recarga 20), também sem alvo. |
 | `snow_golem` | Tecla de habilidade | Arremessa uma bola de neve para a frente (recarga 20). |
 | `iron_golem` | Tecla de ataque | Golpe pesado: 10 de dano mais repulsão e elevação (alcance 5,5, recarga 24). |
-| `witch` | Tecla de ataque | Arremessa uma poção (alcance 10, recarga 24); escolhe Fraqueza contra mortos-vivos. Nunca bebe automaticamente enquanto possuída. |
+| `witch` | Tecla de ataque | Arremessa uma poção (alcance 10, recarga 24); escolhe Fraqueza contra mortos-vivos. Nunca bebe automaticamente enquanto possuída: ela prepara a poção na sua mão vazia (respiração aquática, resistência ao fogo, cura, rapidez, conforme a situação) e você a bebe. Uma poção dessas não pode ser estocada e não deixa frasco. |
 | `guardian` | Tecla de ataque | Raio laser: 40 ticks de preparo, depois 6 de dano mágico se o alvo permanecer à vista (recarga 80, alcance 15). Seca em terra. |
 | `elder_guardian` | Tecla de ataque | O mesmo raio do guardião, 8 de dano. |
 | `llama` | Tecla de ataque | Cospe (alcance 10, recarga 20). O mesmo vale para `trader_llama`. |

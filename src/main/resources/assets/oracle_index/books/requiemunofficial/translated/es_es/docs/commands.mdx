@@ -77,5 +77,16 @@ El archivo de configuración común del mod (`requiemunofficial-common.toml` en 
 | `extras.ichorVesselUseConditions` | false | **Solo del port.** Recuperación necesita salud perdida; el icor de Desgaste y de Penitencia no se puede beber. |
 | `possession.allowUnconditionalPossessionExit` | false | **Solo del port.** Activa la tecla `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Solo del port.** Un remanente vivo puede abandonar su propio cuerpo con `,`. |
+| `possession.ignoreAbilityConditions` | false | **Solo del port.** Las habilidades de cuerpos de otros mods se activan sin sus condiciones (umbral de salud, agua, suelo o cielo, distancia mínima, recurso almacenado, comida, la recarga propia del mod). Sigue haciendo falta un objetivo cuando el ataque lo requiere; algunas animaciones pueden detenerse antes fuera de su entorno natural. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Multiplicador de la probabilidad de captura de almas. |
+| `possession.possessAnyMob` | false | Se puede poseer cualquier mob vivo que no esté en la lista negra de posesión. |
+| `possession.extraPossessableEntities` | [] | Ids de entidad o `#tags` adicionales que se pueden poseer. |
+| `possession.extraUnpossessableEntities` | [] | Ids de entidad o `#tags` que nunca se pueden poseer. |
+| `aggro.aggroOnRelease` | HOST | Qué hacen los mobs hostiles que cazan un cuerpo poseído cuando el alma lo abandona. |
+| `aggro.rememberPlayerHostility` | true | Los monstruos que ya cazan al jugador pasan al cuerpo poseído. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Qué cuerpos llevan accesorios de Curios. |
+| `compat.curios.extraAccessoryCarriers` | [] | Ids o `#tags` adicionales tratados como humanoides para los accesorios. |
+| `compat.curios.respectDropRules` | true | Sigue las reglas de botín de Curios y otros mods. |
+| `compat.curios.dropOnHostDeath` | true | Los accesorios de un cuerpo poseído caen cuando muere. |
 
 La opción solo de cliente **Renderizado elaborado con shader incorpóreo** (`fancyDemonRender`, activada por defecto) está en la misma pantalla de ajustes. Cambia el efecto visual especial que se muestra sobre el alma incorpórea y se puede desactivar si cuesta fotogramas.

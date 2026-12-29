@@ -77,5 +77,16 @@ O arquivo de configuração comum do mod (`requiemunofficial-common.toml` na pas
 | `extras.ichorVesselUseConditions` | false | **Exclusivo do port.** A Recuperação exige vida faltando; o icor do Atrito e da Penitência não pode ser bebido. |
 | `possession.allowUnconditionalPossessionExit` | false | **Exclusivo do port.** Ativa a tecla `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Exclusivo do port.** Um remanescente vivo pode deixar o próprio corpo com `,`. |
+| `possession.ignoreAbilityConditions` | false | **Exclusivo do port.** As habilidades de corpos de outros mods são ativadas sem as suas condições (limite de vida, água, chão ou céu, distância mínima, recurso armazenado, comida, a recarga do próprio mod). Um alvo ainda é necessário quando o ataque exige um; algumas animações podem parar cedo fora do ambiente natural. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Multiplicador da chance de captura de alma. |
+| `possession.possessAnyMob` | false | Todo mob vivo fora da lista negra de possessão pode ser possuído. |
+| `possession.extraPossessableEntities` | [] | Ids de entidade ou `#tags` extras que podem ser possuídos. |
+| `possession.extraUnpossessableEntities` | [] | Ids de entidade ou `#tags` que nunca podem ser possuídos. |
+| `aggro.aggroOnRelease` | HOST | O que os mobs hostis que caçam um corpo possuído fazem quando a alma o deixa. |
+| `aggro.rememberPlayerHostility` | true | Monstros que já caçam o jogador passam para o corpo possuído. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Quais corpos usam acessórios do Curios. |
+| `compat.curios.extraAccessoryCarriers` | [] | Ids ou `#tags` extras tratados como humanoides para acessórios. |
+| `compat.curios.respectDropRules` | true | Segue as regras de drop do Curios e de outros mods. |
+| `compat.curios.dropOnHostDeath` | true | Os acessórios de um corpo possuído caem quando ele morre. |
 
 A opção apenas de cliente **Renderização elaborada do shader incorpóreo** (`fancyDemonRender`, ligada por padrão) está na mesma tela de configurações. Ela alterna o efeito visual especial mostrado na alma incorpórea e pode ser desligada se custar quadros por segundo.

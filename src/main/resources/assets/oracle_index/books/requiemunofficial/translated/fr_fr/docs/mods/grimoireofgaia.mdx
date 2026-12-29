@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Id du mod `grimoireofgaia`. Facultatif ; voir [versions et liens](supported.mdx). Les créatures sont affichées par identifiant de registre.
+
+## Possession
+
+| Groupe | Créatures |
+| --- | --- |
+| Possédables immédiatement (sans âme) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Possédables après le retrait de l'âme | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Ne peuvent être ni possédés ni capturés | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+Une âme se retire avec un [Réceptacle d'âme vide](../vessels.mdx) ou `/requiem soul remove`. Les mobs qui ne sont ni listés ni bloqués peuvent aussi être possédés ensuite, avec un comportement par défaut.
+
+## Déplacement
+
+| Déplacement | Créatures |
+| --- | --- |
+| vole toujours | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: only with a broom in hand) |
+| vole toujours, traverse les murs | `banshee` |
+| tombe lentement, aucun dégât de chute | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| nage | `cecaelia`, `mermaid`, `sharko` |
+| escalade les murs | `arachne` |
+| avance par bonds | `toad` |
+| lourd (plus d'inertie) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Capacités
+
+Les deux touches agissent tant que tu possèdes la créature. Les créatures marquées d'un tiret n'ont pas de capacité propre. Un pack de données peut modifier ou désactiver n'importe laquelle d'entre elles ([capacités par pack de données](../datapacks/possession-abilities.mdx)).
+
+**État :** les touches exécutent les mécaniques propres au mod avec leurs conditions (âge, santé, moment de la journée, objet en main, distance de la cible) ; quand une condition n'est pas remplie, un indice s'affiche à l'écran. Une créature sans mécanique de ce genre dans le mod n'a pas de capacité propre. Vérifié par des tests automatisés sur serveur ; en jeu, seul le souffle du dragon a été confirmé à la main. La touche de capacité partage le clic droit : il faut une main principale vide et aucun bloc sous le réticule, ou bien l'assigner à une autre touche dans Contrôles.
+
+**Sans capacité propre :** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| Créature | Touche d'attaque | Touche de capacité | Recharge | Comment elle est faite |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Ant Salvager (`ant_salvager`) | Coup au corps à corps qui ralentit la cible et son minage. | Tire un projectile empoisonné ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Anubis (`anubis`) | Coup au corps à corps qui ralentit et aveugle la cible. | Tire un projectile magique qui ralentit ; seulement tant que la santé est au-dessus de 75 % ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Arachne (`arachne`) | Coup au corps à corps qui ralentit la cible. | Tire une toile qui laisse une toile d'araignée sur un bloc ; seulement tant que la santé est au-dessus de 50 % ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Banshee (`banshee`) | Coup au corps à corps qui enflamme la cible. | Charge une cible à plus de 2 blocs et la frappe au contact en l'enflammant. | 1 s | logique propre au mod |
+| Honey Bee (`bee`) | Coup au corps à corps qui empoisonne la cible. | Tire un projectile empoisonné ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Behender (`behender`) | Coup au corps à corps. | Tire un projectile magique à effet aléatoire ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Bone Knight (`bone_knight`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Cecaelia (`cecaelia`) | Coup au corps à corps qui ralentit le minage de la cible. | Tire une bulle explosive ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Centaur (`centaur`) | Coup au corps à corps. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main ; une fois tombé sous 25 % de santé, il ne peut plus tirer avant d'être complètement soigné. | 3 s | logique propre au mod |
+| Cobble Golem (`cobble_golem`) | Coup violent qui projette la cible en l'air. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | Coup violent qui projette la cible en l'air. | — | — | — |
+| Creep (`creep`) | N'inflige pas de dégâts au corps à corps : allume ou éteint la mèche, comme la capacité. | Allume la mèche : le corps explose et meurt au bout de 1,5 seconde ; appuie de nouveau pour l'arrêter. | 0,5 s | logique propre au mod |
+| Cyclops (`cyclops`) | Coup au corps à corps qui ralentit la cible. | — | — | — |
+| Deathword (`deathword`) | Coup au corps à corps qui fait léviter la cible. | Invoque au hasard un squelette, une araignée ou un zombie (un creeper si le griefing des mobs est désactivé), jusqu'à quatre fois dans sa vie. | 3 s | logique propre au mod |
+| Dryad (`dryad`) | Coup au corps à corps. | — | — | — |
+| Dullahan (`dullahan`) | Coup au corps à corps qui ralentit la cible. | — | — | — |
+| Dwarf (`dwarf`) | Coup au corps à corps qui ralentit la cible et son minage. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main. | 3 s | logique propre au mod |
+| Ender Dragon Girl (`ender_dragon_girl`) | Coup au corps à corps. | Se téléporte jusqu'à 16 blocs vers la cible, seulement quand elle est à plus de 16 blocs. | 1,5 s | logique propre au mod |
+| Ender Eye (`ender_eye`) | Coup au corps à corps. | Se téléporte jusqu'à 16 blocs vers la cible, seulement quand elle est à plus de 16 blocs. | 1,5 s | logique propre au mod |
+| Flesh Lich (`flesh_lich`) | Coup au corps à corps. | Tire une boule de feu ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Gelatinous Slime (`gelatinous_slime`) | Coup au corps à corps qui empoisonne la cible. | — | — | — |
+| Goblin (`goblin`) | Coup au corps à corps. | Lance une bombe ; seulement avec une bombe en main ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Feral Goblin (`goblin_feral`) | Coup au corps à corps ; la variante bombardière s'allume en frappant et explose, en mourant, 1,5 seconde plus tard. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main. | 3 s | logique propre au mod |
+| Gravemite (`gravemite`) | Coup au corps à corps. | — | — | — |
+| Gryphon (`gryphon`) | Coup au corps à corps qui ralentit la cible. | Bondit sur la cible depuis le sol quand elle est à 2 à 4 blocs. | 0,5 s | logique propre au mod |
+| Harpy (`harpy`) | Coup au corps à corps qui ralentit la cible. | Bondit sur la cible depuis le sol quand elle est à 2 à 4 blocs ; un corps qui se met à fuir sous 25 % de santé ne peut pas bondir. | 0,5 s | logique propre au mod |
+| Wild Horse (`horse`) | Coup au corps à corps. | — | — | — |
+| Hunter (`hunter`) | Coup au corps à corps qui empoisonne la cible. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main. | 3 s | logique propre au mod |
+| Kobold (`kobold`) | Coup au corps à corps qui ralentit le minage de la cible. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main. | 3 s | logique propre au mod |
+| Mandragora (`mandragora`) | Coup au corps à corps qui ralentit la cible et provoque la nausée. | — | — | — |
+| Matango (`matango`) | Coup au corps à corps. | — | — | — |
+| Mermaid (`mermaid`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Mimic (`mimic`) | Coup au corps à corps qui inflige la Faim. | — | — | — |
+| Minotaur (`minotaur`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Minotaurus (`minotaurus`) | Coup au corps à corps qui ralentit la cible et son minage. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main. | 3 s | logique propre au mod |
+| Mummy (`mummy`) | Coup au corps à corps qui inflige la Faim. | — | — | — |
+| Naga (`naga`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Nine Tails (`nine_tails`) | Coup au corps à corps qui enflamme la cible. | Tire une boule de feu ; seulement tant que la santé est au-dessus de 75 % ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Oni (`oni`) | Coup au corps à corps qui ralentit la cible. | — | — | — |
+| Orc (`orc`) | Coup au corps à corps. | Tire un projectile magique qui ralentit ; seulement avec un bâton magique en main ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Satyress (`satyress`) | Coup au corps à corps qui ralentit la cible. | — | — | — |
+| Shaman (`shaman`) | Coup au corps à corps qui empoisonne la cible. | Lance une potion jetable de poison, seulement tant que la santé est au-dessus de 75 %. | 3 s | logique propre au mod |
+| Sharko (`sharko`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Siren (`siren`) | Coup au corps à corps qui ralentit le minage de la cible. | Bande l'arc pendant une seconde et tire une flèche ; seulement avec un arc en main. | 3 s | logique propre au mod |
+| Sludge Girl (`sludge_girl`) | Coup au corps à corps qui empoisonne et ralentit la cible. | — | — | — |
+| Sphinx (`sphinx`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Sporeling (`sporeling`) | Coup au corps à corps. | — | — | — |
+| Spriggan (`spriggan`) | Coup au corps à corps. | — | — | — |
+| Succubus (`succubus`) | Coup au corps à corps qui ralentit le minage de la cible et soigne le corps. | — | — | — |
+| Toad (`toad`) | Coup au corps à corps qui empoisonne la cible. | Bondit sur la cible depuis le sol quand elle est à 2 à 4 blocs. | 0,5 s | logique propre au mod |
+| Valkyrie (`valkyrie`) | Coup au corps à corps qui ralentit la cible et son minage. | — | — | — |
+| Werecat (`werecat`) | Coup au corps à corps qui ralentit la cible et son minage. | Bondit sur la cible depuis le sol quand elle est à 2 à 4 blocs ; un corps qui se met à fuir sous 25 % de santé ne peut pas bondir. | 0,5 s | logique propre au mod |
+| Witch (`witch`) | Coup au corps à corps. | Lance une potion jetable choisie selon la distance et l'état de la cible. | 3 s | logique propre au mod |
+| Wither Cow (`wither_cow`) | Coup au corps à corps qui inflige le Wither à la cible. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | Coup au corps à corps. | Tire un projectile magique depuis son livre ; seulement avec un livre de sorts dans la main secondaire ; le tir suivant est prêt en 1 à 3 secondes, d'autant plus tard que la cible est loin. | 1 s | logique propre au mod |
+| Yuki-Onna (`yuki_onna`) | Coup au corps à corps qui ralentit la cible. | — | — | — |
+
+Une sorcière possédée prépare toujours des potions dans ta main, mais ne les boit jamais à ta place. Une nouvelle n'apparaît que dans une main vide (ou à la place d'une fiole vide), 5 secondes après la disparition de la précédente. Une potion préparée ne peut pas être mise de côté : elle reste dans l'emplacement de la barre d'action où elle est apparue jusqu'à ce que tu la boives, et disparaît si tu la déplaces, la jettes ou quittes le corps. Aucune fiole vide ne reste après l'avoir bue. La sorcière ne vole que tant qu'un balai est dans l'une des mains ; sans lui, elle marche. Avec le balai en main principale, aucune potion n'apparaît : garde-le donc en main secondaire pour avoir les deux.
+
+## Traits, inventaire et nourriture
+
+| Trait | Créatures |
+| --- | --- |
+| Ne se noient pas | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Immunisés au feu | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| Voient sous l'eau | `cecaelia`, `mermaid`, `sharko` |
+| Vision nocturne | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Tiennent un objet | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| Dans le groupe des golems | `cobble_golem`, `cobblestone_golem` |
+| Se soignent avec de la viande crue | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Se soignent avec de la nourriture végétale | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Se soignent avec du poisson cru | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Limites
+
+- Chaque capacité du tableau a été exécutée dans des tests automatisés avec le mod installé ; les animations et l'apparence n'ont pas été vérifiées à l'œil. NeoForge 1.21.1 uniquement : la version Forge 1.20.1 ne contient pas ces données.
+- Le déplacement et les traits sont des approximations choisies pour le portage, pas des copies de l'IA du mob.
+- Le mod est en alpha sur les deux versions, les identifiants peuvent changer. Les marchands ne peuvent pas être possédés.

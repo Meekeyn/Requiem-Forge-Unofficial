@@ -15,7 +15,26 @@ Een obelisk is een kolom van runenstenen binnen een frame van tachyliet.
 Elke kernlaag moet één type runensteen gebruiken. Een complete laag voegt één niveau van die rune toe, tot het maximum van de rune. Gewone tachylietrunenstenen voegen niets toe.
 
 > [!TIP]
-> Met Universal Multiblock Viewer geïnstalleerd open je de *Obelisk*-gids in JEI/EMI voor een 3D-model met zowel een kleine als een grote variant.
+> Met Universal Multiblock Viewer geïnstalleerd open je de *Obelisk*-gids in JEI/EMI voor een 3D-model met een kleine (1x1), middelgrote (2x2) en grote (3x3) variant.
+
+## Groottes, hoogte en de Kloof-laag
+
+Er is **één** soort obelisk, niet meerdere niveaus. Het spel meet hem zelf op:
+
+| Onderdeel | Toegestaan |
+| --- | --- |
+| Kernbreedte | 1x1, 2x2, 3x3, 4x4 of 5x5 runenstenen. Elke maat ertussen werkt. |
+| Kernhoogte | 1 tot 20 lagen. Elke hoogte werkt. |
+| Basis en top | Een **holle ring** van frameblokken, één blok buiten de kern. Alleen de ring wordt gecontroleerd; het midden mag van alles bevatten (meestal lucht). Het is geen massieve plaat. |
+| Hoeken | Een frameblok op elke buitenhoek van elke kernlaag. |
+
+Een bredere kern laat runeneffecten langer duren (configuratie `runeEffectWidthDurationBonusTicks`), en elke volledige laag voegt één niveau van zijn rune toe. De drie maten in de 3D-gids (1x1, 2x2 en 3x3) zijn slechts voorbeelden.
+
+**De Zielenkloof-laag is optioneel.** Ze is alleen nodig voor het kloofscherm: herrijzenispunt, teleporteren tussen kloven en de vervalrituelen (zie [Runenstenen](runestones.mdx)). Een obelisk zonder die laag werkt nog steeds voor elke andere rune. De Kloof-laag mag op elke hoogte zitten.
+
+Het **hoofdblok** is het onderste noordwestelijke blok van de kern, niet het bovenste. Het is de controller die de zielenergie opslaat en de structuur controleert.
+
+Deze regels komen overeen met de obeliskherkenning van het originele Requiem.
 
 ## Energie
 

@@ -6,7 +6,7 @@ related_items: []
 
 # Datenpakete: Übersicht
 
-Requiem ist datengesteuert. Alles Folgende lässt sich mit einem gewöhnlichen Datenpaket (`data/<namespace>/...`) ändern, ohne Java-Code. Pakete werden mit `/reload` neu geladen.
+Requiem ist datengesteuert. Alles Folgende lässt sich mit einem gewöhnlichen Datenpaket (`.../data/<namespace>/...`) ändern, ohne Java-Code. Um die eigenen Tags der Mod zu erweitern (zum Beispiel `possession/soulless`), muss der Ordner genau `data/requiemunofficial/...` (oder `data/requiem/...`) heißen; siehe [Einstellungen einer Kreatur](mob-parameters.mdx). Pakete werden mit `/reload` neu geladen.
 
 ## Was allgemein und was Requiem-spezifisch ist
 
@@ -27,7 +27,9 @@ Diese gibt es nur in dieser Mod, und sie sind die eigentliche Konfigurationsober
 | Seite | Ordner oder Datei | Steuert |
 | --- | --- | --- |
 | [Fähigkeiten](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Was Seelen und Wirte können. |
+| [Besessenheitsfähigkeiten](possession-abilities.mdx) | `requiem/possession_abilities` | Was ein Wirt auf der Angriffs- und Fähigkeitstaste tut. |
 | [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Welche Mobs Wirte sind, welche Gegenstände tragen, Nahrung, Sicht, Obelisk-Blöcke. |
+| [Einstellungen einer Kreatur](mob-parameters.mdx) | Tags, `entity_mobility.json`, `mob_items` | Ein Kochbuch für eine Kreatur: Besessenheit, Inventar, Rüstung, Hunger, Nahrung. |
 | [Mob-Gegenstände](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Was besessene Mobs fressen, womit sie heilen und wie Untote geheilt werden. |
 | [Wiederbelebungen](resurrections.mdx) | `requiem_resurrections` | Wie ein sterbender Überrest zu einem Zombie, Wüstenzombie, Ertrunkenen oder Skelett wird. |
 | [Entitätsmobilität](mobility.mdx) | `entity_mobility.json` | Flug, Schwimmen, Klettern, Schwerkraft von Wirten. |

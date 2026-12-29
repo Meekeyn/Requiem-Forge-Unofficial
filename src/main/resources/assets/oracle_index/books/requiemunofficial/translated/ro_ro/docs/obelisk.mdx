@@ -15,7 +15,26 @@ Un obelisc este o coloană de pietre runice într-un cadru de tachylit.
 Fiecare strat al miezului trebuie să folosească un singur tip de piatră runică. Un strat complet adaugă un nivel din acea rună, până la maximul runei. Pietrele runice simple de tachylit nu adaugă nimic.
 
 > [!TIP]
-> Cu Universal Multiblock Viewer instalat, deschide ghidul *Obelisc* din JEI/EMI pentru un model 3D cu o variantă mică și una mare.
+> Cu Universal Multiblock Viewer instalat, deschide ghidul *Obelisc* din JEI/EMI pentru un model 3D cu variante mică (1x1), medie (2x2) și mare (3x3).
+
+## Dimensiuni, înălțime și stratul Fisurii
+
+Există **un singur** fel de obelisc, nu mai multe niveluri. Jocul îl măsoară singur:
+
+| Parte | Permis |
+| --- | --- |
+| Lățimea miezului | 1x1, 2x2, 3x3, 4x4 sau 5x5 pietre runice. Orice dimensiune intermediară funcționează. |
+| Înălțimea miezului | De la 1 la 20 de straturi. Orice înălțime funcționează. |
+| Bază și capac | Un **inel gol** de blocuri de cadru, la un bloc în afara miezului. Se verifică doar inelul; mijlocul poate conține orice (de obicei aer). Nu este o placă plină. |
+| Colțuri | Un bloc de cadru în fiecare colț exterior al fiecărui strat al miezului. |
+
+Un miez mai lat face efectele runelor să dureze mai mult (configurarea `runeEffectWidthDurationBonusTicks`), iar fiecare strat complet adaugă un nivel din runa lui. Cele trei dimensiuni din ghidul 3D (1x1, 2x2 și 3x3) sunt doar exemple.
+
+**Stratul Fisurii sufletelor este opțional.** Este necesar doar pentru ecranul fisurii: punct de reînviere, teleportare între fisuri și ritualurile de degradare (vezi [Pietre runice](runestones.mdx)). Un obelisc fără el funcționează în continuare pentru orice altă rună. Stratul Fisurii poate fi la orice înălțime.
+
+**Blocul principal** este blocul de jos, din colțul de nord-vest al miezului, nu cel de sus. El este controlerul care stochează energia sufletelor și verifică structura.
+
+Aceste reguli corespund verificării obeliscului din Requiem original.
 
 ## Energie
 

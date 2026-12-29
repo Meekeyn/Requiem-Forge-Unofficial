@@ -1,0 +1,159 @@
+---
+title: "애드온 개발자: API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# 애드온 API
+
+애드온은 영혼을 조회하고 제어하고, 빙의에 반응하며, 몹의 능력과 이동 특성을 추가할 수 있습니다. API는 **NeoForge 1.21.1 브랜치에만** 있습니다(Java 21). Forge 1.20.1 버전에는 API가 없습니다.
+
+`ua.meekeyn.requiemunofficial.api`와 `api.event`의 클래스만 공개 API입니다. 나머지는 예고 없이 바뀔 수 있습니다.
+
+> [!TIP]
+> 몹에게 능력, 이동, 특성만 주고 싶다면 자바가 필요 없습니다. [데이터 팩](../datapacks/overview.mdx)과 [데이터 팩 능력](../datapacks/possession-abilities.mdx)을 사용하세요.
+
+## 컴파일 설정
+
+배포된 Maven 아티팩트는 없습니다. [소스 저장소](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge)의 `1.21-neoforge` 브랜치에서 모드를 빌드하고(`gradlew build`, jar는 `build/libs/`에 생성) 로컬 jar를 참조하세요. 이전에 배포된 jar에는 `api` 패키지가 없을 수 있습니다.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+의존성이 당신의 모드에서 선택 사항이라면 `type = "optional"`로 설정하고, API를 import하는 모든 코드를 `ModList.get().isLoaded("requiemunofficial")`이 true일 때만 로드되는 클래스에 두세요. 레퀴엠 이벤트를 듣는 `@EventBusSubscriber` 클래스도 포함됩니다. 대신 직접 등록하세요.
+
+## API 구성
+
+| 클래스 | 용도 |
+| --- | --- |
+| `RequiemApi` | 영혼 상태 조회, 유령 목록, 빙의, 해제, 영혼 상태 변경. |
+| `PossessionAbilities` | 개체 유형과 키에 자바 능력을 등록합니다. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | 능력 처리기와 그 입력. |
+| `PossessionMobility`, `MobilityProfile` | 숙주의 비행, 수영, 벽 오르기, 속도. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | [API 이벤트](events.mdx)를 참고하세요. |
+
+## 능력과 이동
+
+모드 생성자나 공통 설정에서 등록합니다. 개체 유형이 존재하지 않아도 되므로 모드 로드 여부를 확인할 필요가 없습니다.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+능력 규칙:
+
+- 키별 우선순위: 데이터 팩과 다른 모드의 파일, 그다음 자바 등록, 그다음 이 모드가 자체 제공하는 모든 것(다른 모드 통합과 내장 동작). 같은 유형과 키를 다시 등록하면 이전 처리기를 대체합니다.
+- `cooldownTicks`는 1에서 72000, `reach`는 0 초과 64 이하이며, 그렇지 않으면 `IllegalArgumentException`이 발생합니다.
+- 쿨다운을 시작하려면 `true`를 반환하세요. 아무 일도 없었다면 `false`를 반환하세요. 어느 경우에도 내장 동작이 대체로 사용되지 않습니다.
+- `context.target()`은 `null`일 수 있습니다. 이미 `context.canAffect`와 시야로 걸러진 값입니다. 범위 효과의 피해자를 거를 때도 `canAffect`를 사용하세요.
+- 처리기는 서버 스레드에서 실행됩니다. 예외는 로그에 남고 쿨다운은 그래도 시작됩니다.
+
+이동 규칙:
+
+- 우선순위: `entity_mobility.json` 항목, 그다음 `registerProfile`, 그다음 등록 순서대로의 resolver, 마지막으로 자동 감지.
+- 이동은 클라이언트가 예측하므로 양쪽 모두에 등록하세요. resolver는 틱마다 여러 번 호출되므로 빠르고 부작용이 없어야 하며 동기화된 데이터만 사용해야 합니다.
+- 빌더 기본값은 데이터 팩 기본값과 같습니다. `Mode.AUTO`는 개체 클래스와 길 찾기 방식에서 해당 모드 하나를 감지합니다.
+
+## 조회와 제어
+
+`Player`를 받는 조회 메서드는 클라이언트에서도 동작하지만 로컬 플레이어에 대해서만 동작합니다. `getPossessor`는 클라이언트에서 `null`을 반환합니다. `release`, `tryPossess`, `setSoulState`는 서버 스레드에서 실행해야 하며, 그렇지 않으면 `IllegalStateException`이 발생합니다.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| 메서드 | 결과 |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | 플레이어의 영혼 상태. |
+| `isGhost` | 방랑자이며 빙의 중이 아님. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | 누가 무엇에 빙의했는지. 숙주는 아직 로드 중이면 `null`일 수 있습니다. |
+| `getGhosts(level)`, `getGhosts(server)` | 크리에이티브와 관전자 플레이어를 포함한 모든 자유로운 유령. |
+| `tryPossess(player, target)` | 거리에 상관없이 빙의하며, 그 밖에는 일반 규칙을 따릅니다. |
+| `release(player)` | 해방을 무시하고 숙주에서 나옵니다. |
+| `setSoulState(player, state)` | 모드가 하는 방식으로 영혼 상태를 바꿉니다. 상태에 도달했는지 반환합니다. |
+
+다음: [이벤트](events.mdx)와 [유령 사냥 애드온](ghost-addon.mdx) 구상.

@@ -6,40 +6,114 @@ related_items: []
 
 # Alex's Mobs
 
+> [!IMPORTANT]
+> Versions et liens : [Mods pris en charge](supported.mdx). La branche Forge 1.20.1 est développée avec Alex's Mobs 1.22.9 et Citadel 2.6.3. Sur NeoForge 1.21.1, il n'existe que des portages et des forks non officiels, et **aucun n'a été testé en jeu** avec Requiem. Un portage aux méthodes renommées conserve les effets mais perd silencieusement les animations ; un portage avec un autre identifiant de mod n'obtient rien.
+
 Id du mod `alexsmobs`. Les entrées ne s'appliquent que si ce mod est installé.
 
 Créatures avec des données : **101**.
 
-## Capacités (d'après le code)
+## Capacités
 
-Alex's Mobs est détecté uniquement par identifiant de registre, sans dépendance à la compilation. Les appels d'animation utilisent la réflexion et échouent silencieusement si les noms diffèrent. Effets de la **touche d'attaque** :
+Les deux touches agissent tant que tu possèdes la créature. Les créatures marquées d'un tiret n'ont pas de capacité propre. Un pack de données peut modifier ou désactiver n'importe laquelle d'entre elles ([capacités par pack de données](../datapacks/possession-abilities.mdx)).
 
-| Groupe | Créatures | Effet |
-| --- | --- | --- |
-| Boules de feu | `sunbird`, `straddler` | Petite boule de feu (sunbird) ou grosse boule de feu (straddler), aussi vers l'avant sans cible (portée 15, recharge 24) |
-| Rafale | `guster` | Recul, Lenteur 50 ticks, 4 dégâts ; rafale vers l'avant dans un rayon de 6 blocs sans cible |
-| Coup de pied | `kangaroo` | Coup de pied ou de poing, recul et soulèvement, 3 dégâts |
-| Attaquants téléporteurs | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Se téléportent à environ 1,8 bloc derrière la cible, puis infligent 3 dégâts |
-| Poison | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Poison 100 ticks (plus fort pour rattlesnake) |
-| Agrippeurs ralentisseurs | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Attirent la cible vers toi, Lenteur 60 ticks (forte) |
-| Froid et obscurité | `froststalker`, `skreecher` | Lenteur plus gel (froststalker), Obscurité plus Lenteur (skreecher) |
-| États | `skunk` Cécité et Nausée ; `soul_vulture` Wither ; `crimson_mosquito` Faiblesse et te soigne de 2 | |
-| Baleines | `cachalot_whale`, `orca` | Recul et poussée vers le bas |
-| Chargeurs | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Foncent sur la cible |
-| Gros frappeurs | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Recul et soulèvement plus forts (rhinoceros, elephant, void_worm les plus forts) |
+**État :** les touches exécutent les mécaniques propres au mod avec leurs conditions (âge, santé, moment de la journée, objet en main, distance de la cible) ; quand une condition n'est pas remplie, un indice s'affiche à l'écran. Une créature sans mécanique de ce genre dans le mod n'a pas de capacité propre. Vérifié par des tests automatisés sur serveur ; en jeu, seul le souffle du dragon a été confirmé à la main. La touche de capacité partage le clic droit : il faut une main principale vide et aucun bloc sous le réticule, ou bien l'assigner à une autre touche dans Contrôles.
 
-**Touche de capacité :**
+**Sans capacité propre :** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad.
 
-| Créature | Action | Recharge |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Se téléporte jusqu'à 32 blocs vers l'avant | 40 |
-| `guster` | Rafale vers l'avant | 30 |
-| `kangaroo` | Bond (1,2 vers l'avant, 0,7 vers le haut) | 30 |
-| `roadrunner`, `gazelle` | Long bond (1,8 vers l'avant, 0,25 vers le haut) | 40 |
-
-**Règles passives :** le groupe ignifugé et sensible à l'eau (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) reçoit Résistance au feu, nage dans la lave et subit des dégâts d'eau. Les créatures qui respirent sous l'eau (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) respirent sous l'eau. Vision nocturne : `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Puissance de saut : kangaroo 0,78, bunfungus, rocky_roller, warped_toad 0,62, jerboa, rain_frog, mudskipper 0,55, elephant, rhinoceros, moose 0,36.
-
-Nourriture de soin (données) : les herbivores mangent des plantes, les carnivores de la viande crue, les mangeurs de poisson du poisson cru.
+| Créature | Touche d'attaque | Touche de capacité | Recharge | Comment elle est faite |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | Ouvre les mâchoires et les referme d'un coup sec ; la cible doit être très proche. | — | — | — |
+| Anaconda (`anaconda`) | Attaque au corps à corps ordinaire. | S'enroule autour d'une cible voisine et l'étrangle ; accroupis-toi pour lâcher. Pas sur les cibles très larges. | 1 s | logique propre au mod |
+| Anteater (`anteater`) | Lacère avec ses griffes et projette la cible de côté. | Gobe une fourmi coupe-feuille à proximité et se soigne ; jusqu'à trois d'affilée. | 2 s | logique propre au mod |
+| Bald Eagle (`bald_eagle`) | Attaque au corps à corps ordinaire. | Plonge en vol : frappe la cible ou emporte une petite proie ; appuie de nouveau pour la lâcher. | 3 s | logique propre au mod |
+| Banana Slug (`banana_slug`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Bison (`bison`) | Donne un coup de tête à la cible et la repousse. | Gratte le sol, puis charge et projette la cible. Adultes à terre, cible à au moins 5 blocs. | 2 s | logique propre au mod |
+| Blobfish (`blobfish`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Blue Jay (`blue_jay`) | Attaque au corps à corps ordinaire. | Chante et met en surbrillance les monstres alentour. Exige des graines en main ou posées à proximité. | 2 s | logique propre au mod |
+| Bone Serpent (`bone_serpent`) | Attaque au corps à corps ordinaire. | Jaillit de la lave ou de l'eau sur la cible. | 4 s | logique propre au mod |
+| Bunfungus (`bunfungus`) | Percute ou écrase du ventre la cible et les monstres proches. | Bondit depuis le sol sur une cible à au moins 5 blocs et la frappe en plein vol. | 0,5 s | logique propre au mod |
+| Cachalot Whale (`cachalot_whale`) | Attaque au corps à corps ordinaire. | Éperonne la cible à laquelle tu fais face et saisit un calmar géant. Les deux doivent être dans l'eau. | 5 s | logique propre au mod |
+| Caiman (`caiman`) | Mord, secoue et tire la cible. | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | Griffe et repousse la cible. | Lance une pierre sur la cible, ou une fléchette ancienne s'il en a une. | 1 s | logique propre au mod |
+| Catfish (`catfish`) | Attaque au corps à corps ordinaire. | Avale un petit mob s'il est grand, ou des objets s'il est plus petit, et les recrache plus tard. N'avale que dans l'eau. | 3 s | logique propre au mod |
+| Cave Centipede (`centipede_head`) | Mord la cible et l'empoisonne fortement. | — | — | — |
+| Cockroach (`cockroach`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Comb Jelly (`comb_jelly`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Cosmaw (`cosmaw`) | Mord la cible. | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | Aspire le sang de la cible et en stocke jusqu'à quatre gouttes. | Crache une goutte de sang stocké sur la cible. Exige du sang obtenu par son attaque. | 1 s | logique propre au mod |
+| Crocodile (`crocodile`) | Se jette mâchoires en avant et retient les proies plus étroites que lui. | Rouleau de la mort : déchiquette une proie déjà tenue dans ses mâchoires. Uniquement dans l'eau. | 2 s | logique propre au mod |
+| Crow (`crow`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Dropbear (`dropbear`) | Mord la cible ou la frappe d'un coup de patte ; une chute de plus de 3 blocs écrase tout ce qui l'entoure à l'atterrissage. | — | — | — |
+| Elephant (`elephant`) | Projette la cible avec sa trompe ou la piétine. | Charge la cible et frappe tous ceux qui sont sur le passage. Adultes avec défenses uniquement. | 20 s | logique propre au mod |
+| Emu (`emu`) | Griffe la cible deux fois. | — | — | — |
+| Endergrade (`endergrade`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Enderiophage (`enderiophage`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Farseer (`farseer`) | Frappe une cible proche avec ses mains. | Tire une série de lasers sur une cible visible à plus de 2 blocs. Pas quand il est aveuglé. | 5 s | logique propre au mod |
+| Flutter (`flutter`) | Tire une boule de pollen sur la cible. Adultes uniquement. | — | — | — |
+| Fly (`fly`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Flying Fish (`flying_fish`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Frilled Shark (`frilled_shark`) | Mord et provoque une exsanguination. | — | — | — |
+| Froststalker (`froststalker`) | Mord, lacère ou bouscule la cible. | Secoue des éclats de glace dans toutes les directions et peut perdre ses piquants. Exige des piquants. | 4 s | logique propre au mod |
+| Gazelle (`gazelle`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | Donne un coup de patte à la cible. | — | — | — |
+| Giant Squid (`giant_squid`) | Attaque au corps à corps ordinaire. | Saisit une cible à moins de 7 blocs et la broie jusqu'à 10 secondes. Uniquement dans l'eau. | 2 s | logique propre au mod |
+| Gorilla (`gorilla`) | Frappe la cible avec ses poings. | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | Frappe avec ses griffes et projette la cible de côté. | — | — | — |
+| Guster (`guster`) | Projette du sable sur la cible. | Soulève une cible voisine et la fait tournoyer. | 3,25 s | logique propre au mod |
+| Hammerhead Shark (`hammerhead_shark`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Hummingbird (`hummingbird`) | Attaque au corps à corps ordinaire. | Pollinise la fleur ou la culture que tu regardes ; une fois sur quatre, une culture pousse. Adultes uniquement. | 10 s | logique propre au mod |
+| Jerboa (`jerboa`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Kangaroo (`kangaroo`) | Donne des coups de pied ou de poing à la cible. | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | Mord et empoisonne la cible. | — | — | — |
+| Laviathan (`laviathan`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | Mord la cible. | — | — | — |
+| Lobster (`lobster`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Maned Wolf (`maned_wolf`) | Attaque au corps à corps ordinaire. | Secoue et attire les animaux avec son odeur. Exige une pomme en main ou posée à proximité. | 6,5 s | logique propre au mod |
+| Mantis Shrimp (`mantis_shrimp`) | Frappe avec un recul énorme ; enflamme les cibles hors de l'eau. | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | Attaque au corps à corps ordinaire. | Se camoufle en bloc situé dessous ; une pieuvre apprivoisée effraie une cible en imitant d'autres mobs. | 10 s | logique propre au mod |
+| Mimicube (`mimicube`) | Attaque au corps à corps ordinaire. | Lance un trident sur la cible. Exige un trident en main. | 1,5 s | logique propre au mod |
+| Moose (`moose`) | Frappe avec ses bois. | — | — | — |
+| Mudskipper (`mudskipper`) | Crache une boule de boue sur une cible à moins de 8 blocs. | — | — | — |
+| Mungus (`mungus`) | Attaque au corps à corps ordinaire. | Envoie un rayon sur un champignon semblable au sien pendant 10 secondes et le propage, en dépensant un champignon de son dos. | 60 s | logique propre au mod |
+| Murmur (`murmur`) | Attaque au corps à corps ordinaire. | Envoie sa tête mordre la cible pendant 8 secondes. | 3 s | logique propre au mod |
+| Murmur (`murmur_head`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Orca (`orca`) | Mord la cible ; dans l'eau, peut aussi frapper avec sa queue. | Bondit hors de l'eau sur une cible proche de la surface. | 4 s | logique propre au mod |
+| Platypus (`platypus`) | Attaque au corps à corps ordinaire. | Déterre des objets au fond pendant que tu restes immobile. Dans l'eau, exige de la redstone en main ou posée à proximité. | 5 s | logique propre au mod |
+| Potoo (`potoo`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Raccoon (`raccoon`) | Griffe la cible. | — | — | — |
+| Rain Frog (`rain_frog`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Rattlesnake (`rattlesnake`) | Mord de près et empoisonne. | — | — | — |
+| Rhinoceros (`rhinoceros`) | Lacère ou projette les cibles avec sa corne en appliquant la potion frottée dessus. | — | — | — |
+| Roadrunner (`roadrunner`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Rocky Roller (`rocky_roller`) | Attaque au corps à corps ordinaire. | Roule vers l'avant ; avec une cible, blesse tous ceux qu'il touche et provoque un séisme en percutant un mur. | 1 s | logique propre au mod |
+| Sea Bear (`sea_bear`) | Déchiquette une cible qui se trouve dans l'eau ; un cercle de sable protège de lui. | — | — | — |
+| Seagull (`seagull`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Seal (`seal`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Shoebill (`shoebill`) | Donne un coup de bec à la cible. | Attrape du butin de pêche en restant immobile dans l'eau environ 2 secondes, une fois toutes les 1 à 2 minutes. | 90 s | logique propre au mod |
+| Skelewag (`skelewag`) | Transperce la cible ou taillade plusieurs fois autour de lui. | — | — | — |
+| Skreecher (`skreecher`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Skunk (`skunk`) | Attaque au corps à corps ordinaire. | Asperge derrière lui, provoque la nausée et laisse des taches ; tourne le dos à l'ennemi. Adultes uniquement. | 15 s | logique propre au mod |
+| Snow Leopard (`snow_leopard`) | Donne un coup de patte et projette la cible de côté. | Bondit sur une cible à plus de 4 blocs pour 2,5 fois les dégâts. Adultes uniquement. | 1 s | logique propre au mod |
+| Soul Vulture (`soul_vulture`) | Attaque au corps à corps ordinaire. | Fond sur la cible en vol ; se soigne s'il est blessé et pas rempli d'âmes. | 10 s | logique propre au mod |
+| Spectre (`spectre`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Straddler (`straddler`) | Lance un stradpole sur la cible. | — | — | — |
+| Stradpole (`stradpole`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Sugar Glider (`sugar_glider`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Sunbird (`sunbird`) | Attaque au corps à corps ordinaire. | Brûle les morts-vivants alentour avec la lumière du soleil et maudit les phantoms. Ne fonctionne que lorsqu'ils sont proches. | 5 s | logique propre au mod |
+| Tarantula Hawk (`tarantula_hawk`) | Pique et provoque une piqûre débilitante ; une cible déjà piquée est seulement mordue. | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | Mord et repousse la cible. | Hurle et fait fuir les monstres. Exige de la chair putréfiée en main ou posée à proximité. | 4 s | logique propre au mod |
+| Terrapin (`terrapin`) | Attaque au corps à corps ordinaire. | Tournoie dans sa carapace en rebondissant sur les murs ; les adultes blessent tous ceux qu'ils touchent. À terre uniquement. | 5 s | logique propre au mod |
+| Tiger (`tiger`) | Frappe la cible avec une patte. | Bondit depuis le sol sur une cible à moins de 12 blocs, la cloue au sol et la déchiquette jusqu'à 5 secondes ; accroupis-toi pour lâcher. | 3,5 s | logique propre au mod |
+| Toucan (`toucan`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Triops (`triops`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Tusklin (`tusklin`) | Encorne ou projette la cible avec ses défenses. | — | — | — |
+| Underminer (`underminer`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Void Worm (`void_worm`) | Mord et jette la cible au loin. | Crache quatre projectiles qui suivent la cible. | 2 s | logique propre au mod |
+| Warped Mosco (`warped_mosco`) | Frappe avec un fort recul ; en vol, il éperonne la cible. | Frappe le sol près d'une cible proche ; sous un quart de sa santé, crache plutôt de l'hémolymphe. | 3 s | logique propre au mod |
+| Warped Toad (`warped_toad`) | Attrape une cible à moins de 8 blocs avec sa langue et l'attire. | — | — | — |
 
 ## Tableau des créatures
 

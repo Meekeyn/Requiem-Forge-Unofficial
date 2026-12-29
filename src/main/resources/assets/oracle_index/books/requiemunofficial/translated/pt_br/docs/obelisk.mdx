@@ -15,7 +15,26 @@ Um obelisco é uma coluna de pedras rúnicas dentro de uma moldura de taquilita.
 Cada camada do núcleo deve usar um único tipo de pedra rúnica. Uma camada completa adiciona um nível daquela runa, até o máximo da runa. Pedras rúnicas de taquilita comuns não adicionam nada.
 
 > [!TIP]
-> Com o Universal Multiblock Viewer instalado, abra o guia *Obelisco* no JEI/EMI para ver um modelo 3D com uma variante pequena e uma grande.
+> Com o Universal Multiblock Viewer instalado, abra o guia *Obelisco* no JEI/EMI para ver um modelo 3D com variantes pequena (1x1), média (2x2) e grande (3x3).
+
+## Tamanhos, altura e a camada da Fenda
+
+Existe **um** único tipo de obelisco, não vários níveis. O jogo o mede sozinho:
+
+| Parte | Permitido |
+| --- | --- |
+| Largura do núcleo | 1x1, 2x2, 3x3, 4x4 ou 5x5 pedras rúnicas. Todos os tamanhos intermediários funcionam. |
+| Altura do núcleo | De 1 a 20 camadas. Qualquer altura funciona. |
+| Base e topo | Um **anel oco** de blocos de moldura, um bloco para fora do núcleo. Somente o anel é verificado; o meio pode conter qualquer coisa (geralmente ar). Não é uma placa maciça. |
+| Cantos | Um bloco de moldura em cada canto externo de cada camada do núcleo. |
+
+Um núcleo mais largo faz os efeitos das runas durarem mais (config `runeEffectWidthDurationBonusTicks`), e cada camada completa adiciona um nível da sua runa. Os três tamanhos mostrados no guia 3D (1x1, 2x2 e 3x3) são apenas exemplos.
+
+**A camada da Fenda de alma é opcional.** Ela só é necessária para a tela da fenda: ponto de ressurreição, teletransporte entre fendas e os rituais de decomposição (veja [Pedras rúnicas](runestones.mdx)). Um obelisco sem ela ainda funciona com todas as outras runas. A camada da Fenda pode ficar em qualquer altura.
+
+O **bloco principal** é o bloco inferior noroeste do núcleo, não o topo. Ele é o controlador que armazena a energia da alma e verifica a estrutura.
+
+Essas regras correspondem ao verificador de obeliscos do Requiem original.
 
 ## Energia
 

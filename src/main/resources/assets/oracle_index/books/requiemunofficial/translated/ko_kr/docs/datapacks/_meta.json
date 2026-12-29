@@ -1,7 +1,9 @@
 {
   "overview.mdx": "개요",
   "abilities.mdx": "능력",
+  "possession-abilities.mdx": "빙의 능력",
   "tags.mdx": "태그",
+  "mob-parameters.mdx": "생물 하나의 설정",
   "mob-items.mdx": "몹 아이템: 식단, 회복, 치료",
   "resurrections.mdx": "부활과 백골화",
   "mobility.mdx": "개체 이동성",

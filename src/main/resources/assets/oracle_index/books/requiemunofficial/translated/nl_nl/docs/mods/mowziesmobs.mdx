@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Mod-id `mowziesmobs`. Optioneel; zie [versies en links](supported.mdx). Wezens worden met hun registry-id getoond.
+
+## Bezit
+
+| Groep | Wezens |
+| --- | --- |
+| Meteen te bezitten (zielloos) | - |
+| Te bezitten na het verwijderen van de ziel | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Niet te bezitten of te vangen | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+Een ziel wordt verwijderd met een [Leeg zielenvat](../vessels.mdx) of `/requiem soul remove`. Mobs die niet vermeld en niet geblokkeerd zijn, kunnen daarna ook worden bezeten, met standaardgedrag.
+
+## Beweging
+
+| Beweging | Wezens |
+| --- | --- |
+| vliegt altijd | `lantern` |
+| kan vliegen | `naga`, `bluff` |
+
+## Vaardigheden
+
+Beide toetsen werken terwijl je het wezen bezit. Wezens met een streepje hebben geen eigen vaardigheid. Een datapack kan elk hiervan wijzigen of uitschakelen ([datapackvaardigheden](../datapacks/possession-abilities.mdx)).
+
+**Status:** de toetsen voeren de eigen mechanieken van de mod uit, met de bijbehorende voorwaarden (leeftijd, gezondheid, tijdstip, voorwerp in de hand, afstand tot het doelwit); als niet aan een voorwaarde is voldaan, verschijnt er een hint op het scherm. Een wezen zonder zo'n mechaniek in de mod heeft geen eigen vaardigheid. Gecontroleerd met geautomatiseerde servertests; in het spel is alleen de drakenadem handmatig bevestigd. De vaardigheidstoets deelt de rechtermuisknop: daarvoor is een lege hoofdhand nodig en geen blok onder het dradenkruis, of wijs hem in Besturing aan een andere toets toe.
+
+**Geen eigen vaardigheid:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Wezen | Aanvalstoets | Vaardigheidstoets | Afkoeltijd | Hoe het gemaakt is |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Gewone nabije aanval. | Bevriest een halve seconde, valt op de grond en stuurt een scheur naar het doelwit binnen 12 blokken, of recht vooruit. | 3,5 s | eigen logica van de mod |
+| Elokosa (`elokosa_follower_howler`) | Alleen in de nachtvorm: één klauwslag of een combo op een doelwit binnen 4,75 blokken. | Alleen in de nachtvorm, vanaf de grond: salto achteruit weg van een doelwit binnen 4,5 blokken, of een sprong op een verder doelwit dat hij kan bereiken, met een houw bij de landing. | 5 s | eigen logica van de mod |
+| Elokosa Howler (`elokosa_howler`) | Alleen in de nachtvorm: één klauwslag of een combo die kan eindigen met een staartzeis, op een doelwit binnen 4,75 blokken. | Alleen in de nachtvorm, vanaf de grond: salto achteruit weg van een doelwit binnen 4,5 blokken, of een sprong op een verder doelwit dat hij kan bereiken, met een houw bij de landing. | 5 s | eigen logica van de mod |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Brede bijlzwaai die bij verwonding kan doorketenen, of soms een slag van boven die zijn rug kwetsbaar maakt voor schade. | Stampt op de grond met een schokgolf die alles raakt wat binnen 6 blokken staat. | 10 s | eigen logica van de mod |
+| Foliaath (`foliaath`) | Bijt een doelwit binnen 4 blokken, alleen wanneer hij helemaal uit de grond is. | Verbergt zich in de grond, waar gewone schade hem niet kan raken; bij opnieuw drukken komt hij tevoorschijn en bijt zijn doelwit als dat binnen 4 blokken is. | 1,5 s | eigen logica van de mod |
+| Frostmaw (`frostmaw`) | Zwaaiende klauwhaal over 6,5 blokken, één op de vier keer een dubbele. | Met zijn ijskristal, op de grond of in water: ijsadem in je kijkrichting (13 s), of een ijsbal op een doelwit op 14,5 blokken of verder (10 s); bij sluipen en onder 60% gezondheid een grondslag (25 s). | 13 s | eigen logica van de mod |
+| Grottol (`grottol`) | Gewone nabije aanval. | — | — | — |
+| Lantern (`lantern`) | Gewone nabije aanval. | — | — | — |
+| Naga (`naga`) | Gewone nabije aanval. | Op een doelwit onder hem: spuugt een gifbal vanaf minstens 2 blokken erboven (6 s), of duikt erop bij sluipen (4,5 s); gewond raken tijdens de aanloop slaat de naga neer. | 6 s | eigen logica van de mod |
+| Tongbi, the Sculptor (`sculptor`) | Gewone nabije aanval. | — | — | — |
+| Umvuthana (`umvuthana`) | Slaat een doelwit binnen 3,75 blokken met een korte uitval, eens per 4 seconden; blokkeert en countert zelf wanneer hij wordt geraakt, als zijn masker dat toestaat. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Slaat een doelwit binnen 3,75 blokken met een korte uitval, eens per 4 seconden. | Alleen voor Umvuthi: geeft degene naar wie je kijkt Zonneblokkade en geneest die 5 seconden langzaam. | 5 s | eigen logica van de mod |
+| Umvuthana Raptor (`umvuthana_raptor`) | Slaat een doelwit binnen 3,75 blokken met een korte uitval, elke 2 seconden plus 0,4 per lid van de roedel; blokkeert en countert zelf wanneer hij wordt geraakt. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Zonnevlam wanneer het doelwit binnen 4 blokken is, of 6 als het nadert; anders een zonneslag op een doelwit onder de open hemel (elke 1,5-2,5 s). | Bij 60% gezondheid of minder: zonnestraal in je kijkrichting (11,5 s), of een supernova bij sluipen als een vijand binnen 10,5 blokken is en er geen Zonneblokkade is (11,5 s); anders roept hij drie Umvuthana op als er minder dan vier in de buurt zijn (10 s). | 11,5 s | eigen logica van de mod |
+
+## Eigenschappen, inventaris en voedsel
+
+| Eigenschap | Wezens |
+| --- | --- |
+| Nachtzicht | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Onbeweeglijk | `foliaath` |
+| Houdt één voorwerp vast | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Herstelt met rauw vlees | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Herstelt met plantaardig voedsel | `lantern` |
+
+## Beperkingen
+
+- Elke vaardigheid in de tabel is uitgevoerd in geautomatiseerde tests met de mod geïnstalleerd; animaties en uiterlijk zijn niet met het oog gecontroleerd. Alleen NeoForge 1.21.1: de Forge 1.20.1-versie heeft zulke data niet.
+- Beweging en eigenschappen zijn benaderingen die voor de port zijn gekozen, geen kopieën van de AI van de mob.
+- De entiteits-id's komen uit de broncode van 1.21.1. Bazen kunnen na het verwijderen van de ziel worden bezeten.

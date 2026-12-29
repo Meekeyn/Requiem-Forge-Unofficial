@@ -15,7 +15,26 @@ Un obélisque est une colonne de pierres runiques à l'intérieur d'un cadre de 
 Chaque couche du noyau doit utiliser un seul type de pierre runique. Une couche complète ajoute un niveau de cette rune, jusqu'au maximum de la rune. Les pierres runiques de tachylite simples n'ajoutent rien.
 
 > [!TIP]
-> Avec Universal Multiblock Viewer installé, ouvre le guide *Obélisque* dans JEI/EMI pour un modèle 3D avec une petite et une grande variante.
+> Avec Universal Multiblock Viewer installé, ouvre le guide *Obélisque* dans JEI/EMI pour un modèle 3D avec des variantes petite (1x1), moyenne (2x2) et grande (3x3).
+
+## Tailles, hauteur et couche de Faille
+
+Il n'existe qu'**un seul** type d'obélisque, pas plusieurs niveaux. Le jeu le mesure de lui-même :
+
+| Partie | Autorisé |
+| --- | --- |
+| Largeur du noyau | 1x1, 2x2, 3x3, 4x4 ou 5x5 pierres runiques. Toutes les tailles intermédiaires fonctionnent. |
+| Hauteur du noyau | De 1 à 20 couches. N'importe quelle hauteur fonctionne. |
+| Base et sommet | Un **anneau creux** de blocs de cadre, un bloc à l'extérieur du noyau. Seul l'anneau est vérifié ; le milieu peut contenir n'importe quoi (généralement de l'air). Ce n'est pas une plaque pleine. |
+| Coins | Un bloc de cadre à chaque coin extérieur de chaque couche du noyau. |
+
+Un noyau plus large fait durer plus longtemps les effets des runes (config `runeEffectWidthDurationBonusTicks`), et chaque couche complète ajoute un niveau de sa rune. Les trois tailles montrées dans le guide 3D (1x1, 2x2 et 3x3) ne sont que des exemples.
+
+**La couche de Faille d'âme est facultative.** Elle n'est nécessaire que pour l'écran de la faille : point de résurrection, téléportation entre failles et rituels de décomposition (voir [Pierres runiques](runestones.mdx)). Un obélisque sans elle fonctionne tout de même pour toutes les autres runes. La couche de Faille peut se trouver à n'importe quelle hauteur.
+
+Le **bloc de tête** est le bloc nord-ouest du bas du noyau, et non celui du sommet. C'est le contrôleur qui stocke l'énergie d'âme et vérifie la structure.
+
+Ces règles correspondent à la détection d'obélisque du Requiem original.
 
 ## Alimentation
 

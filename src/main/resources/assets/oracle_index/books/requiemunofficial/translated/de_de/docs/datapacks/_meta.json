@@ -1,7 +1,9 @@
 {
   "overview.mdx": "Übersicht",
   "abilities.mdx": "Fähigkeiten",
+  "possession-abilities.mdx": "Besessenheitsfähigkeiten",
   "tags.mdx": "Tags",
+  "mob-parameters.mdx": "Einstellungen einer Kreatur",
   "mob-items.mdx": "Mob-Gegenstände: Nahrung, Heilung, Kur",
   "resurrections.mdx": "Wiederbelebungen und Skelettierung",
   "mobility.mdx": "Entitätsmobilität",

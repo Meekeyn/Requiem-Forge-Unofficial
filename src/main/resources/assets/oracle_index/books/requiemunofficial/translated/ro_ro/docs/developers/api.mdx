@@ -1,0 +1,159 @@
+---
+title: "Dezvoltatori de addon-uri: API-ul"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# API pentru addon-uri
+
+Addon-urile pot interoga și controla sufletele, pot reacționa la posedare și pot adăuga abilități și profiluri de mișcare pentru mobi. API-ul există **doar pe ramura NeoForge 1.21.1** (Java 21). Versiunea Forge 1.20.1 nu are API.
+
+Doar clasele din `ua.meekeyn.requiemunofficial.api` și `api.event` sunt publice. Orice altceva se poate schimba fără preaviz.
+
+> [!TIP]
+> Dacă vrei doar ca mobii tăi să aibă abilități, mișcare sau trăsături, nu ai nevoie de Java: folosește un [pachet de date](../datapacks/overview.mdx) și [abilități din pachete de date](../datapacks/possession-abilities.mdx).
+
+## Configurarea compilării
+
+Nu există un artefact Maven publicat. Compilează modul din ramura `1.21-neoforge` a [depozitului sursă](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge) (`gradlew build`, fișierul jar apare în `build/libs/`) și folosește ca referință jar-ul local. Fișierele jar publicate mai vechi pot să nu conțină pachetul `api`.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+Dacă dependența este opțională pentru modul tău, setează `type = "optional"` și ține tot codul care importă API-ul în clase încărcate doar când `ModList.get().isLoaded("requiemunofficial")` este adevărat. Aceasta include clasele `@EventBusSubscriber` care ascultă evenimentele Requiem: înregistrează-le manual în schimb.
+
+## Ce conține API-ul
+
+| Clasă | Rol |
+| --- | --- |
+| `RequiemApi` | Interogări ale stării sufletului, lista fantomelor, posedare, eliberare, schimbarea stării sufletului. |
+| `PossessionAbilities` | Înregistrează o abilitate Java pentru un tip de entitate și o tastă. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | Gestionarul abilității și datele lui de intrare. |
+| `PossessionMobility`, `MobilityProfile` | Zborul, înotul, cățăratul și viteza gazdelor. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | Vezi [Evenimentele API](events.mdx). |
+
+## Abilități și mișcare
+
+Înregistrează din constructorul modului sau din configurarea comună. Tipul de entitate nu trebuie să existe, deci nu ai nevoie să verifici dacă modul este încărcat.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+Reguli pentru abilități:
+
+- Prioritate pe tastă: fișierele din pachetele de date și din alte moduri, apoi înregistrarea Java, apoi tot ce livrează acest mod (integrarea cu alte moduri și comportamentul integrat). Înregistrarea din nou a aceluiași tip și aceleiași taste înlocuiește gestionarul vechi.
+- `cooldownTicks` este între 1 și 72000, `reach` este peste 0 și cel mult 64, altfel apare `IllegalArgumentException`.
+- Returnează `true` pentru a porni reîncărcarea. Returnează `false` dacă nu s-a întâmplat nimic. În niciunul dintre cazuri comportamentul integrat nu este folosit ca rezervă.
+- `context.target()` poate fi `null`. Este deja filtrată prin `context.canAffect` și vizibilitate directă. Folosește `canAffect` și pentru a filtra victimele efectelor de zonă.
+- Gestionarii rulează pe firul serverului. O excepție este înregistrată în jurnal, iar reîncărcarea pornește totuși.
+
+Reguli pentru mișcare:
+
+- Prioritate: intrarea din `entity_mobility.json`, apoi `registerProfile`, apoi funcțiile de rezolvare în ordinea înregistrării, apoi detectarea automată.
+- Mișcarea este prezisă de client, deci înregistrează pe ambele părți. O funcție de rezolvare este apelată de mai multe ori pe tick: păstreaz-o rapidă, fără efecte secundare și folosește doar date sincronizate.
+- Valorile implicite ale constructorului de profil sunt cele din pachetele de date. `Mode.AUTO` detectează acel mod din clasa entității și din navigare.
+
+## Interogări și control
+
+Metodele de interogare care primesc un `Player` funcționează și pe client, dar doar pentru jucătorul local. `getPossessor` returnează `null` pe client. `release`, `tryPossess` și `setSoulState` trebuie rulate pe firul serverului, altfel aruncă `IllegalStateException`.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| Metodă | Rezultat |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | Starea sufletului jucătorului. |
+| `isGhost` | Vagabond care nu posedă. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | Cine pe cine posedă. Gazda poate fi `null` cât timp încă se încarcă. |
+| `getGhosts(level)`, `getGhosts(server)` | Toate fantomele libere, inclusiv jucătorii în creativ și spectator. |
+| `tryPossess(player, target)` | Posedare de la orice distanță, în rest reguli normale. |
+| `release(player)` | Părăsește gazda, ignorând Emanciparea. |
+| `setSoulState(player, state)` | Schimbă starea sufletului așa cum o face modul. Returnează dacă starea a fost atinsă. |
+
+Mai departe: [evenimente](events.mdx) și o schiță de [addon pentru vânătoarea de fantome](ghost-addon.mdx).

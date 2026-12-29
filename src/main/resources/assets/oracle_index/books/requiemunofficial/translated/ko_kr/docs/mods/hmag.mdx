@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+모드 id는 `hmag`입니다. 선택 사항이며 [버전과 링크](supported.mdx)를 참고하세요. 생물은 등록 id로 표시됩니다.
+
+## 빙의
+
+| 구분 | 생물 |
+| --- | --- |
+| 바로 빙의 가능 (영혼 없음) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| 영혼을 제거하면 빙의 가능 | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| 빙의와 포획 불가 | - |
+
+영혼은 [빈 영혼 그릇](../vessels.mdx)이나 `/requiem soul remove`로 제거합니다. 목록에 없고 차단되지 않은 몹도 그 뒤에는 기본 동작으로 빙의할 수 있습니다.
+
+## 이동
+
+| 이동 | 생물 |
+| --- | --- |
+| 항상 비행 | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| 느리게 낙하, 낙하 피해 없음 | `harpy` |
+| 수생 생물, 땅에서 파닥임 | `savagefang` |
+| 헤엄침 | `drowned_girl`, `swamper` |
+| 물에 뜸 | `melty_monster` |
+| 깡충 뜀 | `slime_girl`, `magical_slime`, `jiangshi` |
+| 무거움 (관성이 더 큼) | `ogre`, `giant_mummy` |
+
+## 능력
+
+두 키는 그 생물에게 빙의한 동안 작동합니다. 대시(—)가 있는 생물은 고유 능력이 없습니다. 데이터 팩으로 이 능력을 바꾸거나 끌 수 있습니다([데이터 팩 능력](../datapacks/possession-abilities.mdx)).
+
+**상태:** 키는 모드 고유의 메커니즘을 그 조건(나이, 체력, 시간대, 손에 든 아이템, 대상과의 거리)과 함께 실행합니다. 조건이 충족되지 않으면 화면에 힌트가 나타납니다. 모드에 그런 메커니즘이 없는 생물은 고유 능력이 없습니다. 자동 서버 테스트로 확인했으며, 게임에서 직접 확인한 것은 드래곤 브레스뿐입니다. 능력 키는 마우스 우클릭과 공유합니다. 주 손이 비어 있고 조준점에 블록이 없어야 하며, 조작 설정에서 다른 키를 지정해도 됩니다.
+
+**고유 능력이 없는 생물:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| 생물 | 공격 키 | 능력 키 | 쿨다운 | 구현 방식 |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | 근접 공격. 보통과 어려움에서는 독, 나약함, 구속도 겁니다. | 9블록 안의 몹에게 독 씨앗 1~3개를 던집니다. 보통과 어려움에서는 터지며 독, 나약함, 구속을 겁니다. | 3초 | 모드 자체 로직 |
+| Banshee (`banshee`) | 근접 공격. 보통과 어려움에서는 허기와 나약함도 겁니다. | 조준한 몹에게 돌진하여 닿으면 때립니다(최대 24블록, 시야 필요). | 1초 | 모드 자체 로직 |
+| Catoblepas (`catoblepas`) | 근접 공격. 보통과 어려움에서는 실명과 구속도 겁니다. | — | — | — |
+| Creeper Girl (`creeper_girl`) | 도화선에 불을 붙이거나 끕니다. 폭발하면 몸이 파괴됩니다. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | 근접 공격. 보통과 어려움에서는 허기, 구속, 채굴 피로도 겁니다. | — | — | — |
+| Cursed Doll (`cursed_doll`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | — | — | — |
+| Dodomeki (`dodomeki`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | — | — | — |
+| Dogu (`dogu`) | 근접 공격. 보통과 어려움에서는 구속과 채굴 피로도 겁니다. | — | — | — |
+| Drowned Girl (`drowned_girl`) | 근접 공격. | 10블록 안의 몹에게 삼지창을 던지며 삼지창은 잃지 않습니다. 주 손에 삼지창이 있어야 합니다. | 2초 | 모드 자체 로직 |
+| Dullahan (`dullahan`) | 근접 공격. 보통과 어려움에서는 나약함도 겁니다. | — | — | — |
+| Dyssomnia (`dyssomnia`) | 1.5초 뒤 24블록 안의 몹에게 마법탄을 쏩니다. 보통과 어려움에서는 실명을 겁니다. | 대상이 16블록 안에 있으면 아군 팬텀 1~2마리(어려움에서는 1~3마리)를 소환합니다. 낮에 트인 하늘 아래이거나 32블록 안에 팬텀이 있으면 불가능합니다. | 2.5초 | 모드 자체 로직 |
+| Ender Executor (`ender_executor`) | 근접 공격. | 24블록 안의 몹에게 마법 광선을 계속 비춥니다. 대상이 시야에 있으면 2초 뒤 피해를 줍니다. 보통과 어려움에서만 가능합니다. | 2.75초 | 모드 자체 로직 |
+| Fortress Keeper (`fortress_keeper`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | 1초 동안 조준한 뒤 9블록 안의 몹에게 폭발하는 마그마탄을 쏩니다. | 3초 | 모드 자체 로직 |
+| Ghastly Seeker (`ghastly_seeker`) | 약한 근접 공격(피해 1). | 1초 동안 충전한 뒤 24블록 안의 몹에게 폭발하는 화염구를 쏩니다. | 3.5초 | 모드 자체 로직 |
+| Ghost (`ghost`) | 근접 공격. | 조준한 몹에게 돌진하여 닿으면 때립니다(최대 32블록, 시야 필요). | 1초 | 모드 자체 로직 |
+| Giant Mummy (`giant_mummy`) | 근접 공격. 보통과 어려움에서는 허기와 구속도 겁니다. | — | — | — |
+| Glaryad (`glaryad`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | — | — | — |
+| Harpy (`harpy`) | 근접 공격. | 2~7블록 떨어진 조준 중인 몹에게 도약합니다. 지상에서만 가능합니다. 도약 자체는 피해를 주지 않습니다. | 1.2초 | 모드 자체 로직 |
+| Hornet (`hornet`) | 근접 공격. 보통과 어려움에서는 독도 겁니다. | 조준한 몹에게 돌진하여 닿으면 때립니다(최대 24블록, 시야 필요). | 1초 | 모드 자체 로직 |
+| Husk Girl (`husk_girl`) | 근접 공격. 빈손일 때는 허기도 걸 수 있습니다. | — | — | — |
+| Imp (`imp`) | 근접 공격. 보통과 어려움에서는 채굴 피로와 나약함도 겁니다. | — | — | — |
+| Jack o' Frost (`jack_frost`) | 근접 공격. | 15블록 안의 몹에게 단단한 눈덩이 3~5개를 연달아 던집니다. | 2초 | 모드 자체 로직 |
+| Jiangshi (`jiangshi`) | 근접 공격. 보통과 어려움에서는 독도 겁니다. | 2~8블록 떨어진 조준 중인 몹에게 도약합니다. 지상에서만 가능합니다. 도약 자체는 피해를 주지 않습니다. | 0.6초 | 모드 자체 로직 |
+| Kasha (`kasha`) | 근접 공격. 보통과 어려움에서는 대상에게 불도 붙입니다. | 2~4블록 떨어진 조준 중인 몹에게 도약합니다. 지상에서만 가능합니다. 도약 자체는 피해를 주지 않습니다. | 0.25초 | 모드 자체 로직 |
+| Kobold (`kobold`) | 근접 공격. 보통과 어려움에서는 채굴 피로도 겁니다. | — | — | — |
+| Lich (`lich`) | 15블록 안의 몹에게 마법탄을 쏩니다. 보통과 어려움에서는 나약함을 겁니다. | 대상이 7.5블록보다 가까우면 아군 벡스 3마리 소환을 시도하며, 실패하면 마법탄을 쏩니다. 16블록 안에 벡스 3마리가 있으면 불가능합니다. | 2초 | 모드 자체 로직 |
+| Magical Slime (`magical_slime`) | 근접 공격. | — | — | — |
+| Melty Monster (`melty_monster`) | 근접 공격. | 8블록 안의 몹에게 작은 화염구를 쏩니다. | 2초 | 모드 자체 로직 |
+| Monolith (`monolith`) | 1초 동안 충전한 뒤 2~15블록 떨어진 몹에게 광선을 계속 비춥니다. 대상이 시야에 있으면 3초 뒤 피해를 주며, 보통과 어려움에서는 나약함, 구속 또는 채굴 피로가 함께 걸립니다. | 대상이 3블록 안에 있으면 1초 뒤 포효합니다: 주변의 모든 것에 피해를 주고 밀쳐냅니다. 보통과 어려움에서는 실명, 구속, 나약함, 채굴 피로도 겁니다. | 1.5초 | 모드 자체 로직 |
+| Necrostalker (`necrotic_reaper`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | — | — | — |
+| Nightwalker (`nightwalker`) | 근접 공격. | 6블록 안의 몹에게 마법탄을 쏩니다. 보통과 어려움에서는 채굴 피로를 겁니다. | 3초 | 모드 자체 로직 |
+| Ogre (`ogre`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | 주변의 비교적 무른 블록 일부를 부숩니다. 보통과 어려움에서만, 그리고 몹 훼손이 허용될 때만 가능합니다. | 0.6초 | 모드 자체 로직 |
+| Redcap (`redcap`) | 근접 공격. | — | — | — |
+| Savagefang (`savagefang`) | 근접 공격. | — | — | — |
+| Scorpion (`scorpion`) | 근접 공격. 보통과 어려움에서는 독도 겁니다. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | 근접 공격. | — | — | — |
+| Slime Girl (`slime_girl`) | 근접 공격. 보통과 어려움에서는 구속도 겁니다. | 2~6블록 떨어진 조준 중인 몹에게 도약합니다. 지상에서만 가능합니다. 도약 자체는 피해를 주지 않습니다. | 0.3초 | 모드 자체 로직 |
+| Snow Canine (`snow_canine`) | 근접 공격. | 2~5블록 떨어진 조준 중인 몹에게 도약합니다. 지상에서만 가능합니다. 도약 자체는 피해를 주지 않습니다. | 0.4초 | 모드 자체 로직 |
+| Spider's Nest (`spider_nest`) | 근접 공격. 보통과 어려움에서는 독과 구속도 겁니다. | 대상이 10블록 안에 있으면 1초 뒤 아군 동굴 거미 1~2마리를 내보냅니다. 12블록 안에 동굴 거미가 6마리 있으면 불가능합니다. | 7.5초 | 모드 자체 로직 |
+| Stray Girl (`stray_girl`) | 근접 공격. | — | — | — |
+| Swamper (`swamper`) | 근접 공격. 보통과 어려움에서는 독과 구속도 겁니다. | 8블록 안의 몹에게 실명시키는 먹물을 뱉습니다. | 3초 | 모드 자체 로직 |
+| Wither Ghost (`wither_ghost`) | 위더를 거는 근접 공격. | 조준한 몹에게 돌진하여 닿으면 때립니다(최대 32블록, 시야 필요). | 1초 | 모드 자체 로직 |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | 위더를 거는 근접 공격. | — | — | — |
+| Zombie Girl (`zombie_girl`) | 근접 공격. | — | — | — |
+
+## 특성, 인벤토리, 음식
+
+| 특성 | 생물 |
+| --- | --- |
+| 익사하지 않음 | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| 화염 면역 | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| 물에 피해를 입음 | `ender_executor`, `melty_monster`, `kasha` |
+| 수중 시야 | `drowned_girl`, `savagefang`, `swamper` |
+| 야간 투시 | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| 아이템 하나 들기 | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| 인간형 좀비: 인벤토리 전체, 방어구 | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| 인간형 스켈레톤: 인벤토리 전체, 방어구, 무료 화살 | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| 날고기로 회복 | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| 식물성 음식으로 회복 | `hornet`, `catoblepas`, `glaryad` |
+| 날생선으로 회복 | `swamper`, `kasha` |
+
+## 제한 사항
+
+- 표의 각 능력은 비공식 1.21.1 포팅(9.0.38)으로 자동 서버 테스트에서 실행했습니다. NeoForge 1.21.1 전용이며 Forge 1.20.1 버전에는 이 데이터가 없습니다.
+- 애니메이션과 시각 효과는 클라이언트에서 확인하지 않았습니다.
+- 이동과 특성은 포팅판을 위해 고른 근사치이며 몹 AI를 그대로 옮긴 것이 아닙니다.
+- 다른 빌드나 포팅은 다른 id를 쓸 수 있으며, 그러면 여기 내용은 적용되지 않습니다.

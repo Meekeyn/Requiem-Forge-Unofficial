@@ -16,7 +16,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 1. 你是游魂，尚未附身，并且没有受到会阻止附身的忏悔影响。
 2. 目标存活、不是玩家，并且没有乘客。
-3. 它**不在**标签 `requiemunofficial:possession/possession_blacklist` 中（首领、幽灵、唤魂师）。
+3. 它**不在**标签 `requiemunofficial:possession/possession_blacklist` 中（首领、幽灵、唤魂师），或者位于 `possession/possessable_bosses` 中（受支持模组的首领）。
 4. 它是**无魂的**：要么在标签 `requiemunofficial:possession/soulless` 中（僵尸、骷髅、傀儡、幻翼、僵尸疣猪兽），要么其灵魂已通过[空灵魂容器](vessels.mdx)或 `/requiem soul remove` 被移除。
 5. 它目前没有被其他人附身。
 
@@ -34,7 +34,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 ## 检测
 
-敌对生物可能会察觉被附身的宿主并发起攻击。游戏规则 `requiem:possessionDetection` 可设为 `DISABLED`、`NORMAL`（默认）或 `HARD`。
+敌对生物可能会察觉被附身的宿主并发起攻击。游戏规则 `requiem:possessionDetection` 可设为 `DISABLED`、`NORMAL`（默认）或 `HARD`。幻翼不会理会正在附身的玩家：它们只猎杀玩家，而处于身体中的玩家会被视为那种生物。
 
 ## 饥饿与饮食
 
@@ -53,6 +53,10 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 宿主能携带什么取决于标签：`inventory/item_users`（手持一件物品）、`inventory/armor_users`、`inventory/inventory_carriers`（整个物品栏）、`inventory/hotbar_carriers`、`inventory/supercrafters`（便携式 3x3 合成）以及 `inventory/armor_banned`。游戏规则 `requiem:possessionKeepInventory`（`NEVER`、`LIVING`、`ALWAYS`）控制灵魂离开时是否保留物品栏。
 
+[受支持模组](mods/overview.mdx)中的类人生物拥有快捷栏、盔甲槽和双手，因此面具人会保留自己的面具。穿戴的盔甲可能不会显示在它们的模型上。
+
+其他模组身体的行走速度被限制在玩家正常速度的 0.7 到 1.3 倍之间，飞行和游泳速度同样设有上限：这些模组自带的速度数值是为它们的 AI 设计的。
+
 ## 视觉
 
 部分宿主的视觉有所不同：`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`、`vision/hemeralopes`。模组内附带了相应的着色器。
@@ -60,3 +64,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 ## 离开宿主
 
 拥有解放效果时，可用解离键（`,`）离开；从无摩擦宿主身上则可随时离开。移植版增加了一个可选按键，用于在任何地方离开（参见[差异](differences.mdx)）。
+
+## 飞行的身体
+
+有翅膀的身体和其他身体一样会行走和坠落。先起跳，再在半空中按一次跳跃键即可起飞；跳跃键上升，Shift 下降。着陆、进入水中或快速双击跳跃键都会结束飞行。大型身体可以直接走上一格高的台阶。

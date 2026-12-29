@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Id do mod `grimoireofgaia`. Opcional; veja [versões e links](supported.mdx). As criaturas são mostradas pelo id de registro.
+
+## Possessão
+
+| Grupo | Criaturas |
+| --- | --- |
+| Podem ser possuídas de imediato (sem alma) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Podem ser possuídas depois que a alma é removida | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Não podem ser possuídas nem capturadas | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+Uma alma é removida com um [Recipiente de alma vazio](../vessels.mdx) ou `/requiem soul remove`. Mobs que não estão listados nem bloqueados também podem ser possuídos depois disso, com o comportamento padrão.
+
+## Movimento
+
+| Movimento | Criaturas |
+| --- | --- |
+| sempre voa | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: somente com uma vassoura na mão) |
+| sempre voa, atravessa paredes | `banshee` |
+| cai devagar, sem dano de queda | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| nada | `cecaelia`, `mermaid`, `sharko` |
+| escala paredes | `arachne` |
+| salta | `toad` |
+| pesado (mais inércia) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Habilidades
+
+As duas teclas funcionam enquanto você possui a criatura. Criaturas com um traço não têm habilidade própria. Um pacote de dados pode mudar ou desativar qualquer uma delas ([habilidades por pacote de dados](../datapacks/possession-abilities.mdx)).
+
+**Estado:** as teclas executam a mecânica do próprio mod com as condições dele (idade, vida, hora do dia, item na mão, distância do alvo); quando uma condição não é atendida, uma dica aparece na tela. Uma criatura sem essa mecânica no mod não tem habilidade própria. Verificado por testes automatizados no servidor; no jogo, somente o sopro de dragão foi confirmado manualmente. A tecla de habilidade usa o mesmo botão direito do mouse: ela exige a mão principal vazia e nenhum bloco sob a mira, ou associe-a a outra tecla nos Controles.
+
+**Sem habilidade própria:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| Criatura | Tecla de ataque | Tecla de habilidade | Recarga | Como é feita |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Ant Salvager (`ant_salvager`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | Dispara um projétil venenoso; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Anubis (`anubis`) | Golpe corpo a corpo que deixa o alvo lento e cego. | Dispara um projétil mágico que causa lentidão; somente com a vida acima de 75%; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Arachne (`arachne`) | Golpe corpo a corpo que deixa o alvo lento. | Dispara uma teia que deixa uma teia de aranha em um bloco; somente com a vida acima de 50%; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Banshee (`banshee`) | Golpe corpo a corpo que põe fogo no alvo. | Investe contra um alvo a mais de 2 blocos e o golpeia ao contato, pondo fogo nele. | 1 s | lógica do próprio mod |
+| Honey Bee (`bee`) | Golpe corpo a corpo que envenena o alvo. | Dispara um projétil venenoso; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Behender (`behender`) | Golpe corpo a corpo. | Dispara um projétil mágico com um efeito aleatório; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Bone Knight (`bone_knight`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Cecaelia (`cecaelia`) | Golpe corpo a corpo que deixa a mineração do alvo lenta. | Dispara uma bolha explosiva; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Centaur (`centaur`) | Golpe corpo a corpo. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão; depois de cair abaixo de 25% de vida, não pode atirar até estar totalmente curado. | 3 s | lógica do próprio mod |
+| Cobble Golem (`cobble_golem`) | Golpe pesado que lança o alvo para o alto. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | Golpe pesado que lança o alvo para o alto. | — | — | — |
+| Creep (`creep`) | Não tem dano corpo a corpo: acende ou apaga o pavio, como a habilidade. | Acende o pavio: o corpo explode e morre em 1,5 segundo; pressione de novo para parar. | 0.5 s | lógica do próprio mod |
+| Cyclops (`cyclops`) | Golpe corpo a corpo que deixa o alvo lento. | — | — | — |
+| Deathword (`deathword`) | Golpe corpo a corpo que faz o alvo levitar. | Invoca um esqueleto, uma aranha ou um zumbi aleatório (um creeper se o mob griefing estiver desativado), até quatro vezes na vida. | 3 s | lógica do próprio mod |
+| Dryad (`dryad`) | Golpe corpo a corpo. | — | — | — |
+| Dullahan (`dullahan`) | Golpe corpo a corpo que deixa o alvo lento. | — | — | — |
+| Dwarf (`dwarf`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão. | 3 s | lógica do próprio mod |
+| Ender Dragon Girl (`ender_dragon_girl`) | Golpe corpo a corpo. | Teletransporta até 16 blocos em direção ao alvo, somente quando ele está a mais de 16 blocos. | 1.5 s | lógica do próprio mod |
+| Ender Eye (`ender_eye`) | Golpe corpo a corpo. | Teletransporta até 16 blocos em direção ao alvo, somente quando ele está a mais de 16 blocos. | 1.5 s | lógica do próprio mod |
+| Flesh Lich (`flesh_lich`) | Golpe corpo a corpo. | Dispara uma bola de fogo; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Gelatinous Slime (`gelatinous_slime`) | Golpe corpo a corpo que envenena o alvo. | — | — | — |
+| Goblin (`goblin`) | Golpe corpo a corpo. | Arremessa uma bomba; somente com uma bomba na mão; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Feral Goblin (`goblin_feral`) | Golpe corpo a corpo; a variante bombardeira se acende ao atingir e explode, morrendo, 1,5 segundo depois. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão. | 3 s | lógica do próprio mod |
+| Gravemite (`gravemite`) | Golpe corpo a corpo. | — | — | — |
+| Gryphon (`gryphon`) | Golpe corpo a corpo que deixa o alvo lento. | Salta sobre o alvo a partir do chão quando ele está a 2-4 blocos. | 0.5 s | lógica do próprio mod |
+| Harpy (`harpy`) | Golpe corpo a corpo que deixa o alvo lento. | Salta sobre o alvo a partir do chão quando ele está a 2-4 blocos; um corpo que começa a fugir abaixo de 25% de vida não pode saltar. | 0.5 s | lógica do próprio mod |
+| Wild Horse (`horse`) | Golpe corpo a corpo. | — | — | — |
+| Hunter (`hunter`) | Golpe corpo a corpo que envenena o alvo. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão. | 3 s | lógica do próprio mod |
+| Kobold (`kobold`) | Golpe corpo a corpo que deixa a mineração do alvo lenta. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão. | 3 s | lógica do próprio mod |
+| Mandragora (`mandragora`) | Golpe corpo a corpo que deixa o alvo lento e causa náusea. | — | — | — |
+| Matango (`matango`) | Golpe corpo a corpo. | — | — | — |
+| Mermaid (`mermaid`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Mimic (`mimic`) | Golpe corpo a corpo que causa Fome. | — | — | — |
+| Minotaur (`minotaur`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Minotaurus (`minotaurus`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão. | 3 s | lógica do próprio mod |
+| Mummy (`mummy`) | Golpe corpo a corpo que causa Fome. | — | — | — |
+| Naga (`naga`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Nine Tails (`nine_tails`) | Golpe corpo a corpo que põe fogo no alvo. | Dispara uma bola de fogo; somente com a vida acima de 75%; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Oni (`oni`) | Golpe corpo a corpo que deixa o alvo lento. | — | — | — |
+| Orc (`orc`) | Golpe corpo a corpo. | Dispara um projétil mágico que causa lentidão; somente com um cajado mágico na mão; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Satyress (`satyress`) | Golpe corpo a corpo que deixa o alvo lento. | — | — | — |
+| Shaman (`shaman`) | Golpe corpo a corpo que envenena o alvo. | Arremessa uma poção arremessável de veneno, somente com a vida acima de 75%. | 3 s | lógica do próprio mod |
+| Sharko (`sharko`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Siren (`siren`) | Golpe corpo a corpo que deixa a mineração do alvo lenta. | Puxa o arco por um segundo e dispara uma flecha; somente com um arco na mão. | 3 s | lógica do próprio mod |
+| Sludge Girl (`sludge_girl`) | Golpe corpo a corpo que envenena e deixa o alvo lento. | — | — | — |
+| Sphinx (`sphinx`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Sporeling (`sporeling`) | Golpe corpo a corpo. | — | — | — |
+| Spriggan (`spriggan`) | Golpe corpo a corpo. | — | — | — |
+| Succubus (`succubus`) | Golpe corpo a corpo que deixa a mineração do alvo lenta e cura o corpo. | — | — | — |
+| Toad (`toad`) | Golpe corpo a corpo que envenena o alvo. | Salta sobre o alvo a partir do chão quando ele está a 2-4 blocos. | 0.5 s | lógica do próprio mod |
+| Valkyrie (`valkyrie`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | — | — | — |
+| Werecat (`werecat`) | Golpe corpo a corpo que deixa o alvo e a mineração dele lentos. | Salta sobre o alvo a partir do chão quando ele está a 2-4 blocos; um corpo que começa a fugir abaixo de 25% de vida não pode saltar. | 0.5 s | lógica do próprio mod |
+| Witch (`witch`) | Golpe corpo a corpo. | Arremessa uma poção arremessável escolhida pela distância e pelo estado do alvo. | 3 s | lógica do próprio mod |
+| Wither Cow (`wither_cow`) | Golpe corpo a corpo que aplica o efeito Wither no alvo. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | Golpe corpo a corpo. | Dispara um projétil mágico do seu livro; somente com um livro de feitiços na mão secundária; o próximo tiro fica pronto em 1-3 segundos, mais tarde quanto mais longe o alvo. | 1 s | lógica do próprio mod |
+| Yuki-Onna (`yuki_onna`) | Golpe corpo a corpo que deixa o alvo lento. | — | — | — |
+
+Uma bruxa possuída continua preparando poções na sua mão, mas nunca as bebe por você. Uma nova só aparece em uma mão vazia (ou no lugar de um frasco vazio), 5 segundos depois que a anterior sumir. Uma poção preparada não pode ser estocada: ela fica no espaço da barra de atalhos onde apareceu até você bebê-la, e some se você a mover ou largar, ou deixar o corpo. Nenhum frasco vazio sobra depois de bebê-la. Ela só voa enquanto houver uma vassoura em alguma das mãos; sem vassoura, ela anda. Com a vassoura na mão principal não aparecem poções, então deixe-a na mão secundária para ter as duas coisas.
+
+## Características, inventário e comida
+
+| Característica | Criaturas |
+| --- | --- |
+| Não se afogam | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Imunes ao fogo | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| Enxergam debaixo d'água | `cecaelia`, `mermaid`, `sharko` |
+| Visão noturna | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Seguram um item | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| No grupo dos golens | `cobble_golem`, `cobblestone_golem` |
+| Curam-se com carne crua | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Curam-se com comida vegetal | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Curam-se com peixe cru | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Limitações
+
+- Todas as habilidades da tabela foram executadas em testes automatizados com o mod instalado; as animações e a aparência não foram conferidas visualmente. Somente NeoForge 1.21.1: a versão Forge 1.20.1 não tem esses dados.
+- O movimento e as características são aproximações escolhidas para o port, não cópias da IA do mob.
+- O mod está em alpha nas duas versões, os ids podem mudar. Mercadores não podem ser possuídos.

@@ -77,5 +77,16 @@ summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"remov
 | `extras.ichorVesselUseConditions` | false | **仅限移植版。** 收复需要有缺失的生命值；损耗和忏悔灵液无法饮用。 |
 | `possession.allowUnconditionalPossessionExit` | false | **仅限移植版。** 启用 `V` 键。 |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **仅限移植版。** 活着的残魂可以用 `,` 离开自己的身体。 |
+| `possession.ignoreAbilityConditions` | false | **仅限移植版。** 其他模组身体的能力无需满足其条件（生命值阈值、水中、地面或空中、最小距离、储存资源、食物、模组自身的充能）即可发动。攻击需要目标时仍然需要目标；在其天然环境之外，部分动画可能提前停止。 |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | 灵魂捕获几率的倍率。 |
+| `possession.possessAnyMob` | false | 附身黑名单之外的所有活体生物都可以被附身。 |
+| `possession.extraPossessableEntities` | [] | 额外可被附身的实体 id 或 `#tags`。 |
+| `possession.extraUnpossessableEntities` | [] | 永远无法被附身的实体 id 或 `#tags`。 |
+| `aggro.aggroOnRelease` | HOST | 当灵魂离开身体时，正在猎杀该身体的敌对生物如何行动。 |
+| `aggro.rememberPlayerHostility` | true | 已经在追杀玩家的怪物会转而追杀被附身的身体。 |
+| `compat.curios.hostMode` | HUMANOID_ONLY | 哪些身体可以佩戴 Curios 饰品。 |
+| `compat.curios.extraAccessoryCarriers` | [] | 额外在饰品方面视为类人的 id 或 `#tags`。 |
+| `compat.curios.respectDropRules` | true | 遵循 Curios 及其他模组的掉落规则。 |
+| `compat.curios.dropOnHostDeath` | true | 被附身的身体死亡时掉落其佩戴的饰品。 |
 
 仅客户端选项**华丽的无形体着色器渲染**（`fancyDemonRender`，默认开启）位于同一个设置界面中。它会切换无形灵魂上显示的特殊视觉效果，如果影响帧数，可以将其关闭。

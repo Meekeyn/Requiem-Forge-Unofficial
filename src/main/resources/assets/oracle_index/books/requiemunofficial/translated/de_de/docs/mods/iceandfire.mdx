@@ -1,0 +1,87 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+Mod-ID `iceandfire`. Optional; siehe [Versionen und Links](supported.mdx). Kreaturen werden mit ihrer Registry-ID angezeigt.
+
+## Besessenheit
+
+| Gruppe | Kreaturen |
+| --- | --- |
+| Sofort besitzbar (seelenlos) | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Besitzbar nach dem Entfernen der Seele | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal`, `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_queen` |
+| Kann nicht besessen oder eingefangen werden | `myrmex_swarmer`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+Eine Seele wird mit einem [Leeren Seelengefäß](../vessels.mdx) oder `/requiem soul remove` entfernt. Mobs, die nicht aufgeführt und nicht blockiert sind, können danach ebenfalls besessen werden, mit Standardverhalten.
+
+## Bewegung
+
+| Bewegung | Kreaturen |
+| --- | --- |
+| fliegt immer | `pixie`, `ghost` |
+| kann fliegen | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| kann fliegen, klettert Wände | `myrmex_royal` |
+| Wasserkreatur | `hippocampus` |
+| schwimmt | `siren` |
+| klettert Wände | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| schwer (mehr Trägheit) | `troll` |
+
+## Fähigkeiten
+
+Beide Tasten wirken, während du die Kreatur besitzt. Kreaturen mit einem Strich haben keine eigene Fähigkeit. Ein Datenpaket kann jede davon ändern oder deaktivieren ([Datenpaket-Fähigkeiten](../datapacks/possession-abilities.mdx)).
+
+**Status:** Die Tasten führen die eigenen Mechaniken der Mod mit deren Bedingungen aus (Alter, Gesundheit, Tageszeit, Gegenstand in der Hand, Entfernung zum Ziel); ist eine Bedingung nicht erfüllt, erscheint ein Hinweis auf dem Bildschirm. Eine Kreatur ohne solche Mechanik in der Mod hat keine eigene Fähigkeit. Geprüft durch automatisierte Servertests; im Spiel wurde nur der Drachenatem von Hand bestätigt. Die Fähigkeitstaste teilt sich die rechte Maustaste: Sie braucht eine leere Haupthand und keinen Block unter dem Fadenkreuz, oder du belegst sie in der Steuerung auf eine andere Taste.
+
+**Keine eigene Fähigkeit:** Dread Beast, Dread Ghoul, Dread Knight Horse, Dread Knight, Dread Scuttler, Dread Thrall, Ghost, Hippocampus, Hippogryph, Pixie.
+
+| Kreatur | Angriffstaste | Fähigkeitstaste | Abklingzeit | Umsetzung |
+| --- | --- | --- | --- | --- |
+| Amphithere (`amphithere`) | Beißt, peitscht mit dem Schwanz oder schlägt mit den Flügeln. Nur Erwachsene. | Schlägt mit den Flügeln gegen ein Ziel innerhalb von 5 Blöcken mit dem halben Angriffsschaden. Nur Erwachsene. | 1.5 s | Logik der Mod |
+| Cockatrice (`cockatrice`) | Pickt nach dem Ziel oder springt es an; nur aus der Nähe. | Starrt 4 Sekunden lang ein 4 bis 16 Blöcke entferntes Ziel an: Ausdörrung, Langsamkeit und Übelkeit, solange ihr euch anseht. | 4 s | Logik der Mod |
+| Cyclops (`cyclops`) | Tritt das Ziel weit weg oder stampft darauf; nur aus der Nähe. | Packt ein nahes Ziel und beißt es. Kann keine Drachen, Verwüster oder von Spielern besessene Körper hochheben. | 2 s | Logik der Mod |
+| Death Worm (`deathworm`) | Beißt das Ziel; ein Wurm mit Größe über 1 sprengt manchmal den Boden auf. | Springt ein 2 bis 12 Blöcke entferntes Ziel an und beißt es beim Landen in der Nähe. Nur von Sand aus. | 4 s | Logik der Mod |
+| Dread Beast (`dread_beast`) | Beißt das Ziel. | — | — | — |
+| Dread Ghoul (`dread_ghoul`) | Schlitzt mit seinen Klauen. | — | — | — |
+| Dread Knight Horse (`dread_horse`) | Trifft das Ziel schwach. | — | — | — |
+| Dread Knight (`dread_knight`) | Schlägt mit seinem Schwert. | — | — | — |
+| Dread Lich (`dread_lich`) | Trifft das Ziel schwach. | Beschwört einen Schreckensdiener, bis zu fünf. Braucht ein Ziel und den Lich-Stab in der Hand. | 5 s | Logik der Mod |
+| Dread Scuttler (`dread_scuttler`) | Beißt das Ziel. | — | — | — |
+| Dread Thrall (`dread_thrall`) | Schlägt mit seiner Waffe. | — | — | — |
+| Fire Dragon (`fire_dragon`) | Beißt, was du ansiehst, mit dem Reiterbiss der Mod; Reichweite und Schaden wachsen mit dem Drachen. | Der eigene Reiteratem der Mod für 5 Sekunden: Strahl oder Ladung, Reichweite und Schaden je nach Drachenstufe. Schlüpflinge können nicht atmen. | 5 s | Logik der Mod |
+| Ghost (`ghost`) | Trifft das Ziel; nur aus nächster Nähe. | — | — | — |
+| Gorgon (`gorgon`) | Schlägt das Ziel; ein geblendetes Ziel wird zusätzlich vergiftet. | Versteinert ein Ziel innerhalb von 15 Blöcken, unabhängig von seiner Gesundheit. Ihr müsst euch ansehen; wirkt nicht bei geblendeten Zielen oder mit Augenbinde und nicht bei von Spielern besessenen Körpern. | 2 s | Logik der Mod |
+| Hippocampus (`hippocampus`) | Trifft das Ziel schwach. | — | — | — |
+| Hippogryph (`hippogryph`) | Beißt oder schleudert das Ziel mit den Krallen in die Luft; nur aus der Nähe. | — | — | — |
+| Hydra (`hydra`) | Mehrere Köpfe beißen und vergiften ein näher als 6 Blöcke stehendes Ziel stark. | Die Köpfe spucken 3 Sekunden lang Gift auf ein 6 bis 24 Blöcke entferntes Ziel. | 3.75 s | Logik der Mod |
+| Ice Dragon (`ice_dragon`) | Beißt, was du ansiehst, mit dem Reiterbiss der Mod; Reichweite und Schaden wachsen mit dem Drachen. | Der eigene Reiteratem der Mod für 5 Sekunden: Strahl oder Ladung, Reichweite und Schaden je nach Drachenstufe. Schlüpflinge können nicht atmen. | 5 s | Logik der Mod |
+| Lightning Dragon (`lightning_dragon`) | Beißt, was du ansiehst, mit dem Reiterbiss der Mod; Reichweite und Schaden wachsen mit dem Drachen. | Der eigene Reiteratem der Mod für 5 Sekunden: Strahl oder Ladung, Reichweite und Schaden je nach Drachenstufe. Schlüpflinge können nicht atmen. | 5 s | Logik der Mod |
+| Pixie (`pixie`) | Trifft das Ziel schwach. | — | — | — |
+| Sea Serpent (`sea_serpent`) | Beißt das Ziel innerhalb von 7 Blöcken. | Springt aus dem Wasser und verletzt beim Wiedereintauchen alle ringsum. Nur an der Oberfläche, mit offenem Wasser voraus. | 7.5 s | Logik der Mod |
+| Siren (`siren`) | Beißt das Ziel oder zieht es näher; beendet den Gesang. | Singt und lockt Spieler und Dorfbewohner innerhalb von 50 Blöcken an, bis einer nahe kommt; zum Beenden erneut drücken. Nur an Land; Ohrstöpsel schützen. | 100 s | Logik der Mod |
+| Stymphalian Bird (`stymphalian_bird`) | Pickt nach dem Ziel; nur aus nächster Nähe. | Geht in Flügelpose und feuert zwei Salven von je vier Bronzefedern auf ein 2 bis 15 Blöcke entferntes Ziel. | 1.5 s | Logik der Mod |
+| Troll (`troll`) | Schlägt das Ziel mit seiner Waffe; nur innerhalb von 2 Blöcken. | Schmettert auf den Boden, wenn das Ziel 2 bis 5 Blöcke entfernt ist; die Wucht verletzt alle nahe am Einschlag, zerstört aber keine Blöcke. Die Spielregel mobGriefing muss aktiv sein. | 1.75 s | Logik der Mod |
+
+## Eigenschaften, Inventar und Nahrung
+
+| Eigenschaft | Kreaturen |
+| --- | --- |
+| Ertrinkt nicht | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Feuerimmun | `ghost` |
+| Sieht unter Wasser | `siren`, `hippocampus` |
+| Nachtsicht | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Hält einen Gegenstand | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| Heilt mit rohem Fleisch | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Heilt mit pflanzlicher Nahrung | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| Heilt mit rohem Fisch | `siren` |
+
+Große Drachen haben während der Besessenheit ein 3×3-Handwerksraster und ein Hauptinventar.
+
+## Einschränkungen
+
+- Jede Fähigkeit in der Tabelle wurde in automatisierten Tests mit installierter Mod ausgeführt; Animationen und Aussehen wurden nicht per Augenschein geprüft. Nur NeoForge 1.21.1: Die Version für Forge 1.20.1 hat keine solchen Daten.
+- Bewegung und Eigenschaften sind für den Port gewählte Näherungen, keine Kopien der Mob-KI.
+- Die IDs stammen aus dem originalen 1.20-Quellcode. Die Community Edition hat keine Myrmex und verwendet eigene Klassen; die ID des ExtraTortik-Ports ist ungeprüft. Drachen und die anderen großen Kreaturen können nach dem Entfernen der Seele besessen werden.

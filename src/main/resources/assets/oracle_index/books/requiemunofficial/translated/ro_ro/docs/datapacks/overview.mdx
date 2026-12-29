@@ -6,7 +6,7 @@ related_items: []
 
 # Pachete de date: prezentare generală
 
-Requiem este bazat pe date. Tot ce urmează poate fi schimbat cu un pachet de date obișnuit (`data/<namespace>/...`), fără cod Java. Pachetele se reîncarcă cu `/reload`.
+Requiem este bazat pe date. Tot ce urmează poate fi schimbat cu un pachet de date obișnuit (`.../data/<namespace>/...`), fără cod Java. Pentru a extinde etichetele proprii ale modului (de exemplu `possession/soulless`), folderul trebuie să fie exact `data/requiemunofficial/...` (sau `data/requiem/...`); vezi [Setările unei creaturi](mob-parameters.mdx). Pachetele se reîncarcă cu `/reload`.
 
 ## Ce este generic și ce este specific Requiem
 
@@ -27,7 +27,9 @@ Acestea există doar în acest mod și sunt adevărata suprafață de configurar
 | Pagină | Folder sau fișier | Controlează |
 | --- | --- | --- |
 | [Abilități](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Ce pot face sufletele și gazdele. |
+| [Abilități de posedare](possession-abilities.mdx) | `requiem/possession_abilities` | Ce face o gazdă la tastele de atac și de abilitate. |
 | [Etichete](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Ce mobi sunt gazde, care poartă obiecte, diete, vedere, blocurile obeliscului. |
+| [Setările unei creaturi](mob-parameters.mdx) | etichete, `entity_mobility.json`, `mob_items` | O carte de rețete pentru o creatură: posedare, inventar, armură, foame, dietă. |
 | [Obiecte pentru mobi](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Ce mănâncă mobii posedați, cu ce se vindecă și cum sunt vindecați mort-viii. |
 | [Reînvieri](resurrections.mdx) | `requiem_resurrections` | Cum devine o rămășiță pe moarte un zombi, husk, înecat sau schelet. |
 | [Mobilitatea entităților](mobility.mdx) | `entity_mobility.json` | Zborul, înotul, cățăratul și gravitația gazdelor. |

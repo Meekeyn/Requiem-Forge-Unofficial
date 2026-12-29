@@ -77,5 +77,16 @@ Het algemene configuratiebestand van de mod (`requiemunofficial-common.toml` in 
 | `extras.ichorVesselUseConditions` | false | **Alleen in de port.** Terugwinning vereist ontbrekende gezondheid; Slijtage- en Boetedoening-ichor kunnen niet worden gedronken. |
 | `possession.allowUnconditionalPossessionExit` | false | **Alleen in de port.** Schakelt de `V`-toets in. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Alleen in de port.** Een levend overblijfsel mag zijn eigen lichaam verlaten met `,`. |
+| `possession.ignoreAbilityConditions` | false | **Alleen in de port.** Vaardigheden van lichamen uit andere mods worden geactiveerd zonder hun voorwaarden (gezondheidsdrempel, water, grond of lucht, minimale afstand, opgeslagen voorraad, voedsel, de eigen herlaadtijd van de mod). Een doelwit is nog steeds nodig waar de aanval dat vereist; sommige animaties kunnen buiten hun natuurlijke omgeving vroeg stoppen. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Vermenigvuldiger voor de kans op zielenvangst. |
+| `possession.possessAnyMob` | false | Elke levende mob buiten de zwarte lijst voor bezit kan worden bezeten. |
+| `possession.extraPossessableEntities` | [] | Extra entiteits-id's of `#tags` die kunnen worden bezeten. |
+| `possession.extraUnpossessableEntities` | [] | Entiteits-id's of `#tags` die nooit kunnen worden bezeten. |
+| `aggro.aggroOnRelease` | HOST | Wat vijandige mobs die op een bezeten lichaam jagen doen wanneer de ziel het verlaat. |
+| `aggro.rememberPlayerHostility` | true | Monsters die al op de speler jagen, schakelen over op het bezeten lichaam. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Welke lichamen Curios-accessoires dragen. |
+| `compat.curios.extraAccessoryCarriers` | [] | Extra id's of `#tags` die voor accessoires als mensachtig gelden. |
+| `compat.curios.respectDropRules` | true | De dropregels van Curios en andere mods volgen. |
+| `compat.curios.dropOnHostDeath` | true | Accessoires van een bezeten lichaam vallen wanneer het sterft. |
 
 De optie **Fraaie onstoffelijke shaderweergave** (`fancyDemonRender`, standaard aan), alleen voor de client, staat in hetzelfde instellingenscherm. Ze schakelt het speciale visuele effect op de onstoffelijke ziel in of uit en kan worden uitgezet als het fps kost.

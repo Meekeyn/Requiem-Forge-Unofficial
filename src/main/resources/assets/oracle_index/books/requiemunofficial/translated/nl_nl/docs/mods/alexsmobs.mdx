@@ -6,40 +6,114 @@ related_items: []
 
 # Alex's Mobs
 
+> [!IMPORTANT]
+> Versies en links: [Ondersteunde mods](supported.mdx). De Forge 1.20.1-branch is ontwikkeld met Alex's Mobs 1.22.9 en Citadel 2.6.3. Op NeoForge 1.21.1 bestaan alleen onofficiële ports en forks, en **geen ervan is in het spel getest** met Requiem. Een port met hernoemde methoden behoudt de effecten maar verliest stilletjes de animaties; een port met een andere mod-id krijgt niets.
+
 Mod-id `alexsmobs`. Items gelden alleen wanneer deze mod is geïnstalleerd.
 
 Wezens met data: **101**.
 
-## Vaardigheden (uit de code)
+## Vaardigheden
 
-Alex's Mobs wordt alleen op registry-id herkend, zonder compileerafhankelijkheid. Animatieaanroepen gebruiken reflectie en mislukken stil als namen afwijken. Effecten van de **aanvalstoets**:
+Beide toetsen werken terwijl je het wezen bezit. Wezens met een streepje hebben geen eigen vaardigheid. Een datapack kan elk hiervan wijzigen of uitschakelen ([datapackvaardigheden](../datapacks/possession-abilities.mdx)).
 
-| Groep | Wezens | Effect |
-| --- | --- | --- |
-| Vuurballen | `sunbird`, `straddler` | Kleine vuurbal (sunbird) of grote vuurbal (straddler), ook naar voren zonder doelwit (bereik 15, afkoeltijd 24) |
-| Windvlaag | `guster` | Terugslag, Traagheid 50 ticks, 4 schade; windvlaag naar voren in een straal van 6 blokken zonder doelwit |
-| Trap | `kangaroo` | Trap of stoot, terugslag en optillen, 3 schade |
-| Teleporterende aanvallers | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Teleporteer ongeveer 1,8 blokken achter het doelwit, daarna 3 schade |
-| Vergif | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Vergif 100 ticks (rattlesnake sterker) |
-| Vertragende grijpers | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Trek het doelwit naar je toe, Traagheid 60 ticks (sterk) |
-| Koud en donker | `froststalker`, `skreecher` | Traagheid plus bevriezing (froststalker), Duisternis plus Traagheid (skreecher) |
-| Status | `skunk` Blindheid en Misselijkheid; `soul_vulture` Wither; `crimson_mosquito` Zwakte en geneest jou 2 | |
-| Walvissen | `cachalot_whale`, `orca` | Terugslag en naar beneden duwen |
-| Stormlopers | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Rennen op het doelwit af |
-| Zware slagers | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Sterkere terugslag en optillen (rhinoceros, elephant, void_worm het sterkst) |
+**Status:** de toetsen voeren de eigen mechanieken van de mod uit, met de bijbehorende voorwaarden (leeftijd, gezondheid, tijdstip, voorwerp in de hand, afstand tot het doelwit); als niet aan een voorwaarde is voldaan, verschijnt er een hint op het scherm. Een wezen zonder zo'n mechaniek in de mod heeft geen eigen vaardigheid. Gecontroleerd met geautomatiseerde servertests; in het spel is alleen de drakenadem handmatig bevestigd. De vaardigheidstoets deelt de rechtermuisknop: daarvoor is een lege hoofdhand nodig en geen blok onder het dradenkruis, of wijs hem in Besturing aan een andere toets toe.
 
-**Vaardigheidstoets:**
+**Geen eigen vaardigheid:** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad.
 
-| Wezen | Actie | Afkoeltijd |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Teleporteer tot 32 blokken naar voren | 40 |
-| `guster` | Windvlaag naar voren | 30 |
-| `kangaroo` | Sprong (1.2 vooruit, 0.7 omhoog) | 30 |
-| `roadrunner`, `gazelle` | Verre sprong (1.8 vooruit, 0.25 omhoog) | 40 |
-
-**Passieve regels:** de groep vuurbestendige wezens die waterschade krijgen (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) krijgt Vuurbestendigheid, kan in lava zwemmen en krijgt waterschade. Waterademers (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) ademen water. Met nachtogen: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Sprongkracht: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
-
-Genezend voedsel (data): planteneters eten planten, vleeseters rauw vlees, viseters rauwe vis.
+| Wezen | Aanvalstoets | Vaardigheidstoets | Afkoeltijd | Hoe het gemaakt is |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | Opent zijn kaken en klapt ze dicht; het doelwit moet heel dichtbij zijn. | — | — | — |
+| Anaconda (`anaconda`) | Gewone nabije aanval. | Kronkelt zich om een doelwit ernaast en wurgt het; sluip om los te laten. Niet voor zeer brede doelwitten. | 1 s | eigen logica van de mod |
+| Anteater (`anteater`) | Haalt uit met zijn klauwen en slaat het doelwit opzij. | Likt een bladsnijdersmier in de buurt op en geneest; tot drie op rij. | 2 s | eigen logica van de mod |
+| Bald Eagle (`bald_eagle`) | Gewone nabije aanval. | Duikt tijdens de vlucht: raakt het doelwit of voert kleine prooi mee; druk opnieuw om die te laten vallen. | 3 s | eigen logica van de mod |
+| Banana Slug (`banana_slug`) | Gewone nabije aanval. | — | — | — |
+| Bison (`bison`) | Stoot het doelwit en werpt het terug. | Krabt over de grond, stormt dan aan en werpt het doelwit omhoog. Volwassenen op land, doelwit minstens 5 blokken ver. | 2 s | eigen logica van de mod |
+| Blobfish (`blobfish`) | Gewone nabije aanval. | — | — | — |
+| Blue Jay (`blue_jay`) | Gewone nabije aanval. | Zingt en laat monsters in de buurt oplichten. Vereist zaden in de hand of in de buurt. | 2 s | eigen logica van de mod |
+| Bone Serpent (`bone_serpent`) | Gewone nabije aanval. | Springt uit lava of water op het doelwit. | 4 s | eigen logica van de mod |
+| Bunfungus (`bunfungus`) | Beukt of stoot met de buik op het doelwit en monsters in de buurt. | Springt vanaf de grond op een doelwit op minstens 5 blokken en raakt het in de lucht. | 0,5 s | eigen logica van de mod |
+| Cachalot Whale (`cachalot_whale`) | Gewone nabije aanval. | Ramt het doelwit waar je naar kijkt en grijpt een reuzeninktvis. Beide moeten in water zijn. | 5 s | eigen logica van de mod |
+| Caiman (`caiman`) | Bijt, schudt en trekt aan het doelwit. | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | Krabt het doelwit en slaat het terug. | Gooit een steen naar het doelwit, of een oude pijl als het die heeft. | 1 s | eigen logica van de mod |
+| Catfish (`catfish`) | Gewone nabije aanval. | Slikt een kleine mob in als het groot is, of voorwerpen als het kleiner is, en spuugt ze later uit. Slikt alleen in water. | 3 s | eigen logica van de mod |
+| Cave Centipede (`centipede_head`) | Bijt en vergiftigt het doelwit zwaar. | — | — | — |
+| Cockroach (`cockroach`) | Gewone nabije aanval. | — | — | — |
+| Comb Jelly (`comb_jelly`) | Gewone nabije aanval. | — | — | — |
+| Cosmaw (`cosmaw`) | Bijt het doelwit. | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | Gewone nabije aanval. | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | Zuigt bloed uit het doelwit en slaat tot vier druppels op. | Spuugt een druppel opgeslagen bloed op het doelwit. Vereist bloed uit zijn aanval. | 1 s | eigen logica van de mod |
+| Crocodile (`crocodile`) | Haalt uit met zijn kaken en houdt prooi vast die smaller is dan hijzelf. | Doodsrol: verscheurt prooi die al in zijn kaken zit. Alleen in water. | 2 s | eigen logica van de mod |
+| Crow (`crow`) | Gewone nabije aanval. | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | Gewone nabije aanval. | — | — | — |
+| Dropbear (`dropbear`) | Bijt het doelwit of haalt ernaar uit; een val van meer dan 3 blokken treft bij de landing iedereen eromheen. | — | — | — |
+| Elephant (`elephant`) | Slingert het doelwit weg met zijn slurf of stampt erop. | Stormt op het doelwit af en raakt iedereen in de weg. Alleen volwassenen met slagtanden. | 20 s | eigen logica van de mod |
+| Emu (`emu`) | Krabt het doelwit twee keer. | — | — | — |
+| Endergrade (`endergrade`) | Gewone nabije aanval. | — | — | — |
+| Enderiophage (`enderiophage`) | Gewone nabije aanval. | — | — | — |
+| Farseer (`farseer`) | Slaat een nabij doelwit met zijn handen. | Vuurt een reeks laserschoten op een zichtbaar doelwit op meer dan 2 blokken. Niet terwijl hij verblind is. | 5 s | eigen logica van de mod |
+| Flutter (`flutter`) | Schiet een pollenbal op het doelwit. Alleen volwassenen. | — | — | — |
+| Fly (`fly`) | Gewone nabije aanval. | — | — | — |
+| Flying Fish (`flying_fish`) | Gewone nabije aanval. | — | — | — |
+| Frilled Shark (`frilled_shark`) | Bijt en veroorzaakt leegbloeden. | — | — | — |
+| Froststalker (`froststalker`) | Bijt, haalt uit of duwt het doelwit. | Schudt ijssplinters in alle richtingen af en kan zijn stekels verliezen. Vereist stekels. | 4 s | eigen logica van de mod |
+| Gazelle (`gazelle`) | Gewone nabije aanval. | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | Haalt uit naar het doelwit. | — | — | — |
+| Giant Squid (`giant_squid`) | Gewone nabije aanval. | Grijpt een doelwit binnen 7 blokken en verplettert het tot 10 seconden. Alleen in water. | 2 s | eigen logica van de mod |
+| Gorilla (`gorilla`) | Slaat het doelwit met zijn vuisten. | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | Haalt uit met zijn klauwen en slaat het doelwit opzij. | — | — | — |
+| Guster (`guster`) | Schiet zand op het doelwit. | Tilt een doelwit ernaast op en laat het rondtollen. | 3,25 s | eigen logica van de mod |
+| Hammerhead Shark (`hammerhead_shark`) | Gewone nabije aanval. | — | — | — |
+| Hummingbird (`hummingbird`) | Gewone nabije aanval. | Bestuift de bloem of het gewas waar je naar kijkt; elke vierde keer groeit een gewas. Alleen volwassenen. | 10 s | eigen logica van de mod |
+| Jerboa (`jerboa`) | Gewone nabije aanval. | — | — | — |
+| Kangaroo (`kangaroo`) | Schopt of stompt het doelwit. | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | Bijt en vergiftigt het doelwit. | — | — | — |
+| Laviathan (`laviathan`) | Gewone nabije aanval. | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | Bijt het doelwit. | — | — | — |
+| Lobster (`lobster`) | Gewone nabije aanval. | — | — | — |
+| Maned Wolf (`maned_wolf`) | Gewone nabije aanval. | Schudt en lokt dieren met zijn geur. Vereist een appel in de hand of in de buurt. | 6,5 s | eigen logica van de mod |
+| Mantis Shrimp (`mantis_shrimp`) | Stompt met enorme terugslag; zet doelwitten buiten het water in brand. | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | Gewone nabije aanval. | Camoufleert zich als het blok eronder; een getemde jaagt een doelwit angst aan door andere mobs na te bootsen. | 10 s | eigen logica van de mod |
+| Mimicube (`mimicube`) | Gewone nabije aanval. | Gooit een drietand naar het doelwit. Vereist een drietand in de hand. | 1,5 s | eigen logica van de mod |
+| Moose (`moose`) | Slaat met zijn gewei. | — | — | — |
+| Mudskipper (`mudskipper`) | Spuugt een modderbal op een doelwit binnen 8 blokken. | — | — | — |
+| Mungus (`mungus`) | Gewone nabije aanval. | Schijnt 10 seconden een straal op een paddenstoel zoals de zijne en verspreidt die, waarbij één paddenstoel van zijn rug wordt verbruikt. | 60 s | eigen logica van de mod |
+| Murmur (`murmur`) | Gewone nabije aanval. | Stuurt zijn kop om het doelwit 8 seconden te bijten. | 3 s | eigen logica van de mod |
+| Murmur (`murmur_head`) | Gewone nabije aanval. | — | — | — |
+| Orca (`orca`) | Bijt het doelwit; in water kan hij ook met zijn staart slaan. | Springt uit het water op een doelwit bij het oppervlak. | 4 s | eigen logica van de mod |
+| Platypus (`platypus`) | Gewone nabije aanval. | Graaft voorwerpen uit de bodem terwijl je op je plek blijft. In water, vereist redstone in de hand of in de buurt. | 5 s | eigen logica van de mod |
+| Potoo (`potoo`) | Gewone nabije aanval. | — | — | — |
+| Raccoon (`raccoon`) | Krabt het doelwit. | — | — | — |
+| Rain Frog (`rain_frog`) | Gewone nabije aanval. | — | — | — |
+| Rattlesnake (`rattlesnake`) | Bijt van dichtbij en vergiftigt. | — | — | — |
+| Rhinoceros (`rhinoceros`) | Haalt uit of slingert doelwitten weg met zijn hoorn en brengt het drankje aan dat erop is gesmeerd. | — | — | — |
+| Roadrunner (`roadrunner`) | Gewone nabije aanval. | — | — | — |
+| Rocky Roller (`rocky_roller`) | Gewone nabije aanval. | Rolt vooruit; met een doelwit verwondt hij iedereen die hij raakt en veroorzaakt een beving als hij tegen een muur botst. | 1 s | eigen logica van de mod |
+| Sea Bear (`sea_bear`) | Takelt een doelwit toe dat in water is; een zandcirkel beschermt ertegen. | — | — | — |
+| Seagull (`seagull`) | Gewone nabije aanval. | — | — | — |
+| Seal (`seal`) | Gewone nabije aanval. | — | — | — |
+| Shoebill (`shoebill`) | Pikt het doelwit. | Vangt visbuit door ongeveer 2 seconden stil in water te staan, eens per 1 tot 2 minuten. | 90 s | eigen logica van de mod |
+| Skelewag (`skelewag`) | Steekt het doelwit of haalt meerdere keren om zich heen uit. | — | — | — |
+| Skreecher (`skreecher`) | Gewone nabije aanval. | — | — | — |
+| Skunk (`skunk`) | Gewone nabije aanval. | Sproeit achter zich, veroorzaakt misselijkheid en laat vlekken achter; keer je rug naar de vijand. Alleen volwassenen. | 15 s | eigen logica van de mod |
+| Snow Leopard (`snow_leopard`) | Haalt uit met een poot en slaat het doelwit opzij. | Springt op een doelwit op meer dan 4 blokken voor 2,5 keer de schade. Alleen volwassenen. | 1 s | eigen logica van de mod |
+| Soul Vulture (`soul_vulture`) | Gewone nabije aanval. | Duikt tijdens de vlucht op het doelwit; geneest als hij gewond is en niet vol zielen zit. | 10 s | eigen logica van de mod |
+| Spectre (`spectre`) | Gewone nabije aanval. | — | — | — |
+| Straddler (`straddler`) | Lanceert een stradpole op het doelwit. | — | — | — |
+| Stradpole (`stradpole`) | Gewone nabije aanval. | — | — | — |
+| Sugar Glider (`sugar_glider`) | Gewone nabije aanval. | — | — | — |
+| Sunbird (`sunbird`) | Gewone nabije aanval. | Verbrandt ondoden in de buurt met zonlicht en vervloekt phantoms. Werkt alleen als ze dichtbij zijn. | 5 s | eigen logica van de mod |
+| Tarantula Hawk (`tarantula_hawk`) | Steekt en veroorzaakt een verzwakkende steek; een al gestoken doelwit wordt alleen gebeten. | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | Bijt en slaat het doelwit terug. | Huilt en jaagt monsters weg. Vereist rot vlees in de hand of in de buurt. | 4 s | eigen logica van de mod |
+| Terrapin (`terrapin`) | Gewone nabije aanval. | Draait in zijn schild rond en kaatst van muren; volwassenen verwonden iedereen die ze raken. Alleen op land. | 5 s | eigen logica van de mod |
+| Tiger (`tiger`) | Slaat het doelwit met een poot. | Springt vanaf de grond op een doelwit binnen 12 blokken, pint het vast en takelt het tot 5 seconden toe; sluip om los te laten. | 3,5 s | eigen logica van de mod |
+| Toucan (`toucan`) | Gewone nabije aanval. | — | — | — |
+| Triops (`triops`) | Gewone nabije aanval. | — | — | — |
+| Tusklin (`tusklin`) | Doorboort of slingert het doelwit weg met zijn slagtanden. | — | — | — |
+| Underminer (`underminer`) | Gewone nabije aanval. | — | — | — |
+| Void Worm (`void_worm`) | Bijt en werpt het doelwit weg. | Spuugt vier schoten die het doelwit volgen. | 2 s | eigen logica van de mod |
+| Warped Mosco (`warped_mosco`) | Stompt met sterke terugslag; tijdens de vlucht ramt hij het doelwit. | Slaat op de grond naast een nabij doelwit; onder een kwart van zijn gezondheid spuugt hij in plaats daarvan hemolymfe. | 3 s | eigen logica van de mod |
+| Warped Toad (`warped_toad`) | Vangt een doelwit binnen 8 blokken met zijn tong en trekt het naar zich toe. | — | — | — |
 
 ## Wezentabel
 

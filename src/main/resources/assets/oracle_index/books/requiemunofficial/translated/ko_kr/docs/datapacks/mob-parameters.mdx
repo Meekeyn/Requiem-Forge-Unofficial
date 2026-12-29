@@ -1,0 +1,85 @@
+---
+title: "데이터 팩: 생물 하나의 설정"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# 데이터 팩: 생물 하나의 설정
+
+이 문서는 요리책입니다. 각 행은 "내 몹이 ... 하면 좋겠다"에 대한 답입니다. 모두 순수한 데이터이며, 자바 코드 없이 `/reload`로 적용됩니다. 파일은 `data/<namespace>/...`에 둡니다. 몹을 모드의 태그에 추가하려면 폴더가 **반드시** `requiemunofficial`(또는 `requiem`)이어야 합니다. `data/mypack/`처럼 자신의 이름을 쓴 폴더는 모드가 절대 읽지 않는 다른 태그를 만듭니다. `replace: false`는 "기존 목록에 추가"를 뜻하고, `replace: true`는 목록 전체를 버리므로 포함된 태그에는 절대 쓰지 마세요. `required: false`는 "해당 모드가 설치되어 있지 않으면 이 항목을 건너뜀"을 뜻합니다. 이것이 없으면 몹 하나가 빠져도 태그 전체가 깨집니다.
+
+| 몹이 이렇게 되길 원한다면 ... | 위치 | 작성할 내용 |
+| --- | --- | --- |
+| 그릇 없이 **바로** 빙의할 수 있게 | 태그 `possession/soulless` | 몹 id 추가 |
+| 먼저 **영혼을 제거**해야 하게 (빈 영혼 그릇 또는 `/requiem soul remove`) | 태그 `possession/soulless` | 몹을 **넣지 않음** |
+| **절대** 빙의할 수 없게 | 태그 `possession/possession_blacklist` | 몹 id 추가 (가장 먼저 검사하며 항상 우선) |
+| **손**이 있게: 아이템 하나를 들고 사용 | 태그 `inventory/item_users` | 몹 id 추가 |
+| **인벤토리 전체**(27칸과 핫바)를 가지게 | 태그 `inventory/inventory_carriers` | 몹 id 추가, 보통 `item_users`에도 추가 |
+| 인벤토리에 **3x3 제작 칸**이 있게 | 태그 `inventory/supercrafters` | 몹 id 추가 |
+| **방어구를 입을** 수 있게 | 태그 `inventory/armor_users` | 몹 id 추가 |
+| 방어구 착용이 **금지**되게 | 태그 `inventory/armor_banned` | 몹 id 추가 (`armor_users`보다 우선) |
+| **일반 허기 바**를 가지게 | 태그 `behavior/regular_eaters` | 몹 id 추가 |
+| **특정 음식**만 먹고 그것으로 회복하게 | `requiem/mob_items/diets`와 `healing` | [몹 아이템](mob-items.mdx) 참고 |
+| 해방 없이 **언제든 나올** 수 있게 | 태그 `possession/frictionless_hosts` | 몹 id 추가 |
+| 날기, 헤엄, 벽 오르기, 깡충 뛰기, 느리거나 가볍게 | `entity_mobility.json` | [개체 이동성](mobility.mdx) 참고 |
+| 공격 키나 능력 키에 특별한 동작을 하게 | `requiem/possession_abilities` | [빙의 능력](possession-abilities.mdx) 참고 |
+| 물속 호흡, 화염 저항, 물에 피해 받기, 물속 시야 | 태그 `traits/*`, `vision/underwater` | [태그](tags.mdx) 참고 |
+| 어둠 속에서 보거나 두 가지 색으로 보게 | 태그 `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | 몹 id 추가 |
+| 그릇으로 **포획하면 더 많은 에너지**를 주게 | 태그 `soul_capture/soul_aggregates` | 몹 id 추가 |
+| **절대** 포획할 수 없게 | 태그 `soul_capture/soul_capture_blacklist` | 몹 id 추가 |
+
+## 예시: 다른 모드의 온전한 구울
+
+`mymod:ghoul`에게 영혼 없는 몸, 손, 인벤토리 전체를 주되 방어구는 주지 않습니다. 작은 파일 세 개면 됩니다.
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+아이템 하나만 드는 생물이라면 `item_users`만 작성하세요. 인벤토리가 전혀 없으려면 둘 다 작성하지 않습니다. 다른 모드가 없을 수 있다면 값을 `{ "id": "mymod:ghoul", "required": false }`로 작성하세요.
+
+## 인벤토리 설정의 조합
+
+| 몹의 태그 | 빙의한 플레이어가 얻는 것 |
+| --- | --- |
+| 없음 | 손도 가방도 없습니다. 플레이어의 인벤토리는 영혼에 남습니다. |
+| `item_users` | 주 손과 보조 손. 나머지는 모두 영혼에 남고 잠깁니다. |
+| `item_users` + `inventory_carriers` | 손, 27칸 가방, 핫바. |
+| `inventory_carriers` | 가방과 핫바 칸은 있지만 쓸 수 있는 손이 없습니다. 보통 `item_users`도 추가합니다. |
+| `hotbar_carriers` | 핫바만. 가방이 있으면 이미 핫바가 있으므로 포함된 데이터에서 이 태그는 비어 있습니다. |
+| `supercrafters` | 휴대용 3x3 제작 칸을 추가합니다(피글린과 주민에게 포함). |
+
+스스로 전리품을 주울 수 있는 몹은 `item_users`가 없어도 손이 있는 것으로 간주합니다. 몸이 지닐 수 없는 칸의 아이템은 사라지지 않습니다. 영혼과 함께 기다리다가 영혼이 떠날 때 돌아옵니다.
+
+## 방어구
+
+`armor_users`는 머리, 가슴, 다리, 발 칸의 방어구를 허용합니다. 이미 투구를 쓰고 있거나 자체 AI가 방어구를 받아들이는 몹도 해당합니다. `armor_banned`가 항상 우선합니다(포함된 파일은 피글린 난폭자에게 금지합니다).
+
+**칸별 설정은 없습니다.** "부츠만"이라고 할 수 없으며, 방어구는 네 칸 모두 허용되거나 전혀 허용되지 않습니다. 칸별 규칙에는 자바 코드가 필요합니다.
+
+## 허기
+
+`behavior/regular_eaters`에 속한 몹(포함된 데이터에서는 인간, 피글린, 주민)만 허기 바를 가집니다. 허기 바는 몸에 속합니다. 배고픈 몸은 나갔다 돌아와도 배고픈 상태입니다. 다른 숙주는 허기 바도 설정할 허기 값도 없습니다. 음식은 회복만 시키며, 어떤 음식이 통하는지는 [몹 아이템](mob-items.mdx)(`diets`와 `healing`)이 정합니다.
+
+## 데이터 팩으로 바꿀 수 없는 것
+
+- **햇빛.** 모드에는 낮에 불타는 것에 대한 설정이 없습니다. 좀비가 타는 것은 바닐라 마인크래프트의 규칙이며, 화염 면역은 일반 효과이거나 모드 자체의 규칙입니다.
+- **칸별 방어구**와 **핫바와 가방의 별도 크기**(위 참고).
+- **태그 `behavior/regular_sleepers`와 `vision/hemeralopes`.** 파일은 데이터에 포함되어 있지만 이 포팅판에서는 아직 아무것도 읽지 않으므로 몹을 추가해도 효과가 없습니다.
+- **정확한 허기 수치.** 몹은 일반 허기 바를 가지거나 가지지 않을 뿐입니다.
+
+능력(키를 눌렀을 때 숙주가 하는 일)은 일부 생물에 내장되어 있으며, [빙의 능력](possession-abilities.mdx)이나 [API](../developers/api.mdx)로 추가하거나 끌 수 있습니다. [능력](abilities.mdx)의 Origins 능력은 표지일 뿐입니다.

@@ -6,6 +6,8 @@ related_items: []
 
 # Abilități pe creatură
 
+Pe NeoForge 1.21.1, un [pachet de date](../datapacks/possession-abilities.mdx) sau un [addon](../developers/api.mdx) poate înlocui sau dezactiva oricare dintre acțiunile de mai jos.
+
 Aceste acțiuni sunt scrise în codul modului, nu în pachete de date. Declanșatoare: **Tasta de atac** este butonul normal de atac, **Tasta de abilitate** este tasta separată Requiem (implicit clic dreapta), **Pasiv** nu necesită nicio apăsare. Numerele (rază, timp de reîncărcare în ticuri, 20 de ticuri = 1 secundă) sunt citite din `PossessionManager`.
 
 > [!WARNING]
@@ -26,7 +28,7 @@ Aici sunt doar creaturile vanilla. Abilitățile din Alex's Mobs sunt pe pagina 
 | `snow_golem` | Tasta de atac | Aruncă un bulgăre de zăpadă (rază 10, reîncărcare 20), și fără țintă. |
 | `snow_golem` | Tasta de abilitate | Aruncă un bulgăre de zăpadă înainte (reîncărcare 20). |
 | `iron_golem` | Tasta de atac | Lovitură grea: 10 daune plus recul și ridicare (rază 5.5, reîncărcare 24). |
-| `witch` | Tasta de atac | Aruncă o poțiune (rază 10, reîncărcare 24); alege Slăbiciune împotriva mort-viilor. Nu bea niciodată automat cât timp este posedată. |
+| `witch` | Tasta de atac | Aruncă o poțiune (rază 10, reîncărcare 24); alege Slăbiciune împotriva mort-viilor. Nu bea niciodată automat cât timp este posedată: prepară poțiunea în mâna ta goală (respirație sub apă, rezistență la foc, vindecare, viteză, după situație), iar tu o bei. O astfel de poțiune nu poate fi strânsă în stoc și nu lasă sticlă. |
 | `guardian` | Tasta de atac | Rază laser: 40 de ticuri de încălzire, apoi 6 daune magice dacă ținta rămâne în vizor (reîncărcare 80, rază 15). Se usucă pe uscat. |
 | `elder_guardian` | Tasta de atac | Aceeași rază ca la guardian, 8 daune. |
 | `llama` | Tasta de atac | Scuipă (rază 10, reîncărcare 20). La fel pentru `trader_llama`. |

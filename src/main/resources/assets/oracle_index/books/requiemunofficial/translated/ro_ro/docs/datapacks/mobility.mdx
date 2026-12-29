@@ -23,17 +23,19 @@ Fișier: `data/requiem/entity_mobility.json` (portarea citește și `data/requie
 
 | Câmp | Valori | Semnificație |
 | --- | --- | --- |
-| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Dacă gazda zboară. `UNSPECIFIED` înseamnă detectare automată. |
-| `swimMode` | la fel, plus `FLOATING` (folosit de slimeuri și magma cubes) | Dacă gazda înoată. |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Dacă gazda zboară. Omis înseamnă `DISABLED`. `UNSPECIFIED` îl detectează automat din clasa entității și din navigare. |
+| `swimMode` | la fel, plus `FLOATING` (slimeuri, magma cubes), `SINKING` (merge pe fund) | Dacă gazda înoată. Omis înseamnă `DISABLED`; `UNSPECIFIED` detectează automat. |
 | `flopsOnLand` | true/false | Sare automat ca un pește scos din apă. |
 | `climbsWalls` | true/false | Se cațără ca un păianjen. |
 | `phasesThroughWalls` | true/false | Ca un vex. |
 | `gravity` | float | Scăzută din viteza verticală la fiecare tick. Poate fi negativă. |
 | `fallSpeedModifier` | float | Înmulțește viteza verticală în timpul căderii. |
-| `walkSpeedModifier` | float | Modificator multiplicativ al atributului de viteză; negativ încetinește. |
+| `flightSpeedModifier` | float | Se adaugă la multiplicatorul de viteză în zbor: 1.0 dublează viteza. |
 | `landedSpeedModifier`, `waterSpeedModifier` | float | Modificatori de viteză pe uscat sau în apă (datele portării le folosesc pentru mobii acvatici). |
 | `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` se mișcă în salturi (iepure, magma cube). |
 | `inertia` | 0 la 1 | 1 înseamnă că direcția și viteza nu se schimbă niciodată. |
 | `required` | true/false | Prezent în unele intrări livrate; portarea îl ignoră. |
 
-Fișierul livrat are 172 de intrări, inclusiv creaturi din Alex's Mobs. Adaugă id-ul mobului tău ca o cheie nouă. Dacă mai multe pachete definesc același mob, pachetul ulterior înlocuiește întreaga intrare pentru acel mob; câmpurile nu se îmbină.
+Mobii fără nicio intrare sunt detectați automat: cei zburători zboară, cei acvatici înoată, ceilalți merg. Odată ce un mob are o intrare, un `flightMode` sau `swimMode` omis este `DISABLED`, așa că scrie `UNSPECIFIED` ca să păstrezi detectarea. Intrările se potrivesc după id-ul entității; dacă mai multe pachete definesc același mob, pachetul ulterior înlocuiește întreaga intrare. Addon-urile pot înregistra profiluri în Java ([API](../developers/api.mdx)); intrările din pachetele de date au prioritate față de ele.
+
+Fișierul livrat are 245 de intrări, inclusiv creaturi ale [modurilor compatibile](../mods/supported.mdx). Adaugă id-ul mobului tău ca o cheie nouă.

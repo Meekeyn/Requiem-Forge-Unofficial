@@ -1,0 +1,87 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+模组 id `iceandfire`。可选；参见[版本与链接](supported.mdx)。生物以注册 id 显示。
+
+## 附身
+
+| 分组 | 生物 |
+| --- | --- |
+| 可立即附身（无魂） | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| 移除灵魂后可附身 | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal`, `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_queen` |
+| 无法被附身或捕获 | `myrmex_swarmer`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+灵魂可用[空灵魂容器](../vessels.mdx)或 `/requiem soul remove` 移除。未列出且未被阻止的生物之后也可以被附身，并采用默认行为。
+
+## 移动
+
+| 移动 | 生物 |
+| --- | --- |
+| 始终飞行 | `pixie`, `ghost` |
+| 可以飞行 | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| 可以飞行，可攀墙 | `myrmex_royal` |
+| 水生生物 | `hippocampus` |
+| 可游泳 | `siren` |
+| 可攀墙 | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| 沉重（惯性更大） | `troll` |
+
+## 能力
+
+附身该生物时两个按键都会生效。标记为短横线的生物没有自己的能力。数据包可以更改或禁用其中任何一项（[数据包能力](../datapacks/possession-abilities.mdx)）。
+
+**状态：**按键会按模组自身的条件（年龄、生命值、时间、手持物品、目标距离）运行模组自身的机制；条件不满足时，屏幕上会出现提示。模组中没有此类机制的生物没有自己的能力。已通过自动化服务器测试检查；游戏内只有龙息经过手动确认。能力键与鼠标右键共用：需要主手为空且准星下没有方块，或在按键设置中绑定到其他按键。
+
+**没有自身能力的生物：**惧兽、惧食尸鬼、惧骑士之马、惧骑士、惧蛛、惧奴仆、幽灵、马头鱼尾兽、骏鹰、小精灵。
+
+| 生物 | 攻击键 | 能力键 | 冷却 | 实现方式 |
+| --- | --- | --- | --- | --- |
+| 翼蛇（`amphithere`） | 撕咬、甩尾或拍翼攻击。仅限成年。 | 向 5 格内的目标拍动双翼，造成攻击伤害的一半。仅限成年。 | 1.5 秒 | 模组自身逻辑 |
+| 鸡蛇（`cockatrice`） | 啄击目标或跳向它；仅限近距离。 | 注视 4 到 16 格外的目标 4 秒：当你们彼此对视时造成凋零、缓慢和反胃。 | 4 秒 | 模组自身逻辑 |
+| 独眼巨人（`cyclops`） | 将目标远远踢飞或踩踏它；仅限近距离。 | 抓起近处的目标并撕咬。无法抓起龙、劫掠兽或被玩家附身的身体。 | 2 秒 | 模组自身逻辑 |
+| 死亡蠕虫（`deathworm`） | 撕咬目标；体型大于 1 的蠕虫有时会掀起地面。 | 扑向 2 到 12 格外的目标，落在附近时撕咬。只能从沙子中发动。 | 4 秒 | 模组自身逻辑 |
+| 惧兽（`dread_beast`） | 撕咬目标。 | — | — | — |
+| 惧食尸鬼（`dread_ghoul`） | 用利爪劈砍。 | — | — | — |
+| 惧骑士之马（`dread_horse`） | 对目标造成微弱打击。 | — | — | — |
+| 惧骑士（`dread_knight`） | 用剑攻击。 | — | — | — |
+| 惧巫妖（`dread_lich`） | 对目标造成微弱打击。 | 召唤一个惧仆从，最多五个。需要目标且手持巫妖法杖。 | 5 秒 | 模组自身逻辑 |
+| 惧蛛（`dread_scuttler`） | 撕咬目标。 | — | — | — |
+| 惧奴仆（`dread_thrall`） | 用武器攻击。 | — | — | — |
+| 火龙（`fire_dragon`） | 使用模组的骑乘撕咬咬向你注视的目标；距离和伤害随龙的成长而增加。 | 模组自身的骑乘龙息，持续 5 秒：喷流或蓄力，距离和伤害取决于龙的阶段。幼龙无法吐息。 | 5 秒 | 模组自身逻辑 |
+| 幽灵（`ghost`） | 攻击目标；仅限贴身距离。 | — | — | — |
+| 蛇发女妖（`gorgon`） | 攻击目标；失明的目标还会中毒。 | 将 15 格内的目标石化，无论其生命值多少。你们必须彼此对视；对失明、蒙眼的目标或被玩家附身的身体无效。 | 2 秒 | 模组自身逻辑 |
+| 马头鱼尾兽（`hippocampus`） | 对目标造成微弱打击。 | — | — | — |
+| 骏鹰（`hippogryph`） | 撕咬，或用爪将目标抓飞；仅限近距离。 | — | — | — |
+| 九头蛇（`hydra`） | 多个头撕咬 6 格内的目标并使其剧毒。 | 各个头向 6 到 24 格外的目标喷毒，持续 3 秒。 | 3.75 秒 | 模组自身逻辑 |
+| 冰龙（`ice_dragon`） | 使用模组的骑乘撕咬咬向你注视的目标；距离和伤害随龙的成长而增加。 | 模组自身的骑乘龙息，持续 5 秒：喷流或蓄力，距离和伤害取决于龙的阶段。幼龙无法吐息。 | 5 秒 | 模组自身逻辑 |
+| 雷龙（`lightning_dragon`） | 使用模组的骑乘撕咬咬向你注视的目标；距离和伤害随龙的成长而增加。 | 模组自身的骑乘龙息，持续 5 秒：喷流或蓄力，距离和伤害取决于龙的阶段。幼龙无法吐息。 | 5 秒 | 模组自身逻辑 |
+| 小精灵（`pixie`） | 对目标造成微弱打击。 | — | — | — |
+| 海蛇（`sea_serpent`） | 撕咬 7 格内的目标。 | 跃出水面，潜回时伤害周围所有生物。仅限水面且前方为开阔水域时。 | 7.5 秒 | 模组自身逻辑 |
+| 塞壬（`siren`） | 撕咬目标或将其拉近；结束歌声。 | 歌唱并吸引 50 格内的玩家和村民，直到有人靠近；再次按下停止。仅限陆地；耳塞可以防护。 | 100 秒 | 模组自身逻辑 |
+| 斯廷法利斯鸟（`stymphalian_bird`） | 啄击目标；仅限贴身距离。 | 摆出飞行姿态，向 2 到 15 格外的目标发射两轮、每轮四支青铜羽毛。 | 1.5 秒 | 模组自身逻辑 |
+| 巨魔（`troll`） | 用武器攻击目标；仅限 2 格内。 | 当目标在 2 到 5 格外时猛击地面；冲击会伤害落点附近的所有生物，但不破坏方块。需要开启 mobGriefing 规则。 | 1.75 秒 | 模组自身逻辑 |
+
+## 特性、物品栏与食物
+
+| 特性 | 生物 |
+| --- | --- |
+| 不会溺水 | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| 免疫火焰 | `ghost` |
+| 水下视物 | `siren`, `hippocampus` |
+| 夜视 | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| 可持有一件物品 | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| 用生肉恢复生命 | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| 用植物类食物恢复生命 | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| 用生鱼恢复生命 | `siren` |
+
+大型龙在被附身时拥有 3×3 合成网格和主物品栏。
+
+## 限制
+
+- 表中的每项能力都在安装该模组的情况下运行过自动化测试；动画和外观未经肉眼检查。仅限 NeoForge 1.21.1：Forge 1.20.1 版本没有此类数据。
+- 移动和特性是为移植版选定的近似处理，并非生物 AI 的复制。
+- id 取自原版 1.20 的源代码。社区版没有蚁怪（myrmex），并使用自己的类；ExtraTortik 移植版的 id 未经核实。龙和其他大型生物在移除灵魂后可以被附身。

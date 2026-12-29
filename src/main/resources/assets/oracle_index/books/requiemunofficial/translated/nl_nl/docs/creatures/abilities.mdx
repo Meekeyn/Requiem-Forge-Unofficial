@@ -6,6 +6,8 @@ related_items: []
 
 # Vaardigheden per wezen
 
+Op NeoForge 1.21.1 kan een [datapack](../datapacks/possession-abilities.mdx) of een [addon](../developers/api.mdx) elk van de onderstaande acties vervangen of uitschakelen.
+
 Deze acties staan in de code van de mod, niet in datapacks. Activeringen: **Aanvalstoets** is de normale aanvalsknop, **Vaardigheidstoets** is de aparte Requiem-toets (standaard rechtermuisknop), **Passief** vereist geen invoer. Getallen (bereik, afkoeltijd in ticks, 20 ticks = 1 seconde) komen uit `PossessionManager`.
 
 > [!WARNING]
@@ -26,7 +28,7 @@ Hier staan alleen vanilla-wezens. De vaardigheden van Alex's Mobs staan op de pa
 | `snow_golem` | Aanvalstoets | Gooit een sneeuwbal (bereik 10, afkoeltijd 20), ook zonder doelwit. |
 | `snow_golem` | Vaardigheidstoets | Gooit een sneeuwbal naar voren (afkoeltijd 20). |
 | `iron_golem` | Aanvalstoets | Zware klap: 10 schade plus terugslag en optillen (bereik 5,5, afkoeltijd 24). |
-| `witch` | Aanvalstoets | Gooit een drankje (bereik 10, afkoeltijd 24); kiest Zwakte tegen ondoden. Drinkt tijdens bezit nooit automatisch. |
+| `witch` | Aanvalstoets | Gooit een drankje (bereik 10, afkoeltijd 24); kiest Zwakte tegen ondoden. Drinkt tijdens bezit nooit automatisch: ze brouwt het drankje in je lege hand (waterademen, vuurbestendigheid, genezing, snelheid, naargelang de situatie) en jij drinkt het. Zo'n drankje kan niet worden opgespaard en laat geen fles achter. |
 | `guardian` | Aanvalstoets | Laserstraal: 40 ticks opwarmen, daarna 6 magische schade als het doelwit in zicht blijft (afkoeltijd 80, bereik 15). Droogt uit op het land. |
 | `elder_guardian` | Aanvalstoets | Dezelfde straal als de guardian, 8 schade. |
 | `llama` | Aanvalstoets | Spuugt (bereik 10, afkoeltijd 20). Hetzelfde voor `trader_llama`. |

@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Id del mod `hmag`. Opcional; consulta [versiones y enlaces](supported.mdx). Las criaturas se muestran por su id de registro.
+
+## Posesión
+
+| Grupo | Criaturas |
+| --- | --- |
+| Poseíbles de inmediato (sin alma) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Poseíbles después de quitarles el alma | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| No se pueden poseer ni capturar | - |
+
+El alma se quita con una [Vasija de alma vacía](../vessels.mdx) o `/requiem soul remove`. Los mobs que no están listados ni bloqueados también se pueden poseer después, con el comportamiento por defecto.
+
+## Movimiento
+
+| Movimiento | Criaturas |
+| --- | --- |
+| siempre vuela | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| cae despacio, sin daño por caída | `harpy` |
+| criatura acuática, se agita en tierra | `savagefang` |
+| nada | `drowned_girl`, `swamper` |
+| flota | `melty_monster` |
+| salta | `slime_girl`, `magical_slime`, `jiangshi` |
+| pesado (más inercia) | `ogre`, `giant_mummy` |
+
+## Habilidades
+
+Ambas teclas actúan mientras posees a la criatura. Las criaturas con un guion no tienen habilidad propia. Un paquete de datos puede cambiar o desactivar cualquiera de ellas ([habilidades por paquete de datos](../datapacks/possession-abilities.mdx)).
+
+**Estado:** las teclas ejecutan las mecánicas propias del mod con sus condiciones (edad, salud, hora del día, objeto en la mano, distancia al objetivo); cuando no se cumple una condición, aparece un aviso en pantalla. Una criatura sin una mecánica así en el mod no tiene habilidad propia. Comprobado con pruebas automáticas de servidor; en el juego solo se ha confirmado a mano el aliento de dragón. La tecla de habilidad comparte el botón derecho del ratón: necesita la mano principal vacía y ningún bloque bajo la mira, o bien asígnala a otra tecla en Controles.
+
+**Sin habilidad propia:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| Criatura | Tecla de ataque | Tecla de habilidad | Enfriamiento | Cómo se hace |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa veneno, debilidad y lentitud. | Lanza 1-3 semillas venenosas a un mob a menos de 9 bloques; en Normal y Difícil estallan en veneno, debilidad y lentitud. | 3 s | lógica propia del mod |
+| Banshee (`banshee`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa hambre y debilidad. | Carga contra el mob al que apuntas (hasta 24 bloques, se necesita línea de visión) y lo golpea al contacto. | 1 s | lógica propia del mod |
+| Catoblepas (`catoblepas`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa ceguera y lentitud. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Enciende o detiene la mecha; la explosión destruye el cuerpo. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa hambre, lentitud y fatiga minera. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | — | — | — |
+| Dodomeki (`dodomeki`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | — | — | — |
+| Dogu (`dogu`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud y fatiga minera. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Golpe cuerpo a cuerpo. | Lanza un tridente a un mob a menos de 10 bloques sin perderlo; solo con un tridente en la mano principal. | 2 s | lógica propia del mod |
+| Dullahan (`dullahan`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa debilidad. | — | — | — |
+| Dyssomnia (`dyssomnia`) | Tras 1.5 segundos dispara una bala mágica a un mob a menos de 24 bloques; en Normal y Difícil ciega. | Con un objetivo a menos de 16 bloques, invoca 1-2 phantoms aliados (1-3 en Difícil); no de día a cielo abierto ni mientras haya un phantom a menos de 32 bloques. | 2.5 s | lógica propia del mod |
+| Ender Executor (`ender_executor`) | Golpe cuerpo a cuerpo. | Mantiene un rayo mágico sobre un mob a menos de 24 bloques; inflige daño tras 2 segundos si el objetivo sigue a la vista. Solo en Normal y Difícil. | 2.75 s | lógica propia del mod |
+| Fortress Keeper (`fortress_keeper`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | Apunta durante un segundo y luego dispara una bala de magma explosiva a un mob a menos de 9 bloques. | 3 s | lógica propia del mod |
+| Ghastly Seeker (`ghastly_seeker`) | Golpe cuerpo a cuerpo débil (1 de daño). | Carga durante un segundo y luego dispara una bola de fuego explosiva a un mob a menos de 24 bloques. | 3.5 s | lógica propia del mod |
+| Ghost (`ghost`) | Golpe cuerpo a cuerpo. | Carga contra el mob al que apuntas (hasta 32 bloques, se necesita línea de visión) y lo golpea al contacto. | 1 s | lógica propia del mod |
+| Giant Mummy (`giant_mummy`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa hambre y lentitud. | — | — | — |
+| Glaryad (`glaryad`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | — | — | — |
+| Harpy (`harpy`) | Golpe cuerpo a cuerpo. | Salta hacia el mob al que apuntas, a 2 a 7 bloques; solo desde el suelo. El salto en sí no inflige daño. | 1.2 s | lógica propia del mod |
+| Hornet (`hornet`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa veneno. | Carga contra el mob al que apuntas (hasta 24 bloques, se necesita línea de visión) y lo golpea al contacto. | 1 s | lógica propia del mod |
+| Husk Girl (`husk_girl`) | Golpe cuerpo a cuerpo; con la mano vacía también puede causar hambre. | — | — | — |
+| Imp (`imp`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa fatiga minera y debilidad. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Golpe cuerpo a cuerpo. | Lanza una andanada de 3-5 bolas de nieve duras a un mob a menos de 15 bloques. | 2 s | lógica propia del mod |
+| Jiangshi (`jiangshi`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa veneno. | Salta hacia el mob al que apuntas, a 2 a 8 bloques; solo desde el suelo. El salto en sí no inflige daño. | 0.6 s | lógica propia del mod |
+| Kasha (`kasha`) | Golpe cuerpo a cuerpo; en Normal y Difícil también prende fuego al objetivo. | Salta hacia el mob al que apuntas, a 2 a 4 bloques; solo desde el suelo. El salto en sí no inflige daño. | 0.25 s | lógica propia del mod |
+| Kobold (`kobold`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa fatiga minera. | — | — | — |
+| Lich (`lich`) | Dispara una bala mágica a un mob a menos de 15 bloques; en Normal y Difícil causa debilidad. | Con un objetivo a menos de 7.5 bloques intenta invocar 3 vexes aliados; un intento fallido dispara una bala mágica. No mientras haya 3 vexes a menos de 16 bloques. | 2 s | lógica propia del mod |
+| Magical Slime (`magical_slime`) | Golpe cuerpo a cuerpo. | — | — | — |
+| Melty Monster (`melty_monster`) | Golpe cuerpo a cuerpo. | Dispara una bola de fuego pequeña a un mob a menos de 8 bloques. | 2 s | lógica propia del mod |
+| Monolith (`monolith`) | Carga durante un segundo y luego mantiene un rayo sobre un mob a 2-15 bloques; inflige daño tras 3 segundos si el objetivo sigue a la vista, en Normal y Difícil con debilidad, lentitud o fatiga minera. | Con un objetivo a menos de 3 bloques, ruge tras un segundo: daña y lanza hacia atrás todo lo cercano; en Normal y Difícil también ciega, ralentiza, debilita y fatiga. | 1.5 s | lógica propia del mod |
+| Necrostalker (`necrotic_reaper`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | — | — | — |
+| Nightwalker (`nightwalker`) | Golpe cuerpo a cuerpo. | Dispara una bala mágica a un mob a menos de 6 bloques; en Normal y Difícil causa fatiga minera. | 3 s | lógica propia del mod |
+| Ogre (`ogre`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | Destroza algunos de los bloques más blandos de su alrededor. Solo en Normal y Difícil, y solo si se permite la destrucción por mobs. | 0.6 s | lógica propia del mod |
+| Redcap (`redcap`) | Golpe cuerpo a cuerpo. | — | — | — |
+| Savagefang (`savagefang`) | Golpe cuerpo a cuerpo. | — | — | — |
+| Scorpion (`scorpion`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa veneno. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Golpe cuerpo a cuerpo. | — | — | — |
+| Slime Girl (`slime_girl`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa lentitud. | Salta hacia el mob al que apuntas, a 2 a 6 bloques; solo desde el suelo. El salto en sí no inflige daño. | 0.3 s | lógica propia del mod |
+| Snow Canine (`snow_canine`) | Golpe cuerpo a cuerpo. | Salta hacia el mob al que apuntas, a 2 a 5 bloques; solo desde el suelo. El salto en sí no inflige daño. | 0.4 s | lógica propia del mod |
+| Spider's Nest (`spider_nest`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa veneno y lentitud. | Con un objetivo a menos de 10 bloques, suelta 1-2 arañas de cueva aliadas tras un segundo; no mientras haya 6 arañas de cueva a menos de 12 bloques. | 7.5 s | lógica propia del mod |
+| Stray Girl (`stray_girl`) | Golpe cuerpo a cuerpo. | — | — | — |
+| Swamper (`swamper`) | Golpe cuerpo a cuerpo; en Normal y Difícil también causa veneno y lentitud. | Escupe tinta cegadora a un mob a menos de 8 bloques. | 3 s | lógica propia del mod |
+| Wither Ghost (`wither_ghost`) | Golpe cuerpo a cuerpo que causa Wither. | Carga contra el mob al que apuntas (hasta 32 bloques, se necesita línea de visión) y lo golpea al contacto. | 1 s | lógica propia del mod |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Golpe cuerpo a cuerpo que causa Wither. | — | — | — |
+| Zombie Girl (`zombie_girl`) | Golpe cuerpo a cuerpo. | — | — | — |
+
+## Rasgos, inventario y comida
+
+| Rasgo | Criaturas |
+| --- | --- |
+| No se ahogan | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Inmunes al fuego | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| El agua les hace daño | `ender_executor`, `melty_monster`, `kasha` |
+| Ven bajo el agua | `drowned_girl`, `savagefang`, `swamper` |
+| Visión nocturna | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Sostienen un objeto | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Zombis humanoides: inventario completo, armadura | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Esqueletos humanoides: inventario completo, armadura, flechas gratis | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Se curan con carne cruda | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Se curan con comida vegetal | `hornet`, `catoblepas`, `glaryad` |
+| Se curan con pescado crudo | `swamper`, `kasha` |
+
+## Limitaciones
+
+- Cada habilidad de la tabla se ejecutó en pruebas automáticas de servidor con el port no oficial para 1.21.1 (9.0.38). Solo en NeoForge 1.21.1: la versión para Forge 1.20.1 no tiene estos datos.
+- Las animaciones y los efectos visuales no se han comprobado en un cliente.
+- El movimiento y los rasgos son aproximaciones elegidas para el port, no copias de la IA del mob.
+- Otra compilación o port puede usar otros ids; en ese caso no se aplica nada de esto.

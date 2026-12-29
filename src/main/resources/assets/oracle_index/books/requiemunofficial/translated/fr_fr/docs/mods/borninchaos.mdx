@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Id du mod `born_in_chaos_v1`. Facultatif ; voir [versions et liens](supported.mdx). Les créatures sont affichées par identifiant de registre.
+
+## Possession
+
+| Groupe | Créatures |
+| --- | --- |
+| Possédables immédiatement (sans âme) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Possédables après le retrait de l'âme | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| Ne peuvent être ni possédés ni capturés | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+Une âme se retire avec un [Réceptacle d'âme vide](../vessels.mdx) ou `/requiem soul remove`. Les mobs qui ne sont ni listés ni bloqués peuvent aussi être possédés ensuite, avec un comportement par défaut.
+
+## Déplacement
+
+| Déplacement | Créatures |
+| --- | --- |
+| vole toujours | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| peut voler | `corpse_fly`, `bloody_gadfly` |
+| créature aquatique, se débat sur terre | `corpse_fish`, `glutton_fish` |
+| nage | `thornshell_crab` |
+| escalade les murs | `baby_spider` |
+| lourd (plus d'inertie) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## Capacités
+
+Les deux touches agissent tant que tu possèdes la créature. Les créatures marquées d'un tiret n'ont pas de capacité propre. Un pack de données peut modifier ou désactiver n'importe laquelle d'entre elles ([capacités par pack de données](../datapacks/possession-abilities.mdx)).
+
+**État :** les touches exécutent les mécaniques propres au mod avec leurs conditions (âge, santé, moment de la journée, objet en main, distance de la cible) ; quand une condition n'est pas remplie, un indice s'affiche à l'écran. Une créature sans mécanique de ce genre dans le mod n'a pas de capacité propre. Vérifié par des tests automatisés sur serveur ; en jeu, seul le souffle du dragon a été confirmé à la main. La touche de capacité partage le clic droit : il faut une main principale vide et aucun bloc sous le réticule, ou bien l'assigner à une autre touche dans Contrôles.
+
+**Sans capacité propre :** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack.
+
+| Créature | Touche d'attaque | Touche de capacité | Recharge | Comment elle est faite |
+| --- | --- | --- | --- | --- |
+| Baby Skeleton (`baby_skeleton`) | Coup au corps à corps. | — | — | — |
+| Baby Spider (`baby_spider`) | Coup au corps à corps qui empoisonne la cible en difficulté Difficile. | Le bond propre à l'araignée sur une cible à 2 à 4 blocs, depuis le sol. | 1 s | logique propre au mod |
+| Barrel Zombie (`barrel_zombie`) | Coup au corps à corps. | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | Coup au corps à corps ; les animaux et les joueurs attrapent une myiase et ce corps se régénère. | — | — | — |
+| Bone Imp (`bone_imp`) | Coup au corps à corps. | — | — | — |
+| Bonescaller (`bonescaller`) | Tire une flèche magique, l'attaque à distance propre au mod. | Relève jusqu'à deux bébés squelettes et gagne Résistance. Seulement après avoir perdu au moins 2 de santé et sans être en feu. | 8 s | logique propre au mod |
+| Bonescaller (`bonescaller_not_despawn`) | Tire une flèche magique, l'attaque à distance propre au mod. | Relève jusqu'à deux bébés squelettes et gagne Résistance. Seulement après avoir perdu au moins 2 de santé et sans être en feu. | 8 s | logique propre au mod |
+| Corpse Fish (`corpse_fish`) | Coup au corps à corps. | — | — | — |
+| Corpse Fly (`corpse_fly`) | Coup au corps à corps ; infeste les zombies en décomposition avec des mouches. Ton corps survit, contrairement au mod. | — | — | — |
+| Dark Vortex (`dark_vortex`) | Tire un projectile aveuglant, l'attaque à distance propre au mod. | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | Coup au corps à corps qui provoque la faim et une odeur de pourriture. | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | Coup au corps à corps qui provoque la faim et une odeur de pourriture. | — | — | — |
+| Decrepit Skeleton (`decrepit_skeleton`) | Coup au corps à corps. | — | — | — |
+| Diamond Termite (`diamond_termite`) | Coup au corps à corps. | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | Coup au corps à corps qui fracture les os de la cible. | Appelle jusqu'à deux chiens d'effroi et gagne Résistance. Seulement après avoir perdu au moins 20 de santé. | 7 s | logique propre au mod |
+| Door Knight (`door_knight`) | Coup au corps à corps. | Bloque avec la porte : forte Résistance pendant une seconde. Exige au moins 5 de santé, ne pas être en feu ni sur du magma. | 1 s | logique propre au mod |
+| Door Knight (`door_knight_not_despawn`) | Coup au corps à corps. | Bloque avec la porte : forte Résistance pendant une seconde. Exige au moins 5 de santé, ne pas être en feu ni sur du magma. | 1 s | logique propre au mod |
+| Dread Hound (`dread_hound`) | Coup au corps à corps ; frapper des morts-vivants donne Force à ce corps. | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | Coup au corps à corps ; frapper des morts-vivants donne Force à ce corps. | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | Coup au corps à corps qui appose une marque maudite sur les joueurs. | — | — | — |
+| Felsteed (`felsteed`) | Coup au corps à corps. | — | — | — |
+| Firelight (`firelight`) | Coup au corps à corps qui enflamme la cible. | — | — | — |
+| Firelight (`firelight_not_despawn`) | Coup au corps à corps qui enflamme la cible. | — | — | — |
+| Glutton Fish (`glutton_fish`) | Coup au corps à corps qui fracture les os de la cible. | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | Coup au corps à corps qui applique la Flamme infernale. | — | — | — |
+| Krampus (`krampus`) | Coup au corps à corps qui désarme parfois les joueurs. | Fureur de glace : une tempête de neige de 40 secondes qui blesse et refroidit tout dans un rayon de 3,75 blocs. Seulement à 60 % de santé ou moins, sans être en feu, et après cinq coups reçus depuis la dernière tempête. | 40 s | logique propre au mod |
+| Krampus Henchman (`krampus_henchman`) | Coup au corps à corps qui désarme parfois les joueurs. | — | — | — |
+| Lifestealer (`lifestealer`) | Coup au corps à corps qui applique le Vol de vie et révèle la vraie forme : tu en gardes le contrôle. | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | Coup au corps à corps qui applique le Vol de vie. | Éclaboussure sombre : charge pendant 2,5 secondes, puis inflige 10 dégâts dans un rayon de 5,5 blocs, applique le Vol de vie et soigne 10. Seulement après avoir perdu au moins 30 de santé et au-dessus de 15 de santé. | 15,5 s | logique propre au mod |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | Coup au corps à corps qui inflige à la cible l'une des malédictions du seigneur. | Lâche une bombe-citrouille ou invoque des serviteurs-citrouilles, puis se téléporte de 10 blocs. Exige plus de 40 de santé. | 7 s | logique propre au mod |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Tire au pistolet à citrouilles : lourds dégâts et Flamme infernale autour de l'impact. | Se téléporte de 13 blocs et laisse parfois une bombe-citrouille. Exige au moins 30 de santé. | 2 s | logique propre au mod |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Tire au pistolet à citrouilles : lourds dégâts et Flamme infernale autour de l'impact. | Lâche une bombe-citrouille ou invoque des serviteurs-citrouilles, puis se téléporte de 10 blocs. Seulement au-dessus de 20 de santé et après en avoir perdu plus de 10. | 6 s | logique propre au mod |
+| Lord The Headless (`lord_the_headless`) | Coup au corps à corps qui inflige à la cible l'une des malédictions du seigneur. | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | Coup au corps à corps qui étourdit brièvement la cible. | — | — | — |
+| Corpse Maggot (`maggot`) | Coup au corps à corps. | — | — | — |
+| Missionary (`missionary_raider`) | Tire une charge sombre qui fait surgir des mâchoires sous la cible. | Première pression : se téléporte de 8 blocs et relève des auxiliaires morts-vivants 3 secondes plus tard (toutes les 15 s). Seconde pression pendant ce délai : une frappe étourdissante autour du corps, 9 dégâts (toutes les 25 s). Seulement après avoir perdu au moins 10 de santé. | 1 s | logique propre au mod |
+| Missionary (`missioner`) | Tire une charge sombre qui fait surgir des mâchoires sous la cible. | Première pression : se téléporte de 8 blocs et relève des auxiliaires morts-vivants 3 secondes plus tard (toutes les 15 s). Seconde pression pendant ce délai : une frappe étourdissante autour du corps, 9 dégâts (toutes les 25 s). Seulement après avoir perdu au moins 10 de santé. | 1 s | logique propre au mod |
+| Spiders Mother (`mother_spider`) | Coup au corps à corps qui empoisonne la cible et l'enveloppe dans un cocon. | Appelle jusqu'à deux bébés araignées et gagne Résistance. Seulement quand elle est blessée. | 5 s | logique propre au mod |
+| Mr. Pumpkin (`mr_pumpkin`) | Coup au corps à corps. | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | Tire une charge de citrouille explosive, l'attaque à distance propre au mod. | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | Coup au corps à corps qui applique le Regard de terreur. | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | Allume la mèche comme un creeper ordinaire, une seconde pression l'éteint ; l'explosion détruit le corps. | Se divise en deux copies fantômes : tu passes dans l'une, l'autre est ton alliée pendant 30 secondes. | 1 s | logique propre au mod |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | Coup au corps à corps qui applique la Flamme infernale. | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | Coup au corps à corps. | — | — | — |
+| Pumpkin Spirit (`pumpkin_spirit`) | Coup au corps à corps. | — | — | — |
+| Pumpkinhead (`pumpkinhead`) | Tire une charge de citrouille explosive, l'attaque à distance propre au mod. | Se téléporte d'environ 8 blocs dans une direction aléatoire (90 % de chances). Exige au moins 30 de santé. | 1 s | logique propre au mod |
+| Restless Spirit (`restless_spirit`) | Coup au corps à corps qui ralentit la cible. | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | Coup au corps à corps. | — | — | — |
+| Seared Spirit (`seared_spirit`) | Coup au corps à corps qui enflamme la cible. | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | Coup au corps à corps qui enflamme la cible. | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | Coup au corps à corps. | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | Coup au corps à corps. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsleft`) | Coup au corps à corps. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | Coup au corps à corps. | — | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | Coup au corps à corps qui applique la Stratification d'âme. | Invoque deux Mr. Pumpkin, gagne Résistance et se téléporte de 8 blocs. Pas quand il est en feu. | 10 s | logique propre au mod |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Tire une charge de citrouille explosive, l'attaque à distance propre au mod. | Invoque Mr. Pumpkin, gagne Résistance et se téléporte de 8 blocs. Seulement après avoir perdu plus de 5 de santé et sans être en feu. | 10 s | logique propre au mod |
+| Sir The Headless (`sir_the_headless`) | Coup au corps à corps qui applique la Stratification d'âme. | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | Coup au corps à corps. | Allume la bombe : elle explose dans environ 3 secondes et tue généralement aussi ce corps. Seulement à 15 de santé ou moins. | 4 s | logique propre au mod |
+| Skeleton Thrasher (`skeleton_thrasher`) | Coup au corps à corps qui étourdit brièvement la cible. | Bloque avec le bouclier : forte Résistance pendant une seconde. Exige au moins 5 de santé, ne pas être en feu ni sur du magma. | 1 s | logique propre au mod |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Coup au corps à corps qui étourdit brièvement la cible. | Bloque avec le bouclier : forte Résistance pendant une seconde. Exige au moins 5 de santé, ne pas être en feu ni sur du magma. | 1 s | logique propre au mod |
+| Spirit Guide (`spirit_guide`) | Coup au corps à corps qui applique l'Épuisement magique et la faim. | Invoque jusqu'à deux assistants spirituels et gagne Résistance. Seulement après avoir perdu au moins 2 de santé et sans être en feu. | 13 s | logique propre au mod |
+| Spirit of Chaos (`spiritof_chaos`) | Coup au corps à corps. | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | Tire une flèche magique, l'attaque à distance propre au mod. | Relève jusqu'à deux diablotins d'os et gagne Résistance. Seulement après avoir perdu au moins 5 de santé et sans être en feu. | 12 s | logique propre au mod |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Tire une flèche magique, l'attaque à distance propre au mod. | Relève jusqu'à deux diablotins d'os et gagne Résistance. Seulement après avoir perdu au moins 5 de santé et sans être en feu. | 12 s | logique propre au mod |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Tire une flèche magique, l'attaque à distance propre au mod. | Relève jusqu'à trois diablotins d'os, gagne Résistance et Force. Seulement après avoir perdu plus de 5 de santé et sans être en feu. | 13 s | logique propre au mod |
+| Swarmer (`swarmer`) | Coup au corps à corps qui provoque la faim et une odeur de pourriture. | Libère une mouche à cadavres (80 % de chances). Pas quand il est en feu. | 4 s | logique propre au mod |
+| Thornshell Crab (`thornshell_crab`) | Coup au corps à corps. | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | Coup au corps à corps qui étourdit brièvement la cible. | — | — | — |
+| Zombie Clown (`zombie_clown`) | Coup au corps à corps qui intoxique la cible. | Brise un stimulant : ce corps et tous les monstres à moins de 3,5 blocs reçoivent Stimulation pendant 20 secondes. Seulement après avoir perdu au moins 10 de santé et sans être en feu. | 20 s | logique propre au mod |
+| Zombie Clown (`zombie_clown_not_despawn`) | Coup au corps à corps qui intoxique la cible. | Brise un stimulant : ce corps et tous les monstres à moins de 3,5 blocs reçoivent Stimulation pendant 20 secondes. Seulement après avoir perdu au moins 10 de santé et sans être en feu. | 20 s | logique propre au mod |
+| Zombie Fisherman (`zombie_fisherman`) | Coup au corps à corps ; les joueurs attrapent une odeur de pourriture. | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | Coup au corps à corps qui brise un bouclier levé. | — | — | — |
+
+## Traits, inventaire et nourriture
+
+| Trait | Créatures |
+| --- | --- |
+| Ne se noient pas | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Immunisés au feu | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| Voient sous l'eau | `corpse_fish`, `glutton_fish` |
+| Vision nocturne | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Tiennent un objet | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| Dans le groupe des zombies | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| Dans le groupe des squelettes | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| Se soignent avec de la viande crue | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| Se soignent avec de la nourriture végétale | `diamond_termite` |
+| Se soignent avec du poisson cru | `thornshell_crab` |
+
+## Limites
+
+- Chaque capacité du tableau a été exécutée dans des tests automatisés avec le mod installé ; les animations et l'apparence n'ont pas été vérifiées à l'œil. NeoForge 1.21.1 uniquement : la version Forge 1.20.1 ne contient pas ces données.
+- Quand le mod transforme le mob en sa forme suivante (perte du cheval, seconde phase, squelette issu d'un zombie), tu restes dans le nouveau corps.
+- Le déplacement et les traits sont des approximations choisies pour le portage, pas des copies de l'IA du mob.
+- Les données visent les identifiants 1.7.x ; les mobs plus récents que le jar 1.19.2 ont été décrits d'après un wiki et les fichiers de traduction. La réécriture 2.0 annoncée pourrait changer des identifiants.

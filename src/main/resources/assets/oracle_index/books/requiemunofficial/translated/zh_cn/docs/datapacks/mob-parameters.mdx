@@ -1,0 +1,85 @@
+---
+title: "数据包：单个生物的设置"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# 数据包：单个生物的设置
+
+本页是一本配方手册。每一行回答一个“我想让我的生物……”的问题。全部都是纯数据：无需 Java 代码，用 `/reload` 即可应用。文件放在 `data/<namespace>/...` 中。要把生物加入模组自带的某个标签，文件夹**必须**是 `requiemunofficial`（或 `requiem`）。使用你自己名称的文件夹（例如 `data/mypack/`）会创建一个模组永远不会读取的不同标签。`replace: false` 表示“追加到现有列表”；`replace: true` 会丢弃整个列表，所以绝不要对附带的标签使用它。`required: false` 表示“如果对应模组未安装则跳过此条目”；没有它，一个缺失的生物会使整个标签失效。
+
+| 我想让该生物…… | 位置 | 写什么 |
+| --- | --- | --- |
+| **立即**可以被附身，无需容器 | 标签 `possession/soulless` | 添加生物 id |
+| 需要先**移除灵魂**（空灵魂容器或 `/requiem soul remove`） | 标签 `possession/soulless` | **不要**把生物放进去 |
+| **永远不能**被附身 | 标签 `possession/possession_blacklist` | 添加生物 id（最先检查，始终生效） |
+| 拥有**双手**：持有并使用一件物品 | 标签 `inventory/item_users` | 添加生物 id |
+| 拥有**完整物品栏**（27 格加快捷栏） | 标签 `inventory/inventory_carriers` | 添加生物 id，通常也要加到 `item_users` |
+| 物品栏中带有 **3x3 合成网格** | 标签 `inventory/supercrafters` | 添加生物 id |
+| 可以**穿戴盔甲** | 标签 `inventory/armor_users` | 添加生物 id |
+| **禁止**穿戴盔甲 | 标签 `inventory/armor_banned` | 添加生物 id（优先于 `armor_users`） |
+| 拥有**普通饥饿条** | 标签 `behavior/regular_eaters` | 添加生物 id |
+| 只吃**特定食物**并以此恢复生命 | `requiem/mob_items/diets` 和 `healing` | 参见[生物物品](mob-items.mdx) |
+| 无需解放即可**随时离开** | 标签 `possession/frictionless_hosts` | 添加生物 id |
+| 飞行、游泳、攀爬、跳跃、缓慢或轻盈 | `entity_mobility.json` | 参见[实体移动](mobility.mdx) |
+| 在按下攻击键或能力键时做特殊动作 | `requiem/possession_abilities` | 参见[附身能力](possession-abilities.mdx) |
+| 水下呼吸、抗火、怕水、在水下看清 | 标签 `traits/*`、`vision/underwater` | 参见[标签](tags.mdx) |
+| 在黑暗中视物，或以双色视觉观看 | 标签 `vision/night_eyed`、`vision/dichromats`、`vision/tetrachromats` | 添加生物 id |
+| 被容器**捕获时提供更多能量** | 标签 `soul_capture/soul_aggregates` | 添加生物 id |
+| **永远不能**被捕获 | 标签 `soul_capture/soul_capture_blacklist` | 添加生物 id |
+
+## 示例：来自其他模组的完整食尸鬼
+
+让 `mymod:ghoul` 拥有无魂的身体、双手和完整物品栏，但没有盔甲。三个小文件：
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+如果生物只持有一件物品，只写 `item_users`。如果完全没有物品栏，两个都不写。如果另一个模组可能缺失，请把值写成 `{ "id": "mymod:ghoul", "required": false }`。
+
+## 物品栏设置如何组合
+
+| 生物上的标签 | 附身玩家获得什么 |
+| --- | --- |
+| 无 | 没有双手，没有背包。玩家的物品栏随灵魂保留。 |
+| `item_users` | 主手和副手。其他所有内容随灵魂保留并被锁定。 |
+| `item_users` + `inventory_carriers` | 双手、27 格背包和快捷栏。 |
+| `inventory_carriers` | 背包和快捷栏格子，但没有可用的双手。通常也应添加 `item_users`。 |
+| `hotbar_carriers` | 仅快捷栏。附带数据中该标签为空，因为任何有背包的生物都已经有快捷栏。 |
+| `supercrafters` | 增加一个便携式 3x3 合成网格（附带数据中用于猪灵和村民）。 |
+
+能够自行拾取战利品的生物，即使没有 `item_users` 也视为拥有双手。身体无法携带的格子中的物品不会丢失：它们随灵魂等待，离开身体时归还。
+
+## 盔甲
+
+`armor_users` 允许在头盔、胸甲、护腿和靴子栏位穿戴盔甲。已经戴着头盔的生物，或自身 AI 接受盔甲的生物也算在内。`armor_banned` 始终优先（附带的文件禁止猪灵蛮兵穿戴）。
+
+**没有按栏位的设置**。你无法指定“只能穿靴子”：盔甲要么四个栏位全部允许，要么完全不允许。按栏位的规则需要 Java 代码。
+
+## 饥饿
+
+只有 `behavior/regular_eaters` 中的生物（附带数据中的人类、猪灵、村民）拥有饥饿条。它属于身体：饥饿的身体在你离开再回来时依然饥饿。其他宿主没有饥饿条，也没有可设置的饥饿值。食物只用于治疗，哪种食物有效由[生物物品](mob-items.mdx)（`diets` 和 `healing`）决定。
+
+## 数据包无法改变的内容
+
+- **阳光。** 模组没有关于白天燃烧的设置。僵尸燃烧是因为原版 Minecraft 如此规定，而火焰免疫是普通的状态效果或某个模组自己的规则。
+- **按栏位的盔甲**，以及**分开设置快捷栏和背包大小**（见上文）。
+- **标签 `behavior/regular_sleepers` 和 `vision/hemeralopes`。** 这些文件随数据附带，但本移植版目前没有任何代码读取它们，因此向其中添加生物没有效果。
+- **精确的饥饿数值。** 生物要么有普通饥饿条，要么没有。
+
+能力（按键时宿主做什么）对部分生物是内置的，可以通过[附身能力](possession-abilities.mdx)或 [API](../developers/api.mdx) 添加或禁用。[能力](abilities.mdx)中的 Origins 能力只是标记。

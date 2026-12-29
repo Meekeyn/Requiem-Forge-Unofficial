@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Mod-ID `grimoireofgaia`. Optional; siehe [Versionen und Links](supported.mdx). Kreaturen werden mit ihrer Registry-ID angezeigt.
+
+## Besessenheit
+
+| Gruppe | Kreaturen |
+| --- | --- |
+| Sofort besitzbar (seelenlos) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Besitzbar nach dem Entfernen der Seele | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Kann nicht besessen oder eingefangen werden | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+Eine Seele wird mit einem [Leeren Seelengefäß](../vessels.mdx) oder `/requiem soul remove` entfernt. Mobs, die nicht aufgeführt und nicht blockiert sind, können danach ebenfalls besessen werden, mit Standardverhalten.
+
+## Bewegung
+
+| Bewegung | Kreaturen |
+| --- | --- |
+| fliegt immer | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: nur mit einem Besen in der Hand) |
+| fliegt immer, durchdringt Wände | `banshee` |
+| fällt langsam, kein Fallschaden | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| schwimmt | `cecaelia`, `mermaid`, `sharko` |
+| klettert Wände | `arachne` |
+| hüpft | `toad` |
+| schwer (mehr Trägheit) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Fähigkeiten
+
+Beide Tasten wirken, während du die Kreatur besitzt. Kreaturen mit einem Strich haben keine eigene Fähigkeit. Ein Datenpaket kann jede davon ändern oder deaktivieren ([Datenpaket-Fähigkeiten](../datapacks/possession-abilities.mdx)).
+
+**Status:** Die Tasten führen die eigenen Mechaniken der Mod mit deren Bedingungen aus (Alter, Gesundheit, Tageszeit, Gegenstand in der Hand, Entfernung zum Ziel); ist eine Bedingung nicht erfüllt, erscheint ein Hinweis auf dem Bildschirm. Eine Kreatur ohne solche Mechanik in der Mod hat keine eigene Fähigkeit. Geprüft durch automatisierte Servertests; im Spiel wurde nur der Drachenatem von Hand bestätigt. Die Fähigkeitstaste teilt sich die rechte Maustaste: Sie braucht eine leere Haupthand und keinen Block unter dem Fadenkreuz, oder du belegst sie in der Steuerung auf eine andere Taste.
+
+**Keine eigene Fähigkeit:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| Kreatur | Angriffstaste | Fähigkeitstaste | Abklingzeit | Umsetzung |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Ant Salvager (`ant_salvager`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | Feuert ein Giftgeschoss; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Anubis (`anubis`) | Nahkampftreffer, der das Ziel verlangsamt und blendet. | Feuert ein verlangsamendes magisches Geschoss; nur bei mehr als 75 % Gesundheit; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Arachne (`arachne`) | Nahkampftreffer, der das Ziel verlangsamt. | Feuert ein Netz, das auf einem Block ein Spinnennetz hinterlässt; nur bei mehr als 50 % Gesundheit; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Banshee (`banshee`) | Nahkampftreffer, der das Ziel in Brand setzt. | Stürmt auf ein mehr als 2 Blöcke entferntes Ziel zu, trifft es bei Berührung und setzt es in Brand. | 1 s | Logik der Mod |
+| Honey Bee (`bee`) | Nahkampftreffer, der das Ziel vergiftet. | Feuert ein Giftgeschoss; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Behender (`behender`) | Nahkampftreffer. | Feuert ein magisches Geschoss mit zufälligem Effekt; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Bone Knight (`bone_knight`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Cecaelia (`cecaelia`) | Nahkampftreffer, der den Abbau des Ziels verlangsamt. | Feuert eine explodierende Blase; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Centaur (`centaur`) | Nahkampftreffer. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand; nach einem Absinken unter 25 % Gesundheit kann er erst wieder schießen, wenn er vollständig geheilt ist. | 3 s | Logik der Mod |
+| Cobble Golem (`cobble_golem`) | Schwerer Schlag, der das Ziel in die Luft schleudert. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | Schwerer Schlag, der das Ziel in die Luft schleudert. | — | — | — |
+| Creep (`creep`) | Hat keinen Nahkampfschaden: zündet oder löscht die Lunte, wie die Fähigkeit. | Zündet die Lunte: Der Körper explodiert und stirbt nach 1,5 Sekunden; zum Abbrechen erneut drücken. | 0.5 s | Logik der Mod |
+| Cyclops (`cyclops`) | Nahkampftreffer, der das Ziel verlangsamt. | — | — | — |
+| Deathword (`deathword`) | Nahkampftreffer, der das Ziel schweben lässt. | Beschwört ein zufälliges Skelett, eine Spinne oder einen Zombie (einen Creeper, wenn mobGriefing aus ist), bis zu viermal im Leben. | 3 s | Logik der Mod |
+| Dryad (`dryad`) | Nahkampftreffer. | — | — | — |
+| Dullahan (`dullahan`) | Nahkampftreffer, der das Ziel verlangsamt. | — | — | — |
+| Dwarf (`dwarf`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand. | 3 s | Logik der Mod |
+| Ender Dragon Girl (`ender_dragon_girl`) | Nahkampftreffer. | Teleportiert sich bis zu 16 Blöcke in Richtung des Ziels, nur wenn es mehr als 16 Blöcke entfernt ist. | 1.5 s | Logik der Mod |
+| Ender Eye (`ender_eye`) | Nahkampftreffer. | Teleportiert sich bis zu 16 Blöcke in Richtung des Ziels, nur wenn es mehr als 16 Blöcke entfernt ist. | 1.5 s | Logik der Mod |
+| Flesh Lich (`flesh_lich`) | Nahkampftreffer. | Feuert einen Feuerball; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Gelatinous Slime (`gelatinous_slime`) | Nahkampftreffer, der das Ziel vergiftet. | — | — | — |
+| Goblin (`goblin`) | Nahkampftreffer. | Wirft eine Bombe; nur mit einer Bombe in der Hand; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Feral Goblin (`goblin_feral`) | Nahkampftreffer; die Bomber-Variante zündet sich beim Treffen selbst und explodiert 1,5 Sekunden später tödlich. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand. | 3 s | Logik der Mod |
+| Gravemite (`gravemite`) | Nahkampftreffer. | — | — | — |
+| Gryphon (`gryphon`) | Nahkampftreffer, der das Ziel verlangsamt. | Springt das Ziel vom Boden aus an, wenn es 2-4 Blöcke entfernt ist. | 0.5 s | Logik der Mod |
+| Harpy (`harpy`) | Nahkampftreffer, der das Ziel verlangsamt. | Springt das Ziel vom Boden aus an, wenn es 2-4 Blöcke entfernt ist; ein Körper, der unter 25 % Gesundheit zu fliehen beginnt, kann nicht springen. | 0.5 s | Logik der Mod |
+| Wild Horse (`horse`) | Nahkampftreffer. | — | — | — |
+| Hunter (`hunter`) | Nahkampftreffer, der das Ziel vergiftet. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand. | 3 s | Logik der Mod |
+| Kobold (`kobold`) | Nahkampftreffer, der den Abbau des Ziels verlangsamt. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand. | 3 s | Logik der Mod |
+| Mandragora (`mandragora`) | Nahkampftreffer, der das Ziel verlangsamt und Übelkeit verursacht. | — | — | — |
+| Matango (`matango`) | Nahkampftreffer. | — | — | — |
+| Mermaid (`mermaid`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Mimic (`mimic`) | Nahkampftreffer, der Hunger verursacht. | — | — | — |
+| Minotaur (`minotaur`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Minotaurus (`minotaurus`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand. | 3 s | Logik der Mod |
+| Mummy (`mummy`) | Nahkampftreffer, der Hunger verursacht. | — | — | — |
+| Naga (`naga`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Nine Tails (`nine_tails`) | Nahkampftreffer, der das Ziel in Brand setzt. | Feuert einen Feuerball; nur bei mehr als 75 % Gesundheit; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Oni (`oni`) | Nahkampftreffer, der das Ziel verlangsamt. | — | — | — |
+| Orc (`orc`) | Nahkampftreffer. | Feuert ein verlangsamendes magisches Geschoss; nur mit einem Zauberstab in der Hand; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Satyress (`satyress`) | Nahkampftreffer, der das Ziel verlangsamt. | — | — | — |
+| Shaman (`shaman`) | Nahkampftreffer, der das Ziel vergiftet. | Wirft einen Wurftrank der Vergiftung, nur bei mehr als 75 % Gesundheit. | 3 s | Logik der Mod |
+| Sharko (`sharko`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Siren (`siren`) | Nahkampftreffer, der den Abbau des Ziels verlangsamt. | Spannt den Bogen eine Sekunde lang und schießt einen Pfeil; nur mit Bogen in der Hand. | 3 s | Logik der Mod |
+| Sludge Girl (`sludge_girl`) | Nahkampftreffer, der das Ziel vergiftet und verlangsamt. | — | — | — |
+| Sphinx (`sphinx`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Sporeling (`sporeling`) | Nahkampftreffer. | — | — | — |
+| Spriggan (`spriggan`) | Nahkampftreffer. | — | — | — |
+| Succubus (`succubus`) | Nahkampftreffer, der den Abbau des Ziels verlangsamt und den Körper heilt. | — | — | — |
+| Toad (`toad`) | Nahkampftreffer, der das Ziel vergiftet. | Springt das Ziel vom Boden aus an, wenn es 2-4 Blöcke entfernt ist. | 0.5 s | Logik der Mod |
+| Valkyrie (`valkyrie`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | — | — | — |
+| Werecat (`werecat`) | Nahkampftreffer, der das Ziel und seinen Abbau verlangsamt. | Springt das Ziel vom Boden aus an, wenn es 2-4 Blöcke entfernt ist; ein Körper, der unter 25 % Gesundheit zu fliehen beginnt, kann nicht springen. | 0.5 s | Logik der Mod |
+| Witch (`witch`) | Nahkampftreffer. | Wirft einen Wurftrank, ausgewählt nach Entfernung und Zustand des Ziels. | 3 s | Logik der Mod |
+| Wither Cow (`wither_cow`) | Nahkampftreffer, der Ausdörrung auf das Ziel wirkt. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | Nahkampftreffer. | Feuert ein magisches Geschoss aus ihrem Buch; nur mit einem Zauberbuch in der Nebenhand; der nächste Schuss ist nach 1-3 Sekunden bereit, je weiter das Ziel, desto später. | 1 s | Logik der Mod |
+| Yuki-Onna (`yuki_onna`) | Nahkampftreffer, der das Ziel verlangsamt. | — | — | — |
+
+Eine besessene Hexe braut weiterhin Tränke in deine Hand, trinkt sie aber nie für dich. Ein neuer erscheint nur in einer leeren Hand (oder anstelle einer leeren Flasche), 5 Sekunden nachdem der vorherige weg ist. Ein gebrauter Trank lässt sich nicht horten: Er bleibt in dem Platz der Schnellzugriffsleiste, in dem er erschien, bis du ihn trinkst, und verschwindet, wenn du ihn verschiebst, fallen lässt oder den Körper verlässt. Nach dem Trinken bleibt keine leere Flasche zurück. Sie fliegt nur, solange ein Besen in einer der Hände ist; ohne ihn geht sie zu Fuß. Mit dem Besen in der Haupthand erscheinen keine Tränke, halte ihn also in der Nebenhand, um beides zu haben.
+
+## Eigenschaften, Inventar und Nahrung
+
+| Eigenschaft | Kreaturen |
+| --- | --- |
+| Ertrinkt nicht | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Feuerimmun | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| Sieht unter Wasser | `cecaelia`, `mermaid`, `sharko` |
+| Nachtsicht | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Hält einen Gegenstand | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| In der Golem-Gruppe | `cobble_golem`, `cobblestone_golem` |
+| Heilt mit rohem Fleisch | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Heilt mit pflanzlicher Nahrung | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Heilt mit rohem Fisch | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Einschränkungen
+
+- Jede Fähigkeit in der Tabelle wurde in automatisierten Tests mit installierter Mod ausgeführt; Animationen und Aussehen wurden nicht per Augenschein geprüft. Nur NeoForge 1.21.1: Die Version für Forge 1.20.1 hat keine solchen Daten.
+- Bewegung und Eigenschaften sind für den Port gewählte Näherungen, keine Kopien der Mob-KI.
+- Die Mod ist in beiden Versionen im Alpha-Stadium, IDs können sich ändern. Händler können nicht besessen werden.

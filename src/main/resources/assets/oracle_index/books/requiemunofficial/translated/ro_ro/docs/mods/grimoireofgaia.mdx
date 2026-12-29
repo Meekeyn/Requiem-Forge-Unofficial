@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Id-ul modului `grimoireofgaia`. Opțional; vezi [versiuni și linkuri](supported.mdx). Creaturile sunt afișate după id-ul din registru.
+
+## Posedare
+
+| Grup | Creaturi |
+| --- | --- |
+| Posedabile imediat (fără suflet) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Posedabile după eliminarea sufletului | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Nu pot fi posedate sau capturate | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+Sufletul se elimină cu un [Vas de suflet gol](../vessels.mdx) sau cu `/requiem soul remove`. Mobii care nu sunt listați și nu sunt blocați pot fi și ei posedați după aceea, cu comportament implicit.
+
+## Mișcare
+
+| Mișcare | Creaturi |
+| --- | --- |
+| zboară mereu | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: only with a broom in hand) |
+| zboară mereu, trece prin pereți | `banshee` |
+| cade încet, fără daune de cădere | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| înoată | `cecaelia`, `mermaid`, `sharko` |
+| se cațără pe pereți | `arachne` |
+| se mișcă în salturi | `toad` |
+| greu (mai multă inerție) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Abilități
+
+Ambele taste acționează cât timp posedezi creatura. Creaturile cu o liniuță nu au o abilitate proprie. Un pachet de date poate modifica sau dezactiva oricare dintre ele ([abilități din pachete de date](../datapacks/possession-abilities.mdx)).
+
+**Stare:** tastele rulează mecanicile proprii ale modului, cu condițiile lui (vârstă, sănătate, ora din zi, obiectul din mână, distanța până la țintă); când o condiție nu este îndeplinită, pe ecran apare un indiciu. O creatură care nu are o astfel de mecanică în mod nu are o abilitate proprie. Verificat prin teste automate pe server; în joc doar suflarea dragonilor a fost confirmată manual. Tasta de abilitate folosește tot butonul din dreapta al mouse-ului: necesită mâna principală goală și niciun bloc sub țintă, sau asociază-o altei taste în Controale.
+
+**Fără abilitate proprie:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| Creatură | Tasta de atac | Tasta de abilitate | Reîncărcare | Cum este realizat |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Ant Salvager (`ant_salvager`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | Trage un proiectil otrăvit; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Anubis (`anubis`) | Lovitură corp la corp care încetinește și orbește ținta. | Trage un proiectil magic care încetinește; doar cât timp sănătatea e peste 75%; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Arachne (`arachne`) | Lovitură corp la corp care încetinește ținta. | Trage o pânză care lasă o pânză de păianjen pe un bloc; doar cât timp sănătatea e peste 50%; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Banshee (`banshee`) | Lovitură corp la corp care dă foc țintei. | Se repede asupra unei ținte aflate la peste 2 blocuri și o lovește la contact, dându-i foc. | 1 s | logica proprie a modului |
+| Honey Bee (`bee`) | Lovitură corp la corp care otrăvește ținta. | Trage un proiectil otrăvit; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Behender (`behender`) | Lovitură corp la corp. | Trage un proiectil magic cu efect aleatoriu; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Bone Knight (`bone_knight`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Cecaelia (`cecaelia`) | Lovitură corp la corp care încetinește mineritul țintei. | Trage o bulă explozivă; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Centaur (`centaur`) | Lovitură corp la corp. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână; după ce scade sub 25% sănătate nu mai poate trage până nu se vindecă complet. | 3 s | logica proprie a modului |
+| Cobble Golem (`cobble_golem`) | Lovitură grea care aruncă ținta în aer. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | Lovitură grea care aruncă ținta în aer. | — | — | — |
+| Creep (`creep`) | Nu are daune corp la corp: aprinde sau stinge fitilul, ca abilitatea. | Aprinde fitilul: corpul explodează și moare în 1,5 secunde; apasă din nou pentru a-l opri. | 0.5 s | logica proprie a modului |
+| Cyclops (`cyclops`) | Lovitură corp la corp care încetinește ținta. | — | — | — |
+| Deathword (`deathword`) | Lovitură corp la corp care face ținta să leviteze. | Invocă un schelet, un păianjen sau un zombi la întâmplare (un creeper dacă mobGriefing e dezactivat), de cel mult patru ori în viață. | 3 s | logica proprie a modului |
+| Dryad (`dryad`) | Lovitură corp la corp. | — | — | — |
+| Dullahan (`dullahan`) | Lovitură corp la corp care încetinește ținta. | — | — | — |
+| Dwarf (`dwarf`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână. | 3 s | logica proprie a modului |
+| Ender Dragon Girl (`ender_dragon_girl`) | Lovitură corp la corp. | Se teleportează până la 16 blocuri spre țintă, doar când aceasta este la peste 16 blocuri. | 1.5 s | logica proprie a modului |
+| Ender Eye (`ender_eye`) | Lovitură corp la corp. | Se teleportează până la 16 blocuri spre țintă, doar când aceasta este la peste 16 blocuri. | 1.5 s | logica proprie a modului |
+| Flesh Lich (`flesh_lich`) | Lovitură corp la corp. | Trage o minge de foc; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Gelatinous Slime (`gelatinous_slime`) | Lovitură corp la corp care otrăvește ținta. | — | — | — |
+| Goblin (`goblin`) | Lovitură corp la corp. | Aruncă o bombă; doar cu o bombă în mână; următoarea aruncare e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Feral Goblin (`goblin_feral`) | Lovitură corp la corp; varianta bombardier se aprinde la lovire și explodează, murind, 1,5 secunde mai târziu. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână. | 3 s | logica proprie a modului |
+| Gravemite (`gravemite`) | Lovitură corp la corp. | — | — | — |
+| Gryphon (`gryphon`) | Lovitură corp la corp care încetinește ținta. | Sare de pe sol asupra țintei când aceasta este la 2-4 blocuri. | 0.5 s | logica proprie a modului |
+| Harpy (`harpy`) | Lovitură corp la corp care încetinește ținta. | Sare de pe sol asupra țintei când aceasta este la 2-4 blocuri; un corp care începe să fugă sub 25% sănătate nu poate sări. | 0.5 s | logica proprie a modului |
+| Wild Horse (`horse`) | Lovitură corp la corp. | — | — | — |
+| Hunter (`hunter`) | Lovitură corp la corp care otrăvește ținta. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână. | 3 s | logica proprie a modului |
+| Kobold (`kobold`) | Lovitură corp la corp care încetinește mineritul țintei. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână. | 3 s | logica proprie a modului |
+| Mandragora (`mandragora`) | Lovitură corp la corp care încetinește ținta și provoacă Greață. | — | — | — |
+| Matango (`matango`) | Lovitură corp la corp. | — | — | — |
+| Mermaid (`mermaid`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Mimic (`mimic`) | Lovitură corp la corp care provoacă Foame. | — | — | — |
+| Minotaur (`minotaur`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Minotaurus (`minotaurus`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână. | 3 s | logica proprie a modului |
+| Mummy (`mummy`) | Lovitură corp la corp care provoacă Foame. | — | — | — |
+| Naga (`naga`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Nine Tails (`nine_tails`) | Lovitură corp la corp care dă foc țintei. | Trage o minge de foc; doar cât timp sănătatea e peste 75%; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Oni (`oni`) | Lovitură corp la corp care încetinește ținta. | — | — | — |
+| Orc (`orc`) | Lovitură corp la corp. | Trage un proiectil magic care încetinește; doar cu un toiag magic în mână; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Satyress (`satyress`) | Lovitură corp la corp care încetinește ținta. | — | — | — |
+| Shaman (`shaman`) | Lovitură corp la corp care otrăvește ținta. | Aruncă o poțiune de aruncat cu otravă, doar cât timp sănătatea e peste 75%. | 3 s | logica proprie a modului |
+| Sharko (`sharko`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Siren (`siren`) | Lovitură corp la corp care încetinește mineritul țintei. | Întinde arcul timp de o secundă și trage o săgeată; doar cu un arc în mână. | 3 s | logica proprie a modului |
+| Sludge Girl (`sludge_girl`) | Lovitură corp la corp care otrăvește și încetinește ținta. | — | — | — |
+| Sphinx (`sphinx`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Sporeling (`sporeling`) | Lovitură corp la corp. | — | — | — |
+| Spriggan (`spriggan`) | Lovitură corp la corp. | — | — | — |
+| Succubus (`succubus`) | Lovitură corp la corp care încetinește mineritul țintei și vindecă corpul. | — | — | — |
+| Toad (`toad`) | Lovitură corp la corp care otrăvește ținta. | Sare de pe sol asupra țintei când aceasta este la 2-4 blocuri. | 0.5 s | logica proprie a modului |
+| Valkyrie (`valkyrie`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | — | — | — |
+| Werecat (`werecat`) | Lovitură corp la corp care încetinește ținta și mineritul ei. | Sare de pe sol asupra țintei când aceasta este la 2-4 blocuri; un corp care începe să fugă sub 25% sănătate nu poate sări. | 0.5 s | logica proprie a modului |
+| Witch (`witch`) | Lovitură corp la corp. | Aruncă o poțiune de aruncat aleasă după distanța și starea țintei. | 3 s | logica proprie a modului |
+| Wither Cow (`wither_cow`) | Lovitură corp la corp care aplică Wither țintei. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | Lovitură corp la corp. | Trage un proiectil magic din carte; doar cu o carte de vrăji în mâna secundară; următoarea tragere e gata în 1-3 secunde, cu atât mai târziu cu cât ținta e mai departe. | 1 s | logica proprie a modului |
+| Yuki-Onna (`yuki_onna`) | Lovitură corp la corp care încetinește ținta. | — | — | — |
+
+O vrăjitoare posedată încă îți prepară poțiuni în mână, dar nu le bea niciodată în locul tău. O poțiune nouă apare doar într-o mână goală (sau în locul unei sticle goale), la 5 secunde după ce cea anterioară a dispărut. O poțiune preparată nu poate fi strânsă în stoc: rămâne în slotul din bara rapidă în care a apărut până o bei și dispare dacă o muți, o arunci sau părăsești corpul. După ce o bei nu rămâne nicio sticlă goală. Zboară doar cât timp are o mătură în oricare mână; fără ea merge pe jos. Cu mătura în mâna principală nu apar poțiuni, așa că ține-o în mâna secundară ca să le ai pe amândouă.
+
+## Trăsături, inventar și hrană
+
+| Trăsătură | Creaturi |
+| --- | --- |
+| Nu se îneacă | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Imune la foc | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| Văd sub apă | `cecaelia`, `mermaid`, `sharko` |
+| Vedere pe timp de noapte | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Țin un obiect | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| În grupul golemilor | `cobble_golem`, `cobblestone_golem` |
+| Se vindecă cu carne crudă | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Se vindecă cu hrană vegetală | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Se vindecă cu pește crud | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Limitări
+
+- Fiecare abilitate din tabel a fost rulată în teste automate cu modul instalat; animațiile și aspectul nu au fost verificate vizual. Doar NeoForge 1.21.1: versiunea Forge 1.20.1 nu are astfel de date.
+- Mișcarea și trăsăturile sunt aproximări alese pentru portare, nu copii ale IA-ului mobului.
+- Modul este în alfa pe ambele versiuni, id-urile se pot schimba. Negustorii nu pot fi posedați.

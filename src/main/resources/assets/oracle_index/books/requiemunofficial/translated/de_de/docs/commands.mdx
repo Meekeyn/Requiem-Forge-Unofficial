@@ -77,5 +77,16 @@ Die allgemeine Konfigurationsdatei der Mod (`requiemunofficial-common.toml` im O
 | `extras.ichorVesselUseConditions` | false | **Nur im Port.** Rückforderung erfordert fehlende Gesundheit; Ichor der Zermürbung und der Buße kann nicht getrunken werden. |
 | `possession.allowUnconditionalPossessionExit` | false | **Nur im Port.** Aktiviert die Taste `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Nur im Port.** Ein lebender Überrest darf seinen eigenen Körper mit `,` verlassen. |
+| `possession.ignoreAbilityConditions` | false | **Nur im Port.** Fähigkeiten von Körpern aus anderen Mods werden ohne ihre Bedingungen ausgelöst (Gesundheitsschwelle, Wasser, Boden oder Himmel, Mindestentfernung, gespeicherte Ressource, Nahrung, das eigene Wiederaufladen der Mod). Ein Ziel wird weiterhin gebraucht, wo der Angriff eines verlangt; manche Animationen können außerhalb ihrer natürlichen Umgebung früh abbrechen. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Multiplikator für die Chance, eine Seele einzufangen. |
+| `possession.possessAnyMob` | false | Jeder lebende Mob außerhalb der Besessenheits-Sperrliste kann besessen werden. |
+| `possession.extraPossessableEntities` | [] | Zusätzliche Entitäts-IDs oder `#tags`, die besessen werden können. |
+| `possession.extraUnpossessableEntities` | [] | Entitäts-IDs oder `#tags`, die nie besessen werden können. |
+| `aggro.aggroOnRelease` | HOST | Was feindliche Mobs, die einen besessenen Körper jagen, tun, wenn die Seele ihn verlässt. |
+| `aggro.rememberPlayerHostility` | true | Monster, die den Spieler bereits jagen, wechseln zum besessenen Körper. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Welche Körper Curios-Accessoires tragen. |
+| `compat.curios.extraAccessoryCarriers` | [] | Zusätzliche IDs oder `#tags`, die für Accessoires als humanoid gelten. |
+| `compat.curios.respectDropRules` | true | Die Drop-Regeln von Curios und anderen Mods befolgen. |
+| `compat.curios.dropOnHostDeath` | true | Accessoires eines besessenen Körpers fallen, wenn er stirbt. |
 
 Die reine Client-Option **Aufwendige Shader-Darstellung für Körperlose** (`fancyDemonRender`, standardmäßig an) befindet sich im selben Einstellungsbildschirm. Sie schaltet den besonderen visuellen Effekt der körperlosen Seele um und kann abgeschaltet werden, wenn er Bilder pro Sekunde kostet.

@@ -1,0 +1,85 @@
+---
+title: "データパック: 生物1体の設定"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# データパック: 生物1体の設定
+
+このページはレシピ集です。各行が「自分のモブに〜させたい」という疑問に答えます。すべて単なるデータで、Javaコードは不要、`/reload` で適用されます。ファイルは `data/<namespace>/...` に置きます。このModのタグにモブを追加するには、フォルダは `requiemunofficial`(または `requiem`)で**なければなりません**。`data/mypack/` のような独自の名前のフォルダは、Modが読み込まない別のタグを作ります。`replace: false` は「既存のリストに追加」を意味します。`replace: true` はリスト全体を破棄するため、同梱のタグには絶対に使わないでください。`required: false` は「そのModが導入されていなければこの項目をスキップ」を意味します。指定がないと、存在しないモブがタグ全体を壊します。
+
+| モブにさせたいこと | 場所 | 書く内容 |
+| --- | --- | --- |
+| 容器なしで**すぐに**憑依できるようにする | タグ `possession/soulless` | モブIDを追加する |
+| 先に**魂を取り除く**必要があるようにする(空の魂の容器または `/requiem soul remove`) | タグ `possession/soulless` | モブをそこに**入れない** |
+| **絶対に**憑依できないようにする | タグ `possession/possession_blacklist` | モブIDを追加する(最初に判定され、常に優先) |
+| **手**を持たせる: アイテム1つを持って使う | タグ `inventory/item_users` | モブIDを追加する |
+| **全インベントリ**(27スロットとホットバー)を持たせる | タグ `inventory/inventory_carriers` | モブIDを追加する(通常は `item_users` にも追加) |
+| インベントリに**3x3のクラフト欄**を持たせる | タグ `inventory/supercrafters` | モブIDを追加する |
+| **防具を着られる**ようにする | タグ `inventory/armor_users` | モブIDを追加する |
+| 防具の着用を**禁止**する | タグ `inventory/armor_banned` | モブIDを追加する(`armor_users` より優先) |
+| **通常の空腹ゲージ**を持たせる | タグ `behavior/regular_eaters` | モブIDを追加する |
+| **特定の食べ物**だけを食べて回復するようにする | `requiem/mob_items/diets` と `healing` | [モブのアイテム](mob-items.mdx)を参照 |
+| 解放なしで**いつでも出られる**ようにする | タグ `possession/frictionless_hosts` | モブIDを追加する |
+| 飛ぶ、泳ぐ、登る、跳ねる、遅くする、軽くする | `entity_mobility.json` | [エンティティの移動](mobility.mdx)を参照 |
+| 攻撃キーや能力キーで特別なことをする | `requiem/possession_abilities` | [憑依能力](possession-abilities.mdx)を参照 |
+| 水中で呼吸する、火に耐える、水でダメージを受ける、水中を見通す | タグ `traits/*`、`vision/underwater` | [タグ](tags.mdx)を参照 |
+| 暗闇で見える、または2色で見える | タグ `vision/night_eyed`、`vision/dichromats`、`vision/tetrachromats` | モブIDを追加する |
+| 容器で**捕獲するとより多くのエネルギー**になる | タグ `soul_capture/soul_aggregates` | モブIDを追加する |
+| **絶対に**捕獲できないようにする | タグ `soul_capture/soul_capture_blacklist` | モブIDを追加する |
+
+## 例: 他のModのグールを完全に設定する
+
+`mymod:ghoul` に、魂のない体、手、全インベントリを与え、防具は与えません。小さなファイルを3つ用意します。
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+アイテムを1つだけ持つ生物には、`item_users` だけを書きます。インベントリが不要なら、どちらも書きません。そのModがない可能性がある場合は、値を `{ "id": "mymod:ghoul", "required": false }` と書きます。
+
+## インベントリ設定の組み合わせ
+
+| モブに付いたタグ | 憑依したプレイヤーが得るもの |
+| --- | --- |
+| なし | 手もバッグもない。プレイヤーのインベントリは魂に残る。 |
+| `item_users` | メインハンドとオフハンド。それ以外は魂に残り、ロックされる。 |
+| `item_users` + `inventory_carriers` | 手、27スロットのバッグ、ホットバー。 |
+| `inventory_carriers` | バッグとホットバーのスロットはあるが、使える手はない。通常は `item_users` も追加する。 |
+| `hotbar_carriers` | ホットバーのみ。バッグを持つ者はすでにホットバーを持つため、同梱データではこのタグは空。 |
+| `supercrafters` | 持ち運べる3x3のクラフト欄を追加する(同梱データではピグリンと村人)。 |
+
+自分でアイテムを拾えるモブは、`item_users` がなくても手を持つものとして扱われます。体が持てないスロットのアイテムは失われません。魂とともに保管され、体から出ると戻ります。
+
+## 防具
+
+`armor_users` は、頭、胴、脚、足の各スロットの防具を許可します。すでにヘルメットを被っているモブや、AIが防具を受け付けるモブも対象です。`armor_banned` は常に優先されます(同梱ファイルはピグリンブルートに禁止しています)。
+
+**スロットごとの設定はありません**。「ブーツだけ」とは指定できず、防具は4スロットすべてで許可されるか、まったく許可されないかのどちらかです。スロットごとのルールにはJavaコードが必要です。
+
+## 空腹
+
+`behavior/regular_eaters` のモブ(同梱データでは人間、ピグリン、村人)だけが空腹ゲージを持ちます。空腹は体に属します。空腹の体は、一度出て戻っても空腹のままです。その他の宿主には空腹ゲージも、設定できる空腹値もありません。食べ物は回復するだけで、どの食べ物が効くかは[モブのアイテム](mob-items.mdx)(`diets` と `healing`)で決まります。
+
+## データパックで変更できないこと
+
+- **日光。** このModには、日中に燃えるかどうかの設定はありません。ゾンビが燃えるのはバニラのMinecraftの仕様であり、火への耐性は通常の効果かModごとのルールです。
+- **スロットごとの防具**と、**ホットバーとバッグの個別のサイズ**(上記参照)。
+- **タグ `behavior/regular_sleepers` と `vision/hemeralopes`。** ファイルはデータに同梱されていますが、この移植版ではまだ何も読み込まないため、モブを追加しても効果はありません。
+- **正確な空腹の数値。** モブは通常の空腹ゲージを持つか、持たないかのどちらかです。
+
+能力(キー入力で宿主がすること)は一部の生物に組み込まれており、[憑依能力](possession-abilities.mdx)や[API](../developers/api.mdx)で追加や無効化ができます。[能力](abilities.mdx)のOriginsの能力は、単なるマーカーです。

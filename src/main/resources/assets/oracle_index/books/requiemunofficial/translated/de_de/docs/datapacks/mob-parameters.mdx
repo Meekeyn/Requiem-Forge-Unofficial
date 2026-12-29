@@ -1,0 +1,85 @@
+---
+title: "Datenpakete: Einstellungen einer Kreatur"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Datenpakete: Einstellungen einer Kreatur
+
+Diese Seite ist ein Kochbuch. Jede Zeile beantwortet „Ich möchte, dass mein Mob ...“. Alles sind reine Daten: kein Java-Code, angewendet mit `/reload`. Die Dateien liegen in `data/<namespace>/...`. Um einen Mob zu einem Tag der Mod hinzuzufügen, **muss** der Ordner `requiemunofficial` (oder `requiem`) heißen. Ein Ordner mit eigenem Namen wie `data/mypack/` erzeugt ein anderes Tag, das die Mod nie liest. `replace: false` bedeutet „zur vorhandenen Liste hinzufügen“; `replace: true` verwirft die gesamte Liste, verwende es also nie bei mitgelieferten Tags. `required: false` bedeutet „diesen Eintrag überspringen, wenn seine Mod nicht installiert ist“; ohne das macht ein fehlender Mob das ganze Tag kaputt.
+
+| Ich möchte, dass der Mob ... | Wo | Was zu schreiben ist |
+| --- | --- | --- |
+| **sofort** besessen werden kann, ohne Gefäß | Tag `possession/soulless` | die Mob-ID hinzufügen |
+| zuerst **seine Seele entfernt** bekommen muss (Leeres Seelengefäß oder `/requiem soul remove`) | Tag `possession/soulless` | den Mob **nicht** darin eintragen |
+| **nie** besessen werden kann | Tag `possession/possession_blacklist` | die Mob-ID hinzufügen (wird zuerst geprüft, gewinnt immer) |
+| **Hände** hat: einen Gegenstand halten und benutzen | Tag `inventory/item_users` | die Mob-ID hinzufügen |
+| ein **volles Inventar** hat (27 Plätze und die Schnellzugriffsleiste) | Tag `inventory/inventory_carriers` | die Mob-ID hinzufügen, normalerweise auch zu `item_users` |
+| ein **3x3-Handwerksraster** im Inventar hat | Tag `inventory/supercrafters` | die Mob-ID hinzufügen |
+| **Rüstung tragen** kann | Tag `inventory/armor_users` | die Mob-ID hinzufügen |
+| **keine** Rüstung tragen darf | Tag `inventory/armor_banned` | die Mob-ID hinzufügen (gewinnt gegen `armor_users`) |
+| eine **normale Hungerleiste** hat | Tag `behavior/regular_eaters` | die Mob-ID hinzufügen |
+| nur **bestimmte Nahrung** isst und davon heilt | `requiem/mob_items/diets` und `healing` | siehe [Mob-Gegenstände](mob-items.mdx) |
+| ohne Emanzipation **jederzeit verlassen** werden kann | Tag `possession/frictionless_hosts` | die Mob-ID hinzufügen |
+| fliegt, schwimmt, klettert, hüpft, langsam oder leicht ist | `entity_mobility.json` | siehe [Entitätsmobilität](mobility.mdx) |
+| etwas Besonderes auf der Angriffs- oder Fähigkeitstaste tut | `requiem/possession_abilities` | siehe [Besessenheitsfähigkeiten](possession-abilities.mdx) |
+| unter Wasser atmet, Feuer widersteht, von Wasser verletzt wird, unter Wasser sieht | Tags `traits/*`, `vision/underwater` | siehe [Tags](tags.mdx) |
+| im Dunkeln sieht oder in zwei Farben sieht | Tags `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | die Mob-ID hinzufügen |
+| von einem Gefäß **für mehr Energie eingefangen** wird | Tag `soul_capture/soul_aggregates` | die Mob-ID hinzufügen |
+| **nie** eingefangen wird | Tag `soul_capture/soul_capture_blacklist` | die Mob-ID hinzufügen |
+
+## Beispiel: ein vollständiger Ghul aus einer anderen Mod
+
+Gib `mymod:ghoul` einen seelenlosen Körper, Hände und ein volles Inventar, aber keine Rüstung. Drei kleine Dateien:
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+Für eine Kreatur, die nur einen Gegenstand hält, schreibe nur `item_users`. Für gar kein Inventar schreibe keines von beiden. Falls die andere Mod fehlen kann, schreibe den Wert als `{ "id": "mymod:ghoul", "required": false }`.
+
+## Wie die Inventareinstellungen zusammenwirken
+
+| Tags am Mob | Was der besitzende Spieler bekommt |
+| --- | --- |
+| keine | Keine Hände, keine Tasche. Das Inventar des Spielers bleibt bei der Seele. |
+| `item_users` | Haupthand und Nebenhand. Alles andere bleibt bei der Seele und ist gesperrt. |
+| `item_users` + `inventory_carriers` | Hände, die Tasche mit 27 Plätzen und die Schnellzugriffsleiste. |
+| `inventory_carriers` | Die Plätze von Tasche und Schnellzugriffsleiste, aber keine benutzbaren Hände. Füge normalerweise auch `item_users` hinzu. |
+| `hotbar_carriers` | Nur die Schnellzugriffsleiste. Das Tag ist in den mitgelieferten Daten leer, weil jeder mit einer Tasche schon eine Schnellzugriffsleiste hat. |
+| `supercrafters` | Fügt ein tragbares 3x3-Handwerksraster hinzu (mitgeliefert für Piglins und Dorfbewohner). |
+
+Ein Mob, der von selbst Beute aufheben kann, gilt auch ohne `item_users` als mit Händen ausgestattet. Gegenstände in Plätzen, die der Körper nicht tragen kann, gehen nicht verloren: Sie warten bei der Seele und kommen zurück, wenn sie den Körper verlässt.
+
+## Rüstung
+
+`armor_users` erlaubt Rüstung in den Plätzen für Kopf, Brust, Beine und Füße. Ein Mob, der bereits einen Helm trägt oder dessen eigene KI Rüstung annimmt, zählt ebenfalls. `armor_banned` gewinnt immer (die mitgelieferte Datei verbietet sie dem Piglin-Barbaren).
+
+Es gibt **keine Einstellung pro Platz**. Du kannst nicht „nur Stiefel“ festlegen: Rüstung ist entweder in allen vier Plätzen erlaubt oder gar nicht. Eine Regel pro Platz braucht Java-Code.
+
+## Hunger
+
+Nur Mobs in `behavior/regular_eaters` (in den mitgelieferten Daten Menschen, Piglins, Dorfbewohner) bekommen eine Hungerleiste. Sie gehört zum Körper: Ein hungriger Körper bleibt hungrig, wenn du ihn verlässt und zurückkehrst. Jeder andere Wirt hat weder Hungerleiste noch einen einzustellenden Hungerwert. Nahrung heilt nur, und welche Nahrung wirkt, bestimmen die [Mob-Gegenstände](mob-items.mdx) (`diets` und `healing`).
+
+## Was Datenpakete nicht ändern können
+
+- **Sonnenlicht.** Die Mod hat keine Einstellung für das Verbrennen bei Tageslicht. Ein Zombie brennt, weil Vanilla-Minecraft das so vorgibt, und Feuerimmunität ist ein normaler Effekt oder eine eigene Regel einer Mod.
+- **Rüstung pro Platz** und **getrennte Größen für Schnellzugriffsleiste und Tasche** (siehe oben).
+- **Die Tags `behavior/regular_sleepers` und `vision/hemeralopes`.** Die Dateien werden mit den Daten ausgeliefert, aber in diesem Port liest sie noch nichts, sodass das Hinzufügen von Mobs keine Wirkung hat.
+- **Genaue Hungerwerte.** Ein Mob hat entweder die normale Hungerleiste oder keine.
+
+Fähigkeiten (was ein Wirt auf Tastendruck tut) sind für manche Kreaturen fest eingebaut und können mit [Besessenheitsfähigkeiten](possession-abilities.mdx) oder der [API](../developers/api.mdx) hinzugefügt oder deaktiviert werden. Die Origins-Fähigkeiten unter [Fähigkeiten](abilities.mdx) sind nur Markierungen.

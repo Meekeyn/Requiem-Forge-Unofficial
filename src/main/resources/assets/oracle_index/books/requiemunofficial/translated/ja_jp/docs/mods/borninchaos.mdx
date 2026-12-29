@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Mod ID `born_in_chaos_v1`。任意です。[バージョンとリンク](supported.mdx)を参照してください。生物はレジストリIDで表示します。
+
+## 憑依
+
+| グループ | 生物 |
+| --- | --- |
+| すぐに憑依できる(魂なし) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| 魂を取り除くと憑依できる | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| 憑依も捕獲もできない | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+魂は[空の魂の容器](../vessels.mdx)か `/requiem soul remove` で取り除きます。一覧になく、禁止もされていないモブも、魂を取り除けばデフォルトの挙動で憑依できます。
+
+## 移動
+
+| 移動 | 生物 |
+| --- | --- |
+| 常に飛行 | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| 飛行可能 | `corpse_fly`, `bloody_gadfly` |
+| 水生生物、陸でのたうつ | `corpse_fish`, `glutton_fish` |
+| 泳ぐ | `thornshell_crab` |
+| 壁を登る | `baby_spider` |
+| 重い(慣性が大きい) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## 能力
+
+どちらのキーも、その生物に憑依している間に使えます。ダッシュ(—)の生物には固有の能力がありません。データパックでどれも変更や無効化ができます([データパックの能力](../datapacks/possession-abilities.mdx))。
+
+**状況:** キーは、そのMod自身の仕組みを、その条件(年齢、体力、時間帯、手持ちアイテム、対象との距離)とともに実行します。条件を満たさないと、画面にヒントが表示されます。Modにそうした仕組みがない生物には、固有の能力はありません。サーバーの自動テストで確認しています。ゲーム内で手作業で確認できたのはドラゴンのブレスだけです。能力キーは右マウスボタンを共有しています。メインハンドが空で、照準の先にブロックがない必要があります。または操作設定で別のキーに割り当ててください。
+
+**固有の能力がない生物:** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack。
+
+| 生物 | 攻撃キー | 能力キー | クールダウン | 仕組み |
+| --- | --- | --- | --- | --- |
+| Baby Skeleton (`baby_skeleton`) | 近接攻撃。 | — | — | — |
+| Baby Spider (`baby_spider`) | 近接攻撃。難易度ハードでは対象に毒を与える。 | 地上から、2〜4ブロック先の対象にクモ自身の飛びかかりを行う。 | 1秒 | Mod自身のロジック |
+| Barrel Zombie (`barrel_zombie`) | 近接攻撃。 | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | 近接攻撃。動物とプレイヤーは蠅蛆症になり、この体は再生する。 | — | — | — |
+| Bone Imp (`bone_imp`) | 近接攻撃。 | — | — | — |
+| Bonescaller (`bonescaller`) | Mod自身の遠距離攻撃である魔法の矢を放つ。 | 最大2体の赤ちゃんスケルトンを呼び起こし、耐性を得る。体力を2以上失い、炎上していないときのみ。 | 8秒 | Mod自身のロジック |
+| Bonescaller (`bonescaller_not_despawn`) | Mod自身の遠距離攻撃である魔法の矢を放つ。 | 最大2体の赤ちゃんスケルトンを呼び起こし、耐性を得る。体力を2以上失い、炎上していないときのみ。 | 8秒 | Mod自身のロジック |
+| Corpse Fish (`corpse_fish`) | 近接攻撃。 | — | — | — |
+| Corpse Fly (`corpse_fly`) | 近接攻撃。腐りかけのゾンビにハエを寄生させる。Modとは違い、あなたの体は生き残る。 | — | — | — |
+| Dark Vortex (`dark_vortex`) | Mod自身の遠距離攻撃である、盲目を与える飛び道具を放つ。 | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | 空腹と腐臭を与える近接攻撃。 | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | 空腹と腐臭を与える近接攻撃。 | — | — | — |
+| Decrepit Skeleton (`decrepit_skeleton`) | 近接攻撃。 | — | — | — |
+| Diamond Termite (`diamond_termite`) | 近接攻撃。 | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | 対象の骨を折る近接攻撃。 | 最大2体の恐怖の猟犬を呼び、耐性を得る。体力を20以上失ったときのみ。 | 7秒 | Mod自身のロジック |
+| Door Knight (`door_knight`) | 近接攻撃。 | 扉で防御する: 1秒間の強い耐性。体力が5以上で、炎上しておらず、マグマの上でないことが必要。 | 1秒 | Mod自身のロジック |
+| Door Knight (`door_knight_not_despawn`) | 近接攻撃。 | 扉で防御する: 1秒間の強い耐性。体力が5以上で、炎上しておらず、マグマの上でないことが必要。 | 1秒 | Mod自身のロジック |
+| Dread Hound (`dread_hound`) | 近接攻撃。アンデッドに当てると、この体が攻撃力上昇を得る。 | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | 近接攻撃。アンデッドに当てると、この体が攻撃力上昇を得る。 | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | プレイヤーに呪いの刻印を付ける近接攻撃。 | — | — | — |
+| Felsteed (`felsteed`) | 近接攻撃。 | — | — | — |
+| Firelight (`firelight`) | 対象に火をつける近接攻撃。 | — | — | — |
+| Firelight (`firelight_not_despawn`) | 対象に火をつける近接攻撃。 | — | — | — |
+| Glutton Fish (`glutton_fish`) | 対象の骨を折る近接攻撃。 | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | 地獄の炎を与える近接攻撃。 | — | — | — |
+| Krampus (`krampus`) | 時々プレイヤーの武器を落とさせる近接攻撃。 | 氷の怒り: 40秒間の吹雪で、3.75ブロック以内のすべてにダメージと凍えを与える。体力が60%以下で、炎上しておらず、前回の吹雪から5回攻撃を受けた後のみ。 | 40秒 | Mod自身のロジック |
+| Krampus Henchman (`krampus_henchman`) | 時々プレイヤーの武器を落とさせる近接攻撃。 | — | — | — |
+| Lifestealer (`lifestealer`) | 生命吸収を与え、真の姿を現す近接攻撃。操作はあなたのまま。 | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | 生命吸収を与える近接攻撃。 | 闇の飛沫: 2.5秒チャージした後、5.5ブロック以内に10ダメージを与え、生命吸収を付与して10回復する。体力を30以上失い、かつ体力が15を超えるときのみ。 | 15.5秒 | Mod自身のロジック |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | 対象に領主の呪いの1つをかける近接攻撃。 | カボチャ爆弾を落とすか、カボチャの従者を召喚してから、10ブロックテレポートする。体力が40を超えている必要がある。 | 7秒 | Mod自身のロジック |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | カボチャのピストルを撃つ: 着弾点の周囲に大ダメージと地獄の炎。 | 13ブロックテレポートし、時々カボチャ爆弾を残す。体力が30以上必要。 | 2秒 | Mod自身のロジック |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | カボチャのピストルを撃つ: 着弾点の周囲に大ダメージと地獄の炎。 | カボチャ爆弾を落とすか、カボチャの従者を召喚してから、10ブロックテレポートする。体力が20を超え、10より多く失ったときのみ。 | 6秒 | Mod自身のロジック |
+| Lord The Headless (`lord_the_headless`) | 対象に領主の呪いの1つをかける近接攻撃。 | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | 対象を短時間スタンさせる近接攻撃。 | — | — | — |
+| Corpse Maggot (`maggot`) | 近接攻撃。 | — | — | — |
+| Missionary (`missionary_raider`) | 対象の足元に顎を呼び出す暗黒の弾を放つ。 | 1回目: 8ブロックテレポートし、3秒後にアンデッドの手下を呼び起こす(15秒ごと)。その間にもう一度押すと: 体の周囲にスタンを与える一撃、9ダメージ(25秒ごと)。体力を10以上失ったときのみ。 | 1秒 | Mod自身のロジック |
+| Missionary (`missioner`) | 対象の足元に顎を呼び出す暗黒の弾を放つ。 | 1回目: 8ブロックテレポートし、3秒後にアンデッドの手下を呼び起こす(15秒ごと)。その間にもう一度押すと: 体の周囲にスタンを与える一撃、9ダメージ(25秒ごと)。体力を10以上失ったときのみ。 | 1秒 | Mod自身のロジック |
+| Spiders Mother (`mother_spider`) | 対象に毒を与え、繭に包む近接攻撃。 | 最大2体の赤ちゃんグモを呼び、耐性を得る。負傷しているときのみ。 | 5秒 | Mod自身のロジック |
+| Mr. Pumpkin (`mr_pumpkin`) | 近接攻撃。 | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | Mod自身の遠距離攻撃である、爆発するカボチャの弾を放つ。 | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | 恐怖の眼差しを与える近接攻撃。 | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | 通常のクリーパーのように導火線に点火し、もう一度押すと消す。爆発で体は壊れる。 | 2体の幻影に分裂する: 1体に自分が移り、もう1体は30秒間味方になる。 | 1秒 | Mod自身のロジック |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | 地獄の炎を与える近接攻撃。 | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | 近接攻撃。 | — | — | — |
+| Pumpkin Spirit (`pumpkin_spirit`) | 近接攻撃。 | — | — | — |
+| Pumpkinhead (`pumpkinhead`) | Mod自身の遠距離攻撃である、爆発するカボチャの弾を放つ。 | ランダムな方向へ約8ブロックテレポートする(確率90%)。体力が30以上必要。 | 1秒 | Mod自身のロジック |
+| Restless Spirit (`restless_spirit`) | 対象を遅くする近接攻撃。 | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | 近接攻撃。 | — | — | — |
+| Seared Spirit (`seared_spirit`) | 対象に火をつける近接攻撃。 | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | 対象に火をつける近接攻撃。 | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | 近接攻撃。 | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | 近接攻撃。 | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsleft`) | 近接攻撃。 | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | 近接攻撃。 | — | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | 魂の層化を与える近接攻撃。 | Mr. Pumpkinを2体召喚し、耐性を得て8ブロックテレポートする。炎上中は不可。 | 10秒 | Mod自身のロジック |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Mod自身の遠距離攻撃である、爆発するカボチャの弾を放つ。 | Mr. Pumpkinを召喚し、耐性を得て8ブロックテレポートする。体力を5より多く失い、炎上していないときのみ。 | 10秒 | Mod自身のロジック |
+| Sir The Headless (`sir_the_headless`) | 魂の層化を与える近接攻撃。 | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | 近接攻撃。 | 爆弾に点火する: 約3秒で爆発し、通常はこの体も死ぬ。体力が15以下のときのみ。 | 4秒 | Mod自身のロジック |
+| Skeleton Thrasher (`skeleton_thrasher`) | 対象を短時間スタンさせる近接攻撃。 | 盾で防御する: 1秒間の強い耐性。体力が5以上で、炎上しておらず、マグマの上でないことが必要。 | 1秒 | Mod自身のロジック |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | 対象を短時間スタンさせる近接攻撃。 | 盾で防御する: 1秒間の強い耐性。体力が5以上で、炎上しておらず、マグマの上でないことが必要。 | 1秒 | Mod自身のロジック |
+| Spirit Guide (`spirit_guide`) | 魔力枯渇と空腹を与える近接攻撃。 | 最大2体の精霊の助手を召喚し、耐性を得る。体力を2以上失い、炎上していないときのみ。 | 13秒 | Mod自身のロジック |
+| Spirit of Chaos (`spiritof_chaos`) | 近接攻撃。 | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | Mod自身の遠距離攻撃である魔法の矢を放つ。 | 最大2体の骨の小鬼を呼び起こし、耐性を得る。体力を5以上失い、炎上していないときのみ。 | 12秒 | Mod自身のロジック |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Mod自身の遠距離攻撃である魔法の矢を放つ。 | 最大2体の骨の小鬼を呼び起こし、耐性を得る。体力を5以上失い、炎上していないときのみ。 | 12秒 | Mod自身のロジック |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Mod自身の遠距離攻撃である魔法の矢を放つ。 | 最大3体の骨の小鬼を呼び起こし、耐性と攻撃力上昇を得る。体力を5より多く失い、炎上していないときのみ。 | 13秒 | Mod自身のロジック |
+| Swarmer (`swarmer`) | 空腹と腐臭を与える近接攻撃。 | 死骸バエを放つ(確率80%)。炎上中は不可。 | 4秒 | Mod自身のロジック |
+| Thornshell Crab (`thornshell_crab`) | 近接攻撃。 | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | 対象を短時間スタンさせる近接攻撃。 | — | — | — |
+| Zombie Clown (`zombie_clown`) | 対象を酩酊させる近接攻撃。 | 興奮剤を叩き割る: この体と3.5ブロック以内のすべてのモンスターが20秒間、興奮状態になる。体力を10以上失い、炎上していないときのみ。 | 20秒 | Mod自身のロジック |
+| Zombie Clown (`zombie_clown_not_despawn`) | 対象を酩酊させる近接攻撃。 | 興奮剤を叩き割る: この体と3.5ブロック以内のすべてのモンスターが20秒間、興奮状態になる。体力を10以上失い、炎上していないときのみ。 | 20秒 | Mod自身のロジック |
+| Zombie Fisherman (`zombie_fisherman`) | 近接攻撃。プレイヤーは腐臭をまとう。 | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | 構えた盾を崩す近接攻撃。 | — | — | — |
+
+## 特性、インベントリ、食事
+
+| 特性 | 生物 |
+| --- | --- |
+| 溺れない | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| 火に耐性 | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| 水中を見通す | `corpse_fish`, `glutton_fish` |
+| 暗視 | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| アイテム1つを持つ | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| ゾンビのグループ | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| スケルトンのグループ | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| 生肉で回復 | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| 植物性の食べ物で回復 | `diamond_termite` |
+| 生魚で回復 | `thornshell_crab` |
+
+## 制限事項
+
+- 表のすべての能力は、Modを導入した自動テストで実行しました。アニメーションと見た目は目視で確認していません。NeoForge 1.21.1限定です。Forge 1.20.1版にはこのデータがありません。
+- Modがモブを次の形態に変えたとき(馬を失う、第2段階、ゾンビからスケルトン)、あなたは新しい体に残ります。
+- 移動と特性は移植版向けに選んだ近似であり、モブのAIの複製ではありません。
+- データは1.7.x系のIDを対象としています。1.19.2のjarより新しいモブは、wikiと翻訳ファイルをもとに記述しました。予告されている2.0の書き直しでIDが変わる可能性があります。

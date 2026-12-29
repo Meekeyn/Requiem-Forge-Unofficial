@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Mod-ID `hmag`. Optional; siehe [Versionen und Links](supported.mdx). Kreaturen werden mit ihrer Registry-ID angezeigt.
+
+## Besessenheit
+
+| Gruppe | Kreaturen |
+| --- | --- |
+| Sofort besitzbar (seelenlos) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Besitzbar nach dem Entfernen der Seele | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| Kann nicht besessen oder eingefangen werden | - |
+
+Eine Seele wird mit einem [Leeren Seelengefäß](../vessels.mdx) oder `/requiem soul remove` entfernt. Mobs, die nicht aufgeführt und nicht blockiert sind, können danach ebenfalls besessen werden, mit Standardverhalten.
+
+## Bewegung
+
+| Bewegung | Kreaturen |
+| --- | --- |
+| fliegt immer | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| fällt langsam, kein Fallschaden | `harpy` |
+| Wasserkreatur, zappelt an Land | `savagefang` |
+| schwimmt | `drowned_girl`, `swamper` |
+| treibt auf Flüssigkeit | `melty_monster` |
+| hüpft | `slime_girl`, `magical_slime`, `jiangshi` |
+| schwer (mehr Trägheit) | `ogre`, `giant_mummy` |
+
+## Fähigkeiten
+
+Beide Tasten wirken, während du die Kreatur besitzt. Kreaturen mit einem Strich haben keine eigene Fähigkeit. Ein Datenpaket kann jede davon ändern oder deaktivieren ([Datenpaket-Fähigkeiten](../datapacks/possession-abilities.mdx)).
+
+**Status:** Die Tasten führen die eigenen Mechaniken der Mod mit deren Bedingungen aus (Alter, Gesundheit, Tageszeit, Gegenstand in der Hand, Entfernung zum Ziel); ist eine Bedingung nicht erfüllt, erscheint ein Hinweis auf dem Bildschirm. Eine Kreatur ohne solche Mechanik in der Mod hat keine eigene Fähigkeit. Geprüft durch automatisierte Servertests; im Spiel wurde nur der Drachenatem von Hand bestätigt. Die Fähigkeitstaste teilt sich die rechte Maustaste: Sie braucht eine leere Haupthand und keinen Block unter dem Fadenkreuz, oder du belegst sie in der Steuerung auf eine andere Taste.
+
+**Keine eigene Fähigkeit:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| Kreatur | Angriffstaste | Fähigkeitstaste | Abklingzeit | Umsetzung |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Vergiftung, Schwäche und Langsamkeit. | Wirft 1-3 Giftsamen auf einen Mob innerhalb von 9 Blöcken; auf Normal und Schwer zerplatzen sie zu Vergiftung, Schwäche und Langsamkeit. | 3 s | Logik der Mod |
+| Banshee (`banshee`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Hunger und Schwäche. | Stürmt auf den anvisierten Mob zu (bis zu 24 Blöcke, Sichtlinie nötig) und trifft ihn bei Berührung. | 1 s | Logik der Mod |
+| Catoblepas (`catoblepas`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Blindheit und Langsamkeit. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Startet oder stoppt die Lunte; die Explosion zerstört den Körper. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Hunger, Langsamkeit und Abbaulähmung. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | — | — | — |
+| Dodomeki (`dodomeki`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | — | — | — |
+| Dogu (`dogu`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit und Abbaulähmung. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Nahkampftreffer. | Wirft einen Dreizack auf einen Mob innerhalb von 10 Blöcken, ohne ihn zu verlieren; nur mit Dreizack in der Haupthand. | 2 s | Logik der Mod |
+| Dullahan (`dullahan`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Schwäche. | — | — | — |
+| Dyssomnia (`dyssomnia`) | Schießt nach 1,5 Sekunden ein magisches Geschoss auf einen Mob innerhalb von 24 Blöcken; auf Normal und Schwer blendet es. | Mit einem Ziel innerhalb von 16 Blöcken beschwört sie 1-2 verbündete Phantome (1-3 auf Schwer); nicht bei Tageslicht unter freiem Himmel und nicht, während ein Phantom innerhalb von 32 Blöcken ist. | 2.5 s | Logik der Mod |
+| Ender Executor (`ender_executor`) | Nahkampftreffer. | Hält einen magischen Strahl auf einen Mob innerhalb von 24 Blöcken; er verursacht nach 2 Sekunden Schaden, wenn das Ziel in Sicht bleibt. Nur Normal und Schwer. | 2.75 s | Logik der Mod |
+| Fortress Keeper (`fortress_keeper`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | Zielt eine Sekunde und schießt dann ein explosives Magmageschoss auf einen Mob innerhalb von 9 Blöcken. | 3 s | Logik der Mod |
+| Ghastly Seeker (`ghastly_seeker`) | Schwacher Nahkampftreffer (1 Schaden). | Lädt eine Sekunde und schießt dann einen explosiven Feuerball auf einen Mob innerhalb von 24 Blöcken. | 3.5 s | Logik der Mod |
+| Ghost (`ghost`) | Nahkampftreffer. | Stürmt auf den anvisierten Mob zu (bis zu 32 Blöcke, Sichtlinie nötig) und trifft ihn bei Berührung. | 1 s | Logik der Mod |
+| Giant Mummy (`giant_mummy`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Hunger und Langsamkeit. | — | — | — |
+| Glaryad (`glaryad`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | — | — | — |
+| Harpy (`harpy`) | Nahkampftreffer. | Springt den anvisierten Mob in 2 bis 7 Blöcken Entfernung an; nur vom Boden aus. Der Sprung selbst verursacht keinen Schaden. | 1.2 s | Logik der Mod |
+| Hornet (`hornet`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Vergiftung. | Stürmt auf den anvisierten Mob zu (bis zu 24 Blöcke, Sichtlinie nötig) und trifft ihn bei Berührung. | 1 s | Logik der Mod |
+| Husk Girl (`husk_girl`) | Nahkampftreffer; mit leerer Hand kann er auch Hunger verursachen. | — | — | — |
+| Imp (`imp`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Abbaulähmung und Schwäche. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Nahkampftreffer. | Wirft eine Salve aus 3-5 harten Schneebällen auf einen Mob innerhalb von 15 Blöcken. | 2 s | Logik der Mod |
+| Jiangshi (`jiangshi`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Vergiftung. | Springt den anvisierten Mob in 2 bis 8 Blöcken Entfernung an; nur vom Boden aus. Der Sprung selbst verursacht keinen Schaden. | 0.6 s | Logik der Mod |
+| Kasha (`kasha`) | Nahkampftreffer; auf Normal und Schwer setzt er das Ziel auch in Brand. | Springt den anvisierten Mob in 2 bis 4 Blöcken Entfernung an; nur vom Boden aus. Der Sprung selbst verursacht keinen Schaden. | 0.25 s | Logik der Mod |
+| Kobold (`kobold`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Abbaulähmung. | — | — | — |
+| Lich (`lich`) | Schießt ein magisches Geschoss auf einen Mob innerhalb von 15 Blöcken; auf Normal und Schwer verursacht es Schwäche. | Mit einem Ziel näher als 7,5 Blöcke versucht er, 3 verbündete Plagegeister zu beschwören; ein Fehlversuch feuert ein magisches Geschoss. Nicht, während 3 Plagegeister innerhalb von 16 Blöcken sind. | 2 s | Logik der Mod |
+| Magical Slime (`magical_slime`) | Nahkampftreffer. | — | — | — |
+| Melty Monster (`melty_monster`) | Nahkampftreffer. | Schießt einen kleinen Feuerball auf einen Mob innerhalb von 8 Blöcken. | 2 s | Logik der Mod |
+| Monolith (`monolith`) | Lädt eine Sekunde und hält dann einen Strahl auf einen 2-15 Blöcke entfernten Mob; er verursacht nach 3 Sekunden Schaden, wenn das Ziel in Sicht bleibt, auf Normal und Schwer mit Schwäche, Langsamkeit oder Abbaulähmung. | Mit einem Ziel innerhalb von 3 Blöcken brüllt er nach einer Sekunde: verletzt und wirft alles in der Nähe zurück; auf Normal und Schwer blendet, verlangsamt, schwächt und ermüdet er auch. | 1.5 s | Logik der Mod |
+| Necrostalker (`necrotic_reaper`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | — | — | — |
+| Nightwalker (`nightwalker`) | Nahkampftreffer. | Schießt ein magisches Geschoss auf einen Mob innerhalb von 6 Blöcken; auf Normal und Schwer verursacht es Abbaulähmung. | 3 s | Logik der Mod |
+| Ogre (`ogre`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | Zertrümmert einige der weicheren Blöcke ringsum. Nur Normal und Schwer und nur, wenn mobGriefing erlaubt ist. | 0.6 s | Logik der Mod |
+| Redcap (`redcap`) | Nahkampftreffer. | — | — | — |
+| Savagefang (`savagefang`) | Nahkampftreffer. | — | — | — |
+| Scorpion (`scorpion`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Vergiftung. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Nahkampftreffer. | — | — | — |
+| Slime Girl (`slime_girl`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Langsamkeit. | Springt den anvisierten Mob in 2 bis 6 Blöcken Entfernung an; nur vom Boden aus. Der Sprung selbst verursacht keinen Schaden. | 0.3 s | Logik der Mod |
+| Snow Canine (`snow_canine`) | Nahkampftreffer. | Springt den anvisierten Mob in 2 bis 5 Blöcken Entfernung an; nur vom Boden aus. Der Sprung selbst verursacht keinen Schaden. | 0.4 s | Logik der Mod |
+| Spider's Nest (`spider_nest`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Vergiftung und Langsamkeit. | Mit einem Ziel innerhalb von 10 Blöcken entlässt es nach einer Sekunde 1-2 verbündete Höhlenspinnen; nicht, während 6 Höhlenspinnen innerhalb von 12 Blöcken sind. | 7.5 s | Logik der Mod |
+| Stray Girl (`stray_girl`) | Nahkampftreffer. | — | — | — |
+| Swamper (`swamper`) | Nahkampftreffer; auf Normal und Schwer verursacht er auch Vergiftung und Langsamkeit. | Spuckt blendende Tinte auf einen Mob innerhalb von 8 Blöcken. | 3 s | Logik der Mod |
+| Wither Ghost (`wither_ghost`) | Nahkampftreffer, der Ausdörrung verursacht. | Stürmt auf den anvisierten Mob zu (bis zu 32 Blöcke, Sichtlinie nötig) und trifft ihn bei Berührung. | 1 s | Logik der Mod |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Nahkampftreffer, der Ausdörrung verursacht. | — | — | — |
+| Zombie Girl (`zombie_girl`) | Nahkampftreffer. | — | — | — |
+
+## Eigenschaften, Inventar und Nahrung
+
+| Eigenschaft | Kreaturen |
+| --- | --- |
+| Ertrinkt nicht | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Feuerimmun | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Wird von Wasser verletzt | `ender_executor`, `melty_monster`, `kasha` |
+| Sieht unter Wasser | `drowned_girl`, `savagefang`, `swamper` |
+| Nachtsicht | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Hält einen Gegenstand | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Humanoide Zombies: volles Inventar, Rüstung | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Humanoide Skelette: volles Inventar, Rüstung, kostenlose Pfeile | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Heilt mit rohem Fleisch | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Heilt mit pflanzlicher Nahrung | `hornet`, `catoblepas`, `glaryad` |
+| Heilt mit rohem Fisch | `swamper`, `kasha` |
+
+## Einschränkungen
+
+- Jede Fähigkeit in der Tabelle wurde in automatisierten Servertests mit dem inoffiziellen 1.21.1-Port (9.0.38) ausgeführt. Nur NeoForge 1.21.1: Die Version für Forge 1.20.1 hat keine solchen Daten.
+- Animationen und Darstellung wurden nicht auf einem Client geprüft.
+- Bewegung und Eigenschaften sind für den Port gewählte Näherungen, keine Kopien der Mob-KI.
+- Ein anderer Build oder Port kann andere IDs verwenden; dann gilt nichts davon.

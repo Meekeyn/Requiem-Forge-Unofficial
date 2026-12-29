@@ -16,7 +16,7 @@ Une cible est acceptée lorsque toutes ces conditions sont réunies :
 
 1. Tu es un vagabond, tu ne possèdes pas déjà un corps et tu n'es pas sous une Pénitence qui bloque la possession.
 2. La cible est vivante, n'est pas un joueur et n'a aucun passager.
-3. Elle ne figure **pas** dans le tag `requiemunofficial:possession/possession_blacklist` (boss, fantômes, le croque-mort).
+3. Elle ne figure **pas** dans le tag `requiemunofficial:possession/possession_blacklist` (boss, fantômes, le croque-mort), ou bien elle figure dans `possession/possessable_bosses` (les boss des mods pris en charge).
 4. Elle est **sans âme** : soit elle figure dans le tag `requiemunofficial:possession/soulless` (zombies, squelettes, golems, fantômes, zoglins), soit son âme a été retirée avec un [Réceptacle d'âme vide](vessels.mdx) ou `/requiem soul remove`.
 5. Elle n'est pas déjà possédée par quelqu'un d'autre.
 
@@ -34,7 +34,7 @@ Les mobs possédés ne rapportent ni XP de combat ni butin rare, car le meurtre 
 
 ## Détection
 
-Les mobs hostiles peuvent remarquer un hôte possédé et l'attaquer. La règle de jeu `requiem:possessionDetection` vaut `DISABLED`, `NORMAL` (par défaut) ou `HARD`.
+Les mobs hostiles peuvent remarquer un hôte possédé et l'attaquer. La règle de jeu `requiem:possessionDetection` vaut `DISABLED`, `NORMAL` (par défaut) ou `HARD`. Les phantoms laissent en paix un joueur qui possède un corps : ils ne chassent que les joueurs, et un joueur dans un corps compte comme ce mob.
 
 ## Faim et régimes
 
@@ -53,6 +53,10 @@ Nourritures spéciales (configurées dans [Objets des mobs](datapacks/mob-items.
 
 Ce qu'un hôte peut porter dépend de tags : `inventory/item_users` (un objet tenu), `inventory/armor_users`, `inventory/inventory_carriers` (inventaire entier), `inventory/hotbar_carriers`, `inventory/supercrafters` (fabrication portable 3x3) et `inventory/armor_banned`. La règle de jeu `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) détermine si l'âme conserve l'inventaire en quittant l'hôte.
 
+Les mobs humanoïdes des [mods pris en charge](mods/overview.mdx) ont une barre d'action, des emplacements d'armure et des mains, si bien qu'un Umvuthana garde son masque. L'armure portée peut ne pas apparaître sur leurs modèles.
+
+La vitesse de marche d'un corps issu d'un autre mod est limitée à 0,7-1,3 fois la vitesse normale du joueur, et les vitesses de vol et de nage sont plafonnées elles aussi : les valeurs propres aux mods sont destinées à leur IA.
+
 ## Vision
 
 Certains hôtes voient différemment : `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Les shaders correspondants sont inclus.
@@ -60,3 +64,7 @@ Certains hôtes voient différemment : `vision/dichromats`, `vision/tetrachromat
 ## Quitter un hôte
 
 Quitte-le avec la touche de dissociation (`,`) lorsque tu as l'Émancipation, ou à tout moment depuis un hôte sans friction. Le portage ajoute une touche facultative pour quitter n'importe où (voir [Différences](differences.mdx)).
+
+## Corps volants
+
+Un corps ailé marche et tombe comme n'importe quel autre. Saute, puis appuie de nouveau sur saut en l'air pour décoller ; saut fait monter, Maj fait descendre. L'atterrissage, l'eau ou une double pression rapide mettent fin au vol. Les grands corps montent les marches d'un bloc.

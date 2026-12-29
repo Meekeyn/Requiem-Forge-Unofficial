@@ -1,0 +1,133 @@
+---
+title: "Datapacks: bezitsvaardigheden"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Datapacks: bezitsvaardigheden
+
+Wat een bezeten mob doet met de aanvalstoets of de vaardigheidstoets, zonder Java. **Alleen NeoForge 1.21.1.**
+
+Map: `data/<namespace>/requiem/possession_abilities/*.json`. Elke namespace werkt. Herlaad met `/reload`. De mod levert zulke bestanden niet mee: zijn vaardigheden voor andere mods zijn in Java geschreven, en een bestand van jou heeft daar voorrang op.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Veld | Betekenis |
+| --- | --- |
+| `entities` | Verplichte lijst met entiteits-id's en `#entity_type_tags`. |
+| `attack`, `ability` | Optioneel, één object per toets. |
+| `cooldown` | Ticks, 1 tot 72000. Standaard 20 voor `attack`, 40 voor `ability`. |
+| `reach` | Richtafstand, boven 0 en hoogstens 64. Standaard 4,5 voor `attack`, 16 voor `ability`. |
+| `actions` | Verplichte lijst, op volgorde uitgevoerd bij één toetsaanslag. |
+
+## Prioriteit
+
+Voor elke toets afzonderlijk:
+
+1. bestanden in datapacks en andere mods;
+2. door addons [in Java geregistreerde](../developers/api.mdx) vaardigheden;
+3. de eigen integratie van deze mod met andere mods;
+4. ingebouwd gedrag.
+
+Tussen bestanden van niveau 1 wint een exacte entiteits-id van een overeenkomst via een tag, zelfs als de tag in een hoger pack staat. Bij gelijke overeenkomsten wint het hogere pack.
+
+`"actions": []` schakelt de toets uit: er gebeurt niets, ook niet het ingebouwde gedrag (voor `attack` ook geen gewone nabije aanval).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Acties
+
+| Type | Parameters en standaardwaarden | Doelwit nodig | Effect |
+| --- | --- | --- | --- |
+| `melee` | - | ja | De eigen nabije aanval van de gastheer; 1 schade als die geen aanvalsattribuut heeft |
+| `damage` | `amount` (0 - 1000000) | ja | Vaste schade van de gastheer |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | ja | Statuseffect op het doelwit |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | nee | Statuseffect op de gastheer |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | ja | Duwt het doelwit weg |
+| `pull` | `strength` 0.85 (0 - 10) | ja | Sleept het doelwit naar de gastheer |
+| `ignite` | `seconds` 4 (0 - 3600) | ja | Zet het doelwit in brand |
+| `freeze` | `ticks` 100 (1 - 72000) | ja | Voegt bevriezing toe |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | nee | Sprong in de kijkrichting |
+| `teleport` | `distance` 16 (1 - 64) | nee | Teleporteer vooruit naar een vrije plek |
+| `teleport_behind` | - | ja | Teleporteer achter het doelwit |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | nee | Vuurt een projectielentiteit af in de kijkrichting |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | nee | Duw (en schade) in een kegel voor de gastheer |
+| `ranged_attack` | - | ja | De eigen afstandsaanval van de mob; overgeslagen als de mob er geen heeft |
+| `sound` | `sound` | nee | Speelt een geluid af; puur cosmetisch |
+| `breath` | `range` 8 (1 - 64); `angle` 40 (1 - 180, volledige kegel); `damage` 2 per treffer; `duration_ticks` 40 (1 - 600); `interval` 10 (ticks tussen treffers); `block_effects` false; stijl | nee | Aanhoudende kegel die de blik van de speler volgt. Met `block_effects` steekt vuur dingen aan en bevriest vorst water of laat sneeuw achter |
+| `beam` | `range` 16 (1 - 64); `radius` 0.4 (0 - 8); `damage` 4 per treffer; `duration_ticks` 1 (1 - 600); `interval` 10; `pierce` false; stijl | nee | Straal langs de blik, tegengehouden door blokken. Raakt de eerste mob, of allemaal met `pierce` |
+| `explosion` | `power` 2 (0.1 - 16); `block_damage` false; `fire` false; `at` `host` | zie `at` | Explosie die de gastheer en de speler spaart |
+| `slam` | `radius` 4 (0.5 - 32); `damage` 6; `knockback` 0.8 (-10 - 10, negatief trekt naar binnen); `lift` 0.4 (-10 - 10); `at` `host`; stijl | zie `at` | Raakt en werpt alles rond een punt |
+| `cloud` | `radius` 3 (0.5 - 16); `damage` 0; `duration_ticks` 100 (1 - 1200); `interval` 20; `at` `look`; stijl (standaardelement `poison`) | zie `at` | Blijvend gebied; blijft bestaan, ook als de speler het lichaam verlaat |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | zie `at` | Tijdelijke bondgenoten: ze vallen nooit de speler, de gastheer of elkaar aan, verdwijnen na `lifetime` en laten niets vallen. Hoogstens 24 per speler |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | zie `at` | Tijdelijke blokken, alleen in lucht, bijv. spinnenwebben |
+
+### Gedeelde parameters
+
+**Stijl** (`breath`, `beam`, `slam`, `cloud`), allemaal optioneel:
+
+| Parameter | Betekenis |
+| --- | --- |
+| `element` | `generic` (standaard), `fire`, `frost`, `lightning`, `poison`, `water`. Bepaalt de deeltjes, het geluid en het effect van een treffer: verbranden, bevriezing en traagheid, een korte verdoving, vergif, blussen. Vuur doet vuurbestendige mobs geen kwaad; water doet watergevoelige mobs twee keer zoveel pijn |
+| `particle` | Deeltjes-id in plaats van die van het element; alleen deeltjes zonder parameters |
+| `sound` | Geluids-id in plaats van die van het element |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Extra statuseffect op elk slachtoffer |
+
+**`at`**: `host`; `target` (de actie heeft dan een doelwit nodig); `look` (het doelwit, of het punt waar de speler binnen `reach` naar kijkt).
+
+**Timing**, voor elke actie: `delay` 0 (0 - 200 ticks), `repeat` 1 (1 - 20 keer), `repeat_interval` 5 (1 - 100 ticks). Uitgestelde acties vervallen als de speler het lichaam heeft verlaten of het doelwit weg is. De afkoeltijd is nooit korter dan de hele reeks.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Regels
+
+- Blokken veranderen alleen als de spelregel `mobGriefing` het toestaat, ook bij vuur, vorst, spinnenwebben en explosies.
+- Gebieden, stralen en adem vereisen een zichtlijn vanaf de gastheer en volgen dezelfde PvP- en teamregels als doelwitten.
+- Het doelwit is de zichtbare mob waarop binnen `reach` wordt gericht. PvP, teamregels, spelers in creatief en vrije spoken worden gerespecteerd.
+- Als er geen doelwit is en elke actie behalve geluid er een nodig heeft, gebeurt er niets en start er geen afkoeltijd. De afkoeltijd start ook niet als alle acties zijn overgeslagen.
+- Een actie die verwijst naar een niet geregistreerd effect, entiteit of geluid wordt overgeslagen met een waarschuwing. Als alle acties van een toets zo worden overgeslagen, valt de toets terug op het volgende prioriteitsniveau. Zo kan een bestand mobs en effecten noemen van een mod die niet is geïnstalleerd.
+- Een onbekend `type` of een waarde buiten het bereik verwerpt het hele bestand; de fout staat in het logboek.
+- `self_effect` met langzaam vallen, zweven, dolfijnengratie of nachtzicht wordt ook aan de speler gegeven.
+
+> [!NOTE]
+> De vaardigheidstoets is standaard de rechtermuisknop en deelt die met het gebruiken van voorwerpen. Als een vaardigheid niet werkt, wijs **Lichaamsvaardigheid** dan aan een andere toets toe in Opties, Besturing, Requiem. Dit is uit de code gelezen en niet in het spel getest.

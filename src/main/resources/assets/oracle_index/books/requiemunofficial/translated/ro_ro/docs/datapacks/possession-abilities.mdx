@@ -1,0 +1,133 @@
+---
+title: "Pachete de date: abilități de posedare"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Pachete de date: abilități de posedare
+
+Ce face un mob posedat la tasta de atac sau la tasta de abilitate, fără Java. **Doar NeoForge 1.21.1.**
+
+Folder: `data/<namespace>/requiem/possession_abilities/*.json`. Orice spațiu de nume funcționează. Reîncarcă cu `/reload`. Modul nu livrează astfel de fișiere: abilitățile lui pentru alte moduri sunt scrise în Java, iar un fișier de-al tău are prioritate față de ele.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Câmp | Semnificație |
+| --- | --- |
+| `entities` | Listă obligatorie de id-uri de entități și `#entity_type_tags`. |
+| `attack`, `ability` | Opționale, câte un obiect pentru fiecare tastă. |
+| `cooldown` | Ticuri, de la 1 la 72000. Implicit 20 pentru `attack`, 40 pentru `ability`. |
+| `reach` | Distanța de țintire, peste 0 și cel mult 64. Implicit 4.5 pentru `attack`, 16 pentru `ability`. |
+| `actions` | Listă obligatorie, executată în ordine la o singură apăsare. |
+
+## Prioritate
+
+Pentru fiecare tastă separat:
+
+1. fișierele din pachetele de date și din alte moduri;
+2. abilitățile [înregistrate în Java](../developers/api.mdx) de addon-uri;
+3. integrarea proprie a acestui mod cu alte moduri;
+4. comportamentul integrat.
+
+Între fișierele de nivel 1, un id exact de entitate bate o potrivire prin etichetă, chiar dacă eticheta este într-un pachet mai sus. Între potriviri egale câștigă pachetul mai sus.
+
+`"actions": []` dezactivează tasta: nu se întâmplă nimic, nici măcar comportamentul integrat (pentru `attack` nici atacul corp la corp normal).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Acțiuni
+
+| Tip | Parametri și valori implicite | Necesită țintă | Efect |
+| --- | --- | --- | --- |
+| `melee` | - | da | Lovitura corp la corp proprie a gazdei; 1 daună dacă nu are atribut de atac |
+| `damage` | `amount` (0 - 1000000) | da | Daune fixe de la gazdă |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | da | Efect de stare asupra țintei |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | nu | Efect de stare asupra gazdei |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | da | Împinge ținta departe |
+| `pull` | `strength` 0.85 (0 - 10) | da | Trage ținta spre gazdă |
+| `ignite` | `seconds` 4 (0 - 3600) | da | Dă foc țintei |
+| `freeze` | `ticks` 100 (1 - 72000) | da | Adaugă înghețare |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | nu | Salt în direcția privirii |
+| `teleport` | `distance` 16 (1 - 64) | nu | Teleportare înainte într-un loc liber |
+| `teleport_behind` | - | da | Teleportare în spatele țintei |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | nu | Lansează o entitate proiectil în direcția privirii |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | nu | Împingere (și daune) într-un con în fața gazdei |
+| `ranged_attack` | - | da | Atacul la distanță propriu al mobului; omis dacă mobul nu are unul |
+| `sound` | `sound` | nu | Redă un sunet; cosmetic |
+| `breath` | `range` 8 (1 - 64); `angle` 40 (1 - 180, con complet); `damage` 2 per lovitură; `duration_ticks` 40 (1 - 600); `interval` 10 (ticuri între lovituri); `block_effects` false; stil | nu | Con susținut care urmează privirea jucătorului. Cu `block_effects`, focul aprinde focuri, iar gerul îngheață apa sau lasă zăpadă |
+| `beam` | `range` 16 (1 - 64); `radius` 0.4 (0 - 8); `damage` 4 per lovitură; `duration_ticks` 1 (1 - 600); `interval` 10; `pierce` false; stil | nu | Rază în direcția privirii, oprită de blocuri. Lovește primul mob sau pe toți cu `pierce` |
+| `explosion` | `power` 2 (0.1 - 16); `block_damage` false; `fire` false; `at` `host` | vezi `at` | Explozie care cruță gazda și jucătorul |
+| `slam` | `radius` 4 (0.5 - 32); `damage` 6; `knockback` 0.8 (-10 - 10, negativ trage spre interior); `lift` 0.4 (-10 - 10); `at` `host`; stil | vezi `at` | Lovește și aruncă tot ce e în jurul unui punct |
+| `cloud` | `radius` 3 (0.5 - 16); `damage` 0; `duration_ticks` 100 (1 - 1200); `interval` 20; `at` `look`; stil (element implicit `poison`) | vezi `at` | Zonă persistentă; rămâne chiar dacă jucătorul părăsește corpul |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | vezi `at` | Aliați temporari: nu atacă niciodată jucătorul, gazda sau unii pe alții, dispar după `lifetime` și nu lasă nimic. Cel mult 24 per jucător |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | vezi `at` | Blocuri temporare, doar în aer, de exemplu pânze de păianjen |
+
+### Parametri comuni
+
+**Stil** (`breath`, `beam`, `slam`, `cloud`), toți opționali:
+
+| Parametru | Semnificație |
+| --- | --- |
+| `element` | `generic` (implicit), `fire`, `frost`, `lightning`, `poison`, `water`. Stabilește particulele, sunetul și efectul unei lovituri: ardere, înghețare și încetinire, o scurtă amețeală, otravă, stingere. Focul nu rănește mobii imuni la foc; apa rănește de două ori mai tare mobii sensibili la apă |
+| `particle` | Id de particulă în locul celei a elementului; doar particule fără parametri |
+| `sound` | Id de sunet în locul celui al elementului |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Efect de stare suplimentar asupra fiecărei victime |
+
+**`at`**: `host`; `target` (acțiunea are atunci nevoie de o țintă); `look` (ținta sau punctul la care privește jucătorul în limita `reach`).
+
+**Temporizare**, pentru orice acțiune: `delay` 0 (0 - 200 de ticuri), `repeat` 1 (1 - 20 de ori), `repeat_interval` 5 (1 - 100 de ticuri). Acțiunile întârziate sunt abandonate dacă jucătorul a părăsit corpul sau ținta a dispărut. Reîncărcarea nu este niciodată mai scurtă decât întreaga secvență.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Reguli
+
+- Blocurile se schimbă doar dacă regula de joc `mobGriefing` permite, inclusiv în cazul focului, gerului, pânzelor de păianjen și exploziilor.
+- Zonele, razele și suflările necesită vizibilitate directă de la gazdă și urmează aceleași reguli PvP și de echipă ca țintele.
+- Ținta este mobul vizibil spre care se țintește, în limita `reach`. Sunt respectate PvP, regulile de echipă, jucătorii în creativ și fantomele libere.
+- Dacă nu există țintă și fiecare acțiune care nu e sunet are nevoie de una, nu se întâmplă nimic și nu pornește nicio reîncărcare. Reîncărcarea nu pornește nici dacă toate acțiunile au fost omise.
+- O acțiune care se referă la un efect, o entitate sau un sunet neînregistrat este omisă cu un avertisment. Dacă toate acțiunile unei taste sunt omise astfel, tasta trece la nivelul de prioritate următor. Astfel un fișier poate numi mobi și efecte dintr-un mod neinstalat.
+- Un `type` necunoscut sau o valoare în afara intervalului respinge tot fișierul; eroarea apare în jurnal.
+- `self_effect` cu cădere lentă, levitație, grația delfinului sau vedere pe timp de noapte este acordat și jucătorului.
+
+> [!NOTE]
+> Tasta de abilitate este implicit butonul din dreapta al mouse-ului și este comună cu folosirea obiectelor. Dacă o abilitate nu se declanșează, reasociază **Abilitatea corpului** în Opțiuni, Controale, Requiem. Acest lucru a fost citit din cod și nu a fost testat în joc.

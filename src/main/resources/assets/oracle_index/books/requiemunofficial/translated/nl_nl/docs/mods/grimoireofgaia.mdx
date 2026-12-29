@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Mod-id `grimoireofgaia`. Optioneel; zie [versies en links](supported.mdx). Wezens worden met hun registry-id getoond.
+
+## Bezit
+
+| Groep | Wezens |
+| --- | --- |
+| Meteen te bezitten (zielloos) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Te bezitten na het verwijderen van de ziel | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Niet te bezitten of te vangen | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+Een ziel wordt verwijderd met een [Leeg zielenvat](../vessels.mdx) of `/requiem soul remove`. Mobs die niet vermeld en niet geblokkeerd zijn, kunnen daarna ook worden bezeten, met standaardgedrag.
+
+## Beweging
+
+| Beweging | Wezens |
+| --- | --- |
+| vliegt altijd | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: alleen met een bezem in de hand) |
+| vliegt altijd, gaat door muren heen | `banshee` |
+| valt langzaam, geen valschade | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| zwemt | `cecaelia`, `mermaid`, `sharko` |
+| beklimt muren | `arachne` |
+| springt | `toad` |
+| zwaar (meer traagheid) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Vaardigheden
+
+Beide toetsen werken terwijl je het wezen bezit. Wezens met een streepje hebben geen eigen vaardigheid. Een datapack kan elk hiervan wijzigen of uitschakelen ([datapackvaardigheden](../datapacks/possession-abilities.mdx)).
+
+**Status:** de toetsen voeren de eigen mechanieken van de mod uit, met de bijbehorende voorwaarden (leeftijd, gezondheid, tijdstip, voorwerp in de hand, afstand tot het doelwit); als niet aan een voorwaarde is voldaan, verschijnt er een hint op het scherm. Een wezen zonder zo'n mechaniek in de mod heeft geen eigen vaardigheid. Gecontroleerd met geautomatiseerde servertests; in het spel is alleen de drakenadem handmatig bevestigd. De vaardigheidstoets deelt de rechtermuisknop: daarvoor is een lege hoofdhand nodig en geen blok onder het dradenkruis, of wijs hem in Besturing aan een andere toets toe.
+
+**Geen eigen vaardigheid:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| Wezen | Aanvalstoets | Vaardigheidstoets | Afkoeltijd | Hoe het gemaakt is |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Ant Salvager (`ant_salvager`) | Nabije aanval die het doelwit en zijn delven vertraagt. | Vuurt een gifprojectiel af; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Anubis (`anubis`) | Nabije aanval die het doelwit vertraagt en verblindt. | Vuurt een vertragend magisch projectiel af; alleen zolang de gezondheid boven 75% is; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Arachne (`arachne`) | Nabije aanval die het doelwit vertraagt. | Vuurt een web af dat een spinnenweb op een blok achterlaat; alleen zolang de gezondheid boven 50% is; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Banshee (`banshee`) | Nabije aanval die het doelwit in brand zet. | Stormt af op een doelwit op meer dan 2 blokken, raakt het bij contact en zet het in brand. | 1 s | eigen logica van de mod |
+| Honey Bee (`bee`) | Nabije aanval die het doelwit vergiftigt. | Vuurt een gifprojectiel af; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Behender (`behender`) | Nabije aanval. | Vuurt een magisch projectiel met een willekeurig effect af; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Bone Knight (`bone_knight`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Cecaelia (`cecaelia`) | Nabije aanval die het delven van het doelwit vertraagt. | Vuurt een exploderende bel af; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Centaur (`centaur`) | Nabije aanval. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand; na een daling onder 25% gezondheid kan het niet schieten tot het volledig is hersteld. | 3 s | eigen logica van de mod |
+| Cobble Golem (`cobble_golem`) | Zware slag die het doelwit de lucht in werpt. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | Zware slag die het doelwit de lucht in werpt. | — | — | — |
+| Creep (`creep`) | Heeft geen nabije schade: steekt de lont aan of dooft die, zoals de vaardigheid. | Steekt de lont aan: het lichaam explodeert en sterft na 1,5 seconde; druk opnieuw om te stoppen. | 0,5 s | eigen logica van de mod |
+| Cyclops (`cyclops`) | Nabije aanval die het doelwit vertraagt. | — | — | — |
+| Deathword (`deathword`) | Nabije aanval die het doelwit laat zweven. | Roept een willekeurig skelet, spin of zombie op (een creeper als mobGriefing uit staat), tot vier keer in zijn leven. | 3 s | eigen logica van de mod |
+| Dryad (`dryad`) | Nabije aanval. | — | — | — |
+| Dullahan (`dullahan`) | Nabije aanval die het doelwit vertraagt. | — | — | — |
+| Dwarf (`dwarf`) | Nabije aanval die het doelwit en zijn delven vertraagt. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand. | 3 s | eigen logica van de mod |
+| Ender Dragon Girl (`ender_dragon_girl`) | Nabije aanval. | Teleporteert tot 16 blokken naar het doelwit toe, alleen wanneer dat meer dan 16 blokken ver is. | 1,5 s | eigen logica van de mod |
+| Ender Eye (`ender_eye`) | Nabije aanval. | Teleporteert tot 16 blokken naar het doelwit toe, alleen wanneer dat meer dan 16 blokken ver is. | 1,5 s | eigen logica van de mod |
+| Flesh Lich (`flesh_lich`) | Nabije aanval. | Schiet een vuurbal; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Gelatinous Slime (`gelatinous_slime`) | Nabije aanval die het doelwit vergiftigt. | — | — | — |
+| Goblin (`goblin`) | Nabije aanval. | Gooit een bom; alleen met een bom in de hand; de volgende worp is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Feral Goblin (`goblin_feral`) | Nabije aanval; de bommenwerpervariant steekt zichzelf bij een treffer aan en explodeert, en sterft, 1,5 seconde later. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand. | 3 s | eigen logica van de mod |
+| Gravemite (`gravemite`) | Nabije aanval. | — | — | — |
+| Gryphon (`gryphon`) | Nabije aanval die het doelwit vertraagt. | Springt vanaf de grond op het doelwit wanneer dat 2-4 blokken ver is. | 0,5 s | eigen logica van de mod |
+| Harpy (`harpy`) | Nabije aanval die het doelwit vertraagt. | Springt vanaf de grond op het doelwit wanneer dat 2-4 blokken ver is; een lichaam dat onder 25% gezondheid begint te vluchten, kan niet springen. | 0,5 s | eigen logica van de mod |
+| Wild Horse (`horse`) | Nabije aanval. | — | — | — |
+| Hunter (`hunter`) | Nabije aanval die het doelwit vergiftigt. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand. | 3 s | eigen logica van de mod |
+| Kobold (`kobold`) | Nabije aanval die het delven van het doelwit vertraagt. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand. | 3 s | eigen logica van de mod |
+| Mandragora (`mandragora`) | Nabije aanval die het doelwit vertraagt en misselijkheid veroorzaakt. | — | — | — |
+| Matango (`matango`) | Nabije aanval. | — | — | — |
+| Mermaid (`mermaid`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Mimic (`mimic`) | Nabije aanval die Honger veroorzaakt. | — | — | — |
+| Minotaur (`minotaur`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Minotaurus (`minotaurus`) | Nabije aanval die het doelwit en zijn delven vertraagt. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand. | 3 s | eigen logica van de mod |
+| Mummy (`mummy`) | Nabije aanval die Honger veroorzaakt. | — | — | — |
+| Naga (`naga`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Nine Tails (`nine_tails`) | Nabije aanval die het doelwit in brand zet. | Schiet een vuurbal; alleen zolang de gezondheid boven 75% is; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Oni (`oni`) | Nabije aanval die het doelwit vertraagt. | — | — | — |
+| Orc (`orc`) | Nabije aanval. | Vuurt een vertragend magisch projectiel af; alleen met een magische staf in de hand; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Satyress (`satyress`) | Nabije aanval die het doelwit vertraagt. | — | — | — |
+| Shaman (`shaman`) | Nabije aanval die het doelwit vergiftigt. | Gooit een explosief drankje van vergif, alleen zolang de gezondheid boven 75% is. | 3 s | eigen logica van de mod |
+| Sharko (`sharko`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Siren (`siren`) | Nabije aanval die het delven van het doelwit vertraagt. | Spant de boog een seconde en schiet een pijl; alleen met een boog in de hand. | 3 s | eigen logica van de mod |
+| Sludge Girl (`sludge_girl`) | Nabije aanval die het doelwit vergiftigt en vertraagt. | — | — | — |
+| Sphinx (`sphinx`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Sporeling (`sporeling`) | Nabije aanval. | — | — | — |
+| Spriggan (`spriggan`) | Nabije aanval. | — | — | — |
+| Succubus (`succubus`) | Nabije aanval die het delven van het doelwit vertraagt en het lichaam geneest. | — | — | — |
+| Toad (`toad`) | Nabije aanval die het doelwit vergiftigt. | Springt vanaf de grond op het doelwit wanneer dat 2-4 blokken ver is. | 0,5 s | eigen logica van de mod |
+| Valkyrie (`valkyrie`) | Nabije aanval die het doelwit en zijn delven vertraagt. | — | — | — |
+| Werecat (`werecat`) | Nabije aanval die het doelwit en zijn delven vertraagt. | Springt vanaf de grond op het doelwit wanneer dat 2-4 blokken ver is; een lichaam dat onder 25% gezondheid begint te vluchten, kan niet springen. | 0,5 s | eigen logica van de mod |
+| Witch (`witch`) | Nabije aanval. | Gooit een explosief drankje, gekozen op basis van de afstand en toestand van het doelwit. | 3 s | eigen logica van de mod |
+| Wither Cow (`wither_cow`) | Nabije aanval die het doelwit het wither-effect geeft. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | Nabije aanval. | Vuurt een magisch projectiel uit zijn boek af; alleen met een spreukenboek in de andere hand; het volgende schot is na 1-3 seconden klaar, later naarmate het doelwit verder is. | 1 s | eigen logica van de mod |
+| Yuki-Onna (`yuki_onna`) | Nabije aanval die het doelwit vertraagt. | — | — | — |
+
+Een bezeten heks brouwt nog steeds drankjes in je hand, maar drinkt ze nooit voor jou op. Een nieuw drankje verschijnt alleen in een lege hand (of in plaats van een lege fles), 5 seconden nadat het vorige weg is. Een gebrouwen drankje kan niet worden opgespaard: het blijft in het hotbarvak waar het verscheen tot je het drinkt, en verdwijnt als je het verplaatst of laat vallen, of het lichaam verlaat. Na het drinken blijft er geen lege fles over. Ze vliegt alleen met een bezem in een van de handen; zonder loopt ze. Met de bezem in je hoofdhand verschijnen er geen drankjes, dus houd hem in de andere hand om beide te krijgen.
+
+## Eigenschappen, inventaris en voedsel
+
+| Eigenschap | Wezens |
+| --- | --- |
+| Verdrinkt niet | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Vuurbestendig | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| Ziet onder water | `cecaelia`, `mermaid`, `sharko` |
+| Nachtzicht | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Houdt één voorwerp vast | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| In de golemgroep | `cobble_golem`, `cobblestone_golem` |
+| Herstelt met rauw vlees | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Herstelt met plantaardig voedsel | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Herstelt met rauwe vis | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Beperkingen
+
+- Elke vaardigheid in de tabel is uitgevoerd in geautomatiseerde tests met de mod geïnstalleerd; animaties en uiterlijk zijn niet met het oog gecontroleerd. Alleen NeoForge 1.21.1: de Forge 1.20.1-versie heeft zulke data niet.
+- Beweging en eigenschappen zijn benaderingen die voor de port zijn gekozen, geen kopieën van de AI van de mob.
+- De mod is op beide versies in alfa, id's kunnen veranderen. Handelaars kunnen niet worden bezeten.

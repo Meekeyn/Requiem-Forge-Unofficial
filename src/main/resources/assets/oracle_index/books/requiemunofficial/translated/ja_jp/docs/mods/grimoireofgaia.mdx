@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Mod ID `grimoireofgaia`。任意です。[バージョンとリンク](supported.mdx)を参照してください。生物はレジストリIDで表示します。
+
+## 憑依
+
+| グループ | 生物 |
+| --- | --- |
+| すぐに憑依できる(魂なし) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| 魂を取り除くと憑依できる | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| 憑依も捕獲もできない | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+魂は[空の魂の容器](../vessels.mdx)か `/requiem soul remove` で取り除きます。一覧になく、禁止もされていないモブも、魂を取り除けばデフォルトの挙動で憑依できます。
+
+## 移動
+
+| 移動 | 生物 |
+| --- | --- |
+| 常に飛行 | `bee`, `ender_eye`, `behender`, `deathword`, `witch`(`witch`: ほうきを手に持っているときのみ) |
+| 常に飛行、壁をすり抜ける | `banshee` |
+| ゆっくり落下し、落下ダメージなし | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| 泳ぐ | `cecaelia`, `mermaid`, `sharko` |
+| 壁を登る | `arachne` |
+| 跳ねる | `toad` |
+| 重い(慣性が大きい) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## 能力
+
+どちらのキーも、その生物に憑依している間に使えます。ダッシュ(—)の生物には固有の能力がありません。データパックでどれも変更や無効化ができます([データパックの能力](../datapacks/possession-abilities.mdx))。
+
+**状況:** キーは、そのMod自身の仕組みを、その条件(年齢、体力、時間帯、手持ちアイテム、対象との距離)とともに実行します。条件を満たさないと、画面にヒントが表示されます。Modにそうした仕組みがない生物には、固有の能力はありません。サーバーの自動テストで確認しています。ゲーム内で手作業で確認できたのはドラゴンのブレスだけです。能力キーは右マウスボタンを共有しています。メインハンドが空で、照準の先にブロックがない必要があります。または操作設定で別のキーに割り当ててください。
+
+**固有の能力がない生物:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna。
+
+| 生物 | 攻撃キー | 能力キー | クールダウン | 仕組み |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Ant Salvager (`ant_salvager`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | 毒の飛び道具を撃つ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Anubis (`anubis`) | 対象の移動速度を低下させ、盲目にする近接攻撃。 | 移動速度を低下させる魔法の飛び道具を撃つ。体力が75%を超えるときのみ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Arachne (`arachne`) | 対象を遅くする近接攻撃。 | ブロックにクモの巣を残すクモの糸を撃つ。体力が50%を超えるときのみ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Banshee (`banshee`) | 対象に火をつける近接攻撃。 | 2ブロックより離れた対象に突進し、接触すると攻撃して火をつける。 | 1秒 | Mod自身のロジック |
+| Honey Bee (`bee`) | 対象に毒を与える近接攻撃。 | 毒の飛び道具を撃つ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Behender (`behender`) | 近接攻撃。 | ランダムな効果を持つ魔法の飛び道具を撃つ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Bone Knight (`bone_knight`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Cecaelia (`cecaelia`) | 対象の採掘速度を低下させる近接攻撃。 | 爆発する泡を撃つ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Centaur (`centaur`) | 近接攻撃。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。体力が25%を下回った後は、全回復するまで射撃できない。 | 3秒 | Mod自身のロジック |
+| Cobble Golem (`cobble_golem`) | 対象を空中に打ち上げる重い一撃。 | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | 対象を空中に打ち上げる重い一撃。 | — | — | — |
+| Creep (`creep`) | 近接ダメージはなく、能力と同じく導火線に点火または消火する。 | 導火線に点火する: 1.5秒で体が爆発して死ぬ。もう一度押すと止まる。 | 0.5秒 | Mod自身のロジック |
+| Cyclops (`cyclops`) | 対象を遅くする近接攻撃。 | — | — | — |
+| Deathword (`deathword`) | 対象を浮遊させる近接攻撃。 | ランダムにスケルトン、クモ、ゾンビ(モブによる破壊が無効ならクリーパー)を召喚する。生涯で最大4回。 | 3秒 | Mod自身のロジック |
+| Dryad (`dryad`) | 近接攻撃。 | — | — | — |
+| Dullahan (`dullahan`) | 対象を遅くする近接攻撃。 | — | — | — |
+| Dwarf (`dwarf`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。 | 3秒 | Mod自身のロジック |
+| Ender Dragon Girl (`ender_dragon_girl`) | 近接攻撃。 | 対象の方向へ最大16ブロックテレポートする。対象が16ブロックより離れているときのみ。 | 1.5秒 | Mod自身のロジック |
+| Ender Eye (`ender_eye`) | 近接攻撃。 | 対象の方向へ最大16ブロックテレポートする。対象が16ブロックより離れているときのみ。 | 1.5秒 | Mod自身のロジック |
+| Flesh Lich (`flesh_lich`) | 近接攻撃。 | 火の玉を撃つ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Gelatinous Slime (`gelatinous_slime`) | 対象に毒を与える近接攻撃。 | — | — | — |
+| Goblin (`goblin`) | 近接攻撃。 | 爆弾を投げる。爆弾を手に持っているときのみ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Feral Goblin (`goblin_feral`) | 近接攻撃。爆弾兵の変種は、命中時に自分に点火し、1.5秒後に爆発して死ぬ。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。 | 3秒 | Mod自身のロジック |
+| Gravemite (`gravemite`) | 近接攻撃。 | — | — | — |
+| Gryphon (`gryphon`) | 対象を遅くする近接攻撃。 | 対象が2〜4ブロック先にいるとき、地上から飛びかかる。 | 0.5秒 | Mod自身のロジック |
+| Harpy (`harpy`) | 対象を遅くする近接攻撃。 | 対象が2〜4ブロック先にいるとき、地上から飛びかかる。体力が25%を下回って逃げ始めた体は飛びかかれない。 | 0.5秒 | Mod自身のロジック |
+| Wild Horse (`horse`) | 近接攻撃。 | — | — | — |
+| Hunter (`hunter`) | 対象に毒を与える近接攻撃。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。 | 3秒 | Mod自身のロジック |
+| Kobold (`kobold`) | 対象の採掘速度を低下させる近接攻撃。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。 | 3秒 | Mod自身のロジック |
+| Mandragora (`mandragora`) | 対象の移動速度を低下させ、吐き気を与える近接攻撃。 | — | — | — |
+| Matango (`matango`) | 近接攻撃。 | — | — | — |
+| Mermaid (`mermaid`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Mimic (`mimic`) | 空腹を与える近接攻撃。 | — | — | — |
+| Minotaur (`minotaur`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Minotaurus (`minotaurus`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。 | 3秒 | Mod自身のロジック |
+| Mummy (`mummy`) | 空腹を与える近接攻撃。 | — | — | — |
+| Naga (`naga`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Nine Tails (`nine_tails`) | 対象に火をつける近接攻撃。 | 火の玉を撃つ。体力が75%を超えるときのみ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Oni (`oni`) | 対象を遅くする近接攻撃。 | — | — | — |
+| Orc (`orc`) | 近接攻撃。 | 移動速度を低下させる魔法の飛び道具を撃つ。魔法の杖を手に持っているときのみ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Satyress (`satyress`) | 対象を遅くする近接攻撃。 | — | — | — |
+| Shaman (`shaman`) | 対象に毒を与える近接攻撃。 | 毒のスプラッシュポーションを投げる。体力が75%を超えるときのみ。 | 3秒 | Mod自身のロジック |
+| Sharko (`sharko`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Siren (`siren`) | 対象の採掘速度を低下させる近接攻撃。 | 弓を1秒引いて矢を放つ。弓を手に持っているときのみ。 | 3秒 | Mod自身のロジック |
+| Sludge Girl (`sludge_girl`) | 対象に毒と移動速度低下を与える近接攻撃。 | — | — | — |
+| Sphinx (`sphinx`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Sporeling (`sporeling`) | 近接攻撃。 | — | — | — |
+| Spriggan (`spriggan`) | 近接攻撃。 | — | — | — |
+| Succubus (`succubus`) | 対象の採掘速度を低下させ、体を回復する近接攻撃。 | — | — | — |
+| Toad (`toad`) | 対象に毒を与える近接攻撃。 | 対象が2〜4ブロック先にいるとき、地上から飛びかかる。 | 0.5秒 | Mod自身のロジック |
+| Valkyrie (`valkyrie`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | — | — | — |
+| Werecat (`werecat`) | 対象の移動速度と採掘速度を低下させる近接攻撃。 | 対象が2〜4ブロック先にいるとき、地上から飛びかかる。体力が25%を下回って逃げ始めた体は飛びかかれない。 | 0.5秒 | Mod自身のロジック |
+| Witch (`witch`) | 近接攻撃。 | 対象との距離と状態に応じて選んだスプラッシュポーションを投げる。 | 3秒 | Mod自身のロジック |
+| Wither Cow (`wither_cow`) | 対象を衰弱させる近接攻撃。 | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | 近接攻撃。 | 本から魔法の飛び道具を撃つ。オフハンドに呪文の本があるときのみ。次の発射は1〜3秒後で、対象が遠いほど遅くなる。 | 1秒 | Mod自身のロジック |
+| Yuki-Onna (`yuki_onna`) | 対象を遅くする近接攻撃。 | — | — | — |
+
+憑依したウィッチは引き続きポーションを手の中に醸造しますが、代わりに飲むことはありません。新しいポーションは空の手(または空き瓶の場所)にのみ、前のものがなくなってから5秒後に現れます。醸造されたポーションはためておけません。飲むまで現れたホットバーのスロットに留まり、移動したり捨てたり、体から出たりすると消えます。飲んだ後に空き瓶は残りません。飛行できるのは、どちらかの手にほうきがあるときだけで、なければ歩きます。メインハンドにほうきがあるとポーションは現れないため、両方を使うにはオフハンドに持ってください。
+
+## 特性、インベントリ、食事
+
+| 特性 | 生物 |
+| --- | --- |
+| 溺れない | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| 火に耐性 | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| 水中を見通す | `cecaelia`, `mermaid`, `sharko` |
+| 暗視 | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| アイテム1つを持つ | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| ゴーレムのグループ | `cobble_golem`, `cobblestone_golem` |
+| 生肉で回復 | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| 植物性の食べ物で回復 | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| 生魚で回復 | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## 制限事項
+
+- 表のすべての能力は、Modを導入した自動テストで実行しました。アニメーションと見た目は目視で確認していません。NeoForge 1.21.1限定です。Forge 1.20.1版にはこのデータがありません。
+- 移動と特性は移植版向けに選んだ近似であり、モブのAIの複製ではありません。
+- このModは両バージョンともアルファ版であり、IDが変わる可能性があります。商人には憑依できません。

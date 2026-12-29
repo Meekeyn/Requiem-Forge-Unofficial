@@ -1,0 +1,159 @@
+---
+title: "Développeurs d'addons : l'API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# API pour les addons
+
+Les addons peuvent interroger et contrôler les âmes, réagir à la possession et ajouter des capacités et des profils de déplacement aux mobs. L'API n'existe **que sur la branche NeoForge 1.21.1** (Java 21). La version Forge 1.20.1 n'a pas d'API.
+
+Seules les classes de `ua.meekeyn.requiemunofficial.api` et `api.event` sont publiques. Tout le reste peut changer sans préavis.
+
+> [!TIP]
+> Si tu veux seulement que tes mobs aient des capacités, un déplacement ou des traits, tu n'as pas besoin de Java : utilise un [pack de données](../datapacks/overview.mdx) et les [capacités par pack de données](../datapacks/possession-abilities.mdx).
+
+## Préparer la compilation
+
+Aucun artefact Maven n'est publié. Compile le mod depuis la branche `1.21-neoforge` du [dépôt source](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge) (`gradlew build`, le jar apparaît dans `build/libs/`) et référence le jar local. Les anciens jars publiés peuvent ne pas contenir le paquet `api`.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+Si la dépendance est facultative pour ton mod, mets `type = "optional"` et garde tout le code qui importe l'API dans des classes chargées uniquement quand `ModList.get().isLoaded("requiemunofficial")` est vrai. Cela inclut les classes `@EventBusSubscriber` qui écoutent les événements de Requiem : enregistre-les à la main.
+
+## Contenu de l'API
+
+| Classe | Rôle |
+| --- | --- |
+| `RequiemApi` | Requêtes sur l'état de l'âme, liste des fantômes, posséder, libérer, changer l'état de l'âme. |
+| `PossessionAbilities` | Enregistrer une capacité Java pour un type d'entité et une touche. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | Le gestionnaire de capacité et ses entrées. |
+| `PossessionMobility`, `MobilityProfile` | Vol, nage, escalade et vitesse des hôtes. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | Voir [Événements de l'API](events.mdx). |
+
+## Capacités et déplacement
+
+Enregistre depuis le constructeur du mod ou la configuration commune. Le type d'entité n'a pas besoin d'exister, aucune vérification de mod chargé n'est donc nécessaire.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+Règles pour les capacités :
+
+- Priorité par touche : les fichiers des packs de données et d'autres mods, puis l'enregistrement Java, puis tout ce que ce mod fournit lui-même (intégration avec d'autres mods et comportement intégré). Enregistrer de nouveau le même type et la même touche remplace l'ancien gestionnaire.
+- `cooldownTicks` va de 1 à 72000, `reach` est supérieur à 0 et d'au plus 64, sinon `IllegalArgumentException`.
+- Renvoie `true` pour démarrer la recharge. Renvoie `false` si rien ne s'est passé. Le comportement intégré ne sert de repli dans aucun des deux cas.
+- `context.target()` peut valoir `null`. Elle est déjà filtrée par `context.canAffect` et la ligne de vue. Utilise aussi `canAffect` pour filtrer les victimes des effets de zone.
+- Les gestionnaires s'exécutent sur le thread du serveur. Une exception est journalisée et la recharge démarre quand même.
+
+Règles pour le déplacement :
+
+- Priorité : l'entrée de `entity_mobility.json`, puis `registerProfile`, puis les résolveurs dans l'ordre d'enregistrement, puis la détection automatique.
+- Le déplacement est prédit par le client, enregistre donc des deux côtés. Un résolveur est appelé plusieurs fois par tick : garde-le rapide, sans effet de bord, et n'utilise que des données synchronisées.
+- Les valeurs par défaut du constructeur sont celles des packs de données. `Mode.AUTO` détecte ce seul mode d'après la classe et la navigation de l'entité.
+
+## Requêtes et contrôle
+
+Les méthodes de requête qui prennent un `Player` fonctionnent aussi sur le client, mais uniquement pour le joueur local. `getPossessor` renvoie `null` sur le client. `release`, `tryPossess` et `setSoulState` doivent s'exécuter sur le thread du serveur, sinon elles lèvent `IllegalStateException`.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| Méthode | Résultat |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | État de l'âme du joueur. |
+| `isGhost` | Vagabond et ne possédant aucun corps. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | Qui possède quoi. L'hôte peut valoir `null` tant qu'il est en cours de chargement. |
+| `getGhosts(level)`, `getGhosts(server)` | Tous les fantômes libres, y compris les joueurs en créatif et en spectateur. |
+| `tryPossess(player, target)` | Posséder à n'importe quelle distance, avec les règles normales sinon. |
+| `release(player)` | Quitter l'hôte, sans tenir compte de l'Émancipation. |
+| `setSoulState(player, state)` | Change l'état de l'âme comme le fait le mod. Indique si l'état a été atteint. |
+
+Ensuite : les [événements](events.mdx) et une esquisse d'[addon de chasse aux fantômes](ghost-addon.mdx).

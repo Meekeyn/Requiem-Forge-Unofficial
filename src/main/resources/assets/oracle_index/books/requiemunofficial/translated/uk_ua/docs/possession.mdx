@@ -16,7 +16,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 1. Ви блукач, ще ні в кого не вселені, і Покута не блокує заволодіння.
 2. Ціль жива, не гравець і без пасажирів.
-3. Її **немає** в тезі `requiemunofficial:possession/possession_blacklist` (боси, привиди, Трунар).
+3. Її **немає** в тезі `requiemunofficial:possession/possession_blacklist` (боси, привиди, Трунар) або вона є в `possession/possessable_bosses` (боси підтримуваних модів).
 4. Вона **бездушна**: або входить до тега `requiemunofficial:possession/soulless` (зомбі, скелети, големи, фантоми, зоґліни), або її душу видалено [Порожньою посудиною душі](vessels.mdx) чи командою `/requiem soul remove`.
 5. У неї ще не вселився хтось інший.
 
@@ -34,7 +34,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 ## Виявлення
 
-Вороже налаштовані моби можуть помітити зайняте тіло та напасти. Ґейм-правило `requiem:possessionDetection`: `DISABLED`, `NORMAL` (за замовчуванням) або `HARD`.
+Вороже налаштовані моби можуть помітити зайняте тіло та напасти. Ґейм-правило `requiem:possessionDetection`: `DISABLED`, `NORMAL` (за замовчуванням) або `HARD`. Фантоми вселеного гравця не чіпають: вони полюють лише на гравців, а гравець у тілі вважається цим мобом.
 
 ## Голод і дієти
 

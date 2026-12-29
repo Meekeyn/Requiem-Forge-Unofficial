@@ -23,17 +23,19 @@ Bestand: `data/requiem/entity_mobility.json` (de port leest ook `data/requiemuno
 
 | Veld | Waarden | Betekenis |
 | --- | --- | --- |
-| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Of de gastheer vliegt. `UNSPECIFIED` betekent automatisch detecteren. |
-| `swimMode` | hetzelfde, en `FLOATING` (gebruikt door slijmen en magmakubussen) | Of de gastheer zwemt. |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Of de gastheer vliegt. Weggelaten betekent `DISABLED`. `UNSPECIFIED` detecteert het automatisch uit de entiteitsklasse en navigatie. |
+| `swimMode` | hetzelfde, en `FLOATING` (slijmen, magmakubussen), `SINKING` (loopt over de bodem) | Of de gastheer zwemt. Weggelaten betekent `DISABLED`; `UNSPECIFIED` detecteert automatisch. |
 | `flopsOnLand` | true/false | Springt automatisch zoals een vis op het droge. |
 | `climbsWalls` | true/false | Klimt zoals een spin. |
 | `phasesThroughWalls` | true/false | Zoals een vex. |
 | `gravity` | float | Wordt elke tick van de verticale snelheid afgetrokken. Mag negatief zijn. |
 | `fallSpeedModifier` | float | Vermenigvuldigt de verticale snelheid tijdens het vallen. |
-| `walkSpeedModifier` | float | Multiplicatieve snelheidsattribuutmodifier; negatief vertraagt. |
+| `flightSpeedModifier` | float | Wordt tijdens het vliegen bij de snelheidsvermenigvuldiger opgeteld: 1.0 verdubbelt de snelheid. |
 | `landedSpeedModifier`, `waterSpeedModifier` | float | Snelheidsmodifiers op land of in water (de data van de port gebruikt deze voor watermobs). |
 | `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` beweegt in sprongen (konijn, magmakubus). |
 | `inertia` | 0 tot 1 | 1 betekent dat richting en snelheid nooit veranderen. |
 | `required` | true/false | Aanwezig in sommige meegeleverde items; de port negeert het. |
 
-Het meegeleverde bestand bevat 172 items, waaronder wezens uit Alex's Mobs. Voeg de id van je mob toe als nieuwe sleutel. Als meerdere packs dezelfde mob definiëren, vervangt de latere pack het hele item voor die mob; velden worden niet samengevoegd.
+Mobs zonder enig item worden automatisch gedetecteerd: vliegende mobs vliegen, watermobs zwemmen, andere lopen. Zodra een mob een item heeft, is een weggelaten `flightMode` of `swimMode` gelijk aan `DISABLED`, dus schrijf `UNSPECIFIED` om de detectie te behouden. Items worden per entiteits-id gekoppeld; als meerdere packs dezelfde mob definiëren, vervangt de latere pack het hele item. Addons kunnen profielen in Java registreren ([API](../developers/api.mdx)); items uit datapacks winnen daarvan.
+
+Het meegeleverde bestand bevat 245 items, waaronder wezens van de [ondersteunde mods](../mods/supported.mdx). Voeg de id van je mob toe als nieuwe sleutel.

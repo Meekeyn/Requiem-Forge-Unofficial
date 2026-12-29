@@ -1,0 +1,98 @@
+---
+title: "附属模组开发者：事件"
+icon: minecraft:bell
+related_items: []
+---
+
+# API 事件
+
+所有事件都位于 `ua.meekeyn.requiemunofficial.api.event` 中，并在**服务端**的 `NeoForge.EVENT_BUS` 上发布。
+
+| 事件 | 触发时机 | 投递方式 | 可取消 | 数据 |
+| --- | --- | --- | --- | --- |
+| `PossessionAttemptEvent` | 幽灵即将附身生物或返回自己的身体；也在灵魂因死亡或图腾进入生物之前 | 立即 | 是 | player、target、phase、message |
+| `PossessedActionEvent` | 按下攻击键或能力键且不在冷却中，在任何动作执行之前 | 立即 | 是 | player、host、key |
+| `PossessionStartedEvent` | 玩家控制了一个生物 | 服务器刻末尾 | 否 | player、host、transfer |
+| `PossessionEndedEvent` | 玩家出于任何原因停止附身 | 服务器刻末尾 | 否 | player、host（可能为 `null`）、transfer |
+| `SoulStateChangedEvent` | 灵魂状态改变 | 服务器刻末尾 | 否 | player、旧状态、新状态 |
+
+## 立即事件
+
+`PossessionAttemptEvent` 和 `PossessedActionEvent` 在游戏逻辑执行中途发布。**附身尝试的监听器不得改变灵魂状态或附身状态。** 只做取消，不要做任何影响它们的其他操作。
+
+- 游戏内的附身会发布两次尝试事件：点击时的 `Phase.START`，以及即将发生前的 `Phase.COMPLETE`。命令、API 和返回自己的身体只发布 `COMPLETE`。要阻止，可在任一阶段取消；副作用只应在 `COMPLETE` 时应用。
+- `setMessage` 设置取消时显示的聊天消息。默认没有消息。
+- 登录后恢复附身，或附身转移到宿主变成的生物时不会发布。
+- 如果在死亡或使用图腾时被取消，玩家或旧宿主会正常死亡，图腾不会被消耗。
+- 被取消的动作不会开始冷却。即使生物在该按键上没有能力，也会发布 `PossessedActionEvent`。
+
+## 排队事件
+
+Started、Ended 和 SoulStateChanged 会排队，并在**服务器刻末尾**发布（如果玩家在此之前登出，则在登出时发布）。在其中改变灵魂状态或附身状态是安全的。到那时可能已经发生了别的事情：请向 `RequiemApi` 查询当前状态。
+
+- 死亡的残魂在重生后、带着新的玩家实体收到变为 `VAGRANT` 的通知，因此可以在这里打开菜单。
+- 当宿主变成另一种生物时（例如僵尸变溺尸），`transfer` 为 true：先收到 Ended，然后是 Started。
+- 登出不会结束附身，也不发布 Ended 事件。
+
+## 示例
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+import ua.meekeyn.requiemunofficial.api.event.PossessedActionEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionEndedEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionStartedEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class ExampleEvents {
+
+    // Immediate and cancellable. Only cancel here, do not change soul state or possession.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (event.getTarget().getType() == EntityType.IRON_GOLEM) {
+            event.setMessage(Component.literal("Iron resists your soul."));
+            event.setCanceled(true);
+        }
+    }
+
+    // Immediate and cancellable: the attack or ability key was pressed.
+    @SubscribeEvent
+    public static void onAction(PossessedActionEvent event) {
+        if (event.getKey() == AbilityKey.ABILITY && event.getHost().isInWater()) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Queued to the end of the server tick: safe to change things from here.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT && RequiemApi.isGhost(player)) {
+            player.sendSystemMessage(Component.literal("You are a ghost now."));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStarted(PossessionStartedEvent event) {
+        event.getPlayer().sendSystemMessage(Component.literal("Possessed: ")
+                .append(event.getHost().getDisplayName()));
+    }
+
+    @SubscribeEvent
+    public static void onEnded(PossessionEndedEvent event) {
+        if (!event.isTransfer()) {
+            event.getPlayer().sendSystemMessage(Component.literal("You left the body."));
+        }
+    }
+}
+```

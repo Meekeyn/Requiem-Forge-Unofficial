@@ -1,0 +1,98 @@
+---
+title: "Addon-Entwickler: Events"
+icon: minecraft:bell
+related_items: []
+---
+
+# API-Events
+
+Alle Events liegen in `ua.meekeyn.requiemunofficial.api.event` und werden auf dem **Server** über `NeoForge.EVENT_BUS` ausgelöst.
+
+| Event | Wann | Zustellung | Abbrechbar | Daten |
+| --- | --- | --- | --- | --- |
+| `PossessionAttemptEvent` | Ein Geist ist im Begriff, einen Mob zu besitzen oder in seinen Körper zurückzukehren; auch bevor eine Seele beim Tod oder durch ein Totem in einen Mob übergeht | Sofort | Ja | player, target, phase, message |
+| `PossessedActionEvent` | Die Angriffs- oder Fähigkeitstaste wurde gedrückt und ist nicht in der Abklingzeit, bevor irgendetwas ausgeführt wird | Sofort | Ja | player, host, key |
+| `PossessionStartedEvent` | Ein Spieler hat die Kontrolle über einen Mob übernommen | Ende des Server-Ticks | Nein | player, host, transfer |
+| `PossessionEndedEvent` | Ein Spieler hat aus beliebigem Grund aufgehört zu besitzen | Ende des Server-Ticks | Nein | player, host (kann `null` sein), transfer |
+| `SoulStateChangedEvent` | Der Seelenzustand hat sich geändert | Ende des Server-Ticks | Nein | player, alter Zustand, neuer Zustand |
+
+## Sofortige Events
+
+`PossessionAttemptEvent` und `PossessedActionEvent` werden mitten in der Spiellogik ausgelöst. **Attempt-Listener dürfen weder den Seelenzustand noch die Besessenheit ändern.** Brich ab und tu nichts anderes, was sie beeinflusst.
+
+- Eine Besessenheit im Spiel löst den Attempt zweimal aus: `Phase.START` beim Klick und `Phase.COMPLETE` kurz bevor sie geschieht. Befehle, die API und die Rückkehr in den eigenen Körper lösen nur `COMPLETE` aus. Zum Blockieren in beliebiger Phase abbrechen; Nebeneffekte nur bei `COMPLETE` anwenden.
+- `setMessage` legt die Chatnachricht fest, die beim Abbruch angezeigt wird. Standardmäßig gibt es keine.
+- Wird nicht ausgelöst, wenn eine Besessenheit nach dem Anmelden wiederhergestellt wird oder auf den Mob übergeht, in den sich der Wirt verwandelt hat.
+- Wird beim Tod oder bei der Totem-Nutzung abgebrochen, stirbt der Spieler oder alte Wirt normal, und das Totem wird nicht verbraucht.
+- Eine abgebrochene Aktion startet ihre Abklingzeit nicht. `PossessedActionEvent` wird auch ausgelöst, wenn der Mob auf dieser Taste keine Fähigkeit hat.
+
+## Eingereihte Events
+
+Started, Ended und SoulStateChanged werden eingereiht und am **Ende des Server-Ticks** ausgelöst (oder wenn sich der Spieler vorher abmeldet). Seelenzustand oder Besessenheit darin zu ändern ist sicher. Bis dahin kann etwas anderes passiert sein: Frage `RequiemApi` nach dem aktuellen Zustand.
+
+- Ein Überrest, der stirbt, erhält den Wechsel zu `VAGRANT` nach dem Wiedereinstieg, mit der neuen Spieler-Entität, sodass hier ein Menü geöffnet werden kann.
+- `transfer` ist true, wenn sich der Wirt in einen anderen Mob verwandelt hat, zum Beispiel Zombie zu Ertrunkenem: Zuerst kommt Ended, dann Started.
+- Das Abmelden beendet eine Besessenheit nicht und löst kein Ended-Event aus.
+
+## Beispiel
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+import ua.meekeyn.requiemunofficial.api.event.PossessedActionEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionEndedEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionStartedEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class ExampleEvents {
+
+    // Immediate and cancellable. Only cancel here, do not change soul state or possession.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (event.getTarget().getType() == EntityType.IRON_GOLEM) {
+            event.setMessage(Component.literal("Iron resists your soul."));
+            event.setCanceled(true);
+        }
+    }
+
+    // Immediate and cancellable: the attack or ability key was pressed.
+    @SubscribeEvent
+    public static void onAction(PossessedActionEvent event) {
+        if (event.getKey() == AbilityKey.ABILITY && event.getHost().isInWater()) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Queued to the end of the server tick: safe to change things from here.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT && RequiemApi.isGhost(player)) {
+            player.sendSystemMessage(Component.literal("You are a ghost now."));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStarted(PossessionStartedEvent event) {
+        event.getPlayer().sendSystemMessage(Component.literal("Possessed: ")
+                .append(event.getHost().getDisplayName()));
+    }
+
+    @SubscribeEvent
+    public static void onEnded(PossessionEndedEvent event) {
+        if (!event.isTransfer()) {
+            event.getPlayer().sendSystemMessage(Component.literal("You left the body."));
+        }
+    }
+}
+```

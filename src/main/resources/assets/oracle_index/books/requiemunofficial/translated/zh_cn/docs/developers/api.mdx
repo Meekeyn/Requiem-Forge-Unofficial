@@ -1,0 +1,159 @@
+---
+title: "附属模组开发者：API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# 附属模组 API
+
+附属模组可以查询和控制灵魂、响应附身，并为生物添加能力和移动配置。API **仅存在于 NeoForge 1.21.1 分支**（Java 21）。Forge 1.20.1 版本没有 API。
+
+只有 `ua.meekeyn.requiemunofficial.api` 和 `api.event` 中的类是公开的。其他一切都可能在不另行通知的情况下改变。
+
+> [!TIP]
+> 如果你只想让自己的生物拥有能力、移动方式或特性，不需要 Java：使用[数据包](../datapacks/overview.mdx)和[数据包能力](../datapacks/possession-abilities.mdx)即可。
+
+## 编译设置
+
+没有发布到 Maven 的构件。请从[源代码仓库](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge)的 `1.21-neoforge` 分支构建模组（`gradlew build`，jar 出现在 `build/libs/` 中），并引用本地 jar。较早发布的 jar 可能不包含 `api` 包。
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+如果该依赖对你的模组是可选的，请设置 `type = "optional"`，并把所有导入 API 的代码放在只有当 `ModList.get().isLoaded("requiemunofficial")` 为 true 时才加载的类中。这包括监听 Requiem 事件的 `@EventBusSubscriber` 类：请改为手动注册它们。
+
+## API 包含什么
+
+| 类 | 用途 |
+| --- | --- |
+| `RequiemApi` | 灵魂状态查询、幽灵列表、附身、释放、改变灵魂状态。 |
+| `PossessionAbilities` | 为某个实体类型和按键注册 Java 能力。 |
+| `PossessionAbility`、`AbilityContext`、`AbilityKey` | 能力处理器及其输入。 |
+| `PossessionMobility`、`MobilityProfile` | 宿主的飞行、游泳、攀爬和速度。 |
+| `PlayerSoulState` | `MORTAL`、`REMNANT`、`VAGRANT`。 |
+| `api.event.*` | 参见 [API 事件](events.mdx)。 |
+
+## 能力与移动
+
+在模组构造函数或通用初始化阶段注册。实体类型不必存在，因此无需检查模组是否已加载。
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+能力规则：
+
+- 每个按键的优先级：数据包和其他模组的文件，然后是 Java 注册，最后是本模组自带的一切（与其他模组的联动和内置行为）。对同一类型和按键再次注册会替换旧的处理器。
+- `cooldownTicks` 为 1 到 72000，`reach` 大于 0 且最多 64，否则抛出 `IllegalArgumentException`。
+- 返回 `true` 开始冷却。如果什么都没发生则返回 `false`。两种情况下都不会回退到内置行为。
+- `context.target()` 可能为 `null`。它已经过 `context.canAffect` 和视线过滤。对范围效果的受害者也请用 `canAffect` 过滤。
+- 处理器在服务器线程上运行。异常会被记录，冷却仍然开始。
+
+移动规则：
+
+- 优先级：`entity_mobility.json` 条目，然后是 `registerProfile`，然后按注册顺序的解析器，最后是自动检测。
+- 移动由客户端预测，因此需在两端注册。解析器每刻会被调用多次：请保持快速、无副作用，并且只使用已同步的数据。
+- 构建器的默认值即数据包的默认值。`Mode.AUTO` 会根据实体类和导航方式检测该项模式。
+
+## 查询与控制
+
+接受 `Player` 的查询方法在客户端也可用，但仅限本地玩家。`getPossessor` 在客户端返回 `null`。`release`、`tryPossess` 和 `setSoulState` 必须在服务器线程上运行，否则抛出 `IllegalStateException`。
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| 方法 | 结果 |
+| --- | --- |
+| `getSoulState`、`isRemnant`、`isVagrant` | 玩家的灵魂状态。 |
+| `isGhost` | 是游魂且未附身。 |
+| `isPossessing`、`getPossessedHost`、`getPossessor` | 谁附身了什么。宿主仍在加载时可能为 `null`。 |
+| `getGhosts(level)`、`getGhosts(server)` | 所有自由幽灵，包括创造模式和旁观模式玩家。 |
+| `tryPossess(player, target)` | 在任意距离附身，其余遵循普通规则。 |
+| `release(player)` | 离开宿主，忽略解放效果要求。 |
+| `setSoulState(player, state)` | 以模组的方式改变灵魂状态。返回是否达到该状态。 |
+
+接下来：[事件](events.mdx)和[幽灵狩猎附属模组](ghost-addon.mdx)的草案。
