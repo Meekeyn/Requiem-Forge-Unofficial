@@ -1,0 +1,92 @@
+---
+title: "データパック: モブのアイテム"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# データパック: モブのアイテム
+
+フォルダ: `data/<namespace>/requiem/mob_items/{diets,healing,cure}`。各ファイルが1つの上書きです。
+
+共通のフィールド:
+
+| フィールド | 意味 |
+| --- | --- |
+| `schema_version` | 現在のファイルでは `1`、古いレイアウトでは `0`。 |
+| `priority` | 高いほうが先。デフォルトは100。 |
+| `enabled` | デフォルトはtrue。 |
+| `tooltip` | アイテムに表示される、任意のテキストコンポーネント。 |
+| `mob` | エンティティのプレディケート: 憑依したモブ。`#tag` を使った `type`、または移植版のプレディケート `requiemunofficial:can_be_cured` を使える。 |
+| `override` | 挙動(下記)。 |
+
+`override.type` は `requiemunofficial:<name>` または `requiem:<name>` と書けます。
+
+## diet
+
+モブが食べられるもの(一致するすべての食事が合成されます):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` はアイテムのプレディケートです。任意の `filter`: `none` または `remove_harmful_effects`。
+
+## healing
+
+回復する特別なアイテムです。`usage` は `eat_to_heal` または `replace_bone`(スケルトンの骨の入れ替え、ハート2個回復)です。
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` と `cooldown` の単位はティックです。
+
+## cure
+
+アンデッドの治療方法です。試薬は、宿主が弱体化状態のときに使用されます。
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+アイテムタグ `undead_cures` には金のリンゴが含まれています。ファイル `undead_cure_catalyst.json` と `undead_cure_catalyst_long.json` は、スキーマ0を使って、弱体化のポーションを触媒として使えるようにします。
+
+## 同梱ファイル
+
+| フォルダ | ファイル |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+自分のModのモブ用に食べ物を追加するには、dietファイルをコピーし、`mob.type` を自分のタグに、`food` を自分のアイテムタグに変更してください。

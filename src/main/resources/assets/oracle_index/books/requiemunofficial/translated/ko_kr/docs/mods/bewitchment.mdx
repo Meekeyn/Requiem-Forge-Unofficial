@@ -1,0 +1,49 @@
+---
+title: "Bewitchment"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Bewitchment
+
+모드 id는 `bewitchment`입니다. 이 모드가 설치되어 있을 때만 항목이 적용됩니다.
+
+데이터가 있는 생물: **7**.
+
+## 생물 표
+
+| 생물 | 영혼 / 숙주 | 인벤토리 | 시야 | 행동 | 이동 | 기타 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `baphomet` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `ghost` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `herne` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `leonard` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `lilith` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `owl` | - | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+| `raven` | - | 아이템 없음 | - | - | 비행 가능, 수영 불가 | - |
+
+## 빙의와 영혼
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 절대 빙의할 수 없음 (블랙리스트) | 5 | `baphomet`, `ghost`, `herne`, `leonard`, `lilith` |
+
+## 영혼 포획
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 포획할 수 없음 | 5 | `baphomet`, `ghost`, `herne`, `leonard`, `lilith` |
+
+## 식단과 규칙에 쓰이는 그룹
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 보스 | 4 | `baphomet`, `herne`, `leonard`, `lilith` |
+| 유령 | 1 | `ghost` |
+
+## 이동 특성
+
+| 생물 | flightMode | swimMode | walkMode | climbsWalls | 통과 / 파닥임 | gravity | inertia | fallSpeedModifier | 속도 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `raven` | ENABLED | DISABLED | - | - | - | 0.02 | 0.4 | 0.8 | - |

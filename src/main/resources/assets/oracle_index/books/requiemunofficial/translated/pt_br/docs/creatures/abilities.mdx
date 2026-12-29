@@ -1,0 +1,54 @@
+---
+title: "Habilidades por criatura"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Habilidades por criatura
+
+Estas ações estão escritas no código do mod, não em pacotes de dados. Gatilhos: **Tecla de ataque** é o botão de ataque normal, **Tecla de habilidade** é a tecla separada do Requiem (botão direito do mouse por padrão), **Passivo** não precisa de nenhuma entrada. Os números (alcance, recarga em ticks, 20 ticks = 1 segundo) são lidos de `PossessionManager`.
+
+> [!WARNING]
+> Pelo código, com a tecla de habilidade padrão no botão direito do mouse, a habilidade pode não disparar na maioria dos corpos de mobs (ela dispara da mesma tecla do uso de item e exige a mão vazia). Se a habilidade não fizer nada, associe **Habilidade do corpo** a outra tecla em Opções, Controles, Requiem. Isso foi lido do código e não foi testado no jogo.
+
+Aqui estão apenas as criaturas vanilla. As habilidades do Alex's Mobs estão na página [Alex's Mobs](../mods/alexsmobs.mdx).
+
+| Criatura | Gatilho | O que acontece |
+| --- | --- | --- |
+| `creeper` | Tecla de ataque | Inicia ou cancela o pavio (pressione de novo para cancelar). Funciona sem alvo. |
+| `enderman` | Tecla de habilidade | Teletransporta até 32 blocos na direção do olhar (para o bloco atingido ou para o ponto mais próximo onde dá para ficar de pé). Recarga de 20 ticks, gasta somente em caso de sucesso. A recarga do ataque é de 80 ticks. |
+| `shulker` | Tecla de ataque | Dispara um projétil de shulker (alcance 16, recarga 20). Sem alvo à vista, mira automaticamente na entidade viva mais próxima em uma caixa de 16x4x16. |
+| `shulker` | Tecla de habilidade | Abre ou fecha a concha (recarga 20). Ele não pode se mover; Shift ou `,` deixa o corpo a qualquer momento. |
+| `ghast` | Tecla de ataque | Grande bola de fogo, poder de explosão 1 (alcance 32, recarga 30). Funciona com ou sem alvo. Voa. |
+| `blaze` | Tecla de ataque | Rajada de 3 pequenas bolas de fogo após uma carga (recarga 20, alcance 15). Sofre 1 de dano por afogamento a cada 20 ticks na água ou na chuva. Resistência ao Fogo enquanto possuído. Voa. |
+| `evoker` | Tecla de ataque | Linha de 5 presas de evoker, o alvo recebe Lentidão (recarga 30, alcance 15). |
+| `evoker` | Tecla de habilidade | Mirando uma ovelha azul a até 16 blocos: a transforma em vermelha (recarga 140). Caso contrário, invoca 3 vexes (recarga 340). |
+| `snow_golem` | Tecla de ataque | Arremessa uma bola de neve (alcance 10, recarga 20), também sem alvo. |
+| `snow_golem` | Tecla de habilidade | Arremessa uma bola de neve para a frente (recarga 20). |
+| `iron_golem` | Tecla de ataque | Golpe pesado: 10 de dano mais repulsão e elevação (alcance 5,5, recarga 24). |
+| `witch` | Tecla de ataque | Arremessa uma poção (alcance 10, recarga 24); escolhe Fraqueza contra mortos-vivos. Nunca bebe automaticamente enquanto possuída. |
+| `guardian` | Tecla de ataque | Raio laser: 40 ticks de preparo, depois 6 de dano mágico se o alvo permanecer à vista (recarga 80, alcance 15). Seca em terra. |
+| `elder_guardian` | Tecla de ataque | O mesmo raio do guardião, 8 de dano. |
+| `llama` | Tecla de ataque | Cospe (alcance 10, recarga 20). O mesmo vale para `trader_llama`. |
+| `ravager` | Tecla de ataque | Investe contra o alvo: 9 de dano, forte repulsão (alcance 5,5, recarga 24). Não quebra blocos no cliente. |
+| `hoglin` | Tecla de ataque | Investida com 6 de dano e repulsão. Vira um zoglin após 300 ticks no Overworld. |
+| `goat` | Tecla de ataque | Cabeçada: 6 de dano e repulsão (recarga 24). |
+| `polar_bear` | Tecla de ataque | 6 de dano e repulsão (recarga 24). |
+| `bee` | Tecla de ataque | Veneno por 120 ticks mais 2 de dano. Voa, queda lenta. |
+| `cave_spider` | Tecla de ataque | Veneno por 120 ticks mais 2 de dano. Escala paredes, visão noturna. |
+| `pufferfish` | Tecla de ataque | Alterna a inflação; o veneno e o dano crescem com o estado de inchaço. |
+| `frog` | Tecla de ataque | Língua: puxa o alvo; 10 de dano se o sapo puder comê-lo, caso contrário 1. Força de pulo 0,72, extração de alma mais fácil. |
+| `axolotl` | Tecla de habilidade | Faz-se de morto por 200 ticks: Regeneração, movimento muito lento (exige vida faltando, recarga 600). O corpo respira na água. |
+| `panda` | Passivo | Shift deixa o panda assustado e aumenta sua caixa de colisão (x1,85). Come somente comida segurada. |
+| `fox` | Passivo | Agachar espelha o Shift. Se cura com frutinhas doces. Visão noturna. |
+| `drowned` | Passivo | Tridentes arremessados não são consumidos em 80% das vezes. Se cura com peixe cru; o corpo respira na água. |
+| `skeleton` | Passivo | Arcos mantêm a flecha em 80% das vezes, bestas em 50%; uma flecha grátis é dada quando você não tem nenhuma. Cura 4 por osso. O mesmo vale para `stray`, `bogged`, `wither_skeleton`. Um esqueleto wither alimentado com ossos suficientes vira um esqueleto comum (Fácil acima de 8, Normal acima de 4, Difícil acima de 2). |
+| `zombie` | Passivo | Se cura com carne crua. As regras de zumbi do deserto e aldeão zumbi se aplicam; a conversão submarina em afogado continua em andamento. `zombie_villager` e `zombified_piglin` podem ser curados. |
+| `spider` | Passivo | Escala paredes. Um esqueleto humanoide pode montá-la e guiá-la. |
+| `piglin` | Passivo | Vira um piglin zumbificado após 300 ticks no Overworld (a possessão passa para o novo corpo). Montar em strider é permitido. |
+| `pig` | Passivo | Um raio o transforma em piglin zumbificado, e a possessão acompanha. A mesma ideia: `villager` em bruxa, `mooshroom` em vaca tosquiada. |
+| `vex` | Passivo | Voa e atravessa paredes; visão noturna. |
+| `phantom` | Passivo | Voa; sem alma. |
+| `strider` | Passivo | Flutua na lava, visão de fogo, sofre dano da água como um blaze. |
+| `magma_cube` | Passivo | Resistência ao Fogo, a lava conta como nadável. Força de pulo 0,52. |
+| `enderman` | Passivo | Se cura com pérolas do fim; visão noturna. |

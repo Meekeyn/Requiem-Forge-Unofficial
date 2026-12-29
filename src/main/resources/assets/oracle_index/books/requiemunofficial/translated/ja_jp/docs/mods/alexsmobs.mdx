@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+Mod ID `alexsmobs`。項目は、このModが導入されている場合にのみ適用されます。
+
+データのある生物: **101**
+
+## 能力(コードより)
+
+Alex's MobsはレジストリIDだけで検出しており、コンパイル時の依存関係はありません。アニメーションの呼び出しはリフレクションを使うため、名前が異なると何も表示されずに失敗します。**攻撃キー**の効果:
+
+| グループ | 生物 | 効果 |
+| --- | --- | --- |
+| 火の玉 | `sunbird`, `straddler` | 小さな火の玉(sunbird)または大きな火の玉(straddler)。対象がなくても前方に発射できる(射程15、クールダウン24) |
+| 突風 | `guster` | ノックバック、鈍化50ティック、4ダメージ。対象がなければ、半径6ブロックの前方に突風を起こす |
+| キック | `kangaroo` | キックまたはパンチ。ノックバックと打ち上げ、3ダメージ |
+| テレポートする攻撃者 | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | 対象の約1.8ブロック後ろにテレポートし、3ダメージ |
+| 毒 | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | 毒100ティック(rattlesnakeはより強力) |
+| 動きを鈍らせる捕獲者 | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | 対象を自分のほうへ引き寄せ、鈍化60ティック(強力) |
+| 冷気と闇 | `froststalker`, `skreecher` | 鈍化と凍結(froststalker)、暗闇と鈍化(skreecher) |
+| 状態異常 | `skunk` は盲目と吐き気、`soul_vulture` はウィザー、`crimson_mosquito` は弱体化で、自分は2回復する | |
+| クジラ類 | `cachalot_whale`, `orca` | ノックバックと押し下げ |
+| 突進する者 | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | 対象に突っ込む |
+| 強打する者 | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | より強いノックバックと打ち上げ(rhinoceros、elephant、void_wormが最強) |
+
+**能力キー:**
+
+| 生物 | アクション | クールダウン |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | 前方に最大32ブロックテレポートする | 40 |
+| `guster` | 前方に突風を起こす | 30 |
+| `kangaroo` | 跳躍する(前方1.2、上方0.7) | 30 |
+| `roadrunner`, `gazelle` | 長く跳躍する(前方1.8、上方0.25) | 40 |
+
+**パッシブのルール:** 耐火で水にダメージを受けるグループ(`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`)は、耐火を得て、溶岩を泳げ、水でダメージを受けます。水中で呼吸するもの(`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`)は水中で呼吸します。暗視を持つもの: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`。ジャンプ力: kangaroo 0.78、bunfungus、rocky_roller、warped_toad 0.62、jerboa、rain_frog、mudskipper 0.55、elephant、rhinoceros、moose 0.36。
+
+回復する食べ物(データ): 草食動物は植物、肉食動物は生肉、魚食動物は生魚を食べます。
+
+## 生物の一覧
+
+| 生物 | 魂 / 宿主 | インベントリ | 視界 | 行動 | 移動 | その他 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `anaconda` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `anaconda_part` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `anteater` | 宿主 | アイテムなし | - | - | - | - |
+| `bald_eagle` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `banana_slug` | 宿主 | アイテムなし | - | - | - | - |
+| `bison` | 宿主 | アイテムなし | - | - | - | - |
+| `blobfish` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `blue_jay` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `bone_serpent` | 宿主 | アイテムなし | - | - | 水に浮く | - |
+| `bone_serpent_part` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `bunfungus` | 宿主 | アイテムなし | - | - | 跳ねて移動 | - |
+| `cachalot_part` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `cachalot_whale` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `caiman` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `capuchin_monkey` | 宿主 | 手持ちアイテム | - | - | 壁登り | - |
+| `catfish` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `cave_centipede` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `centipede_body` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `centipede_head` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `centipede_tail` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `cockroach` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `comb_jelly` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `cosmaw` | 宿主 | アイテムなし | - | - | 飛行強制 | - |
+| `cosmic_cod` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `crimson_mosquito` | 宿主 | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `crocodile` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `crow` | 宿主 | 手持ちアイテム | - | - | 飛行可、水泳不可 | - |
+| `devils_hole_pupfish` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `dropbear` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `elephant` | 宿主 | アイテムなし | - | - | - | - |
+| `emu` | 宿主 | アイテムなし | - | - | - | - |
+| `endergrade` | 宿主 | アイテムなし | - | - | 飛行強制 | - |
+| `enderiophage` | 宿主 | アイテムなし | - | - | 飛行強制 | - |
+| `farseer` | 不可 | アイテムなし | - | - | 飛行強制 | 捕獲不可 |
+| `flutter` | 宿主 | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `fly` | 宿主 | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `flying_fish` | 宿主 | アイテムなし | - | - | 飛行可、水泳強制、陸でのたうつ | - |
+| `frilled_shark` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `froststalker` | 宿主 | アイテムなし | - | - | - | - |
+| `gazelle` | 宿主 | アイテムなし | - | - | - | - |
+| `gelada_monkey` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `ghost_miner` | 宿主 | アイテムなし | - | - | - | - |
+| `giant_squid` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `giant_squid_part` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `gorilla` | 宿主 | 手持ちアイテム | - | - | 壁登り | - |
+| `grizzly_bear` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `guster` | 宿主 | アイテムなし | - | - | 飛行強制 | - |
+| `hammerhead_shark` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `hummingbird` | 宿主 | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `jerboa` | 宿主 | アイテムなし | - | - | 跳ねて移動 | - |
+| `kangaroo` | 宿主 | アイテムなし | - | - | 跳ねて移動 | - |
+| `komodo_dragon` | 宿主 | アイテムなし | - | - | - | - |
+| `laviathan` | 宿主 | アイテムなし | - | - | 水に浮く | - |
+| `laviathan_part` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `leafcutter_ant` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `leafcutter_ant_queen` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `lobster` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `maned_wolf` | 宿主 | アイテムなし | - | - | - | - |
+| `mantis_shrimp` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `mimic_octopus` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `mimicube` | 宿主 | アイテムなし | - | - | 水に浮く、跳ねて移動 | - |
+| `moose` | 宿主 | アイテムなし | - | - | - | - |
+| `mudskipper` | 宿主 | アイテムなし | - | - | 水泳可、跳ねて移動 | - |
+| `mungus` | 宿主 | アイテムなし | - | - | - | - |
+| `murmur` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `murmur_head` | 宿主 | アイテムなし | - | - | 飛行強制 | - |
+| `orca` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `platypus` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `potoo` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `raccoon` | 宿主 | 手持ちアイテム | - | - | 壁登り | - |
+| `rain_frog` | 宿主 | アイテムなし | - | - | 跳ねて移動 | - |
+| `rattlesnake` | 宿主 | アイテムなし | - | - | - | - |
+| `rhinoceros` | 宿主 | アイテムなし | - | - | - | - |
+| `roadrunner` | 宿主 | アイテムなし | - | - | - | - |
+| `rocky_roller` | 宿主 | アイテムなし | - | - | 跳ねて移動 | - |
+| `sea_bear` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `seagull` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `seal` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `shoebill` | 宿主 | アイテムなし | - | - | 飛行可 | - |
+| `skelewag` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `skreecher` | 宿主 | アイテムなし | - | - | 壁登り | - |
+| `skunk` | 宿主 | アイテムなし | - | - | - | - |
+| `snow_leopard` | 宿主 | アイテムなし | - | - | - | - |
+| `soul_vulture` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `spectre` | 宿主 | アイテムなし | - | - | 飛行強制 | - |
+| `straddler` | 宿主 | アイテムなし | - | - | 水に浮く | - |
+| `stradpole` | 宿主 | アイテムなし | - | - | 水に浮く | - |
+| `sugar_glider` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `sunbird` | 宿主 | アイテムなし | - | - | 飛行強制、水泳不可 | - |
+| `tarantula_hawk` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `tasmanian_devil` | 宿主 | アイテムなし | - | - | - | - |
+| `terrapin` | 宿主 | アイテムなし | - | - | 水泳可 | - |
+| `tiger` | 宿主 | アイテムなし | - | - | - | - |
+| `toucan` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `triops` | 宿主 | アイテムなし | - | - | 水泳強制、陸でのたうつ | - |
+| `tusklin` | 宿主 | アイテムなし | - | - | - | - |
+| `underminer` | 宿主 | アイテムなし | - | - | - | - |
+| `void_worm` | 不可 | アイテムなし | - | - | 飛行強制 | 捕獲不可 |
+| `warped_mosco` | 宿主 | アイテムなし | - | - | 飛行可、水泳不可 | - |
+| `warped_toad` | 宿主 | アイテムなし | - | - | 水泳可、跳ねて移動 | - |
+
+## 憑依と魂
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 一覧に載っている宿主(憑依可能) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| 憑依不可(ブラックリスト) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## インベントリと装備
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アイテムを持って使える(アイテム使用者) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## 魂の捕獲
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 捕獲不可 | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## 食事とルールに使われるグループ
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| ボス | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| 草食動物(植物で回復) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| 肉食動物(生肉で回復) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| 魚食動物(生魚で回復) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## 移動のプロファイル
+
+| 生物 | flightMode | swimMode | walkMode | climbsWalls | すり抜け / のたうち | gravity | inertia | fallSpeedModifier | 速度 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | 陸上の速度 -0.35、水中の速度 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 水中の速度 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | 陸上の速度 -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | 陸上の速度 -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陸上の速度 -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | 水中の速度 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | のたうつ | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 水中の速度 0.45 |
+| `capuchin_monkey` | - | - | - | あり | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `cave_centipede` | - | - | - | あり | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | あり | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | あり | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | 水中の速度 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陸上の速度 -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `dropbear` | - | - | - | あり | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | のたうつ | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | あり | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | のたうつ | - | 0.65 | - | - |
+| `gorilla` | - | - | - | あり | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | 水中の速度 0.35 |
+| `leafcutter_ant` | - | - | - | あり | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | あり | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | 水中の速度 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | 水中の速度 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | 水中の速度 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | あり | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | のたうつ | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | 水中の速度 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陸上の速度 -0.55 |
+| `raccoon` | - | - | - | あり | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 水中の速度 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陸上の速度 -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 陸上の速度 -0.45、水中の速度 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `skreecher` | - | - | - | あり | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | 陸上の速度 -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | 陸上の速度 -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | 陸上の速度 -0.35、水中の速度 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | 陸上の速度 -0.55 |
+| `triops` | - | FORCED | - | - | のたうつ | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | 水中の速度 0.25 |
+
+## 食事、回復、治療
+
+| 種類 | ファイル | 対象 | 内容 |
+| --- | --- | --- | --- |
+| 回復 | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| 回復 | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| 回復 | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

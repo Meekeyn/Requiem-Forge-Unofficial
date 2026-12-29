@@ -104,6 +104,7 @@ public final class ClientPossessionInput {
             sendAbilityKeyActions(minecraft);
             applyLocalBeta16VerticalPrediction(minecraft, beta16Host);
             sendPossessionInput(minecraft);
+            mirrorBodyRotation(minecraft.player, beta16Host);
             return;
         }
         Entity camera = minecraft.getCameraEntity();
@@ -224,6 +225,15 @@ public final class ClientPossessionInput {
                 xRot,
                 !ridingSpider && (minecraft.options.keySprint.isDown() || minecraft.player.isSprinting())
         ));
+    }
+
+    /**
+     * Фізичне тіло-гравець: копія моба на клієнті повинна дивитися туди ж, куди гравець, інакше від її
+     * пащі чи очей (подих дракона, блискавка) ефект малюється в стару сторону.
+     */
+    private static void mirrorBodyRotation(LocalPlayer player, LivingEntity host) {
+        setLivingRotation(host, player.getYRot(), player.getXRot(), player.yRotO, player.xRotO,
+                player.yRotO, player.yRotO);
     }
 
     private static void sendBeta16PossessionActions(Minecraft minecraft) {

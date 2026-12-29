@@ -1,0 +1,283 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+Id du mod `alexsmobs`. Les entrées ne s'appliquent que si ce mod est installé.
+
+Créatures avec des données : **101**.
+
+## Capacités (d'après le code)
+
+Alex's Mobs est détecté uniquement par identifiant de registre, sans dépendance à la compilation. Les appels d'animation utilisent la réflexion et échouent silencieusement si les noms diffèrent. Effets de la **touche d'attaque** :
+
+| Groupe | Créatures | Effet |
+| --- | --- | --- |
+| Boules de feu | `sunbird`, `straddler` | Petite boule de feu (sunbird) ou grosse boule de feu (straddler), aussi vers l'avant sans cible (portée 15, recharge 24) |
+| Rafale | `guster` | Recul, Lenteur 50 ticks, 4 dégâts ; rafale vers l'avant dans un rayon de 6 blocs sans cible |
+| Coup de pied | `kangaroo` | Coup de pied ou de poing, recul et soulèvement, 3 dégâts |
+| Attaquants téléporteurs | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Se téléportent à environ 1,8 bloc derrière la cible, puis infligent 3 dégâts |
+| Poison | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Poison 100 ticks (plus fort pour rattlesnake) |
+| Agrippeurs ralentisseurs | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Attirent la cible vers toi, Lenteur 60 ticks (forte) |
+| Froid et obscurité | `froststalker`, `skreecher` | Lenteur plus gel (froststalker), Obscurité plus Lenteur (skreecher) |
+| États | `skunk` Cécité et Nausée ; `soul_vulture` Wither ; `crimson_mosquito` Faiblesse et te soigne de 2 | |
+| Baleines | `cachalot_whale`, `orca` | Recul et poussée vers le bas |
+| Chargeurs | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Foncent sur la cible |
+| Gros frappeurs | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Recul et soulèvement plus forts (rhinoceros, elephant, void_worm les plus forts) |
+
+**Touche de capacité :**
+
+| Créature | Action | Recharge |
+| --- | --- | --- |
+| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Se téléporte jusqu'à 32 blocs vers l'avant | 40 |
+| `guster` | Rafale vers l'avant | 30 |
+| `kangaroo` | Bond (1,2 vers l'avant, 0,7 vers le haut) | 30 |
+| `roadrunner`, `gazelle` | Long bond (1,8 vers l'avant, 0,25 vers le haut) | 40 |
+
+**Règles passives :** le groupe ignifugé et sensible à l'eau (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) reçoit Résistance au feu, nage dans la lave et subit des dégâts d'eau. Les créatures qui respirent sous l'eau (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) respirent sous l'eau. Vision nocturne : `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Puissance de saut : kangaroo 0,78, bunfungus, rocky_roller, warped_toad 0,62, jerboa, rain_frog, mudskipper 0,55, elephant, rhinoceros, moose 0,36.
+
+Nourriture de soin (données) : les herbivores mangent des plantes, les carnivores de la viande crue, les mangeurs de poisson du poisson cru.
+
+## Tableau des créatures
+
+| Créature | Âme / hôte | Inventaire | Vision | Comportement | Déplacement | Autre |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | hôte | aucun objet | - | - | nage activée | - |
+| `anaconda` | hôte | aucun objet | - | - | nage activée | - |
+| `anaconda_part` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `anteater` | hôte | aucun objet | - | - | - | - |
+| `bald_eagle` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `banana_slug` | hôte | aucun objet | - | - | - | - |
+| `bison` | hôte | aucun objet | - | - | - | - |
+| `blobfish` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `blue_jay` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `bone_serpent` | hôte | aucun objet | - | - | nage flottante | - |
+| `bone_serpent_part` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `bunfungus` | hôte | aucun objet | - | - | marche par bonds | - |
+| `cachalot_part` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `cachalot_whale` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `caiman` | hôte | aucun objet | - | - | nage activée | - |
+| `capuchin_monkey` | hôte | objet en main | - | - | escalade les murs | - |
+| `catfish` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `cave_centipede` | hôte | aucun objet | - | - | escalade les murs | - |
+| `centipede_body` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `centipede_head` | hôte | aucun objet | - | - | escalade les murs | - |
+| `centipede_tail` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `cockroach` | hôte | aucun objet | - | - | escalade les murs | - |
+| `comb_jelly` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `cosmaw` | hôte | aucun objet | - | - | vol forcé | - |
+| `cosmic_cod` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `crimson_mosquito` | hôte | aucun objet | - | - | vol forcé, nage désactivée | - |
+| `crocodile` | hôte | aucun objet | - | - | nage activée | - |
+| `crow` | hôte | objet en main | - | - | vol activé, nage désactivée | - |
+| `devils_hole_pupfish` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `dropbear` | hôte | aucun objet | - | - | escalade les murs | - |
+| `elephant` | hôte | aucun objet | - | - | - | - |
+| `emu` | hôte | aucun objet | - | - | - | - |
+| `endergrade` | hôte | aucun objet | - | - | vol forcé | - |
+| `enderiophage` | hôte | aucun objet | - | - | vol forcé | - |
+| `farseer` | bloqué | aucun objet | - | - | vol forcé | ne peut pas être capturé |
+| `flutter` | hôte | aucun objet | - | - | vol forcé, nage désactivée | - |
+| `fly` | hôte | aucun objet | - | - | vol forcé, nage désactivée | - |
+| `flying_fish` | hôte | aucun objet | - | - | vol activé, nage forcée, se débat sur terre | - |
+| `frilled_shark` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `froststalker` | hôte | aucun objet | - | - | - | - |
+| `gazelle` | hôte | aucun objet | - | - | - | - |
+| `gelada_monkey` | hôte | aucun objet | - | - | escalade les murs | - |
+| `ghost_miner` | hôte | aucun objet | - | - | - | - |
+| `giant_squid` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `giant_squid_part` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `gorilla` | hôte | objet en main | - | - | escalade les murs | - |
+| `grizzly_bear` | hôte | aucun objet | - | - | nage activée | - |
+| `guster` | hôte | aucun objet | - | - | vol forcé | - |
+| `hammerhead_shark` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `hummingbird` | hôte | aucun objet | - | - | vol forcé, nage désactivée | - |
+| `jerboa` | hôte | aucun objet | - | - | marche par bonds | - |
+| `kangaroo` | hôte | aucun objet | - | - | marche par bonds | - |
+| `komodo_dragon` | hôte | aucun objet | - | - | - | - |
+| `laviathan` | hôte | aucun objet | - | - | nage flottante | - |
+| `laviathan_part` | bloqué | aucun objet | - | - | - | ne peut pas être capturé |
+| `leafcutter_ant` | hôte | aucun objet | - | - | escalade les murs | - |
+| `leafcutter_ant_queen` | hôte | aucun objet | - | - | escalade les murs | - |
+| `lobster` | hôte | aucun objet | - | - | nage activée | - |
+| `maned_wolf` | hôte | aucun objet | - | - | - | - |
+| `mantis_shrimp` | hôte | aucun objet | - | - | nage activée | - |
+| `mimic_octopus` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `mimicube` | hôte | aucun objet | - | - | nage flottante, marche par bonds | - |
+| `moose` | hôte | aucun objet | - | - | - | - |
+| `mudskipper` | hôte | aucun objet | - | - | nage activée, marche par bonds | - |
+| `mungus` | hôte | aucun objet | - | - | - | - |
+| `murmur` | hôte | aucun objet | - | - | escalade les murs | - |
+| `murmur_head` | hôte | aucun objet | - | - | vol forcé | - |
+| `orca` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `platypus` | hôte | aucun objet | - | - | nage activée | - |
+| `potoo` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `raccoon` | hôte | objet en main | - | - | escalade les murs | - |
+| `rain_frog` | hôte | aucun objet | - | - | marche par bonds | - |
+| `rattlesnake` | hôte | aucun objet | - | - | - | - |
+| `rhinoceros` | hôte | aucun objet | - | - | - | - |
+| `roadrunner` | hôte | aucun objet | - | - | - | - |
+| `rocky_roller` | hôte | aucun objet | - | - | marche par bonds | - |
+| `sea_bear` | hôte | aucun objet | - | - | nage activée | - |
+| `seagull` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `seal` | hôte | aucun objet | - | - | nage activée | - |
+| `shoebill` | hôte | aucun objet | - | - | vol activé | - |
+| `skelewag` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `skreecher` | hôte | aucun objet | - | - | escalade les murs | - |
+| `skunk` | hôte | aucun objet | - | - | - | - |
+| `snow_leopard` | hôte | aucun objet | - | - | - | - |
+| `soul_vulture` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `spectre` | hôte | aucun objet | - | - | vol forcé | - |
+| `straddler` | hôte | aucun objet | - | - | nage flottante | - |
+| `stradpole` | hôte | aucun objet | - | - | nage flottante | - |
+| `sugar_glider` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `sunbird` | hôte | aucun objet | - | - | vol forcé, nage désactivée | - |
+| `tarantula_hawk` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `tasmanian_devil` | hôte | aucun objet | - | - | - | - |
+| `terrapin` | hôte | aucun objet | - | - | nage activée | - |
+| `tiger` | hôte | aucun objet | - | - | - | - |
+| `toucan` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `triops` | hôte | aucun objet | - | - | nage forcée, se débat sur terre | - |
+| `tusklin` | hôte | aucun objet | - | - | - | - |
+| `underminer` | hôte | aucun objet | - | - | - | - |
+| `void_worm` | bloqué | aucun objet | - | - | vol forcé | ne peut pas être capturé |
+| `warped_mosco` | hôte | aucun objet | - | - | vol activé, nage désactivée | - |
+| `warped_toad` | hôte | aucun objet | - | - | nage activée, marche par bonds | - |
+
+## Possession et âme
+
+| Tag | Total | Créatures |
+| --- | --- | --- |
+| Hôtes listés (possédables) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| Jamais possédables (liste noire) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Inventaire et équipement
+
+| Tag | Total | Créatures |
+| --- | --- | --- |
+| Peuvent tenir et utiliser un objet (utilisateurs d'objets) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## Capture d'âme
+
+| Tag | Total | Créatures |
+| --- | --- | --- |
+| Ne peuvent pas être capturés | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Groupes utilisés par les régimes et les règles
+
+| Tag | Total | Créatures |
+| --- | --- | --- |
+| Boss | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| Herbivores (soin par les plantes) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| Carnivores (soin par la viande crue) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| Mangeurs de poisson (soin par le poisson cru) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## Profils de déplacement
+
+| Créature | flightMode | swimMode | walkMode | climbsWalls | traverse / se débat | gravité | inertie | fallSpeedModifier | vitesse |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | vitesse sur terre -0.35, vitesse dans l'eau 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | vitesse dans l'eau 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | vitesse sur terre -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | vitesse sur terre -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | se débat | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | vitesse sur terre -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | vitesse dans l'eau 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | se débat | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | vitesse dans l'eau 0.45 |
+| `capuchin_monkey` | - | - | - | oui | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | se débat | - | - | - | - |
+| `cave_centipede` | - | - | - | oui | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | oui | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | oui | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | se débat | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | se débat | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | vitesse dans l'eau 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | vitesse sur terre -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | se débat | - | - | - | - |
+| `dropbear` | - | - | - | oui | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | se débat | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | se débat | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | oui | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | se débat | - | 0.65 | - | - |
+| `gorilla` | - | - | - | oui | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | se débat | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | vitesse dans l'eau 0.35 |
+| `leafcutter_ant` | - | - | - | oui | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | oui | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | vitesse dans l'eau 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | vitesse dans l'eau 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | se débat | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | vitesse dans l'eau 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | oui | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | se débat | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | vitesse dans l'eau 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | vitesse sur terre -0.55 |
+| `raccoon` | - | - | - | oui | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | vitesse dans l'eau 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | vitesse sur terre -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | vitesse sur terre -0.45, vitesse dans l'eau 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | se débat | - | - | - | - |
+| `skreecher` | - | - | - | oui | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | vitesse sur terre -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | vitesse sur terre -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | vitesse sur terre -0.35, vitesse dans l'eau 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | vitesse sur terre -0.55 |
+| `triops` | - | FORCED | - | - | se débat | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | vitesse dans l'eau 0.25 |
+
+## Nourriture, soin et guérison
+
+| Type | Fichier | Qui | Quoi |
+| --- | --- | --- | --- |
+| soin | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| soin | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| soin | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

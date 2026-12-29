@@ -1,0 +1,52 @@
+---
+title: "Diferențe față de Requiem original"
+icon: minecraft:writable_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# Diferențe față de Requiem original
+
+Requiem original 2.0.0-beta.16 rulează pe Quilt pentru Minecraft 1.19.2. Requiem Unofficial este o portare pentru **NeoForge 1.21.1** (cu o ramură Forge 1.20.1 separată) și păstrează regulile beta.16. Comportamentul a fost portat din codul beta.16, dar portarea a fost testată de autor, nu de echipa originală.
+
+## Platformă
+
+| | Original | Portare |
+| --- | --- | --- |
+| Loader | Quilt (rulează moduri Fabric) | NeoForge 1.21.1 |
+| Minecraft | 1.19.2 | 1.21.1 |
+| Origins | Opțional | Opțional, stratul tipului de suflet este inclus |
+| Extensia Pandemonium | Da | Nu |
+| Configurare | Reguli de joc și pachete de date | Reguli de joc, pachete de date **și** un fișier de configurare |
+
+## Identificatori
+
+Portarea folosește spațiul de nume `requiemunofficial` pentru conținutul propriu. Pentru compatibilitate citește și căile originale:
+
+- Datele implicite se află în `data/requiem/...` (etichete, `mob_items`, `requiem_resurrections`, `entity_mobility.json`), astfel încât pachetele scrise pentru original suprascriu aceleași fișiere.
+- `type` din `mob_items` acceptă atât `requiem:diet`, cât și `requiemunofficial:diet` (la fel și `healing`, `cure`).
+- Condițiile de pradă `requiem:host`, `requiem:possessor`, `requiem:bound_shell`, `requiem:rift_mortician` sunt acceptate.
+- Id-urile regulilor de joc și `/requiem` păstrează numele originale `requiem:`.
+
+> [!WARNING]
+> Unele câmpuri din datele livrate folosesc noul spațiu de nume, precum predicatul `requiemunofficial:can_be_cured` și cheia de etichetă de biom `requiemunofficial:biome_tag` din reînvieri. Un pachet de date original care folosește pentru acestea vechile id-uri `requiem:` poate necesita editări.
+
+## Adăugat de portare
+
+- Comanda `/requiemunofficial mortal`.
+- Regula de joc `requiem:dropVesselOnDisconnect`.
+- Un fișier de configurare cu opțiunile listate în [Comenzi, reguli de joc, taste și configurare](commands.mdx). Tot ce este marcat *Doar în portare* este dezactivat implicit, deci experiența implicită corespunde originalului.
+- Tasta `V` pentru părăsirea oricărui corp (dezactivată dacă nu este activată).
+- Pagini de informații JEI pentru obiectele principale, plus un ghid opțional Oracle Index și un ghid al obeliscului pentru Universal Multiblock Viewer (această documentație).
+- Rețete de ritual Bewitchment, încărcate doar când Bewitchment este prezent.
+- Puterile Origins au nume în engleză pentru ambele spații de nume (`requiem` și `requiemunofficial`).
+
+## Note despre comportament
+
+- **Ținte de posedare.** Ca în original, un corp trebuie să fie fără suflet. Eticheta `possession/possessables` nu limitează gazdele care sunt deja fără suflet, deci mobii din moduri funcționează după eliminarea sufletului.
+- **Schimburile Funerarului** corespund originalului. Funerarul nu poate fi posedat sau capturat.
+- **Comenzi.** `/requiem` este la fel ca în beta.16. Extrele portării se află sub `/requiemunofficial`.
+- **Poziția carcasei.** O carcasă care nu este încărcată nu are o poziție cunoscută; verificările de distanță sau locație pentru ea eșuează.
+
+## Neacoperit
+
+Originalul documentează Funerarul, obeliscurile și suplimentele în pagini care nu au fost folosite la scrierea acestui ghid; detaliile de acolo provin din codul propriu al portării.

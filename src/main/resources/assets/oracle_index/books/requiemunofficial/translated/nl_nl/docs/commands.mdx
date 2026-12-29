@@ -1,0 +1,81 @@
+---
+title: "Commando's, spelregels, toetsen en configuratie"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Commando's, spelregels, toetsen en configuratie
+
+## Commando's
+
+Alle commando's beginnen met `/requiem`. Doelwitten zijn standaard de uitvoerder. Ze vereisen machtigingsniveau 2.
+
+| Commando | Effect |
+| --- | --- |
+| `/requiem remnant query [player]` | Toont het overblijfseltype van de speler. |
+| `/requiem remnant set <remnant_type> [players]` | Stelt het overblijfseltype in, bijvoorbeeld `requiemunofficial:remnant` of `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | Of de speler een etherisch spook is. |
+| `/requiem vagrant set <true or false> [players]` | Verandert spelers in spoken of terug. |
+| `/requiem possession start <mob> [player]` | Laat een zwerver een mob bezitten. |
+| `/requiem possession stop [players]` | Stopt het bezit. |
+| `/requiem shell create [player]` | Maakt een schil die de speler kopieert op de positie van het commando. |
+| `/requiem shell split [players]` | Splitst spelers alsof ze de dissociatietoets indrukten. |
+| `/requiem shell merge <shell> [player]` | Voegt een zwerver samen met een schil. |
+| `/requiem shell identity set <shells> <profile>` | Stelt naam en skin van schillen in. |
+| `/requiem soul query <entity>` | Of de entiteit een ziel heeft. |
+| `/requiem soul remove <entities>` | Verwijdert zielen alsof een vat was gebruikt. |
+| `/requiem soul restore <entities>` | Herstelt zielen. |
+| `/requiemunofficial mortal [players]` | **Alleen in de port.** Maakt spelers sterfelijk. |
+
+Roep direct een zielloze mob op:
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(Dat is de syntaxis van het origineel; gebruik in deze port `/requiem soul remove` na het oproepen.)
+
+### Selectors en predicaten
+
+Het origineel voegt de predicaten `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` en een selectorargument `requiem:possessor` toe. Zie [Buit, predicaten en criteria](datapacks/loot.mdx).
+
+## Spelregels
+
+| Regel | Waarden | Standaard | Betekenis |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Toon de naam van de bezitter boven een gastheer. |
+| `requiem:disableCure` | true/false | false | Schakel genezing volledig uit. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Alleen in de port.** Laat het vat vallen wanneer een bezittende speler de verbinding verbreekt. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | Hoe nieuwe spelers hun zieltype kiezen. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Of de ziel de inventaris van de gastheer behoudt. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Of vijandige mobs bezeten gastheren opmerken. |
+
+## Toetsen
+
+| Toets | Standaard | Gebruik |
+| --- | --- | --- |
+| Dissociatie | `,` | Verlaat het huidige lichaam (vereist Emancipatie tenzij de gastheer wrijvingsloos is). |
+| Vaardigheid | Rechtermuisknop | Gebruik de speciale actie van de gastheer. |
+| Onvoorwaardelijk vertrek | `V` | **Alleen in de port.** Verlaat elk lichaam, alleen als de configuratie het toestaat. |
+
+## Configuratiebestand
+
+![Requiem-instellingenscherm](@requiemunofficial:config_screen){center width=400}
+
+Het algemene configuratiebestand van de mod (`requiemunofficial-common.toml` in de map `config`, sectie `requiemunofficial`):
+
+| Optie | Standaard | Betekenis |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Kans om de ziel van een gedode mob in een leeg vat te vangen. |
+| `rift.riftTeleportEnergyCost` | 0 | Zielenergie die per kloofteleportatie wordt verbruikt. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Basisduur van runeneffecten. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Extra per obeliskbreedte boven 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Extra per runeniveau boven 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Obelisken hebben zielenzand of zielengrond in de buurt nodig. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Alleen in de port.** Opgeslagen energie voegt tot +0,5 kracht toe. |
+| `extras.runeCraftingRecipes` | false | **Alleen in de port.** Craftrecepten voor runisch tachyliet. |
+| `extras.ichorVesselUseConditions` | false | **Alleen in de port.** Terugwinning vereist ontbrekende gezondheid; Slijtage- en Boetedoening-ichor kunnen niet worden gedronken. |
+| `possession.allowUnconditionalPossessionExit` | false | **Alleen in de port.** Schakelt de `V`-toets in. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Alleen in de port.** Een levend overblijfsel mag zijn eigen lichaam verlaten met `,`. |
+
+De optie **Fraaie onstoffelijke shaderweergave** (`fancyDemonRender`, standaard aan), alleen voor de client, staat in hetzelfde instellingenscherm. Ze schakelt het speciale visuele effect op de onstoffelijke ziel in of uit en kan worden uitgezet als het fps kost.

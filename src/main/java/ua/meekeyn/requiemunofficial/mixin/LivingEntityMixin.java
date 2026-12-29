@@ -112,7 +112,8 @@ public abstract class LivingEntityMixin {
         if (gravity.getAttribute() == net.minecraftforge.common.ForgeMod.ENTITY_GRAVITY.get()
                 && (Object) this instanceof net.minecraft.world.entity.player.Player player) {
             LivingEntity host = ua.meekeyn.requiemunofficial.common.possession.PlayerBodyMovement.host(player);
-            if (host != null) {
+            // Слабка гравітація профілю літуна описує його політ, а без польоту тіло падає як звичайне.
+            if (host != null && !ua.meekeyn.requiemunofficial.common.possession.EntityMobilityManager.get(host).canFly()) {
                 value *= ua.meekeyn.requiemunofficial.common.possession.EntityMobilityManager.get(host).gravity() / 0.08D;
             }
         }

@@ -11,6 +11,9 @@
     {"id": "adventurez:wither_puppet", "required": false},
     {"id": "adventurez:skeleton_vanguard", "required": false},
     {"id": "adventurez:summoner", "required": false},
-    {"id": "adventurez:necromancer", "required": false}
+    {"id": "adventurez:necromancer", "required": false},
+    {"id": "hmag:skeleton_girl", "required": false},
+    {"id": "hmag:stray_girl", "required": false},
+    {"id": "hmag:wither_skeleton_girl", "required": false}
   ]
 }

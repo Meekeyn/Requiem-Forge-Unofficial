@@ -1,0 +1,62 @@
+---
+title: "Posedare și gazde"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Posedare și gazde
+
+Ca vagabond, fă clic dreapta pe un mob pentru a încerca să-l preiei. O pictogramă de suflet apare pe gazdele valide.
+
+![Sănătatea gazdei desenată în locul inimilor](@requiemunofficial:possessed_hud){center width=400}
+
+## Ce corpuri pot fi preluate
+
+O țintă este acceptată când sunt îndeplinite toate condițiile:
+
+1. Ești vagabond, nu posezi deja un corp și nu ești sub o Penitență care blochează posedarea.
+2. Ținta este vie, nu este jucător și nu are pasageri.
+3. **Nu** se află în eticheta `requiemunofficial:possession/possession_blacklist` (bossi, fantome, Funerarul).
+4. Este **fără suflet**: fie se află în eticheta `requiemunofficial:possession/soulless` (zombi, schelete, golemi, phantomi, zoglini), fie sufletul i-a fost eliminat cu un [Vas de suflet gol](vessels.mdx) sau cu `/requiem soul remove`.
+5. Nu este posedată în prezent de altcineva.
+
+Tot ce are suflet eșuează cu mesajul *„are suflet"*. De aceea funcționează și mobii din moduri: odată ce sufletul este eliminat, orice mob viu poate fi gazdă. Eticheta `possession/possessables` listează mobii care sunt gazde intenționate, dar cu această regulă nu blochează nimic care este deja fără suflet (originalul documentează la fel: este irelevantă când Pandemonium este instalat).
+
+Jucătorii nu pot fi posedați. Dacă încerci să posezi un Enderman înainte de a-i elimina sufletul, acesta se teleportează și te trage după el.
+
+![Pictograma de posedare la vizor](@requiemunofficial:vagrant_possess){center width=400}
+
+## Mișcare și luptă
+
+Mobii posedați sunt mai lenți, nu se regenerează natural, nu pot da lovituri în arc și nu pot dormi (cu excepția sătenilor, pisicilor și vulpilor). Atacurile folosesc comportamentul propriu al gazdei: creeperii se aprind la atac, shulkerii țintesc automat cea mai apropiată țintă când nu ai nimic în vizor. Particularitățile de mișcare (zbor, înot, cățărat pe pereți, gravitație) provin din [Mobilitatea entităților](datapacks/mobility.mdx).
+
+Mobii posedați nu primesc XP de luptă și nici pradă rară, deoarece uciderea nu este creditată unui jucător. O armă cu **Umanitate I** permite pradă rară fără XP; **Umanitate II** permite și XP.
+
+## Detectare
+
+Mobii ostili pot observa o gazdă posedată și o pot ataca. Regula de joc `requiem:possessionDetection` este `DISABLED`, `NORMAL` (implicit) sau `HARD`.
+
+## Foame și diete
+
+Mobii posedați, în general, nu folosesc bara de foame. Bara de foame obișnuită este folosită de eticheta `behavior/regular_eaters` (oameni și piglini). Dietele sunt restricționate:
+
+| Grup de mobi | Mănâncă |
+| --- | --- |
+| Săteni | Mâncare vegetariană și produse de patiserie |
+| Illageri | Mâncare pe bază de carne și produse de patiserie |
+| Vrăjitoare | Ciuperci și mâncare „nerezonabilă", produse de patiserie |
+| Piglini | Carne de porc și mâncare din aur |
+
+Mâncăruri speciale (configurate în [Obiecte pentru mobi](datapacks/mob-items.mdx)): zombii mănâncă carne crudă și Gustare pentru Zombi; Înecații mănâncă pește crud și Delicatesă pentru Înecați; scheletele folosesc oase pentru Proteza osoasă (vindecă 2 inimi) și lapte pentru Bunătate de calciu; vulpile se vindecă cu fructe de pădure.
+
+## Inventar
+
+Ce poate ține o gazdă depinde de etichete: `inventory/item_users` (un obiect ținut în mână), `inventory/armor_users`, `inventory/inventory_carriers` (inventar complet), `inventory/hotbar_carriers`, `inventory/supercrafters` (crafting portabil 3x3) și `inventory/armor_banned`. Regula de joc `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controlează dacă sufletul păstrează inventarul când pleacă.
+
+## Vedere
+
+Unele gazde văd diferit: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shaderele pentru acestea sunt incluse.
+
+## Părăsirea unei gazde
+
+Pleacă cu tasta de disociere (`,`) când ai Emancipare, sau oricând dintr-o gazdă fără frecare. Portarea adaugă o tastă opțională pentru a pleca de oriunde (vezi [Diferențe](differences.mdx)).

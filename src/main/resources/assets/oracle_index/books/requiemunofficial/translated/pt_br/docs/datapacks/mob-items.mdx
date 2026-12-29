@@ -1,0 +1,92 @@
+---
+title: "Pacotes de dados: itens de mobs"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Pacotes de dados: itens de mobs
+
+Pasta: `data/<namespace>/requiem/mob_items/{diets,healing,cure}`. Cada arquivo é uma substituição.
+
+Campos comuns:
+
+| Campo | Significado |
+| --- | --- |
+| `schema_version` | `1` para os arquivos atuais, `0` para o formato mais antigo. |
+| `priority` | Maior primeiro. Padrão 100. |
+| `enabled` | Padrão true. |
+| `tooltip` | Componente de texto opcional exibido no item. |
+| `mob` | Predicado de entidade: o mob possuído. Pode usar `type` com `#tag`, ou o predicado do port `requiemunofficial:can_be_cured`. |
+| `override` | O comportamento, abaixo. |
+
+`override.type` pode ser escrito como `requiemunofficial:<name>` ou `requiem:<name>`.
+
+## diet
+
+O que um mob pode comer (todas as dietas correspondentes se combinam):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` é um predicado de item. `filter` opcional: `none` ou `remove_harmful_effects`.
+
+## healing
+
+Itens especiais que curam. `usage` é `eat_to_heal` ou `replace_bone` (troca de osso do esqueleto, cura 2 corações).
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` é em ticks, `cooldown` em ticks.
+
+## cure
+
+Como os mortos-vivos são curados. O reagente é aplicado enquanto o hospedeiro tem Fraqueza:
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+A tag de item `undead_cures` contém a maçã dourada. Os arquivos `undead_cure_catalyst.json` e `undead_cure_catalyst_long.json` usam o schema 0 para permitir poções de Fraqueza como catalisador.
+
+## Arquivos incluídos
+
+| Pasta | Arquivos |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+Para adicionar uma comida para o mob do seu próprio mod, copie um arquivo de dieta, mude `mob.type` para a sua tag e `food` para a sua tag de item.

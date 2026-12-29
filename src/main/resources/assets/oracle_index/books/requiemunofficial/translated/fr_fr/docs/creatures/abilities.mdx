@@ -1,0 +1,54 @@
+---
+title: "Capacités par créature"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Capacités par créature
+
+Ces actions sont écrites dans le code du mod, pas dans des packs de données. Déclencheurs : la **touche d'attaque** est le bouton d'attaque normal, la **touche de capacité** est la touche Requiem distincte (clic droit par défaut), **Passif** ne nécessite aucune entrée. Les valeurs (portée, délai de recharge en ticks, 20 ticks = 1 seconde) sont lues dans `PossessionManager`.
+
+> [!WARNING]
+> D'après le code, avec la touche de capacité par défaut (clic droit), la capacité peut ne pas se déclencher pour la plupart des corps de mobs (elle part de la même touche que l'utilisation d'objet et exige une main vide). Si la capacité ne fait rien, réassigne **Capacité** à une autre touche dans Options, Contrôles, Requiem. Ceci a été lu dans le code et n'a pas été testé en jeu.
+
+Seules les créatures vanilla figurent ici. Les capacités d'Alex's Mobs sont sur la page [Alex's Mobs](../mods/alexsmobs.mdx).
+
+| Créature | Déclencheur | Ce qui se passe |
+| --- | --- | --- |
+| `creeper` | Touche d'attaque | Lance ou annule la mèche (appuie de nouveau pour annuler). Fonctionne sans cible. |
+| `enderman` | Touche de capacité | Se téléporte jusqu'à 32 blocs dans la direction du regard (sur le bloc touché, ou au point praticable le plus proche). Recharge 20 ticks, dépensée uniquement en cas de succès. La recharge d'attaque est de 80 ticks. |
+| `shulker` | Touche d'attaque | Tire un projectile de shulker (portée 16, recharge 20). Sans cible en vue, il vise automatiquement l'entité vivante la plus proche dans une zone de 16x4x16. |
+| `shulker` | Touche de capacité | Ouvre ou ferme la coquille (recharge 20). Il ne peut pas se déplacer ; Maj ou `,` quitte le corps à tout moment. |
+| `ghast` | Touche d'attaque | Grosse boule de feu, puissance d'explosion 1 (portée 32, recharge 30). Fonctionne avec ou sans cible. Vole. |
+| `blaze` | Touche d'attaque | Salve de 3 petites boules de feu après une charge (recharge 20, portée 15). Subit 1 dégât de noyade toutes les 20 ticks dans l'eau ou sous la pluie. Résistance au feu pendant la possession. Vole. |
+| `evoker` | Touche d'attaque | Ligne de 5 crocs d'evoker, la cible reçoit Lenteur (recharge 30, portée 15). |
+| `evoker` | Touche de capacité | Visé sur un mouton bleu à moins de 16 blocs : le rend rouge (recharge 140). Sinon invoque 3 vex (recharge 340). |
+| `snow_golem` | Touche d'attaque | Lance une boule de neige (portée 10, recharge 20), aussi sans cible. |
+| `snow_golem` | Touche de capacité | Lance une boule de neige vers l'avant (recharge 20). |
+| `iron_golem` | Touche d'attaque | Coup puissant : 10 dégâts plus recul et soulèvement (portée 5,5, recharge 24). |
+| `witch` | Touche d'attaque | Lance une potion (portée 10, recharge 24) ; choisit Faiblesse contre les morts-vivants. Ne boit jamais automatiquement pendant la possession. |
+| `guardian` | Touche d'attaque | Rayon laser : 40 ticks de préparation, puis 6 dégâts magiques si la cible reste en vue (recharge 80, portée 15). Se dessèche sur terre. |
+| `elder_guardian` | Touche d'attaque | Même rayon que le gardien, 8 dégâts. |
+| `llama` | Touche d'attaque | Crache (portée 10, recharge 20). Idem pour `trader_llama`. |
+| `ravager` | Touche d'attaque | Charge la cible : 9 dégâts, fort recul (portée 5,5, recharge 24). Ne casse pas de blocs côté client. |
+| `hoglin` | Touche d'attaque | Charge avec 6 dégâts et recul. Se transforme en zoglin après 300 ticks dans le monde normal. |
+| `goat` | Touche d'attaque | Coup de bélier : 6 dégâts et recul (recharge 24). |
+| `polar_bear` | Touche d'attaque | 6 dégâts et recul (recharge 24). |
+| `bee` | Touche d'attaque | Poison 120 ticks plus 2 dégâts. Vole, chute lente. |
+| `cave_spider` | Touche d'attaque | Poison 120 ticks plus 2 dégâts. Escalade les murs, vision nocturne. |
+| `pufferfish` | Touche d'attaque | Active ou désactive le gonflement ; le poison et les dégâts augmentent avec l'état gonflé. |
+| `frog` | Touche d'attaque | Langue : attire la cible ; 10 dégâts si la grenouille pouvait la manger, sinon 1. Puissance de saut 0,72, extraction d'âme facilitée. |
+| `axolotl` | Touche de capacité | Fait le mort pendant 200 ticks : Régénération, déplacement très lent (exige de la santé manquante, recharge 600). Le corps respire sous l'eau. |
+| `panda` | Passif | Maj effraie le panda et agrandit sa hitbox (x1,85). Ne mange que la nourriture tenue. |
+| `fox` | Passif | S'accroupir reproduit Maj. Se soigne avec des baies sucrées. Vision nocturne. |
+| `drowned` | Passif | Les tridents lancés ne sont pas consommés 80 % du temps. Se soigne avec du poisson cru ; le corps respire sous l'eau. |
+| `skeleton` | Passif | Les arcs gardent la flèche 80 % du temps, les arbalètes 50 % ; une flèche gratuite est donnée quand tu n'en as pas. Soigne 4 par os. Idem pour `stray`, `bogged`, `wither_skeleton`. Un squelette Wither nourri avec assez d'os devient un simple squelette (Facile au-dessus de 8, Normal au-dessus de 4, Difficile au-dessus de 2). |
+| `zombie` | Passif | Se soigne avec de la viande crue. Les règles du zombie momifié et du villageois zombie s'appliquent ; la conversion sous l'eau en noyé continue de se dérouler. `zombie_villager` et `zombified_piglin` peuvent être guéris. |
+| `spider` | Passif | Escalade les murs. Un squelette humanoïde peut la chevaucher et la diriger. |
+| `piglin` | Passif | Devient un piglin zombifié après 300 ticks dans le monde normal (la possession passe au nouveau corps). Monter un arpenteur est autorisé. |
+| `pig` | Passif | La foudre le transforme en piglin zombifié, la possession le suit. Même principe : `villager` en sorcière, `mooshroom` en vache tondue. |
+| `vex` | Passif | Vole et traverse les murs ; vision nocturne. |
+| `phantom` | Passif | Vole ; sans âme. |
+| `strider` | Passif | Flotte sur la lave, vision du feu, subit des dégâts d'eau comme un blaze. |
+| `magma_cube` | Passif | Résistance au feu, la lave compte comme navigable à la nage. Puissance de saut 0,52. |
+| `enderman` | Passif | Se soigne avec des perles d'Ender ; vision nocturne. |

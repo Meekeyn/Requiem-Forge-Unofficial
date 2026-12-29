@@ -77,7 +77,9 @@ public final class DeathResurrectionManager implements ResourceManagerReloadList
     public static void onPlayerDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || SoulManager.getState(player) != SoulState.REMNANT
-                || SoulManager.getResurrectionPos(player) != null) {
+                || SoulManager.getResurrectionPos(player) != null
+                // Перетворення щойно відхилено: гравець помирає звичайно, друге тіло не потрібне.
+                || alreadyHandledThisTick(player)) {
             return;
         }
 
@@ -102,6 +104,7 @@ public final class DeathResurrectionManager implements ResourceManagerReloadList
         if (player.level().isClientSide()
                 || SoulManager.getState(player) != SoulState.REMNANT
                 || SoulManager.getResurrectionPos(player) != null
+                || SoulManager.getPossessedEntityId(player) != null
                 || alreadyHandledThisTick(player)) {
             return false;
         }
@@ -117,6 +120,14 @@ public final class DeathResurrectionManager implements ResourceManagerReloadList
         }
 
         markHandledThisTick(player);
+        // До будь-яких змін: після відмови гравець має лишитися мертвим remnant.
+        if (!PossessionManager.approvePossession(player, body)
+                || SoulManager.getState(player) != SoulState.REMNANT) {
+            body.discard();
+            return false;
+        }
+
+        net.minecraft.world.phys.Vec3 deathPosition = player.position();
         SoulManager.setState(player, SoulState.VAGRANT);
         SoulManager.clearPlayerShell(player);
         player.stopUsingItem();
@@ -128,12 +139,16 @@ public final class DeathResurrectionManager implements ResourceManagerReloadList
         } else {
             player.moveTo(body.getX(), body.getY(), body.getZ(), player.getYRot(), player.getXRot());
         }
-        if (PossessionManager.tryPossess(player, body)) {
+        if (PossessionManager.tryPossessApproved(player, body)) {
             ModCriteria.PLAYER_RESURRECTED_AS_ENTITY.trigger(player, body);
             return true;
         }
 
+        // Ванільна смерть триває далі, тож здоров'я має бути нульовим, інакше гравець зависне між станами.
         body.discard();
+        SoulManager.setState(player, SoulState.REMNANT);
+        player.absMoveTo(deathPosition.x, deathPosition.y, deathPosition.z, player.getYRot(), player.getXRot());
+        player.setHealth(0.0F);
         return false;
     }
 

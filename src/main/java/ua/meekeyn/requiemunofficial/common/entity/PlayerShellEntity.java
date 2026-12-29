@@ -230,6 +230,16 @@ public class PlayerShellEntity extends PathfinderMob {
         }
     }
 
+    /** Віддає гравцеві речі тіла: у свої слоти, якщо вільні, інакше в інвентар або на землю поруч. */
+    public void returnInventoryTo(ServerPlayer player) {
+        restoreCapturedInventory(player);
+        bodyInventory.clear();
+        bodyInventoryCaptured = false;
+        if (hasLiveConnection(player)) {
+            player.inventoryMenu.broadcastChanges();
+        }
+    }
+
     public void transferCapturedStacksToSoul(ServerPlayer player, boolean transferAll) {
         ListTag remaining = new ListTag();
         for (Tag rawEntry : bodyInventory) {

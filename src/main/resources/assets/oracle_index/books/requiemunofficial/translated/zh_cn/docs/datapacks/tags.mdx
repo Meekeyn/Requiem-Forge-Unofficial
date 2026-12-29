@@ -1,0 +1,96 @@
+---
+title: "数据包：标签"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# 数据包：标签
+
+标签文件放在 `data/<namespace>/tags/entity_type/...`、`tags/block/...` 或 `tags/item/...` 中。在数据包中使用命名空间 `requiemunofficial` 或 `requiem`。默认格式：
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## 实体类型标签
+
+### 附身
+
+| 标签 | 含义 |
+| --- | --- |
+| `possession/soulless` | 没有灵魂的生物（僵尸、骷髅、傀儡、幻翼、僵尸疣猪兽）。始终是有效宿主。 |
+| `possession/possessables` | 预期的宿主（约 150 项）。**不会**阻止附身任何无魂的生物；参见[附身](../possession.mdx)。 |
+| `possession/possession_blacklist` | 永远无法被附身：`bosses`、`ghosts`、唤魂师。最先检查。 |
+| `possession/frictionless_hosts` | 无需解放即可随时离开（傀儡、不可移动的生物）。 |
+
+### 行为
+
+| 标签 | 含义 |
+| --- | --- |
+| `behavior/immovable` | 无法正常移动（潜影贝、Biomes Makeover 的石傀儡）。 |
+| `behavior/regular_eaters` | 使用普通饥饿条（人类、猪灵）。 |
+| `behavior/arrow_generators` | 弓和弩不消耗弹药（默认：类人骷髅、石傀儡）。 |
+| `behavior/regular_sleepers` | 被附身时可以入睡。 |
+
+### 物品栏
+
+| 标签 | 含义 |
+| --- | --- |
+| `inventory/item_users` | 可以持有并使用物品。 |
+| `inventory/armor_users` / `armor_banned` | 允许或禁止盔甲（禁止优先）。 |
+| `inventory/inventory_carriers` | 完整的玩家物品栏。 |
+| `inventory/hotbar_carriers` | 仅快捷栏。 |
+| `inventory/supercrafters` | 便携式 3x3 合成网格。 |
+
+### 视觉
+
+`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`（夜视）、`vision/hemeralopes`（夜盲）。
+
+### 转化
+
+| 标签 | 含义 |
+| --- | --- |
+| `transformation/skeletonizable` | 可以使用骷髅化图腾（类人僵尸、骷髅、人类、猪灵）。 |
+| `transformation/replaceable_skeletons` | 会被普通骷髅取代的骷髅（默认：凋灵骷髅）。 |
+
+### 灵魂捕获
+
+| 标签 | 含义 |
+| --- | --- |
+| `soul_capture/soul_aggregates` | 价值更多能量（监守者、凋灵）。 |
+| `soul_capture/soul_capture_blacklist` | 无法被捕获（首领、幽灵、玩家、唤魂师）。 |
+
+### 分组
+
+可复用的分组：`undead`、`zombies`、`humanoid_zombies`、`skeletons`、`humanoid_skeletons`、`humans`、`villagers`、`villager_folk`、`illagers`、`piglins`、`witches`、`mushroom_folk`、`golems`、`bosses`、`ghosts`、`curable_undead`，以及 Alex's Mobs 分组 `alexsmobs_herbivores`、`alexsmobs_carnivores`、`alexsmobs_fish_eaters`。它们为饮食和治愈规则提供数据。
+
+## 方块标签
+
+| 标签 | 含义 |
+| --- | --- |
+| `obelisk/core` | 方尖碑核心中允许使用的符文石。 |
+| `obelisk/frame` | 方尖碑的框架方块。 |
+| `tachylite`、`tachylite_runestones`、`tachylite_slabs`、`tachylite_stairs` | 方块家族。 |
+| `soul_impermeable`、`soul_interactable`、`wandering_soul_traversable` | 灵魂如何与之交互。 |
+
+## 物品标签
+
+`undead_cures`、`bones`、`pork`、`raw_meats`、`raw_fishes`、`food/*`（`baked_goods`、`cooked_meats`、`cooked_fishes`、`golden`、`illager_diet`、`meat_based`、`mushroom_based`、`piglin_diet`、`plant_based`、`vegetarian`、`villager_diet`、`villager_base_diet`、`witch_diet`）。
+
+## 既然任何无魂的生物都能被附身，为什么还要使用实体标签？
+
+附身本身只需要一具无魂的身体，而任何生物，即使来自其他模组，在容器移除其灵魂后都会变成这样的身体。标签决定的是**之后发生的一切**：
+
+- 它如何移动、进食和视物；
+- 它能否携带物品或盔甲；
+- 它能否被自由离开、治愈、骷髅化或捕获；
+- 它是否根本就是有效目标（`possession_blacklist`），或是否被视为天生无魂（`soulless`）。
+
+新的模组生物默认可以作为单纯的宿主使用。将它加入标签，即可赋予它双手、饮食或飞行配置。

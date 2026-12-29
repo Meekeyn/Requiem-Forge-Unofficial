@@ -1,0 +1,62 @@
+---
+title: "憑依と宿主"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# 憑依と宿主
+
+放浪者は、モブを右クリックして乗っ取ることを試みられます。有効な宿主には魂のアイコンが表示されます。
+
+![ハートの代わりに描かれる宿主の体力](@requiemunofficial:possessed_hud){center width=400}
+
+## 乗っ取れる体
+
+対象は、次のすべてを満たすと受け入れられます。
+
+1. あなたが放浪者であり、すでに憑依しておらず、憑依を妨げる贖罪の状態でもない。
+2. 対象が生きており、プレイヤーではなく、乗っているエンティティがいない。
+3. タグ `requiemunofficial:possession/possession_blacklist`(ボス、幽霊、モーティシャン)に**含まれていない**。
+4. **魂がない**こと。タグ `requiemunofficial:possession/soulless`(ゾンビ、スケルトン、ゴーレム、ファントム、ゾグリン)に含まれているか、[空の魂の容器](vessels.mdx)または `/requiem soul remove` で魂が取り除かれている。
+5. 他の誰かに現在憑依されていない。
+
+魂を持つものはすべて、*「魂を持っている」*というメッセージで失敗します。このため、他のModのモブでも機能します。魂を取り除けば、生きているどんなモブでも宿主になれます。タグ `possession/possessables` は宿主として想定されたモブを列挙していますが、このルールでは、すでに魂のないものを妨げることはありません(オリジナルでも同様に、Pandemoniumを導入している場合は無関係だと記載されています)。
+
+プレイヤーには憑依できません。魂を取り除く前にエンダーマンへの憑依を試みると、エンダーマンはテレポートし、あなたも一緒に連れていかれます。
+
+![照準にある憑依アイコン](@requiemunofficial:vagrant_possess){center width=400}
+
+## 移動と戦闘
+
+憑依したモブは動きが遅く、自然回復せず、薙ぎ払い攻撃ができず、眠れません(村人、ネコ、キツネを除く)。攻撃には宿主自身の挙動が使われます。クリーパーは攻撃すると着火し、シュルカーは照準に何もないとき、最も近い対象を自動的に狙います。移動の癖(飛行、水泳、壁登り、重力)は[エンティティの移動](datapacks/mobility.mdx)で決まります。
+
+憑依したモブは、キルがプレイヤーのものとして扱われないため、戦闘の経験値もレアドロップも得られません。**人間性I**の武器ではレアドロップが得られ(経験値はなし)、**人間性II**では経験値も得られます。
+
+## 検知
+
+敵対モブは、憑依された宿主に気づいて攻撃することがあります。ゲームルール `requiem:possessionDetection` は `DISABLED`、`NORMAL`(デフォルト)、`HARD` のいずれかです。
+
+## 空腹と食事
+
+憑依したモブは、一般に空腹ゲージを使いません。通常の空腹ゲージを使うのはタグ `behavior/regular_eaters`(人間とピグリン)です。食事には制限があります。
+
+| モブのグループ | 食べるもの |
+| --- | --- |
+| 村人 | 菜食の食べ物と焼き菓子 |
+| イリジャー | 肉を使った食べ物と焼き菓子 |
+| ウィッチ | キノコと「とんでもない」食べ物、焼き菓子 |
+| ピグリン | 豚肉と金の食べ物 |
+
+特別な食べ物は[モブのアイテム](datapacks/mob-items.mdx)で設定されます。ゾンビは生肉とゾンビのおやつを食べ、ドラウンドは生魚とドラウンドの珍味を食べ、スケルトンは骨を骨の義体(ハート2個回復)に、ミルクをカルシウムたっぷりに使い、キツネはベリーで回復します。
+
+## インベントリ
+
+宿主が持てるものはタグで決まります。`inventory/item_users`(手持ちアイテム1つ)、`inventory/armor_users`、`inventory/inventory_carriers`(インベントリ全体)、`inventory/hotbar_carriers`、`inventory/supercrafters`(持ち運べる3x3クラフト)、`inventory/armor_banned` です。ゲームルール `requiem:possessionKeepInventory`(`NEVER`、`LIVING`、`ALWAYS`)は、魂が離れるときにインベントリを保持するかどうかを制御します。
+
+## 視界
+
+宿主によっては見え方が異なります。`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`、`vision/hemeralopes` です。これらのシェーダーが含まれています。
+
+## 宿主から出る
+
+**解放**がある場合は乖離キー(`,`)で、摩擦のない宿主からはいつでも出られます。移植版には、どこでも出られるオプションのキーが追加されています([違い](differences.mdx)を参照)。

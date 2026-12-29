@@ -793,7 +793,7 @@ public final class PossessionInventoryManager {
         }
     }
 
-    private static void restoreStoredInventory(ServerPlayer player, LivingEntity host) {
+    public static void restoreStoredInventory(ServerPlayer player, LivingEntity host) {
         if (!host.getPersistentData().contains(STORED_INVENTORY, Tag.TAG_LIST)) {
             return;
         }

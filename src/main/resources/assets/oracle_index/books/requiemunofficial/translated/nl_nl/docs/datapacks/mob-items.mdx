@@ -1,0 +1,92 @@
+---
+title: "Datapacks: mobvoorwerpen"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Datapacks: mobvoorwerpen
+
+Map: `data/<namespace>/requiem/mob_items/{diets,healing,cure}`. Elk bestand is één override.
+
+Veelvoorkomende velden:
+
+| Veld | Betekenis |
+| --- | --- |
+| `schema_version` | `1` voor huidige bestanden, `0` voor de oudere opzet. |
+| `priority` | Hoogste eerst. Standaard 100. |
+| `enabled` | Standaard true. |
+| `tooltip` | Optionele tekstcomponent die op het voorwerp wordt getoond. |
+| `mob` | Entiteitspredicaat: de bezeten mob. Mag `type` met `#tag` gebruiken, of het port-predicaat `requiemunofficial:can_be_cured`. |
+| `override` | Het gedrag, hieronder. |
+
+`override.type` mag worden geschreven als `requiemunofficial:<name>` of `requiem:<name>`.
+
+## diet
+
+Wat een mob mag eten (alle overeenkomende diëten worden gecombineerd):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` is een voorwerppredicaat. Optioneel `filter`: `none` of `remove_harmful_effects`.
+
+## healing
+
+Speciale voorwerpen die genezen. `usage` is `eat_to_heal` of `replace_bone` (botwissel van skelet, herstelt 2 harten).
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` is in ticks, `cooldown` in ticks.
+
+## cure
+
+Hoe ondoden worden genezen. Het reagens wordt toegepast terwijl de gastheer Zwakte heeft:
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+De voorwerptag `undead_cures` bevat de Gouden appel. De bestanden `undead_cure_catalyst.json` en `undead_cure_catalyst_long.json` gebruiken schema 0 om Zwakte-drankjes als katalysator toe te staan.
+
+## Meegeleverde bestanden
+
+| Map | Bestanden |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+Om een voedsel toe te voegen voor de mob van je eigen mod, kopieer je een dieetbestand, verander je `mob.type` in je tag en `food` in je voorwerptag.

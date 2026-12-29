@@ -1,0 +1,54 @@
+---
+title: "Fähigkeiten nach Kreatur"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Fähigkeiten nach Kreatur
+
+Diese Aktionen sind im Code der Mod festgelegt, nicht in Datenpaketen. Auslöser: **Angriffstaste** ist die normale Angriffstaste, **Fähigkeitstaste** ist die separate Requiem-Taste (standardmäßig die rechte Maustaste), **Passiv** braucht keine Eingabe. Zahlen (Reichweite, Abklingzeit in Ticks, 20 Ticks = 1 Sekunde) stammen aus `PossessionManager`.
+
+> [!WARNING]
+> Laut Code löst die Fähigkeit bei der standardmäßigen rechten Maustaste bei den meisten Mob-Körpern möglicherweise nicht aus (sie wird von derselben Taste wie die Gegenstandsbenutzung ausgelöst und braucht eine leere Hand). Wenn die Fähigkeit nichts bewirkt, belege **Körperfähigkeit** unter Optionen, Steuerung, Requiem auf eine andere Taste. Dies wurde aus dem Code gelesen und im Spiel nicht getestet.
+
+Hier stehen nur Vanilla-Kreaturen. Die Fähigkeiten aus Alex's Mobs stehen auf der Seite [Alex's Mobs](../mods/alexsmobs.mdx).
+
+| Kreatur | Auslöser | Was passiert |
+| --- | --- | --- |
+| `creeper` | Angriffstaste | Startet oder bricht die Zündschnur ab (erneut drücken zum Abbrechen). Funktioniert ohne Ziel. |
+| `enderman` | Fähigkeitstaste | Teleportiert bis zu 32 Blöcke entlang der Blickrichtung (auf den getroffenen Block oder zur nächsten begehbaren Stelle). Abklingzeit 20 Ticks, wird nur bei Erfolg verbraucht. Die Angriffs-Abklingzeit beträgt 80 Ticks. |
+| `shulker` | Angriffstaste | Feuert ein Shulker-Geschoss ab (Reichweite 16, Abklingzeit 20). Ohne Ziel in Sicht zielt er automatisch auf das nächste Lebewesen in einer Box von 16x4x16. |
+| `shulker` | Fähigkeitstaste | Öffnet oder schließt die Schale (Abklingzeit 20). Er kann sich nicht bewegen; Umschalt oder `,` verlässt den Körper jederzeit. |
+| `ghast` | Angriffstaste | Großer Feuerball, Explosionsstärke 1 (Reichweite 32, Abklingzeit 30). Funktioniert mit oder ohne Ziel. Fliegt. |
+| `blaze` | Angriffstaste | Salve aus 3 kleinen Feuerbällen nach dem Aufladen (Abklingzeit 20, Reichweite 15). Erleidet in Wasser oder Regen alle 20 Ticks 1 Ertrinkungsschaden. Feuerresistenz, solange er besessen ist. Fliegt. |
+| `evoker` | Angriffstaste | Linie aus 5 Magier-Fangzähnen, das Ziel erhält Verlangsamung (Abklingzeit 30, Reichweite 15). |
+| `evoker` | Fähigkeitstaste | Auf ein blaues Schaf innerhalb von 16 Blöcken gerichtet: färbt es rot (Abklingzeit 140). Andernfalls beschwört er 3 Plagegeister (Abklingzeit 340). |
+| `snow_golem` | Angriffstaste | Wirft einen Schneeball (Reichweite 10, Abklingzeit 20), auch ohne Ziel. |
+| `snow_golem` | Fähigkeitstaste | Wirft einen Schneeball nach vorn (Abklingzeit 20). |
+| `iron_golem` | Angriffstaste | Schwerer Schlag: 10 Schaden plus Rückstoß und Anheben (Reichweite 5,5, Abklingzeit 24). |
+| `witch` | Angriffstaste | Wirft einen Trank (Reichweite 10, Abklingzeit 24); wählt gegen Untote Schwäche. Trinkt nie automatisch, solange sie besessen ist. |
+| `guardian` | Angriffstaste | Laserstrahl: 40 Ticks Aufwärmzeit, dann 6 magischer Schaden, wenn das Ziel in Sicht bleibt (Abklingzeit 80, Reichweite 15). Trocknet an Land aus. |
+| `elder_guardian` | Angriffstaste | Derselbe Strahl wie beim Wächter, 8 Schaden. |
+| `llama` | Angriffstaste | Spuckt (Reichweite 10, Abklingzeit 20). Dasselbe gilt für `trader_llama`. |
+| `ravager` | Angriffstaste | Stürmt auf das Ziel zu: 9 Schaden, starker Rückstoß (Reichweite 5,5, Abklingzeit 24). Zerstört auf dem Client keine Blöcke. |
+| `hoglin` | Angriffstaste | Ansturm mit 6 Schaden und Rückstoß. Verwandelt sich in der Oberwelt nach 300 Ticks in einen Zoglin. |
+| `goat` | Angriffstaste | Rammstoß: 6 Schaden und Rückstoß (Abklingzeit 24). |
+| `polar_bear` | Angriffstaste | 6 Schaden und Rückstoß (Abklingzeit 24). |
+| `bee` | Angriffstaste | Vergiftung 120 Ticks plus 2 Schaden. Fliegt, langsames Fallen. |
+| `cave_spider` | Angriffstaste | Vergiftung 120 Ticks plus 2 Schaden. Klettert Wände hoch, Nachtsicht. |
+| `pufferfish` | Angriffstaste | Schaltet das Aufblasen um; Vergiftung und Schaden wachsen mit dem Aufblaszustand. |
+| `frog` | Angriffstaste | Zunge: zieht das Ziel heran; 10 Schaden, wenn der Frosch es fressen könnte, sonst 1. Sprungkraft 0,72, leichtere Seelenentnahme. |
+| `axolotl` | Fähigkeitstaste | Stellt sich 200 Ticks tot: Regeneration, sehr langsame Bewegung (erfordert fehlende Gesundheit, Abklingzeit 600). Der Körper atmet Wasser. |
+| `panda` | Passiv | Umschalt macht den Panda ängstlich und vergrößert seine Hitbox (x1,85). Frisst nur gehaltene Nahrung. |
+| `fox` | Passiv | Ducken spiegelt Umschalt. Heilt sich mit Süßbeeren. Nachtsicht. |
+| `drowned` | Passiv | Geworfene Dreizacke werden zu 80 % nicht verbraucht. Heilt sich mit rohem Fisch; der Körper atmet Wasser. |
+| `skeleton` | Passiv | Bögen behalten den Pfeil zu 80 %, Armbrüste zu 50 %; ein kostenloser Pfeil wird gegeben, wenn du keinen hast. Heilt 4 pro Knochen. Dasselbe gilt für `stray`, `bogged`, `wither_skeleton`. Ein Witherskelett, das genug Knochen gefüttert bekommt, wird zu einem einfachen Skelett (Leicht über 8, Normal über 4, Schwer über 2). |
+| `zombie` | Passiv | Heilt sich mit rohem Fleisch. Die Regeln für Wüstenzombie und Zombiedorfbewohner gelten; die Unterwasser-Umwandlung zum Ertrunkenen läuft weiter. `zombie_villager` und `zombified_piglin` können geheilt werden. |
+| `spider` | Passiv | Klettert Wände hoch. Ein humanoides Skelett kann darauf reiten und es lenken. |
+| `piglin` | Passiv | Wird in der Oberwelt nach 300 Ticks zu einem Zombifizierten Piglin (die Besessenheit wechselt in den neuen Körper). Reiten auf Schreitern erlaubt. |
+| `pig` | Passiv | Ein Blitz verwandelt es in einen Zombifizierten Piglin, die Besessenheit wandert mit. Gleiches Prinzip: `villager` zu Hexe, `mooshroom` zu geschorener Kuh. |
+| `vex` | Passiv | Fliegt und phast durch Wände; Nachtsicht. |
+| `phantom` | Passiv | Fliegt; seelenlos. |
+| `strider` | Passiv | Schwimmt auf Lava, Feuersicht, erleidet Wasserschaden wie eine Lohe. |
+| `magma_cube` | Passiv | Feuerresistenz, Lava zählt als schwimmbar. Sprungkraft 0,52. |
+| `enderman` | Passiv | Heilt sich mit Enderperlen; Nachtsicht. |

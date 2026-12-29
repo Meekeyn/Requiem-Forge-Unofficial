@@ -1,0 +1,81 @@
+---
+title: "Commandes, règles de jeu, touches et configuration"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Commandes, règles de jeu, touches et configuration
+
+## Commandes
+
+Toutes les commandes commencent par `/requiem`. Les cibles sont par défaut l'exécutant. Elles nécessitent le niveau de permission 2.
+
+| Commande | Effet |
+| --- | --- |
+| `/requiem remnant query [player]` | Affiche le type de rémanent du joueur. |
+| `/requiem remnant set <remnant_type> [players]` | Définit le type de rémanent, par exemple `requiemunofficial:remnant` ou `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | Indique si le joueur est un fantôme éthéré. |
+| `/requiem vagrant set <true or false> [players]` | Transforme des joueurs en fantômes ou les ramène. |
+| `/requiem possession start <mob> [player]` | Fait posséder un mob par un vagabond. |
+| `/requiem possession stop [players]` | Met fin à la possession. |
+| `/requiem shell create [player]` | Crée une enveloppe copiant le joueur à la position de la commande. |
+| `/requiem shell split [players]` | Scinde des joueurs comme s'ils avaient appuyé sur la touche de dissociation. |
+| `/requiem shell merge <shell> [player]` | Fusionne un vagabond avec une enveloppe. |
+| `/requiem shell identity set <shells> <profile>` | Définit le nom et le skin d'enveloppes. |
+| `/requiem soul query <entity>` | Indique si l'entité possède une âme. |
+| `/requiem soul remove <entities>` | Retire des âmes comme si un réceptacle avait été utilisé. |
+| `/requiem soul restore <entities>` | Restaure des âmes. |
+| `/requiemunofficial mortal [players]` | **Propre au portage.** Rend des joueurs mortels. |
+
+Invoquer directement un mob sans âme :
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(C'est la syntaxe de l'original ; dans ce portage, utilise `/requiem soul remove` après l'invocation.)
+
+### Sélecteurs et prédicats
+
+L'original ajoute les prédicats `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` et un argument de sélecteur `requiem:possessor`. Voir [Butin, prédicats et critères](datapacks/loot.mdx).
+
+## Règles de jeu
+
+| Règle | Valeurs | Par défaut | Signification |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Affiche le nom du possesseur au-dessus d'un hôte. |
+| `requiem:disableCure` | true/false | false | Désactive complètement la guérison. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Propre au portage.** Laisse le réceptacle quand un joueur qui possède un corps se déconnecte. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | Comment les nouveaux joueurs choisissent leur type d'âme. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Si l'âme conserve l'inventaire de l'hôte. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Si les mobs hostiles remarquent les hôtes possédés. |
+
+## Touches
+
+| Touche | Par défaut | Utilisation |
+| --- | --- | --- |
+| Dissociation | `,` | Quitter le corps actuel (nécessite l'Émancipation, sauf si l'hôte est sans friction). |
+| Capacité | Clic droit | Utiliser l'action spéciale de l'hôte. |
+| Sortie inconditionnelle | `V` | **Propre au portage.** Quitter n'importe quel corps, uniquement si la configuration l'autorise. |
+
+## Fichier de configuration
+
+![Écran de paramètres de Requiem](@requiemunofficial:config_screen){center width=400}
+
+Le fichier de configuration commun du mod (`requiemunofficial-common.toml` dans le dossier `config`, section `requiemunofficial`) :
+
+| Option | Par défaut | Signification |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Chance de capturer l'âme d'un mob tué dans un réceptacle vide. |
+| `rift.riftTeleportEnergyCost` | 0 | Énergie d'âme utilisée par téléportation de faille. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Durée de base des effets des runes. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Bonus par largeur d'obélisque au-delà de 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Bonus par niveau de rune au-delà de 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Les obélisques exigent du sable ou de la terre des âmes à proximité. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Propre au portage.** L'énergie stockée ajoute jusqu'à +0,5 de puissance. |
+| `extras.runeCraftingRecipes` | false | **Propre au portage.** Recettes de fabrication de la tachylite runique. |
+| `extras.ichorVesselUseConditions` | false | **Propre au portage.** La Récupération exige de la santé manquante ; l'ichor d'Usure et de Pénitence ne peut pas être bu. |
+| `possession.allowUnconditionalPossessionExit` | false | **Propre au portage.** Active la touche `V`. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Propre au portage.** Un rémanent vivant peut quitter son propre corps avec `,`. |
+
+L'option côté client **Rendu soigné du shader incorporel** (`fancyDemonRender`, activée par défaut) se trouve dans le même écran de paramètres. Elle active l'effet visuel spécial affiché sur l'âme incorporelle et peut être désactivée si elle coûte des images par seconde.

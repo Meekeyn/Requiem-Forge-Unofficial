@@ -1,0 +1,96 @@
+---
+title: "Datapacks: tags"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Datapacks: tags
+
+Tagbestanden staan in `data/<namespace>/tags/entity_type/...`, `tags/block/...` of `tags/item/...`. Gebruik in een pack de namespace `requiemunofficial` of `requiem`. Standaardformaat:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Entiteitstypetags
+
+### Bezit
+
+| Tag | Betekenis |
+| --- | --- |
+| `possession/soulless` | Mobs zonder ziel (zombies, skeletten, golems, phantoms, zoglins). Altijd geldige gastheren. |
+| `possession/possessables` | Bedoelde gastheren (ongeveer 150 items). Blokkeert het bezit van een zielloze mob **niet**; zie [Bezit](../possession.mdx). |
+| `possession/possession_blacklist` | Nooit te bezitten: `bosses`, `ghosts`, Mortician. Wordt als eerste gecontroleerd. |
+| `possession/frictionless_hosts` | Kunnen op elk moment zonder Emancipatie worden verlaten (golems, onbeweeglijke mobs). |
+
+### Gedrag
+
+| Tag | Betekenis |
+| --- | --- |
+| `behavior/immovable` | Kan niet normaal bewegen (shulker, steengolem van Biomes Makeover). |
+| `behavior/regular_eaters` | Gebruiken een normale hongerbalk (mensen, piglins). |
+| `behavior/arrow_generators` | Bogen en kruisbogen gebruiken geen munitie (standaard: mensachtige skeletten, steengolem). |
+| `behavior/regular_sleepers` | Mogen slapen wanneer ze bezeten zijn. |
+
+### Inventaris
+
+| Tag | Betekenis |
+| --- | --- |
+| `inventory/item_users` | Mogen voorwerpen vasthouden en gebruiken. |
+| `inventory/armor_users` / `armor_banned` | Bepantsering toegestaan of verboden (verboden wint). |
+| `inventory/inventory_carriers` | Hele spelersinventaris. |
+| `inventory/hotbar_carriers` | Alleen de hotbar. |
+| `inventory/supercrafters` | Draagbaar 3x3-craftingrooster. |
+
+### Zicht
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (nachtzicht), `vision/hemeralopes` (nachtblindheid).
+
+### Transformatie
+
+| Tag | Betekenis |
+| --- | --- |
+| `transformation/skeletonizable` | Mag een Totem van skeletisatie gebruiken (mensachtige zombies, skeletten, mensen, piglins). |
+| `transformation/replaceable_skeletons` | Skeletten die door een gewoon skelet worden vervangen (standaard: Witherskelet). |
+
+### Zielenvangst
+
+| Tag | Betekenis |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Meer energie waard (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | Kan niet worden gevangen (bazen, geesten, spelers, Mortician). |
+
+### Groepen
+
+Herbruikbare groepen: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, en de groepen van Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Ze voeden de dieet- en genezingsregels.
+
+## Bloktags
+
+| Tag | Betekenis |
+| --- | --- |
+| `obelisk/core` | Runenstenen die in een obeliskkern zijn toegestaan. |
+| `obelisk/frame` | Frameblokken van een obelisk. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Blokfamilies. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Hoe zielen interacteren. |
+
+## Voorwerptags
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Waarom entiteitstags gebruiken als elke zielloze mob kan worden bezeten?
+
+Bezit zelf vereist alleen een zielloos lichaam, en elke mob, ook uit een andere mod, wordt er een wanneer een vat zijn ziel verwijdert. De tags bepalen **alles wat daarna gebeurt**:
+
+- hoe hij beweegt, eet en ziet;
+- of hij voorwerpen of bepantsering kan dragen;
+- of hij vrij kan worden verlaten, genezen, geskeletiseerd of gevangen;
+- of hij überhaupt een geldig doelwit is (`possession_blacklist`) of als van nature zielloos wordt geteld (`soulless`).
+
+Een nieuwe mob uit een andere mod werkt standaard als kale gastheer. Voeg hem aan tags toe om hem handen, een dieet of een vluchtprofiel te geven.

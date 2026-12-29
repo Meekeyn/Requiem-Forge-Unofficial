@@ -1,0 +1,56 @@
+---
+title: "Pacotes de dados: itens de saque, predicados e critérios"
+icon: minecraft:chest
+related_items: []
+---
+
+# Pacotes de dados: itens de saque, predicados e critérios
+
+## Tabelas de saque de possessão
+
+Caminho: `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`, onde o namespace e o id são os do mob (para um esqueleto: `data/minecraft/loot_table/requiem/possession/skeleton.json`). A tabela é sorteada **uma vez, na primeira vez que um jogador possui aquele corpo**, e os itens vão para o inventário do jogador (largados se estiver cheio). O exemplo padrão é um esqueleto que dá de 1 a 5 flechas. O contexto de saque fornece `this_entity` (o hospedeiro) e `origin`, então as condições abaixo funcionam. O corpo é então marcado como já possuído, e a marca sobrevive às transformações.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Condições de saque
+
+| Condição | Campos |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: testa o mob possuído. |
+| `requiem:possessor` | `entity`, `predicate`: testa o jogador que possui. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): testa a casca vinculada de um jogador errante. |
+| `requiem:rift_mortician` | `entity`: se um Agente funerário foi gerado a partir de uma fenda. |
+
+`entity` é um entre `this`, `killer`, `killer_player`, `direct_killer`. O port também fornece apelidos com `requiemunofficial:`.
+
+## Predicados
+
+- Predicado de entidade `requiem:can_be_cured` (port: `requiemunofficial:can_be_cured`): verdadeiro ou falso.
+- Predicado de entidade `requiem:health_fraction`: intervalo de 0 a 1 da vida sobre a vida máxima.
+- Predicado de item `requiem:food`: `hunger`, `saturation_modifier` (intervalos), `meat`, `always_edible`, `snack` (booleanos).
+- Predicados de comando: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Argumento de seletor `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## Gatilhos de conquista
+
+O mod adiciona seus próprios critérios usados por suas conquistas, por exemplo quando um mob possuído acerta algo, quando uma entidade possuída se transforma (incluindo a cura) e quando uma fenda é testemunhada. Use-os nas suas próprias conquistas com os critérios registrados sob o id do mod.
+
+## Tipos de dano
+
+`mortal_dysmorphia` e `attrition_hardcore_death` são tipos de dano; as tags `is_suffocation`, `is_drowning`, `is_lava` existem nas tags de dano do mod e são usadas pelas regras de ressurreição.

@@ -1,0 +1,56 @@
+---
+title: "Датапаки: видобуток, предикати та критерії"
+icon: minecraft:chest
+related_items: []
+---
+
+# Датапаки: видобуток, предикати та критерії
+
+## Таблиці видобутку заволодіння
+
+Шлях: `data/<простір>/loot_table/requiem/possession/<id_моба>.json`, де простір та id належать мобу (для скелета: `data/minecraft/loot_table/requiem/possession/skeleton.json`). Таблиця видається **один раз, коли гравець уперше заволодіває цим тілом**, і предмети потрапляють в інвентар гравця (випадають на землю, якщо місця немає). Типовий приклад — скелет, що дає від 1 до 5 стріл. У контексті видобутку є `this_entity` (тіло) і `origin`, тому працюють умови нижче. Після цього тіло позначається як уже зайняте, і мітка зберігається при перетвореннях.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Умови видобутку
+
+| Умова | Поля |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: перевіряє зайнятого моба. |
+| `requiem:possessor` | `entity`, `predicate`: перевіряє гравця, що заволодів. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): перевіряє прив'язану оболонку гравця-блукача. |
+| `requiem:rift_mortician` | `entity`: чи був Трунар створений із розлому. |
+
+`entity` — одне з `this`, `killer`, `killer_player`, `direct_killer`. Порт також надає псевдоніми `requiemunofficial:`.
+
+## Предикати
+
+- Предикат сутності `requiem:can_be_cured` (у порті `requiemunofficial:can_be_cured`): true або false.
+- Предикат сутності `requiem:health_fraction`: діапазон від 0 до 1 відношення здоров'я до максимуму.
+- Предикат предмета `requiem:food`: `hunger`, `saturation_modifier` (діапазони), `meat`, `always_edible`, `snack` (булеві).
+- Командні предикати: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Аргумент селектора `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say Я зайнятий
+```
+
+## Тригери досягнень
+
+Мод додає власні критерії, які використовують його досягнення, наприклад коли зайнятий моб когось б'є, коли зайнята сутність перетворюється (включно зі зціленням) і коли видно розлом. Використовуйте їх у своїх досягненнях за ідентифікатором мода.
+
+## Типи шкоди
+
+`mortal_dysmorphia` і `attrition_hardcore_death` — типи шкоди; теги `is_suffocation`, `is_drowning`, `is_lava` є серед тегів шкоди мода й використовуються правилами воскресіння.

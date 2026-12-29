@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+Opțional. Datele Origins se află în `data/requiemunofficial/origins`. Adaugă un strat **Tip de suflet** cu trei origini și mai multe puteri, astfel încât un jucător să-și poată alege sufletul de start pe ecranul Origins.
+
+| Tip | Id | Semnificație |
+| --- | --- | --- |
+| Strat | `requiemunofficial:soul_type` | Ecran de alegere a tipului de suflet |
+| Origine | `mortal` | Începe ca un muritor normal |
+| Origine | `remnant` | Începe ca rămășiță (poate poseda) |
+| Origine | `vagrant` | Începe ca suflet liber |
+| Puteri | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | Puteri-marcaj (`origins:simple`); comportamentul se află în codul Java al modului |
+
+> [!WARNING]
+> Codul de citire Origins folosește numele clasei Origins pentru Forge (`io.github.edwinmindcraft...`). Nu este verificat dacă funcționează cu versiunea NeoForge a Origins, iar calea de cod care o apelează nu a fost găsită. Consideră alegerea neconfirmată până la testarea în joc.
+
+Fără Origins instalat, nimic de aici nu are niciun efect.

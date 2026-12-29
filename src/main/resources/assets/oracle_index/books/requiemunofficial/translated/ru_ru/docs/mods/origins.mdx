@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+Необязательно. Данные Origins лежат в `data/requiemunofficial/origins`. Они добавляют слой **Тип души** с тремя происхождениями и несколькими способностями, чтобы игрок выбирал стартовую душу на экране Origins.
+
+| Вид | Id | Значение |
+| --- | --- | --- |
+| Слой | `requiemunofficial:soul_type` | Экран выбора типа души |
+| Происхождение | `mortal` | Старт простым смертным |
+| Происхождение | `remnant` | Старт реликтом (может вселяться) |
+| Происхождение | `vagrant` | Старт свободной душой |
+| Способности | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | Маркеры (`origins:simple`); поведение лежит в Java-коде мода |
+
+> [!WARNING]
+> Код чтения Origins использует имя класса Forge-версии Origins (`io.github.edwinmindcraft...`). Работает ли он с NeoForge-версией Origins, не проверено, а место вызова этого кода не найдено. Считайте выбор неподтверждённым, пока не проверите в игре.
+
+Без установленного Origins здесь ничего не действует.

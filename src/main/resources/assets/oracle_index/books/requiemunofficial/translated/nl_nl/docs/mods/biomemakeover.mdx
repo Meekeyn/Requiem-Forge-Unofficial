@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+Mod-id `biomemakeover`. Items gelden alleen wanneer deze mod is geïnstalleerd.
+
+Wezens met data: **12**.
+
+## Wezentabel
+
+| Wezen | Ziel / gastheer | Inventaris | Zicht | Gedrag | Beweging | Overig |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `cowboy` | - | volledige inventaris | - | normale honger | - | skeletiseerbaar |
+| `decayed` | zielloos | volledige inventaris, bepantsering | nachtzicht, nachtblind | - | - | skeletiseerbaar |
+| `ghost` | geblokkeerd | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | kan niet worden gevangen |
+| `giant_slime` | - | geen voorwerpen | - | - | zwemmen drijvend, springerig lopen | - |
+| `lightning_bug` | - | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `lightning_bug_alternate` | - | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `moth` | - | geen voorwerpen | - | - | vlucht afgedwongen, zwemmen uitgeschakeld | - |
+| `mushroom_trader` | - | volledige inventaris | - | normale honger | - | skeletiseerbaar |
+| `owl` | - | geen voorwerpen | - | - | vlucht ingeschakeld, zwemmen uitgeschakeld | - |
+| `stone_golem` | zielloos, vrij vertrek | voorwerp in hand | - | onbeweeglijk, gratis munitie | - | - |
+| `tadpole` | - | geen voorwerpen | - | - | zwemmen afgedwongen, spartelt op land | - |
+
+## Bezit en ziel
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Zielloos (altijd een geldige gastheer) | 2 | `decayed`, `stone_golem` |
+| Genoemde gastheren (possessables) | 2 | `decayed`, `stone_golem` |
+| Nooit te bezitten (zwarte lijst) | 1 | `ghost` |
+| Op elk moment te verlaten (wrijvingsloos) | 1 | `stone_golem` |
+
+## Inventaris en uitrusting
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan een voorwerp vasthouden en gebruiken (item users) | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| Kan bepantsering dragen | 1 | `decayed` |
+| Volledige spelersinventaris | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Zicht
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Nachtzicht | 1 | `decayed` |
+| Nachtblindheid | 1 | `decayed` |
+
+## Gedrag
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Onbeweeglijk | 1 | `stone_golem` |
+| Gewone hongerbalk | 2 | `cowboy`, `mushroom_trader` |
+| Bogen en kruisbogen hebben geen munitie nodig | 1 | `stone_golem` |
+
+## Zielenvangst
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan niet worden gevangen | 1 | `ghost` |
+
+## Transformatie
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan een Totem van skeletisatie gebruiken | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Groepen die door diëten en regels worden gebruikt
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Ondoden | 1 | `decayed` |
+| Zombies | 1 | `decayed` |
+| Mensachtige zombies | 1 | `decayed` |
+| Mensen | 2 | `cowboy`, `mushroom_trader` |
+| Dorpsvolk | 2 | `cowboy`, `mushroom_trader` |
+| Illagers | 1 | `cowboy` |
+| Paddenstoelvolk | 1 | `mushroom_trader` |
+| Golems | 1 | `stone_golem` |
+| Geesten | 1 | `ghost` |
+
+## Bewegingsprofielen
+
+| Wezen | flightMode | swimMode | walkMode | climbsWalls | faseert / spartelt | gravity | inertia | fallSpeedModifier | snelheid |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | snelheid op land -0.8 |
+| `tadpole` | - | FORCED | - | - | spartelt | - | - | - | - |
+
+## Voedsel, genezing en genezingskuur
+
+| Soort | Bestand | Wie | Wat |
+| --- | --- | --- | --- |
+| dieet | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| dieet | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| dieet | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| genezing | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

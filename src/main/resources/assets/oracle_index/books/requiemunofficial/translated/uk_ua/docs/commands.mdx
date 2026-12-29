@@ -1,0 +1,81 @@
+---
+title: "Команди, ґейм-правила, клавіші та конфіг"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Команди, ґейм-правила, клавіші та конфіг
+
+## Команди
+
+Усі команди починаються з `/requiem`. Якщо ціль не вказана, це той, хто виконує команду. Потрібен рівень прав 2.
+
+| Команда | Дія |
+| --- | --- |
+| `/requiem remnant query [гравець]` | Показує тип залишку гравця. |
+| `/requiem remnant set <remnant_type> [гравці]` | Задає тип залишку, наприклад `requiemunofficial:remnant` або `requiemunofficial:mortal`. |
+| `/requiem vagrant query [гравець]` | Чи є гравець ефірним привидом. |
+| `/requiem vagrant set <true або false> [гравці]` | Перетворює гравців на привидів або назад. |
+| `/requiem possession start <моб> [гравець]` | Змушує блукача заволодіти мобом. |
+| `/requiem possession stop [гравці]` | Припиняє заволодіння. |
+| `/requiem shell create [гравець]` | Створює оболонку-копію гравця в позиції команди. |
+| `/requiem shell split [гравці]` | Розділяє гравців, ніби вони натиснули клавішу дисоціації. |
+| `/requiem shell merge <оболонка> [гравець]` | Об'єднує блукача з оболонкою. |
+| `/requiem shell identity set <оболонки> <профіль>` | Задає ім'я та скін оболонок. |
+| `/requiem soul query <сутність>` | Чи має сутність душу. |
+| `/requiem soul remove <сутності>` | Видаляє душі, ніби використано посудину. |
+| `/requiem soul restore <сутності>` | Відновлює душі. |
+| `/requiemunofficial mortal [гравці]` | **Лише порт.** Робить гравців смертними. |
+
+Бездушного моба можна закликати напряму (синтаксис оригіналу):
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+У цьому порті зручніше закликати моба та виконати `/requiem soul remove`.
+
+### Селектори та предикати
+
+Оригінал додає предикати `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` та аргумент селектора `requiem:possessor`. Див. [Видобуток, предикати та критерії](datapacks/loot.mdx).
+
+## Ґейм-правила
+
+| Правило | Значення | За замовчуванням | Зміст |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Показувати ім'я власника над тілом. |
+| `requiem:disableCure` | true/false | false | Повністю вимкнути лікування. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Лише порт.** Викидати посудину, коли гравець із заволодіним тілом відключається. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | Як нові гравці обирають тип душі. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Чи зберігає душа інвентар тіла. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Чи помічають вороже налаштовані моби зайняті тіла. |
+
+## Клавіші
+
+| Клавіша | За замовчуванням | Призначення |
+| --- | --- | --- |
+| Дисоціація | `,` | Залишити поточне тіло (потрібне Звільнення, якщо тіло не без тертя). |
+| Здібність | Права кнопка миші | Особлива дія тіла. |
+| Безумовний вихід | `V` | **Лише порт.** Залишити будь-яке тіло, тільки якщо ввімкнено в конфігу. |
+
+## Файл конфігу
+
+![Екран налаштувань Requiem](@requiemunofficial:config_screen){center width=400}
+
+Спільний файл конфігу мода (`requiemunofficial-common.toml` у теці `config`, секція `requiemunofficial`):
+
+| Опція | За замовчуванням | Зміст |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Шанс упіймати душу вбитого моба в порожню посудину. |
+| `rift.riftTeleportEnergyCost` | 0 | Енергія душ на один телепорт крізь розлом. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Базова тривалість ефектів рун. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Додаток за кожну ширину обеліска понад 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Додаток за кожен рівень руни понад 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Обеліску потрібен пісок або ґрунт душ поруч. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Лише порт.** Запас енергії додає до +0.5 до сили. |
+| `extras.runeCraftingRecipes` | false | **Лише порт.** Рецепти крафту рунного тахіліту. |
+| `extras.ichorVesselUseConditions` | false | **Лише порт.** Для Повернення потрібне бракуюче здоров'я, ікор виснаження та покути випити не можна. |
+| `possession.allowUnconditionalPossessionExit` | false | **Лише порт.** Вмикає клавішу `V`. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Лише порт.** Живий залишок може залишити власне тіло клавішею `,`. |
+
+Клієнтська опція **Fancy incorporeal shader render** (`fancyDemonRender`, типово ввімкнена) є на тому самому екрані налаштувань. Вона перемикає особливий візуальний ефект безтілесної душі; її можна вимкнути, якщо падає FPS.

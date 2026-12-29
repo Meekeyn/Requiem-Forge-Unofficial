@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Mod-id `adventurez`. Items gelden alleen wanneer deze mod is geïnstalleerd.
+
+Wezens met data: **8**.
+
+## Wezentabel
+
+| Wezen | Ziel / gastheer | Inventaris | Zicht | Gedrag | Beweging | Overig |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | geen voorwerpen | - | - | vlucht afgedwongen | - |
+| `necromancer` | zielloos | volledige inventaris, bepantsering | nachtzicht, nachtblind | gratis munitie | - | skeletiseerbaar |
+| `orc` | - | volledige inventaris | - | - | - | - |
+| `skeleton_vanguard` | zielloos | volledige inventaris, bepantsering | nachtzicht, nachtblind | gratis munitie | - | skeletiseerbaar |
+| `soul_reaper` | zielloos | volledige inventaris, bepantsering | nachtzicht, nachtblind | gratis munitie | - | skeletiseerbaar |
+| `summoner` | zielloos | volledige inventaris, bepantsering | nachtzicht, nachtblind | gratis munitie | - | skeletiseerbaar |
+| `the_eye` | geblokkeerd | geen voorwerpen | - | - | - | kan niet worden gevangen |
+| `wither_puppet` | zielloos | volledige inventaris, geen bepantsering | nachtzicht, nachtblind | gratis munitie | - | skeletiseerbaar |
+
+## Bezit en ziel
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Zielloos (altijd een geldige gastheer) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Genoemde gastheren (possessables) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Nooit te bezitten (zwarte lijst) | 1 | `the_eye` |
+
+## Inventaris en uitrusting
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan een voorwerp vasthouden en gebruiken (item users) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Kan bepantsering dragen | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Bepantsering verboden | 1 | `wither_puppet` |
+| Volledige spelersinventaris | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Zicht
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Nachtzicht | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Nachtblindheid | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Gedrag
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Bogen en kruisbogen hebben geen munitie nodig | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Zielenvangst
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan niet worden gevangen | 1 | `the_eye` |
+
+## Transformatie
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Kan een Totem van skeletisatie gebruiken | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Groepen die door diëten en regels worden gebruikt
+
+| Tag | Totaal | Wezens |
+| --- | --- | --- |
+| Ondoden | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Skeletten | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Mensachtige skeletten | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Bazen | 1 | `the_eye` |
+
+## Bewegingsprofielen
+
+| Wezen | flightMode | swimMode | walkMode | climbsWalls | faseert / spartelt | gravity | inertia | fallSpeedModifier | snelheid |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## Voedsel, genezing en genezingskuur
+
+| Soort | Bestand | Wie | Wat |
+| --- | --- | --- | --- |
+| genezing | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

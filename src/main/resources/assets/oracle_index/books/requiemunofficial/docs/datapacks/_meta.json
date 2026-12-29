@@ -1,0 +1,11 @@
+{
+  "overview.mdx": "Overview",
+  "abilities.mdx": "Abilities",
+  "possession-abilities.mdx": "Possession abilities",
+  "tags.mdx": "Tags",
+  "mob-parameters.mdx": "Settings of one creature",
+  "mob-items.mdx": "Mob items: diets, healing, cure",
+  "resurrections.mdx": "Resurrections and skeletonization",
+  "mobility.mdx": "Entity mobility",
+  "loot.mdx": "Loot, predicates and criteria"
+}

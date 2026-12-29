@@ -53,6 +53,7 @@ public class RequiemUnofficial {
 
         ModNetwork.register();
         ModEntityAttributes.init(modEventBus);
+        ua.meekeyn.requiemunofficial.common.compat.CompatAbilities.registerAll();
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSetup.init(modEventBus));
     }
 

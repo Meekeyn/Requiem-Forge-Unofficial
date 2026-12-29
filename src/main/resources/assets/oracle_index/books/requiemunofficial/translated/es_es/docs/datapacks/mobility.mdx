@@ -1,0 +1,39 @@
+---
+title: "Paquetes de datos: movilidad de entidades"
+icon: minecraft:feather
+related_items: []
+---
+
+# Paquetes de datos: movilidad de entidades
+
+Archivo: `data/requiem/entity_mobility.json` (el port también lee `data/requiemunofficial/entity_mobility.json`). Un objeto por id de tipo de entidad, todos los campos opcionales. Describe cómo se mueve un mob poseído.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Campo | Valores | Significado |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Si el huésped vuela. `UNSPECIFIED` significa detección automática. |
+| `swimMode` | igual, y `FLOATING` (usado por slimes y cubos de magma) | Si el huésped nada. |
+| `flopsOnLand` | true/false | Salta automáticamente como un pez fuera del agua. |
+| `climbsWalls` | true/false | Trepa como una araña. |
+| `phasesThroughWalls` | true/false | Como un vex. |
+| `gravity` | float | Se resta a la velocidad vertical en cada tick. Puede ser negativo. |
+| `fallSpeedModifier` | float | Multiplica la velocidad vertical al caer. |
+| `walkSpeedModifier` | float | Modificador multiplicativo del atributo de velocidad; un valor negativo ralentiza. |
+| `landedSpeedModifier`, `waterSpeedModifier` | float | Modificadores de velocidad en tierra o en el agua (los datos del port los usan para mobs acuáticos). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` se mueve a saltos (conejo, cubo de magma). |
+| `inertia` | 0 a 1 | 1 significa que la dirección y la velocidad nunca cambian. |
+| `required` | true/false | Presente en algunas entradas incluidas; el port lo ignora. |
+
+El archivo incluido tiene 172 entradas, entre ellas criaturas de Alex's Mobs. Añade el id de tu mob como una clave nueva. Si varios paquetes definen el mismo mob, el último paquete reemplaza la entrada completa de ese mob; los campos no se fusionan.

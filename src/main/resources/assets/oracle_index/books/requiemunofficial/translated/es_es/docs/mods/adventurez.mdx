@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Id del mod `adventurez`. Las entradas solo se aplican cuando este mod está instalado.
+
+Criaturas con datos: **8**.
+
+## Tabla de criaturas
+
+| Criatura | Alma / huésped | Inventario | Visión | Comportamiento | Movimiento | Otros |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | sin objetos | - | - | vuelo forzado | - |
+| `necromancer` | sin alma | inventario completo, armadura | visión nocturna, ceguera nocturna | munición gratis | - | esqueletizable |
+| `orc` | - | inventario completo | - | - | - | - |
+| `skeleton_vanguard` | sin alma | inventario completo, armadura | visión nocturna, ceguera nocturna | munición gratis | - | esqueletizable |
+| `soul_reaper` | sin alma | inventario completo, armadura | visión nocturna, ceguera nocturna | munición gratis | - | esqueletizable |
+| `summoner` | sin alma | inventario completo, armadura | visión nocturna, ceguera nocturna | munición gratis | - | esqueletizable |
+| `the_eye` | bloqueado | sin objetos | - | - | - | no se puede capturar |
+| `wither_puppet` | sin alma | inventario completo, sin armadura | visión nocturna, ceguera nocturna | munición gratis | - | esqueletizable |
+
+## Posesión y alma
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Sin alma (siempre un huésped válido) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Huéspedes de la lista (poseíbles) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Nunca poseíbles (lista negra) | 1 | `the_eye` |
+
+## Inventario y equipo
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Pueden sostener y usar un objeto (usuarios de objetos) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Pueden llevar armadura | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Armadura prohibida | 1 | `wither_puppet` |
+| Inventario completo de jugador | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Visión
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Visión nocturna | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Ceguera nocturna | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Comportamiento
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Arcos y ballestas sin munición | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Captura de almas
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| No se pueden capturar | 1 | `the_eye` |
+
+## Transformación
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Pueden usar un Tótem de esqueletización | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Grupos usados por dietas y reglas
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| No-muertos | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Esqueletos | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Esqueletos humanoides | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Jefes | 1 | `the_eye` |
+
+## Perfiles de movimiento
+
+| Criatura | flightMode | swimMode | walkMode | climbsWalls | atraviesa / se agita | gravity | inertia | fallSpeedModifier | velocidad |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## Comida, curación y cura
+
+| Tipo | Archivo | Quién | Qué |
+| --- | --- | --- | --- |
+| curación | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

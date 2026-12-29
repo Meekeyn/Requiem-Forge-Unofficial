@@ -1,0 +1,52 @@
+---
+title: "Unterschiede zum originalen Requiem"
+icon: minecraft:writable_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# Unterschiede zum originalen Requiem
+
+Das originale Requiem 2.0.0-beta.16 läuft auf Quilt für Minecraft 1.19.2. Requiem Unofficial ist ein Port auf **NeoForge 1.21.1** (mit einem separaten Forge-1.20.1-Zweig) und behält die Regeln von beta.16 bei. Das Verhalten wurde aus dem Code von beta.16 übernommen, aber der Port wurde vom Autor getestet, nicht vom ursprünglichen Team.
+
+## Plattform
+
+| | Original | Port |
+| --- | --- | --- |
+| Loader | Quilt (Fabric-Mods laufen) | NeoForge 1.21.1 |
+| Minecraft | 1.19.2 | 1.21.1 |
+| Origins | Optional | Optional, Seelentyp-Ebene ist enthalten |
+| Pandemonium-Erweiterung | Ja | Nein |
+| Konfiguration | Spielregeln und Datenpakete | Spielregeln, Datenpakete **und** eine Konfigurationsdatei |
+
+## Bezeichner
+
+Der Port verwendet den Namespace `requiemunofficial` für seine eigenen Inhalte. Aus Kompatibilitätsgründen liest er auch die originalen Pfade:
+
+- Die Standarddaten liegen in `data/requiem/...` (Tags, `mob_items`, `requiem_resurrections`, `entity_mobility.json`), sodass für das Original geschriebene Pakete dieselben Dateien überschreiben.
+- `type` in `mob_items` akzeptiert sowohl `requiem:diet` als auch `requiemunofficial:diet` (ebenso `healing`, `cure`).
+- Die Beutebedingungen `requiem:host`, `requiem:possessor`, `requiem:bound_shell`, `requiem:rift_mortician` werden akzeptiert.
+- Spielregel-IDs und `/requiem` behalten die originalen `requiem:`-Namen.
+
+> [!WARNING]
+> Einige Felder in den mitgelieferten Daten verwenden den neuen Namespace, etwa das Prädikat `requiemunofficial:can_be_cured` und den Biom-Tag-Schlüssel `requiemunofficial:biome_tag` in den Wiederbelebungen. Ein originales Datenpaket, das dafür die alten `requiem:`-IDs verwendet, muss möglicherweise angepasst werden.
+
+## Vom Port hinzugefügt
+
+- Der Befehl `/requiemunofficial mortal`.
+- Die Spielregel `requiem:dropVesselOnDisconnect`.
+- Eine Konfigurationsdatei mit den Optionen, die unter [Befehle, Spielregeln, Tasten und Konfiguration](commands.mdx) aufgeführt sind. Alles, was mit *Nur im Port* markiert ist, ist standardmäßig aus, sodass das Standarderlebnis dem Original entspricht.
+- Die Taste `V` zum Verlassen jedes Körpers (aus, sofern nicht aktiviert).
+- JEI-Informationsseiten für die wichtigsten Gegenstände sowie ein optionaler Oracle-Index-Leitfaden und ein Obelisk-Leitfaden für Universal Multiblock Viewer (diese Dokumentation).
+- Bewitchment-Ritualrezepte, die nur geladen werden, wenn Bewitchment vorhanden ist.
+- Origins-Fähigkeiten haben englische Namen für beide Namespaces (`requiem` und `requiemunofficial`).
+
+## Hinweise zum Verhalten
+
+- **Besessenheitsziele.** Wie im Original muss ein Körper seelenlos sein. Das Tag `possession/possessables` schränkt Wirte, die bereits seelenlos sind, nicht ein, sodass Mobs aus anderen Mods funktionieren, nachdem ihre Seele entfernt wurde.
+- **Handel mit dem Mortician** entspricht dem Original. Der Mortician kann weder besessen noch eingefangen werden.
+- **Befehle.** `/requiem` ist dasselbe wie in beta.16. Zusätze des Ports befinden sich unter `/requiemunofficial`.
+- **Position von Hüllen.** Eine nicht geladene Hülle hat keine bekannte Position; Prüfungen auf Entfernung oder Ort schlagen für sie fehl.
+
+## Nicht abgedeckt
+
+Das Original dokumentiert den Mortician, Obelisken und Erweiterungen auf Seiten, die zum Verfassen dieses Leitfadens nicht verwendet wurden; Details dazu stammen aus dem eigenen Code des Ports.

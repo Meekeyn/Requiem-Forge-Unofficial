@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+Mod id `grimoireofgaia`. Optional; see [versions and links](supported.mdx). Creatures are shown by registry id.
+
+## Possession
+
+| Group | Creatures |
+| --- | --- |
+| Possessable right away (soulless) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Possessable after removing the soul | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| Cannot be possessed or captured | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
+
+## Movement
+
+| Movement | Creatures |
+| --- | --- |
+| always flies | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: only with a broom in hand) |
+| always flies, passes through walls | `banshee` |
+| falls slowly, no fall damage | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| swims | `cecaelia`, `mermaid`, `sharko` |
+| climbs walls | `arachne` |
+| hops | `toad` |
+| heavy (more inertia) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## Abilities
+
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
+
+**Status:** keys run the mod's own mechanics with its conditions (age, health, time of day, item in hand, target distance); when a condition is not met, a hint appears on screen. A creature with no such mechanic in the mod has no ability of its own. Checked by automated server tests; in game only the dragon breath has been confirmed by hand. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+
+**No ability of their own:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| Creature | Attack key | Ability key | Cooldown | How it is made |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | Melee hit that slows the target and its mining. | — | — | — |
+| Ant Salvager (`ant_salvager`) | Melee hit that slows the target and its mining. | Fires a poison projectile; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Anubis (`anubis`) | Melee hit that slows and blinds the target. | Fires a magic projectile that slows; only while health is above 75%; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Arachne (`arachne`) | Melee hit that slows the target. | Fires a web that leaves a cobweb on a block; only while health is above 50%; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Banshee (`banshee`) | Melee hit that sets the target on fire. | Charges at a target more than 2 blocks away and strikes it on contact, setting it on fire. | 1 s | mod's own logic |
+| Honey Bee (`bee`) | Melee hit that poisons the target. | Fires a poison projectile; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Behender (`behender`) | Melee hit. | Fires a magic projectile with a random effect; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Bone Knight (`bone_knight`) | Melee hit that slows the target and its mining. | — | — | — |
+| Cecaelia (`cecaelia`) | Melee hit that slows the target's mining. | Fires an exploding bubble; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Centaur (`centaur`) | Melee hit. | Draws the bow for a second and fires an arrow; only with a bow in hand; after dropping below 25% health it cannot shoot until fully healed. | 3 s | mod's own logic |
+| Cobble Golem (`cobble_golem`) | Heavy blow that throws the target into the air. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | Heavy blow that throws the target into the air. | — | — | — |
+| Creep (`creep`) | Has no melee damage: lights or puts out the fuse, like the ability. | Lights the fuse: the body explodes and dies in 1.5 seconds; press again to stop it. | 0.5 s | mod's own logic |
+| Cyclops (`cyclops`) | Melee hit that slows the target. | — | — | — |
+| Deathword (`deathword`) | Melee hit that makes the target levitate. | Summons a random skeleton, spider or zombie (a creeper if mob griefing is off), up to four times in its life. | 3 s | mod's own logic |
+| Dryad (`dryad`) | Melee hit. | — | — | — |
+| Dullahan (`dullahan`) | Melee hit that slows the target. | — | — | — |
+| Dwarf (`dwarf`) | Melee hit that slows the target and its mining. | Draws the bow for a second and fires an arrow; only with a bow in hand. | 3 s | mod's own logic |
+| Ender Dragon Girl (`ender_dragon_girl`) | Melee hit. | Teleports up to 16 blocks towards the target, only when it is more than 16 blocks away. | 1.5 s | mod's own logic |
+| Ender Eye (`ender_eye`) | Melee hit. | Teleports up to 16 blocks towards the target, only when it is more than 16 blocks away. | 1.5 s | mod's own logic |
+| Flesh Lich (`flesh_lich`) | Melee hit. | Fires a fireball; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Gelatinous Slime (`gelatinous_slime`) | Melee hit that poisons the target. | — | — | — |
+| Goblin (`goblin`) | Melee hit. | Throws a bomb; only with a bomb in hand; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Feral Goblin (`goblin_feral`) | Melee hit; the bomber variant lights itself on hitting and explodes, dying, 1.5 seconds later. | Draws the bow for a second and fires an arrow; only with a bow in hand. | 3 s | mod's own logic |
+| Gravemite (`gravemite`) | Melee hit. | — | — | — |
+| Gryphon (`gryphon`) | Melee hit that slows the target. | Leaps at the target from the ground when it is 2-4 blocks away. | 0.5 s | mod's own logic |
+| Harpy (`harpy`) | Melee hit that slows the target. | Leaps at the target from the ground when it is 2-4 blocks away; a body that starts fleeing below 25% health cannot leap. | 0.5 s | mod's own logic |
+| Wild Horse (`horse`) | Melee hit. | — | — | — |
+| Hunter (`hunter`) | Melee hit that poisons the target. | Draws the bow for a second and fires an arrow; only with a bow in hand. | 3 s | mod's own logic |
+| Kobold (`kobold`) | Melee hit that slows the target's mining. | Draws the bow for a second and fires an arrow; only with a bow in hand. | 3 s | mod's own logic |
+| Mandragora (`mandragora`) | Melee hit that slows the target and causes nausea. | — | — | — |
+| Matango (`matango`) | Melee hit. | — | — | — |
+| Mermaid (`mermaid`) | Melee hit that slows the target and its mining. | — | — | — |
+| Mimic (`mimic`) | Melee hit that inflicts Hunger. | — | — | — |
+| Minotaur (`minotaur`) | Melee hit that slows the target and its mining. | — | — | — |
+| Minotaurus (`minotaurus`) | Melee hit that slows the target and its mining. | Draws the bow for a second and fires an arrow; only with a bow in hand. | 3 s | mod's own logic |
+| Mummy (`mummy`) | Melee hit that inflicts Hunger. | — | — | — |
+| Naga (`naga`) | Melee hit that slows the target and its mining. | — | — | — |
+| Nine Tails (`nine_tails`) | Melee hit that sets the target on fire. | Fires a fireball; only while health is above 75%; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Oni (`oni`) | Melee hit that slows the target. | — | — | — |
+| Orc (`orc`) | Melee hit. | Fires a magic projectile that slows; only with a magic staff in hand; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Satyress (`satyress`) | Melee hit that slows the target. | — | — | — |
+| Shaman (`shaman`) | Melee hit that poisons the target. | Throws a splash potion of poison, only while health is above 75%. | 3 s | mod's own logic |
+| Sharko (`sharko`) | Melee hit that slows the target and its mining. | — | — | — |
+| Siren (`siren`) | Melee hit that slows the target's mining. | Draws the bow for a second and fires an arrow; only with a bow in hand. | 3 s | mod's own logic |
+| Sludge Girl (`sludge_girl`) | Melee hit that poisons and slows the target. | — | — | — |
+| Sphinx (`sphinx`) | Melee hit that slows the target and its mining. | — | — | — |
+| Sporeling (`sporeling`) | Melee hit. | — | — | — |
+| Spriggan (`spriggan`) | Melee hit. | — | — | — |
+| Succubus (`succubus`) | Melee hit that slows the target's mining and heals the body. | — | — | — |
+| Toad (`toad`) | Melee hit that poisons the target. | Leaps at the target from the ground when it is 2-4 blocks away. | 0.5 s | mod's own logic |
+| Valkyrie (`valkyrie`) | Melee hit that slows the target and its mining. | — | — | — |
+| Werecat (`werecat`) | Melee hit that slows the target and its mining. | Leaps at the target from the ground when it is 2-4 blocks away; a body that starts fleeing below 25% health cannot leap. | 0.5 s | mod's own logic |
+| Witch (`witch`) | Melee hit. | Throws a splash potion chosen by the distance and state of the target. | 3 s | mod's own logic |
+| Wither Cow (`wither_cow`) | Melee hit that withers the target. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | Melee hit. | Fires a magic projectile from its book; only with a spell book in the off hand; the next shot is ready in 1-3 seconds, later the farther the target. | 1 s | mod's own logic |
+| Yuki-Onna (`yuki_onna`) | Melee hit that slows the target. | — | — | — |
+
+A possessed witch still brews potions into your hand, but never drinks them for you. A new one appears only in an empty hand (or in place of an empty bottle), 5 seconds after the previous one is gone. A brewed potion cannot be stockpiled: it stays in the hotbar slot where it appeared until you drink it, and vanishes if you move or drop it, or leave the body. No empty bottle is left after drinking it. It flies only while a broom is in either hand; without one it walks. With the broom in your main hand no potions appear, so keep it in the off hand to get both.
+
+## Traits, inventory and food
+
+| Trait | Creatures |
+| --- | --- |
+| Do not drown | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| Fire immune | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| See underwater | `cecaelia`, `mermaid`, `sharko` |
+| Night vision | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| Hold one item | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| In the golem group | `cobble_golem`, `cobblestone_golem` |
+| Heal with raw meat | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| Heal with plant food | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| Heal with raw fish | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## Limitations
+
+- Every ability in the table was run in automated tests with the mod installed; animations and looks were not checked by eye.
+- Movement and traits are approximations chosen for the port, not copies of the mob's AI.
+- The mod is in alpha on both versions, ids may change. Merchants cannot be possessed.

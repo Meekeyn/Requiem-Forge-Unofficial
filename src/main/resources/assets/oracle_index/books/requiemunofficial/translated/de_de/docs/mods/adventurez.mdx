@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Mod-ID `adventurez`. Die Einträge gelten nur, wenn diese Mod installiert ist.
+
+Kreaturen mit Daten: **8**.
+
+## Kreaturentabelle
+
+| Kreatur | Seele / Wirt | Inventar | Sicht | Verhalten | Bewegung | Sonstiges |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | keine Gegenstände | - | - | Flug erzwungen | - |
+| `necromancer` | seelenlos | volles Inventar, Rüstung | Nachtsicht, Nachtblindheit | kostenlose Munition | - | skelettierbar |
+| `orc` | - | volles Inventar | - | - | - | - |
+| `skeleton_vanguard` | seelenlos | volles Inventar, Rüstung | Nachtsicht, Nachtblindheit | kostenlose Munition | - | skelettierbar |
+| `soul_reaper` | seelenlos | volles Inventar, Rüstung | Nachtsicht, Nachtblindheit | kostenlose Munition | - | skelettierbar |
+| `summoner` | seelenlos | volles Inventar, Rüstung | Nachtsicht, Nachtblindheit | kostenlose Munition | - | skelettierbar |
+| `the_eye` | blockiert | keine Gegenstände | - | - | - | nicht einfangbar |
+| `wither_puppet` | seelenlos | volles Inventar, keine Rüstung | Nachtsicht, Nachtblindheit | kostenlose Munition | - | skelettierbar |
+
+## Besessenheit und Seele
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Seelenlos (immer ein gültiger Wirt) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Aufgelistete Wirte (possessables) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Nie besitzbar (Sperrliste) | 1 | `the_eye` |
+
+## Inventar und Ausrüstung
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Kann einen Gegenstand halten und benutzen (item users) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Kann Rüstung tragen | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Rüstung verboten | 1 | `wither_puppet` |
+| Volles Spielerinventar | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Sicht
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Nachtsicht | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Nachtblindheit | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Verhalten
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Bögen und Armbrüste brauchen keine Munition | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Seeleneinfang
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Nicht einfangbar | 1 | `the_eye` |
+
+## Verwandlung
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Kann ein Totem der Skelettierung verwenden | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Von Nahrung und Regeln verwendete Gruppen
+
+| Tag | Gesamt | Kreaturen |
+| --- | --- | --- |
+| Untote | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Skelette | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Humanoide Skelette | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Bosse | 1 | `the_eye` |
+
+## Bewegungsprofile
+
+| Kreatur | flightMode | swimMode | walkMode | climbsWalls | phast / zappelt | gravity | inertia | fallSpeedModifier | Geschwindigkeit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## Nahrung, Heilung und Kur
+
+| Art | Datei | Wer | Was |
+| --- | --- | --- | --- |
+| healing | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

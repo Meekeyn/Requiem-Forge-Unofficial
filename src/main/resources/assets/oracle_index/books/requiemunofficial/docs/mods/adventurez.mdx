@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Mod id `adventurez`. Entries apply only when this mod is installed.
+
+Creatures with data: **8**.
+
+## Creature table
+
+| Creature | Soul / host | Inventory | Vision | Behaviour | Movement | Other |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | no items | - | - | flight forced | - |
+| `necromancer` | soulless | full inventory, armor | night vision, night blind | free ammo | - | skeletonizable |
+| `orc` | - | full inventory | - | - | - | - |
+| `skeleton_vanguard` | soulless | full inventory, armor | night vision, night blind | free ammo | - | skeletonizable |
+| `soul_reaper` | soulless | full inventory, armor | night vision, night blind | free ammo | - | skeletonizable |
+| `summoner` | soulless | full inventory, armor | night vision, night blind | free ammo | - | skeletonizable |
+| `the_eye` | blocked | no items | - | - | - | cannot be captured |
+| `wither_puppet` | soulless | full inventory, no armor | night vision, night blind | free ammo | - | skeletonizable |
+
+## Possession and soul
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Soulless (always a valid host) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Listed hosts (possessables) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Never possessable (blacklist) | 1 | `the_eye` |
+
+## Inventory and equipment
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Can hold and use an item (item users) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Can wear armor | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Armor forbidden | 1 | `wither_puppet` |
+| Full player inventory | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Vision
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Night vision | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Night blindness | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Behaviour
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Bows and crossbows need no ammo | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Soul capture
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Cannot be captured | 1 | `the_eye` |
+
+## Transformation
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Can use a Totem of Skeletonization | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## Groups used by diets and rules
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Undead | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Skeletons | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Humanoid skeletons | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| Bosses | 1 | `the_eye` |
+
+## Movement profiles
+
+| Creature | flightMode | swimMode | walkMode | climbsWalls | phases / flops | gravity | inertia | fallSpeedModifier | speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## Food, healing and cure
+
+| Kind | File | Who | What |
+| --- | --- | --- | --- |
+| healing | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

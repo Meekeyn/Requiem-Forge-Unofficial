@@ -1,0 +1,46 @@
+---
+title: "Pachete de date: prezentare generală"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# Pachete de date: prezentare generală
+
+Requiem este bazat pe date. Tot ce urmează poate fi schimbat cu un pachet de date obișnuit (`data/<namespace>/...`), fără cod Java. Pachetele se reîncarcă cu `/reload`.
+
+## Ce este generic și ce este specific Requiem
+
+Rețetele, tabelele de pradă, realizările, tipurile de daune și generarea lumii folosesc formatele normale Minecraft. Modul își livrează propriile intrări pentru ele, iar tu le poți suprascrie sau extinde ca la orice mod:
+
+| Folder | Conținut |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | Rețete de tachylit și rețete de ritual Bewitchment. |
+| `loot_table/blocks`, `loot_table/entities` | Prada blocurilor, a Funerarului și a mobilor vindecați. |
+| `advancement/requiem` | Opt realizări: `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`. |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`. |
+| `worldgen/*`, `structure` | Structurile obeliscurilor abandonate și etichetele de biom `has_structure/derelict_obelisk`. |
+
+## Date specifice Requiem
+
+Acestea există doar în acest mod și sunt adevărata suprafață de configurare:
+
+| Pagină | Folder sau fișier | Controlează |
+| --- | --- | --- |
+| [Abilități](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Ce pot face sufletele și gazdele. |
+| [Etichete](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Ce mobi sunt gazde, care poartă obiecte, diete, vedere, blocurile obeliscului. |
+| [Obiecte pentru mobi](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Ce mănâncă mobii posedați, cu ce se vindecă și cum sunt vindecați mort-viii. |
+| [Reînvieri](resurrections.mdx) | `requiem_resurrections` | Cum devine o rămășiță pe moarte un zombi, husk, înecat sau schelet. |
+| [Mobilitatea entităților](mobility.mdx) | `entity_mobility.json` | Zborul, înotul, cățăratul și gravitația gazdelor. |
+| [Pradă și predicate](loot.mdx) | `loot_table/requiem/possession`, condiții de pradă, predicate | Prada în timpul posedării, condiții personalizate. |
+
+## Spații de nume
+
+În pachetul tău poți scrie oricare dintre spațiile de nume. Etichetele modului din `requiemunofficial:` le includ pe cele corespunzătoare din `requiem:`, deci un pachet scris pentru Requiem original continuă să funcționeze. Vezi [Diferențe](../differences.mdx).
+
+Intrările opționale se scriu ca `{ "id": "othermod:mob", "required": false }`, astfel încât pachetul să nu eșueze când celălalt mod lipsește.
+
+## Reguli practice
+
+- Preferă adăugarea la o etichetă în locul înlocuirii ei. Folosește `"replace": false`.
+- Câștigă `priority` mai mare. Valoarea implicită este 100 pentru majoritatea fișierelor.
+- Tot ce este aici se citește pe server, cu excepția vederii, shaderelor și tooltipurilor, care se citesc pe client.

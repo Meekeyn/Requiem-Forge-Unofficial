@@ -1,0 +1,62 @@
+---
+title: "빙의와 숙주"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# 빙의와 숙주
+
+방랑자 상태에서 몹을 우클릭하면 그 몹을 차지하려고 시도합니다. 사용할 수 있는 숙주에는 영혼 아이콘이 표시됩니다.
+
+![하트 대신 표시되는 숙주의 체력](@requiemunofficial:possessed_hud){center width=400}
+
+## 차지할 수 있는 몸
+
+다음 조건을 모두 만족하면 대상으로 인정됩니다.
+
+1. 당신은 방랑자이고, 이미 빙의 중이 아니며, 빙의를 막는 속죄 상태가 아닙니다.
+2. 대상은 살아 있고, 플레이어가 아니며, 탑승자가 없습니다.
+3. 대상이 태그 `requiemunofficial:possession/possession_blacklist`(보스, 유령, 장의사)에 **속하지 않습니다**.
+4. 대상은 **영혼이 없습니다**. 태그 `requiemunofficial:possession/soulless`(좀비, 스켈레톤, 골렘, 팬텀, 조글린)에 속하거나, [빈 영혼 그릇](vessels.mdx) 또는 `/requiem soul remove`로 영혼이 제거된 상태여야 합니다.
+5. 다른 누군가가 이미 빙의 중이지 않습니다.
+
+영혼이 있는 대상은 모두 *"영혼이 있음"* 메시지와 함께 실패합니다. 모드 몹도 사용할 수 있는 이유가 이것입니다. 영혼만 제거하면 살아 있는 어떤 몹이든 숙주가 될 수 있습니다. 태그 `possession/possessables`는 숙주로 의도된 몹을 나열하지만, 이 규칙에서는 이미 영혼이 없는 대상을 막지 않습니다(원작 문서에도 같은 내용이 있으며, Pandemonium이 설치되어 있으면 관련이 없습니다).
+
+플레이어에게는 빙의할 수 없습니다. 영혼을 제거하기 전에 엔더맨에게 빙의를 시도하면 엔더맨이 순간이동하며 당신도 함께 끌려갑니다.
+
+![조준점에 표시되는 빙의 아이콘](@requiemunofficial:vagrant_possess){center width=400}
+
+## 이동과 전투
+
+빙의한 몹은 더 느리고, 자연 회복이 없으며, 휩쓸기 공격을 할 수 없고, 잠을 잘 수 없습니다(주민, 고양이, 여우는 예외). 공격은 숙주 고유의 동작을 따릅니다. 크리퍼는 공격하면 점화되고, 셜커는 조준점에 대상이 없을 때 가장 가까운 대상을 자동으로 조준합니다. 이동의 특이점(비행, 수영, 벽 오르기, 중력)은 [개체 이동성](datapacks/mobility.mdx)에서 정해집니다.
+
+빙의한 몹은 처치가 플레이어의 공으로 인정되지 않으므로 전투 경험치와 희귀 드롭을 얻지 못합니다. **인간성 I** 무기는 경험치 없이 희귀 드롭을 허용하고, **인간성 II**는 경험치도 허용합니다.
+
+## 감지
+
+적대적인 몹은 빙의된 숙주를 알아채고 공격할 수 있습니다. 게임 규칙 `requiem:possessionDetection`은 `DISABLED`, `NORMAL`(기본값), `HARD` 중 하나입니다.
+
+## 허기와 식단
+
+빙의한 몹은 대개 허기 바를 쓰지 않습니다. 일반 허기 바는 태그 `behavior/regular_eaters`(인간과 피글린)가 사용합니다. 식단은 제한됩니다.
+
+| 몹 그룹 | 먹는 것 |
+| --- | --- |
+| 주민 | 채식 음식과 구운 음식 |
+| 일리저 | 고기 기반 음식과 구운 음식 |
+| 마녀 | 버섯과 "터무니없는" 음식, 구운 음식 |
+| 피글린 | 돼지고기와 황금 음식 |
+
+특수 음식([몹 아이템](datapacks/mob-items.mdx)에서 설정): 좀비는 날고기와 좀비 간식을 먹고, 드라운드는 날생선과 드라운드의 별미를 먹습니다. 스켈레톤은 뼈로 뼈 의수족(하트 2칸 회복)을, 우유로 칼슘 가득을 사용하며, 여우는 열매로 회복합니다.
+
+## 인벤토리
+
+숙주가 가질 수 있는 것은 태그에 따라 달라집니다. `inventory/item_users`(손에 든 아이템 하나), `inventory/armor_users`, `inventory/inventory_carriers`(인벤토리 전체), `inventory/hotbar_carriers`, `inventory/supercrafters`(휴대용 3x3 제작), `inventory/armor_banned`가 있습니다. 게임 규칙 `requiem:possessionKeepInventory`(`NEVER`, `LIVING`, `ALWAYS`)는 영혼이 떠날 때 인벤토리를 유지할지 정합니다.
+
+## 시야
+
+일부 숙주는 다르게 봅니다. `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`가 있으며 이를 위한 셰이더가 포함되어 있습니다.
+
+## 숙주에서 나오기
+
+해방이 있으면 분리 키(`,`)로 나올 수 있고, 마찰 없는 숙주에서는 언제든 나올 수 있습니다. 포팅판은 어디서든 나올 수 있는 선택적 키를 추가합니다([차이점](differences.mdx) 참고).

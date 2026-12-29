@@ -1,0 +1,39 @@
+---
+title: "데이터 팩: 개체 이동성"
+icon: minecraft:feather
+related_items: []
+---
+
+# 데이터 팩: 개체 이동성
+
+파일: `data/requiem/entity_mobility.json`(포팅판은 `data/requiemunofficial/entity_mobility.json`도 읽습니다). 개체 유형 id마다 객체 하나이며 모든 필드는 선택 사항입니다. 빙의한 몹이 어떻게 움직이는지를 설명합니다.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| 필드 | 값 | 의미 |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | 숙주가 나는지 여부입니다. `UNSPECIFIED`는 자동 감지를 뜻합니다. |
+| `swimMode` | 위와 같고, `FLOATING`(슬라임과 마그마 큐브가 사용) 추가 | 숙주가 헤엄치는지 여부입니다. |
+| `flopsOnLand` | true/false | 물 밖의 물고기처럼 저절로 뜁니다. |
+| `climbsWalls` | true/false | 거미처럼 벽을 오릅니다. |
+| `phasesThroughWalls` | true/false | 벡스처럼 벽을 통과합니다. |
+| `gravity` | 실수 | 매 틱 수직 속도에서 빼는 값입니다. 음수도 가능합니다. |
+| `fallSpeedModifier` | 실수 | 떨어지는 동안 수직 속도에 곱하는 값입니다. |
+| `walkSpeedModifier` | 실수 | 곱셈 방식의 속도 속성 보정치이며, 음수면 느려집니다. |
+| `landedSpeedModifier`, `waterSpeedModifier` | 실수 | 땅 위나 물속에서의 속도 보정치입니다(포팅판 데이터에서는 물 몹에 사용). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY`는 깡충깡충 뛰며 움직입니다(토끼, 마그마 큐브). |
+| `inertia` | 0에서 1 | 1이면 방향과 속도가 절대 바뀌지 않습니다. |
+| `required` | true/false | 일부 포함된 항목에 있으며, 포팅판은 무시합니다. |
+
+포함된 파일에는 Alex's Mobs 생물을 포함해 172개의 항목이 있습니다. 자신의 몹 id를 새 키로 추가하세요. 여러 팩이 같은 몹을 정의하면 나중 팩이 그 몹의 항목 전체를 대체하며, 필드는 병합되지 않습니다.

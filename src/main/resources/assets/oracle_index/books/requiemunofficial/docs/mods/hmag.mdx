@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Mod id `hmag`. Optional; see [versions and links](supported.mdx). Creatures are shown by registry id.
+
+## Possession
+
+| Group | Creatures |
+| --- | --- |
+| Possessable right away (soulless) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Possessable after removing the soul | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| Cannot be possessed or captured | - |
+
+A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
+
+## Movement
+
+| Movement | Creatures |
+| --- | --- |
+| always flies | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| falls slowly, no fall damage | `harpy` |
+| water creature, flops on land | `savagefang` |
+| swims | `drowned_girl`, `swamper` |
+| floats | `melty_monster` |
+| hops | `slime_girl`, `magical_slime`, `jiangshi` |
+| heavy (more inertia) | `ogre`, `giant_mummy` |
+
+## Abilities
+
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
+
+**Status:** keys run the mod's own mechanics with its conditions (age, health, time of day, item in hand, target distance); when a condition is not met, a hint appears on screen. A creature with no such mechanic in the mod has no ability of its own. Checked by automated server tests; in game only the dragon breath has been confirmed by hand. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+
+**No ability of their own:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| Creature | Attack key | Ability key | Cooldown | How it is made |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | Melee hit; on Normal and Hard it also causes poison and weakness and slowness. | Throws 1-3 poison seeds at a mob within 9 blocks; on Normal and Hard they burst into poison, weakness and slowness. | 3 s | mod's own logic |
+| Banshee (`banshee`) | Melee hit; on Normal and Hard it also causes hunger and weakness. | Charges at the mob you aim at (up to 24 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Catoblepas (`catoblepas`) | Melee hit; on Normal and Hard it also causes blindness and slowness. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Starts or stops the fuse; the explosion destroys the body. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Melee hit; on Normal and Hard it also causes hunger and slowness and mining fatigue. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Dodomeki (`dodomeki`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Dogu (`dogu`) | Melee hit; on Normal and Hard it also causes slowness and mining fatigue. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Melee hit. | Throws a trident at a mob within 10 blocks without losing it; only with a trident in the main hand. | 2 s | mod's own logic |
+| Dullahan (`dullahan`) | Melee hit; on Normal and Hard it also causes weakness. | — | — | — |
+| Dyssomnia (`dyssomnia`) | After 1.5 seconds shoots a magic bullet at a mob within 24 blocks; on Normal and Hard it blinds. | With a target within 16 blocks, summons 1-2 allied phantoms (1-3 on Hard); not in daylight under open sky and not while a phantom is within 32 blocks. | 2.5 s | mod's own logic |
+| Ender Executor (`ender_executor`) | Melee hit. | Holds a magic beam on a mob within 24 blocks; it deals damage after 2 seconds if the target stays in sight. Normal and Hard only. | 2.75 s | mod's own logic |
+| Fortress Keeper (`fortress_keeper`) | Melee hit; on Normal and Hard it also causes slowness. | Aims for a second, then shoots an explosive magma bullet at a mob within 9 blocks. | 3 s | mod's own logic |
+| Ghastly Seeker (`ghastly_seeker`) | Weak melee hit (1 damage). | Charges for a second, then shoots an explosive fireball at a mob within 24 blocks. | 3.5 s | mod's own logic |
+| Ghost (`ghost`) | Melee hit. | Charges at the mob you aim at (up to 32 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Giant Mummy (`giant_mummy`) | Melee hit; on Normal and Hard it also causes hunger and slowness. | — | — | — |
+| Glaryad (`glaryad`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Harpy (`harpy`) | Melee hit. | Leaps at the mob you aim at, 2 to 7 blocks away; only from the ground. The leap itself deals no damage. | 1.2 s | mod's own logic |
+| Hornet (`hornet`) | Melee hit; on Normal and Hard it also causes poison. | Charges at the mob you aim at (up to 24 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Husk Girl (`husk_girl`) | Melee hit; with an empty hand it can also cause hunger. | — | — | — |
+| Imp (`imp`) | Melee hit; on Normal and Hard it also causes mining fatigue and weakness. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Melee hit. | Throws a volley of 3-5 hard snowballs at a mob within 15 blocks. | 2 s | mod's own logic |
+| Jiangshi (`jiangshi`) | Melee hit; on Normal and Hard it also causes poison. | Leaps at the mob you aim at, 2 to 8 blocks away; only from the ground. The leap itself deals no damage. | 0.6 s | mod's own logic |
+| Kasha (`kasha`) | Melee hit; on Normal and Hard it also sets the target on fire. | Leaps at the mob you aim at, 2 to 4 blocks away; only from the ground. The leap itself deals no damage. | 0.25 s | mod's own logic |
+| Kobold (`kobold`) | Melee hit; on Normal and Hard it also causes mining fatigue. | — | — | — |
+| Lich (`lich`) | Shoots a magic bullet at a mob within 15 blocks; on Normal and Hard it causes weakness. | With a target closer than 7.5 blocks tries to summon 3 allied vexes; a failed attempt fires a magic bullet. Not while 3 vexes are within 16 blocks. | 2 s | mod's own logic |
+| Magical Slime (`magical_slime`) | Melee hit. | — | — | — |
+| Melty Monster (`melty_monster`) | Melee hit. | Shoots a small fireball at a mob within 8 blocks. | 2 s | mod's own logic |
+| Monolith (`monolith`) | Charges for a second, then holds a beam on a mob 2-15 blocks away; it deals damage after 3 seconds if the target stays in sight, on Normal and Hard with weakness, slowness or mining fatigue. | With a target within 3 blocks, roars after a second: damages and throws back everything nearby; on Normal and Hard also blinds, slows, weakens and tires. | 1.5 s | mod's own logic |
+| Necrostalker (`necrotic_reaper`) | Melee hit; on Normal and Hard it also causes slowness. | — | — | — |
+| Nightwalker (`nightwalker`) | Melee hit. | Shoots a magic bullet at a mob within 6 blocks; on Normal and Hard it causes mining fatigue. | 3 s | mod's own logic |
+| Ogre (`ogre`) | Melee hit; on Normal and Hard it also causes slowness. | Smashes some of the softer blocks around it. Normal and Hard only, and only if mob griefing is allowed. | 0.6 s | mod's own logic |
+| Redcap (`redcap`) | Melee hit. | — | — | — |
+| Savagefang (`savagefang`) | Melee hit. | — | — | — |
+| Scorpion (`scorpion`) | Melee hit; on Normal and Hard it also causes poison. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Melee hit. | — | — | — |
+| Slime Girl (`slime_girl`) | Melee hit; on Normal and Hard it also causes slowness. | Leaps at the mob you aim at, 2 to 6 blocks away; only from the ground. The leap itself deals no damage. | 0.3 s | mod's own logic |
+| Snow Canine (`snow_canine`) | Melee hit. | Leaps at the mob you aim at, 2 to 5 blocks away; only from the ground. The leap itself deals no damage. | 0.4 s | mod's own logic |
+| Spider's Nest (`spider_nest`) | Melee hit; on Normal and Hard it also causes poison and slowness. | With a target within 10 blocks, releases 1-2 allied cave spiders after a second; not while 6 cave spiders are within 12 blocks. | 7.5 s | mod's own logic |
+| Stray Girl (`stray_girl`) | Melee hit. | — | — | — |
+| Swamper (`swamper`) | Melee hit; on Normal and Hard it also causes poison and slowness. | Spits blinding ink at a mob within 8 blocks. | 3 s | mod's own logic |
+| Wither Ghost (`wither_ghost`) | Melee hit that causes wither. | Charges at the mob you aim at (up to 32 blocks, line of sight needed) and hits it on contact. | 1 s | mod's own logic |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Melee hit that causes wither. | — | — | — |
+| Zombie Girl (`zombie_girl`) | Melee hit. | — | — | — |
+
+## Traits, inventory and food
+
+| Trait | Creatures |
+| --- | --- |
+| Do not drown | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Fire immune | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Hurt by water | `ender_executor`, `melty_monster`, `kasha` |
+| See underwater | `drowned_girl`, `savagefang`, `swamper` |
+| Night vision | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Hold one item | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Humanoid zombies: full inventory, armor | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Humanoid skeletons: full inventory, armor, free arrows | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Heal with raw meat | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Heal with plant food | `hornet`, `catoblepas`, `glaryad` |
+| Heal with raw fish | `swamper`, `kasha` |
+
+## Limitations
+
+- Each ability in the table was run in automated server tests with the original mod 9.0.39 (Forge 1.20.1).
+- Animations and visuals have not been checked on a client.
+- Movement and traits are approximations chosen for the port, not copies of the mob's AI.
+- Another build or port may use other ids; then none of this applies.

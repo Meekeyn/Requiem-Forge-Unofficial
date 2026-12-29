@@ -1,0 +1,92 @@
+---
+title: "数据包：生物物品"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# 数据包：生物物品
+
+文件夹：`data/<namespace>/requiem/mob_items/{diets,healing,cure}`。每个文件是一项覆盖。
+
+通用字段：
+
+| 字段 | 含义 |
+| --- | --- |
+| `schema_version` | 当前文件为 `1`，旧版布局为 `0`。 |
+| `priority` | 数值越高越优先。默认 100。 |
+| `enabled` | 默认为 true。 |
+| `tooltip` | 可选的文本组件，显示在物品上。 |
+| `mob` | 实体谓词：被附身的生物。可以使用带 `#tag` 的 `type`，或移植版谓词 `requiemunofficial:can_be_cured`。 |
+| `override` | 具体行为，见下文。 |
+
+`override.type` 可以写作 `requiemunofficial:<name>` 或 `requiem:<name>`。
+
+## diet
+
+生物可以吃什么（所有匹配的饮食会合并）：
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food` 是一个物品谓词。可选的 `filter`：`none` 或 `remove_harmful_effects`。
+
+## healing
+
+用于治疗的特殊物品。`usage` 为 `eat_to_heal` 或 `replace_bone`（骷髅替换骨头，回复 2 颗心）。
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time` 的单位是刻，`cooldown` 的单位也是刻。
+
+## cure
+
+亡灵如何被治愈。当宿主处于虚弱状态时使用试剂：
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+物品标签 `undead_cures` 包含金苹果。文件 `undead_cure_catalyst.json` 和 `undead_cure_catalyst_long.json` 使用 schema 0，以允许虚弱药水作为催化剂。
+
+## 附带的文件
+
+| 文件夹 | 文件 |
+| --- | --- |
+| `diets` | `illager_diet`、`mushroom_diet`、`piglin_diet`、`piglin_diet_always_edible`、`villager_base_diet`、`villager_diet`、`witch_diet`、`witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`、`alexsmobs_raw_fish`、`alexsmobs_raw_meat`、`bony_prosthesis`、`drowned_delicacy`、`enderman_pearl`、`foxy_berry`、`zombie_snack` |
+| `cure` | `undead_cure`、`undead_cure_catalyst`、`undead_cure_catalyst_long` |
+
+要为你自己模组的生物添加食物，请复制一个 diet 文件，将 `mob.type` 改为你的标签，并将 `food` 改为你的物品标签。

@@ -1,0 +1,26 @@
+---
+title: "Obeliscuri"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# Obeliscuri
+
+Un obelisc este o coloană de pietre runice într-un cadru de tachylit.
+
+1. **Miez**: un pătrat de pietre runice, lat de 1 până la 5 blocuri și înalt de până la 20. Blocurile trebuie să fie în eticheta `requiemunofficial:obelisk/core`.
+2. **Bază și capac**: un inel de blocuri de cadru la un bloc în afara miezului, sub primul strat și deasupra ultimului. Blocurile sunt în `requiemunofficial:obelisk/frame` (tachylit, tachylit cizelat, pilon, răzuit).
+3. **Colțurile cadrului**: un bloc de cadru în fiecare colț exterior, pe fiecare strat al miezului.
+
+Fiecare strat al miezului trebuie să folosească un singur tip de piatră runică. Un strat complet adaugă un nivel din acea rună, până la maximul runei. Pietrele runice simple de tachylit nu adaugă nimic.
+
+> [!TIP]
+> Cu Universal Multiblock Viewer instalat, deschide ghidul *Obelisc* din JEI/EMI pentru un model 3D cu o variantă mică și una mare.
+
+## Energie
+
+Implicit, un obelisc extrage energie din nisipul sau pământul sufletelor din jurul lui (configurarea `obeliskRequireSoulBlocks`). Efectele pietrelor runice durează un timp de bază plus bonusuri pentru lățime și nivelul runei (vezi [configurare](commands.mdx)). Un obelisc activ absoarbe vasele de suflet pline și stochează energia, pe care o consumă ritualurile. Piatra runică a *Fisurii* deschide ecranul fisurii cu stabilitatea, energia stocată și starea ritualului.
+
+## Obeliscuri abandonate
+
+Obeliscuri în ruină (8 variante de structură) se generează în lume. Minarea Tachylitului abandonat poate lăsa Vase de suflet sparte. Locul în care apar este controlat de etichetele de biom din `tags/worldgen/biome/has_structure`.

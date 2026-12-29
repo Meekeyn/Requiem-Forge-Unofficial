@@ -1,0 +1,91 @@
+---
+title: "Pachete de date: reînvieri și scheletizare"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# Pachete de date: reînvieri și scheletizare
+
+Folder: `data/<namespace>/requiem_resurrections/`. Fiecare fișier descrie **o modalitate prin care o rămășiță pe moarte își poate păstra corpul**. Când jucătorul moare, modul testează fișierele începând de la cel cu `priority` cea mai mare și aplică primul care se potrivește. Rezultatul este un corp nou de tipul `entity` dat, iar sufletul rămâne înăuntru cu inventarul său.
+
+## Câmpuri
+
+| Câmp | Semnificație |
+| --- | --- |
+| `schema_version` | Trebuie să fie `0`. |
+| `priority` | Mai mare mai întâi. Implicit 100. |
+| `killing_blow` | Predicat de daune: lista `tags` cu `id` și `expected`, sau `direct_entity` cu un `type` de entitate (etichetă permisă). |
+| `player` | Predicat de entitate pentru jucătorul care moare: `location` (`dimension`, `light`, `requiemunofficial:biome_tag`), `effects`. |
+| `special_conditions` | Teste suplimentare, precum `head_in_sand`. |
+| `possessed` | Predicat de entitate pentru gazdă dacă jucătorul poseda (`type`, `effects`). Fără el, regula se aplică doar când nu posedă. |
+| `consumable` | Lista `items`. Unul este consumat din inventar la succes (un totem). |
+| `entity` | `type` al corpului nou, `nbt` opțional. |
+
+O regulă cu `consumable` sau `possessed` este o **regulă de totem**, altfel este o **regulă de moarte**.
+
+## Reguli livrate
+
+| Fișier | Condiție | Rezultat |
+| --- | --- | --- |
+| `zombie` | Ucis de un mob `zombies`, lumină 8 sau mai mică | Zombi |
+| `drowned` | Înecat într-un biom de ocean, lumină 10 sau mai mică | Înecat |
+| `husk` | Sufocare, cap în nisip | Husk |
+| `wither_skeleton` | Lavă în Nether | Schelet Wither |
+| `totem_of_skeletonization` | Totem în inventar | Schelet |
+| `totem_of_skeletonization_wither` | Totem și efectul Wither | Schelet Wither |
+| `possessed_totem_of_skeletonization` | Posedarea unui mob scheletizabil și un totem | Schelet |
+| `possessed_totem_of_skeletonization_wither` | La fel, cu Wither pe gazdă | Schelet Wither |
+
+Exemple:
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## Scheletizarea în detaliu
+
+**Totemul scheletizării** este o variantă a Totemului nemuririi. Dacă o rămășiță ar muri cu el în inventar (sau în timp ce posedă un corp aflat în eticheta `transformation/skeletonizable`), totemul este consumat, iar sufletul este plasat într-un schelet. Dacă efectul Wither este activ, devine Schelet Wither.
+
+Mecanici înrudite:
+
+- **Eticheta `transformation/skeletonizable`** limitează gazdele care pot folosi totemul: zombi umanoizi, schelete umanoide, oameni și piglini.
+- **Eticheta `transformation/replaceable_skeletons`**: un Schelet Wither posedat care folosește Proteza osoasă se transformă încet într-un schelet obișnuit (își lasă capul cu șansa de 1 la 5).
+- **Ritualurile de descompunere** (vezi [Pietre runice](../runestones.mdx)) transformă zombii umanoizi în schelete și scheletele umanoide în zombi la o Fisură, folosind etichetele `humanoid_zombies` și `humanoid_skeletons`.
+- Alegerea tipului de schelet: înecații devin stray, mobii asemănători piglinilor devin schelete Wither, orice altceva devine schelet. Invers, stray devin înecați, scheletele Wither devin piglini zombificați, ceilalți devin zombi.
+- Convertirea unui mob posedat în maniera vanilla (zombi în înecat, schelet în stray, piglin în piglin zombificat, hoglin în zoglin) mută posedarea asupra rezultatului.
+
+Totemul scheletizării nu are rețetă de creare în original, iar această portare nu include niciuna. Oferă-l cu o comandă, un tabel de pradă sau propria ta rețetă.
+
+## Potrivirea nu folosește regex
+
+Tipurile de entitate din aceste fișiere se potrivesc după id exact sau `#tag`. Această portare nu folosește expresii regulate în fișierele de date. Pentru a potrivi mulți mobi, pune-i într-o etichetă.

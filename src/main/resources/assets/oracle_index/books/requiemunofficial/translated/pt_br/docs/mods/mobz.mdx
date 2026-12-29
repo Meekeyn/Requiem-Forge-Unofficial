@@ -1,0 +1,118 @@
+---
+title: "MobZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# MobZ
+
+Id do mod `mobz`. As entradas só se aplicam quando este mod está instalado.
+
+Criaturas com dados: **33**.
+
+## Tabela de criaturas
+
+| Criatura | Alma / hospedeiro | Inventário | Visão | Comportamento | Movimento | Outros |
+| --- | --- | --- | --- | --- | --- | --- |
+| `archer2_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `archer_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `armored_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | - | - | esqueletizável |
+| `bigboss_entity` | bloqueado | sem itens | - | - | - | não pode ser capturado |
+| `boss_entity` | bloqueado | sem itens | - | - | - | não pode ser capturado |
+| `dwarf_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `enderzombie_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | - | - | esqueletizável |
+| `fast_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | - | - | esqueletizável |
+| `friend_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `frost_entity` | - | sem itens | - | - | voo forçado | - |
+| `fulliron_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `gchicken_entity` | - | sem itens | - | - | - | - |
+| `illusioner_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `islandking_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `islandknightnormal_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `islandknightspecial2_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `islandknightspecial_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `islandvex_entity` | - | sem itens | - | - | voo forçado, atravessa paredes | - |
+| `knight2_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `knight3_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `knight4_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `knight5_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `knight_entity` | - | inventário completo, armadura | - | fome normal | - | esqueletizável |
+| `mage2_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `mage_entity` | - | inventário completo | - | fome normal | - | esqueletizável |
+| `pillagerboss_entity` | bloqueado | sem itens | - | - | - | não pode ser capturado |
+| `skeli1_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | munição grátis | - | esqueletizável |
+| `skeli2_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | munição grátis | - | esqueletizável |
+| `skeli3_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | munição grátis | - | esqueletizável |
+| `skeli4_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | munição grátis | - | esqueletizável |
+| `smallzombie_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | - | - | esqueletizável |
+| `tank_entity` | sem alma | inventário completo, armadura | visão noturna, cegueira noturna | - | - | esqueletizável |
+| `test_entity` | bloqueado | sem itens | - | - | - | não pode ser capturado |
+
+## Possessão e alma
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Sem alma (sempre um hospedeiro válido) | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Hospedeiros listados (possuíveis) | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Nunca possuíveis (lista negra) | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## Inventário e equipamento
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Podem segurar e usar um item (usuários de itens) | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Podem vestir armadura | 16 | `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Inventário completo de jogador | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## Visão
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Visão noturna | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Cegueira noturna | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## Comportamento
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Barra de fome normal | 17 | `archer2_entity`, `archer_entity`, `dwarf_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity` |
+| Arcos e bestas não precisam de munição | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+
+## Captura de alma
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Não podem ser capturados | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## Transformação
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Podem usar um Totem de esqueletização | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## Grupos usados por dietas e regras
+
+| Tag | Total | Criaturas |
+| --- | --- | --- |
+| Mortos-vivos | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| Zumbis | 5 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` |
+| Zumbis humanoides | 5 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` |
+| Esqueletos | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+| Esqueletos humanoides | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+| Humanos | 17 | `archer2_entity`, `archer_entity`, `dwarf_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity` |
+| Chefes | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## Perfis de movimento
+
+| Criatura | flightMode | swimMode | walkMode | climbsWalls | atravessa / se debate | gravity | inertia | fallSpeedModifier | velocidade |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `frost_entity` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+| `gchicken_entity` | - | - | - | - | - | - | - | 0.6 | - |
+| `islandvex_entity` | FORCED | - | - | - | sim | - | - | - | - |
+
+## Comida, regeneração e cura
+
+| Tipo | Arquivo | Quem | O quê |
+| --- | --- | --- | --- |
+| regeneração | `bony_prosthesis` | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` | `#requiemunofficial:bones` (replace_bone) |
+| regeneração | `zombie_snack` | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` | `#requiemunofficial:raw_meats` (eat_to_heal) |

@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     "#requiemunofficial:humanoid_zombies",
-    "minecraft:zombie_horse"
+    "minecraft:zombie_horse",
+    {"id": "born_in_chaos_v1:decaying_zombie", "required": false},
+    {"id": "born_in_chaos_v1:decaying_zombie_not_despawn", "required": false},
+    {"id": "born_in_chaos_v1:barrel_zombie", "required": false},
+    {"id": "born_in_chaos_v1:zombie_clown", "required": false},
+    {"id": "born_in_chaos_v1:zombie_clown_not_despawn", "required": false},
+    {"id": "born_in_chaos_v1:zombie_fisherman", "required": false},
+    {"id": "born_in_chaos_v1:zombie_lumberjack", "required": false},
+    {"id": "born_in_chaos_v1:zombie_bruiser", "required": false}
   ]
 }
 

@@ -12,6 +12,9 @@
     {"id": "mobz:armored_entity", "required": false},
     {"id": "mobz:smallzombie_entity", "required": false},
     {"id": "mobz:fast_entity", "required": false},
-    {"id": "biomemakeover:decayed", "required": false}
+    {"id": "biomemakeover:decayed", "required": false},
+    {"id": "hmag:zombie_girl", "required": false},
+    {"id": "hmag:husk_girl", "required": false},
+    {"id": "hmag:drowned_girl", "required": false}
   ]
 }

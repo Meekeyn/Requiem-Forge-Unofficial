@@ -1,0 +1,56 @@
+---
+title: "数据包：战利品、谓词与触发条件"
+icon: minecraft:chest
+related_items: []
+---
+
+# 数据包：战利品、谓词与触发条件
+
+## 附身战利品表
+
+路径：`data/<namespace>/loot_table/requiem/possession/<mob_id>.json`，其中命名空间和 id 取自该生物（骷髅为：`data/minecraft/loot_table/requiem/possession/skeleton.json`）。该表会在**玩家第一次附身该身体时掷出一次**，物品会进入玩家的物品栏（若已满则掉落）。标准示例是骷髅给予 1 到 5 支箭。战利品上下文提供 `this_entity`（宿主）和 `origin`，因此下面的条件均可使用。随后该身体会被标记为曾被附身，该标记在转化后依然保留。
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## 战利品条件
+
+| 条件 | 字段 |
+| --- | --- |
+| `requiem:host` | `entity`、`predicate`：检测被附身的生物。 |
+| `requiem:possessor` | `entity`、`predicate`：检测附身的玩家。 |
+| `requiem:bound_shell` | `entity`、`predicate`（`distance`、`location`、`entity`）：检测游魂玩家所绑定的躯壳。 |
+| `requiem:rift_mortician` | `entity`：唤魂师是否由裂隙生成。 |
+
+`entity` 取值为 `this`、`killer`、`killer_player`、`direct_killer` 之一。移植版也提供 `requiemunofficial:` 别名。
+
+## 谓词
+
+- 实体谓词 `requiem:can_be_cured`（移植版：`requiemunofficial:can_be_cured`）：true 或 false。
+- 实体谓词 `requiem:health_fraction`：生命值占最大生命值的比例，范围 0 到 1。
+- 物品谓词 `requiem:food`：`hunger`、`saturation_modifier`（范围）、`meat`、`always_edible`、`snack`（布尔值）。
+- 命令谓词：`requiem:live_shell`、`requiem:possessing`、`requiem:possessed`。选择器参数 `requiem:possessor`。
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## 进度触发器
+
+模组添加了自己的触发条件供其进度使用，例如被附身的生物击中某物、被附身的实体发生转化（包括治愈）以及见证裂隙时。你可以在自己的进度中使用以模组 id 注册的触发条件。
+
+## 伤害类型
+
+`mortal_dysmorphia` 和 `attrition_hardcore_death` 是伤害类型；标签 `is_suffocation`、`is_drowning`、`is_lava` 存在于模组的伤害标签中，并被复活规则使用。

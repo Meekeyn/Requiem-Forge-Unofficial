@@ -2,6 +2,7 @@ package ua.meekeyn.requiemunofficial.common.soul;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.Mob;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -124,7 +125,9 @@ public final class EntitySoulManager {
     }
 
     private static void freezeIfInert(LivingEntity entity) {
-        if (!isInertSoullessBody(entity) || entity.getPersistentData().getBoolean(POSSESSED)) {
+        // Гравець керує собою сам: заморожене тіло щотіку повертало б йому старий поворот, і сервер
+        // (а з ним дихання дракона та частини його тіла) дивився б в один бік.
+        if (entity instanceof Player || !isInertSoullessBody(entity) || entity.getPersistentData().getBoolean(POSSESSED)) {
             return;
         }
         stopSoullessBodyActivity(entity);
@@ -140,7 +143,7 @@ public final class EntitySoulManager {
     }
 
     private static void immobilizeSoullessBody(LivingEntity entity) {
-        if (entity.getPersistentData().getBoolean(POSSESSED)) {
+        if (entity instanceof Player || entity.getPersistentData().getBoolean(POSSESSED)) {
             return;
         }
         entity.getPersistentData().putBoolean(INERT_APPLIED, true);

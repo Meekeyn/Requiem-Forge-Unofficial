@@ -1,0 +1,54 @@
+---
+title: "Zielen, lichamen en genezing"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Zielen, lichamen en genezing
+
+## Zieltypen
+
+Elke speler heeft een *zieltype*:
+
+- **Sterveling**: een gewone speler. Als je sterft, herrijs je zoals gewoonlijk.
+- **Overblijfsel** (in het Origins-scherm *Demon* genoemd): bij je dood dissocieert je ziel van het lichaam en word je een **zwerver**, een spook dat een nieuw lichaam moet vinden.
+- **Zwerver**: een overblijfsel zonder lichaam. Zie [Bezit en gastheren](possession.mdx).
+
+## Eerste dood en een overblijfsel worden
+
+Standaard staat de spelregel `requiem:startingRemnantType` op `CHOOSE`: de eerste keer dat een speler sterft, vraagt een dialoog of hij een overblijfsel wil worden. De keuze geeft de voortgang *Een duivels dilemma* en de dialoog verschijnt daarna niet meer. De keuze kan later worden gewijzigd met een Verzegeld overblijfselvat van de Mortician (om een overblijfsel te worden) of een Puur zielenvat (om terug richting sterveling te worden genezen). Operators kunnen dit instellen met `/requiem remnant set` en `/requiemunofficial mortal`.
+
+`FORCE_REMNANT` maakt van elke speler een overblijfsel, `FORCE_VANILLA` houdt iedereen sterfelijk. Als Origins is geïnstalleerd, wordt het zieltype gekozen in het Origins-scherm (laag `requiemunofficial:soul_type`, origins *Sterveling* en *Demon*).
+
+## Dissociatie
+
+De ziel van een gestorven overblijfsel verlaat het lichaam. Als zwerver heb je vlucht zoals in creatief, nachtzicht, en kun je door de meeste blokken faseren (loop een paar seconden tegen een muur aan). Je kunt een levend lichaam met opzet verlaten met de dissociatietoets (standaard `,`) terwijl het effect **Emancipatie** actief is. Als gewone speler laat je daarbij een *spelerschil* achter, een inerte kopie van je lichaam, en een levend schil kan opnieuw worden betreden. Golems en andere *wrijvingsloze gastheren* kunnen op elk moment worden verlaten.
+
+## Ondood worden
+
+Als je als overblijfsel sterft en je ziel het lichaam behoudt, kan het lichaam transformeren. De regels worden als data meegeleverd, zie [Wederopstandingen](datapacks/resurrections.mdx):
+
+| Doodsoorzaak | Resultaat |
+| --- | --- |
+| Gedood door een mob van het zombietype (tag `zombies`) bij lichtniveau 8 of lager | Zombie |
+| Verdronken in een oceaanbiome bij lichtniveau 10 of lager | Verdronkene |
+| Gedood door lava in de Nether | Witherskelet |
+| Gestikt terwijl je hoofd in zand zit | Woestijnzombie |
+| Sterven met een Totem van skeletisatie in de inventaris | Skelet, of Witherskelet als je het Wither-effect hebt |
+| Dezelfde totem terwijl je een skeletiseerbare mob bezit | Skelet, of Witherskelet met het Wither-effect op de gastheer |
+
+Je ziel behoudt haar inventaris en de controle over het nieuwe lichaam.
+
+## Genezing: weer mens worden
+
+Een ondood overblijfsel wordt genezen zoals een zombiedorpeling: krijg **Zwakte** en eet dan een **Gouden appel**. Wanneer de resulterende Kracht afloopt, word je weer mens en wordt Slijtage verwijderd. Andere spelers kunnen je op dezelfde manier genezen. Alleen mensachtige ondoden (tags `humanoid_zombies` en `humanoid_skeletons`) kunnen in spelerslichamen worden veranderd. Een genezen zombiedorpeling wordt een *Genezen dorpeling*; een zombificeerde piglin wordt een *Genezen piglin* of *Genezen piglinbrute*; deze kunnen worden bezeten zonder dat er een ziel wordt verwijderd. De genezingsvoorwerpen staan in de voorwerptag `requiemunofficial:undead_cures` en worden geconfigureerd in [Mobvoorwerpen](datapacks/mob-items.mdx).
+
+De spelregel `requiem:disableCure` schakelt de genezing uit.
+
+## Slijtage en hardcore
+
+Elke dood van een lichaam voegt **Slijtage** toe (zie [Zieleneffecten](effects.mdx)). In hardcore groeit het twee keer zo snel, en sterven met een gastheer op Slijtage IV betekent het verlies van de wereld.
+
+## Zielenergie
+
+Gevangen zielen worden gemeten in *zielenergie*: sterfelijke en ondode zielen geven 2 per ziel, beesten 1, aggregaten (Warden, Wither) 3. Obelisken absorberen gevulde vaten als opgeslagen energie die rituelen verbruiken.

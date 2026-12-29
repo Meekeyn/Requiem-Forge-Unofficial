@@ -1,0 +1,91 @@
+---
+title: "数据包：复活与骷髅化"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: ["requiemunofficial:totem_of_skeletonization"]
+---
+
+# 数据包：复活与骷髅化
+
+文件夹：`data/<namespace>/requiem_resurrections/`。每个文件描述**死亡的残魂保留身体的一种方式**。玩家死亡时，模组会从 `priority` 最高的文件开始检测，并应用第一个匹配的文件。结果是一具给定 `entity` 的新身体，灵魂连同物品栏一起留在其中。
+
+## 字段
+
+| 字段 | 含义 |
+| --- | --- |
+| `schema_version` | 必须为 `0`。 |
+| `priority` | 数值越高越优先。默认 100。 |
+| `killing_blow` | 伤害谓词：带有 `id` 和 `expected` 的 `tags` 列表，或带有实体 `type`（可用标签）的 `direct_entity`。 |
+| `player` | 针对死亡玩家的实体谓词：`location`（`dimension`、`light`、`requiemunofficial:biome_tag`）、`effects`。 |
+| `special_conditions` | 额外的检测，例如 `head_in_sand`。 |
+| `possessed` | 玩家正在附身时，针对宿主的实体谓词（`type`、`effects`）。没有它时，规则只在未附身时适用。 |
+| `consumable` | `items` 列表。成功时会从物品栏中消耗其中一件（图腾）。 |
+| `entity` | 新身体的 `type`，可选的 `nbt`。 |
+
+带有 `consumable` 或 `possessed` 的规则是**图腾规则**，否则是**死亡规则**。
+
+## 附带的规则
+
+| 文件 | 条件 | 结果 |
+| --- | --- | --- |
+| `zombie` | 被 `zombies` 生物杀死，光照不高于 8 | 僵尸 |
+| `drowned` | 在海洋生物群系中淹死，光照不高于 10 | 溺尸 |
+| `husk` | 窒息，头部在沙子中 | 尸壳 |
+| `wither_skeleton` | 在下界被岩浆杀死 | 凋灵骷髅 |
+| `totem_of_skeletonization` | 物品栏中有图腾 | 骷髅 |
+| `totem_of_skeletonization_wither` | 有图腾且有凋零效果 | 凋灵骷髅 |
+| `possessed_totem_of_skeletonization` | 附身可骷髅化的生物且有图腾 | 骷髅 |
+| `possessed_totem_of_skeletonization_wither` | 同上，且宿主有凋零效果 | 凋灵骷髅 |
+
+示例：
+
+```json
+{
+  "schema_version": 0,
+  "priority": 80,
+  "killing_blow": {
+    "direct_entity": { "expected": true, "type": "#requiemunofficial:zombies" }
+  },
+  "player": { "location": { "light": { "light": { "max": 8 } } } },
+  "entity": { "type": "minecraft:zombie" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 50,
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:skeleton" }
+}
+```
+
+```json
+{
+  "schema_version": 0,
+  "priority": 60,
+  "possessed": {
+    "type": "#requiemunofficial:transformation/skeletonizable",
+    "effects": { "minecraft:wither": {} }
+  },
+  "consumable": { "items": ["requiemunofficial:totem_of_skeletonization"] },
+  "entity": { "type": "minecraft:wither_skeleton" }
+}
+```
+
+## 骷髅化详解
+
+**骷髅化图腾**是不死图腾的变种。如果残魂在物品栏中带着它死亡（或在附身属于标签 `transformation/skeletonizable` 的身体时死亡），图腾会被消耗，灵魂则会被放入一具骷髅体内。如果凋零效果生效，则会变成凋灵骷髅。
+
+相关机制：
+
+- **标签 `transformation/skeletonizable`** 限制哪些宿主可以使用图腾：类人僵尸、类人骷髅、人类和猪灵。
+- **标签 `transformation/replaceable_skeletons`**：被附身的凋灵骷髅使用骨质义体后，会慢慢变成普通骷髅（它有 1/5 的几率掉落头颅）。
+- **腐朽仪式**（参见[符文石](../runestones.mdx)）会在裂隙处将类人僵尸变成骷髅，将类人骷髅变成僵尸，使用标签 `humanoid_zombies` 和 `humanoid_skeletons`。
+- 骷髅类型的选择：溺尸变为流浪者，类猪灵的生物变为凋灵骷髅，其他一律变为骷髅。反过来，流浪者变为溺尸，凋灵骷髅变为僵尸猪灵，其他变为僵尸。
+- 以原版方式转化被附身的生物（僵尸变溺尸、骷髅变流浪者、猪灵变僵尸猪灵、疣猪兽变僵尸疣猪兽）时，附身会转移到转化后的生物上。
+
+骷髅化图腾在原版中没有合成配方，本移植版也没有附带。请通过命令、战利品表或你自己的配方来获取它。
+
+## 匹配不是正则表达式
+
+这些文件中的实体类型按精确 id 或 `#tag` 匹配。本移植版在数据文件中不使用正则表达式。若要匹配许多生物，请将它们放入一个标签。

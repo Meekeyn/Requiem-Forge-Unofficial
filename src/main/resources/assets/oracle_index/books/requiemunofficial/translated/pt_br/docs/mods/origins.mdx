@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+Opcional. Os dados do Origins ficam em `data/requiemunofficial/origins`. Ele adiciona uma camada **Tipo de alma** com três origens e vários poderes, para que o jogador possa escolher sua alma inicial na tela do Origins.
+
+| Tipo | Id | Significado |
+| --- | --- | --- |
+| Camada | `requiemunofficial:soul_type` | Tela de escolha do tipo de alma |
+| Origem | `mortal` | Começa como um mortal normal |
+| Origem | `remnant` | Começa como remanescente (pode possuir) |
+| Origem | `vagrant` | Começa como uma alma livre |
+| Poderes | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | Poderes marcadores (`origins:simple`); o comportamento está no código Java do mod |
+
+> [!WARNING]
+> O código de leitura do Origins usa o nome de classe do Origins para Forge (`io.github.edwinmindcraft...`). Não foi verificado se ele funciona com a versão NeoForge do Origins, e o caminho de código que o chama não foi encontrado. Trate a escolha como não confirmada até ser testada no jogo.
+
+Sem o Origins instalado, nada aqui tem efeito.

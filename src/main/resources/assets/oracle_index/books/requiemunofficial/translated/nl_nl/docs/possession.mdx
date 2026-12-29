@@ -1,0 +1,62 @@
+---
+title: "Bezit en gastheren"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Bezit en gastheren
+
+Klik als zwerver met de rechtermuisknop op een mob om te proberen hem over te nemen. Op geldige gastheren verschijnt een zielenicoon.
+
+![Gezondheid van de gastheer getekend in plaats van de harten](@requiemunofficial:possessed_hud){center width=400}
+
+## Welke lichamen kunnen worden overgenomen
+
+Een doelwit wordt geaccepteerd als aan al het volgende wordt voldaan:
+
+1. Je bent een zwerver, bezit nog niets en staat niet onder Boetedoening die bezit blokkeert.
+2. Het doelwit leeft, is geen speler en heeft geen passagiers.
+3. Het staat **niet** in de tag `requiemunofficial:possession/possession_blacklist` (bazen, geesten, de Mortician).
+4. Het is **zielloos**: het staat in de tag `requiemunofficial:possession/soulless` (zombies, skeletten, golems, phantoms, zoglins), of de ziel is verwijderd met een [Leeg zielenvat](vessels.mdx) of `/requiem soul remove`.
+5. Het wordt op dit moment niet door iemand anders bezeten.
+
+Alles met een ziel mislukt met de melding *"heeft een ziel"*. Daarom werken ook mobs uit andere mods: zodra een ziel is verwijderd, kan elke levende mob een gastheer zijn. De tag `possession/possessables` somt mobs op die bedoelde gastheren zijn, maar met deze regel blokkeert hij niets wat al zielloos is (het origineel documenteert hetzelfde: hij is irrelevant wanneer Pandemonium is geïnstalleerd).
+
+Spelers kunnen niet worden bezeten. Een enderman proberen te bezitten voordat zijn ziel is verwijderd, teleporteert hem weg en sleept jou mee.
+
+![Bezitsicoon bij het dradenkruis](@requiemunofficial:vagrant_possess){center width=400}
+
+## Bewegen en vechten
+
+Bezeten mobs zijn trager, herstellen niet vanzelf, kunnen geen veegaanvallen uitvoeren en kunnen niet slapen (behalve dorpelingen, katten en vossen). Aanvallen gebruiken het eigen gedrag van de gastheer: creepers worden bij een aanval klaargemaakt om te exploderen, shulkers richten automatisch op het dichtstbijzijnde doelwit als er niets in je vizier staat. Bewegingseigenaardigheden (vlucht, zwemmen, muren beklimmen, zwaartekracht) komen uit [Mobiliteit van entiteiten](datapacks/mobility.mdx).
+
+Bezeten mobs krijgen geen gevechtservaring en geen zeldzame drops, omdat de kill niet aan een speler wordt toegeschreven. Een wapen met **Menselijkheid I** staat zeldzame drops toe zonder ervaring; **Menselijkheid II** staat ook ervaring toe.
+
+## Detectie
+
+Vijandige mobs kunnen een bezeten gastheer opmerken en aanvallen. De spelregel `requiem:possessionDetection` is `DISABLED`, `NORMAL` (standaard) of `HARD`.
+
+## Honger en diëten
+
+Bezeten mobs gebruiken over het algemeen de hongerbalk niet. De gewone hongerbalk wordt gebruikt door de tag `behavior/regular_eaters` (mensen en piglins). Diëten zijn beperkt:
+
+| Mobgroep | Eet |
+| --- | --- |
+| Dorpelingen | Vegetarisch voedsel en gebak |
+| Illagers | Voedsel op vleesbasis en gebak |
+| Heksen | Paddenstoelen en "onredelijk" voedsel, gebak |
+| Piglins | Varkensvlees en gouden voedsel |
+
+Speciaal voedsel (geconfigureerd in [Mobvoorwerpen](datapacks/mob-items.mdx)): zombies eten rauw vlees en Zombiesnack; Verdronkenen eten rauwe vis en Verdronken delicatesse; skeletten gebruiken botten voor de Benige prothese (herstelt 2 harten) en melk voor Calciumgoedheid; vossen herstellen van bessen.
+
+## Inventaris
+
+Wat een gastheer kan dragen, hangt af van tags: `inventory/item_users` (één vastgehouden voorwerp), `inventory/armor_users`, `inventory/inventory_carriers` (hele inventaris), `inventory/hotbar_carriers`, `inventory/supercrafters` (draagbaar 3x3-craften) en `inventory/armor_banned`. De spelregel `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) bepaalt of de ziel de inventaris behoudt wanneer ze vertrekt.
+
+## Zicht
+
+Sommige gastheren zien anders: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shaders hiervoor zijn meegeleverd.
+
+## Een gastheer verlaten
+
+Verlaat een gastheer met de dissociatietoets (`,`) wanneer je Emancipatie hebt, of op elk moment vanuit een wrijvingsloze gastheer. De port voegt een optionele toets toe om overal te vertrekken (zie [Verschillen](differences.mdx)).

@@ -1,0 +1,10 @@
+{
+  "id": "requiemunofficial",
+  "schema": "1",
+  "platforms": {
+    "curseforge": "requiem-forge-unofficial"
+  },
+  "owners": [
+    "meekeyn"
+  ]
+}

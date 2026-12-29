@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+Id del mod `biomemakeover`. Las entradas solo se aplican cuando este mod está instalado.
+
+Criaturas con datos: **12**.
+
+## Tabla de criaturas
+
+| Criatura | Alma / huésped | Inventario | Visión | Comportamiento | Movimiento | Otros |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | sin objetos | - | - | vuelo forzado, natación desactivada | - |
+| `cowboy` | - | inventario completo | - | hambre normal | - | esqueletizable |
+| `decayed` | sin alma | inventario completo, armadura | visión nocturna, ceguera nocturna | - | - | esqueletizable |
+| `ghost` | bloqueado | sin objetos | - | - | vuelo forzado, natación desactivada | no se puede capturar |
+| `giant_slime` | - | sin objetos | - | - | natación flotante, andar a saltos | - |
+| `lightning_bug` | - | sin objetos | - | - | vuelo forzado, natación desactivada | - |
+| `lightning_bug_alternate` | - | sin objetos | - | - | vuelo forzado, natación desactivada | - |
+| `moth` | - | sin objetos | - | - | vuelo forzado, natación desactivada | - |
+| `mushroom_trader` | - | inventario completo | - | hambre normal | - | esqueletizable |
+| `owl` | - | sin objetos | - | - | vuelo activado, natación desactivada | - |
+| `stone_golem` | sin alma, salida libre | objeto en la mano | - | inmóvil, munición gratis | - | - |
+| `tadpole` | - | sin objetos | - | - | natación forzada, se agita en tierra | - |
+
+## Posesión y alma
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Sin alma (siempre un huésped válido) | 2 | `decayed`, `stone_golem` |
+| Huéspedes de la lista (poseíbles) | 2 | `decayed`, `stone_golem` |
+| Nunca poseíbles (lista negra) | 1 | `ghost` |
+| Se pueden abandonar en cualquier momento (sin fricción) | 1 | `stone_golem` |
+
+## Inventario y equipo
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Pueden sostener y usar un objeto (usuarios de objetos) | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| Pueden llevar armadura | 1 | `decayed` |
+| Inventario completo de jugador | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Visión
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Visión nocturna | 1 | `decayed` |
+| Ceguera nocturna | 1 | `decayed` |
+
+## Comportamiento
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Inmóvil | 1 | `stone_golem` |
+| Barra de hambre normal | 2 | `cowboy`, `mushroom_trader` |
+| Arcos y ballestas sin munición | 1 | `stone_golem` |
+
+## Captura de almas
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| No se pueden capturar | 1 | `ghost` |
+
+## Transformación
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| Pueden usar un Tótem de esqueletización | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Grupos usados por dietas y reglas
+
+| Etiqueta | Total | Criaturas |
+| --- | --- | --- |
+| No-muertos | 1 | `decayed` |
+| Zombis | 1 | `decayed` |
+| Zombis humanoides | 1 | `decayed` |
+| Humanos | 2 | `cowboy`, `mushroom_trader` |
+| Gente de aldea | 2 | `cowboy`, `mushroom_trader` |
+| Illagers | 1 | `cowboy` |
+| Gente de los hongos | 1 | `mushroom_trader` |
+| Golems | 1 | `stone_golem` |
+| Fantasmas | 1 | `ghost` |
+
+## Perfiles de movimiento
+
+| Criatura | flightMode | swimMode | walkMode | climbsWalls | atraviesa / se agita | gravity | inertia | fallSpeedModifier | velocidad |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | velocidad en tierra -0.8 |
+| `tadpole` | - | FORCED | - | - | se agita | - | - | - | - |
+
+## Comida, curación y cura
+
+| Tipo | Archivo | Quién | Qué |
+| --- | --- | --- | --- |
+| dieta | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| dieta | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| dieta | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| curación | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

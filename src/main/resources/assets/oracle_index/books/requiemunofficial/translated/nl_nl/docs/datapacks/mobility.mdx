@@ -1,0 +1,39 @@
+---
+title: "Datapacks: mobiliteit van entiteiten"
+icon: minecraft:feather
+related_items: []
+---
+
+# Datapacks: mobiliteit van entiteiten
+
+Bestand: `data/requiem/entity_mobility.json` (de port leest ook `data/requiemunofficial/entity_mobility.json`). Eén object per entiteitstype-id, elk veld optioneel. Het beschrijft hoe een bezeten mob beweegt.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Veld | Waarden | Betekenis |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Of de gastheer vliegt. `UNSPECIFIED` betekent automatisch detecteren. |
+| `swimMode` | hetzelfde, en `FLOATING` (gebruikt door slijmen en magmakubussen) | Of de gastheer zwemt. |
+| `flopsOnLand` | true/false | Springt automatisch zoals een vis op het droge. |
+| `climbsWalls` | true/false | Klimt zoals een spin. |
+| `phasesThroughWalls` | true/false | Zoals een vex. |
+| `gravity` | float | Wordt elke tick van de verticale snelheid afgetrokken. Mag negatief zijn. |
+| `fallSpeedModifier` | float | Vermenigvuldigt de verticale snelheid tijdens het vallen. |
+| `walkSpeedModifier` | float | Multiplicatieve snelheidsattribuutmodifier; negatief vertraagt. |
+| `landedSpeedModifier`, `waterSpeedModifier` | float | Snelheidsmodifiers op land of in water (de data van de port gebruikt deze voor watermobs). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` beweegt in sprongen (konijn, magmakubus). |
+| `inertia` | 0 tot 1 | 1 betekent dat richting en snelheid nooit veranderen. |
+| `required` | true/false | Aanwezig in sommige meegeleverde items; de port negeert het. |
+
+Het meegeleverde bestand bevat 172 items, waaronder wezens uit Alex's Mobs. Voeg de id van je mob toe als nieuwe sleutel. Als meerdere packs dezelfde mob definiëren, vervangt de latere pack het hele item voor die mob; velden worden niet samengevoegd.

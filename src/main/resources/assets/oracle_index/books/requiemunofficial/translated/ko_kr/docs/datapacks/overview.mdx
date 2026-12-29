@@ -1,0 +1,46 @@
+---
+title: "데이터 팩: 개요"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# 데이터 팩: 개요
+
+레퀴엠은 데이터 기반입니다. 아래의 모든 것은 자바 코드 없이 일반 데이터 팩(`data/<namespace>/...`)으로 바꿀 수 있습니다. 팩은 `/reload`로 다시 불러옵니다.
+
+## 일반적인 것과 레퀴엠 전용인 것
+
+레시피, 전리품 테이블, 발전 과제, 피해 유형, 월드 생성은 일반적인 마인크래프트 형식을 사용합니다. 모드가 자체 항목을 포함하고 있으며, 다른 모드와 마찬가지로 재정의하거나 확장할 수 있습니다.
+
+| 폴더 | 내용 |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | 타킬라이트 레시피와 Bewitchment 의식 레시피. |
+| `loot_table/blocks`, `loot_table/entities` | 블록 드롭, 장의사와 치료된 몹의 드롭. |
+| `advancement/requiem` | 여덟 가지 발전 과제: `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`. |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`. |
+| `worldgen/*`, `structure` | 버려진 오벨리스크 구조물과 바이옴 태그 `has_structure/derelict_obelisk`. |
+
+## 레퀴엠 전용 데이터
+
+이 모드에만 있으며 실제 설정의 중심이 되는 것들입니다.
+
+| 문서 | 폴더 또는 파일 | 제어하는 것 |
+| --- | --- | --- |
+| [능력](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | 영혼과 숙주가 할 수 있는 일. |
+| [태그](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | 어떤 몹이 숙주인지, 누가 아이템을 지니는지, 식단, 시야, 오벨리스크 블록. |
+| [몹 아이템](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | 빙의한 몹이 먹는 것, 회복 수단, 언데드의 치료 방법. |
+| [부활](resurrections.mdx) | `requiem_resurrections` | 죽어 가는 잔재가 좀비, 허스크, 드라운드, 스켈레톤이 되는 방식. |
+| [개체 이동성](mobility.mdx) | `entity_mobility.json` | 숙주의 비행, 수영, 오르기, 중력. |
+| [전리품과 조건](loot.mdx) | `loot_table/requiem/possession`, 전리품 조건, 조건(predicate) | 빙의하는 동안의 드롭, 사용자 지정 조건. |
+
+## 네임스페이스
+
+팩에서는 어느 네임스페이스를 써도 됩니다. `requiemunofficial:`의 모드 태그는 `requiem:`의 대응하는 태그를 포함하므로, 원작 레퀴엠용으로 만든 팩도 계속 작동합니다. [차이점](../differences.mdx)을 참고하세요.
+
+선택 항목은 `{ "id": "othermod:mob", "required": false }`처럼 써서, 다른 모드가 없을 때 팩이 실패하지 않게 합니다.
+
+## 기본 요령
+
+- 태그를 대체하기보다 추가하는 편이 좋습니다. `"replace": false`를 사용하세요.
+- `priority`가 높은 쪽이 이깁니다. 대부분의 파일에서 기본값은 100입니다.
+- 여기 있는 모든 것은 서버에서 읽습니다. 다만 시야, 셰이더, 툴팁은 클라이언트에서 읽습니다.

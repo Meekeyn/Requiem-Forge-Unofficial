@@ -1,0 +1,87 @@
+---
+title: "AdventureZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# AdventureZ
+
+Mod ID `adventurez`。項目は、このModが導入されている場合にのみ適用されます。
+
+データのある生物: **8**
+
+## 生物の一覧
+
+| 生物 | 魂 / 宿主 | インベントリ | 視界 | 行動 | 移動 | その他 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | - | アイテムなし | - | - | 飛行強制 | - |
+| `necromancer` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `orc` | - | 全インベントリ | - | - | - | - |
+| `skeleton_vanguard` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `soul_reaper` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `summoner` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `the_eye` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `wither_puppet` | 魂なし | 全インベントリ、防具不可 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+
+## 憑依と魂
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 魂なし(常に有効な宿主) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 一覧に載っている宿主(憑依可能) | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 憑依不可(ブラックリスト) | 1 | `the_eye` |
+
+## インベントリと装備
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アイテムを持って使える(アイテム使用者) | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 防具を着られる | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 防具が禁止 | 1 | `wither_puppet` |
+| プレイヤーのインベントリ全体 | 6 | `necromancer`, `orc`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 視界
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 暗視 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 夜盲 | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 行動
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 弓とクロスボウが矢弾を必要としない | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 魂の捕獲
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 捕獲不可 | 1 | `the_eye` |
+
+## 変容
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 骨格化のトーテムを使える | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+
+## 食事とルールに使われるグループ
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アンデッド | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| スケルトン | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| 人型のスケルトン | 5 | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` |
+| ボス | 1 | `the_eye` |
+
+## 移動のプロファイル
+
+| 生物 | flightMode | swimMode | walkMode | climbsWalls | すり抜け / のたうち | gravity | inertia | fallSpeedModifier | 速度 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blaze_guardian` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+
+## 食事、回復、治療
+
+| 種類 | ファイル | 対象 | 内容 |
+| --- | --- | --- | --- |
+| 回復 | `bony_prosthesis` | `necromancer`, `skeleton_vanguard`, `soul_reaper`, `summoner`, `wither_puppet` | `#requiemunofficial:bones` (replace_bone) |

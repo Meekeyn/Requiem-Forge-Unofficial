@@ -1,0 +1,39 @@
+---
+title: "Runestones and rituals"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Runestones and rituals
+
+Runic tachylite in an active obelisk applies the matching effect to nearby players.
+
+| Runestone | Max level | Effect |
+| --- | --- | --- |
+| Runestone of Attrition | 3 | Attrition |
+| Runestone of Emancipation | 1 | Emancipation |
+| Runestone of Penance | 3 | Penance |
+| Runestone of Reclamation | 1 | Reclamation |
+| Soul Rift Runestone | 1 | Opens the rift, required for rituals |
+| Tachylite Runestone | 0 | Neutral filler |
+
+Effect duration starts at `runeEffectBaseDurationTicks` (220 ticks), plus `runeEffectWidthDurationBonusTicks` (40) per extra width and `runeEffectLevelDurationBonusTicks` (0) per extra level.
+
+## Rituals
+
+Rituals start from the Rift screen. The head runestone must be activated and powered, the structure valid, the required rune present and enough soul energy stored.
+
+> [!WARNING]
+> The Rift screen opens only for a **free soul**: you must be a vagrant and not inside a host body. A mortal, a remnant in their own body, or a possessing player only gets the message "You feel the rift". If the screen does not open, the game now says why in chat and writes the reason to `latest.log`.
+
+| Ritual | Rune | Energy | Time |
+| --- | --- | --- | --- |
+| Resurrection | Rift, level 1 | 5 | 5 s |
+| Decay Zombie | Rift, level 1 | 3 | 3 s |
+| Decay Skeleton | Rift, level 1 | 3 | 3 s |
+
+*Resurrection* sets a resurrection point for the soul. *Decay Zombie* turns a humanoid skeleton into a zombie, *Decay Skeleton* turns a humanoid zombie into a skeleton (the tags `humanoid_skeletons` and `humanoid_zombies`; see [Resurrections](datapacks/resurrections.mdx)). Rift-to-rift teleport costs `riftTeleportEnergyCost` energy (default 0).
+
+If Bewitchment is installed, the mod also ships two Bewitchment ritual recipes (*decay*), enabled only when that mod is loaded.
+
+Runic blocks can be crafted from a runestone and an ichor vessel only if the port-only option `runeCraftingRecipes` is on.

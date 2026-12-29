@@ -1,0 +1,52 @@
+---
+title: "オリジナル版Requiemとの違い"
+icon: minecraft:writable_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# オリジナル版Requiemとの違い
+
+オリジナルのRequiem 2.0.0-beta.16は、Minecraft 1.19.2向けのQuilt上で動作します。Requiem Unofficialは**NeoForge 1.21.1**への移植版(Forge 1.20.1向けの別ブランチもあります)で、beta.16のルールを維持しています。挙動はbeta.16のコードから移植されましたが、動作確認はオリジナルのチームではなく、作者が行いました。
+
+## プラットフォーム
+
+| | オリジナル | 移植版 |
+| --- | --- | --- |
+| ローダー | Quilt(Fabric Modが動作する) | NeoForge 1.21.1 |
+| Minecraft | 1.19.2 | 1.21.1 |
+| Origins | 任意 | 任意。魂の種類のレイヤーを含む |
+| Pandemonium拡張 | あり | なし |
+| 設定 | ゲームルールとデータパック | ゲームルール、データパック**および**設定ファイル |
+
+## 識別子
+
+移植版は、独自のコンテンツに名前空間 `requiemunofficial` を使います。互換性のため、オリジナルのパスも読み込みます。
+
+- デフォルトのデータは `data/requiem/...`(タグ、`mob_items`、`requiem_resurrections`、`entity_mobility.json`)にあるため、オリジナル向けに書かれたパックは同じファイルを上書きします。
+- `mob_items` の `type` は `requiem:diet` と `requiemunofficial:diet` の両方を受け付けます(`healing`、`cure` も同様)。
+- 戦利品条件 `requiem:host`、`requiem:possessor`、`requiem:bound_shell`、`requiem:rift_mortician` が受け付けられます。
+- ゲームルールのIDと `/requiem` は、オリジナルの `requiem:` の名前を維持しています。
+
+> [!WARNING]
+> 同梱データの一部のフィールドは、新しい名前空間を使っています。たとえば、プレディケート `requiemunofficial:can_be_cured` や、蘇生におけるバイオームタグのキー `requiemunofficial:biome_tag` です。これらに古い `requiem:` のIDを使っているオリジナルのデータパックは、編集が必要になることがあります。
+
+## 移植版で追加されたもの
+
+- `/requiemunofficial mortal` コマンド。
+- ゲームルール `requiem:dropVesselOnDisconnect`。
+- [コマンド、ゲームルール、キー、設定](commands.mdx)に載っているオプションを持つ設定ファイル。*移植版限定*と記されたものはすべてデフォルトでオフなので、デフォルトの体験はオリジナルと一致します。
+- どの体からも出るためのキー `V`(有効にしない限りオフ)。
+- 主要アイテムのJEI情報ページ、およびオプションのOracle Indexガイドと、Universal Multiblock Viewerのオベリスクガイド(このドキュメント)。
+- Bewitchmentの儀式レシピ。Bewitchmentが存在する場合にのみ読み込まれます。
+- Originsの能力に、両方の名前空間(`requiem` と `requiemunofficial`)で英語の名前を付与。
+
+## 挙動に関する注記
+
+- **憑依の対象。** オリジナルと同様に、体に魂がない必要があります。タグ `possession/possessables` は、すでに魂のない宿主を制限しないため、他のModのモブも魂を取り除けば機能します。
+- **モーティシャンの取引**はオリジナルと同じです。モーティシャンには憑依も捕獲もできません。
+- **コマンド。** `/requiem` はbeta.16と同じです。移植版の追加分は `/requiemunofficial` の下にあります。
+- **シェルの位置。** 読み込まれていないシェルには既知の位置がないため、そのシェルに対する距離や位置のチェックは失敗します。
+
+## 対象外
+
+オリジナル版では、モーティシャン、オベリスク、アドオンについて別のページで説明されていますが、このガイドの作成には使用していません。そこに書かれている詳細は、移植版自身のコードに基づいています。

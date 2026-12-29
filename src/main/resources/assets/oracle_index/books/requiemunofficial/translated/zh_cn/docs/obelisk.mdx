@@ -1,0 +1,26 @@
+---
+title: "方尖碑"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# 方尖碑
+
+方尖碑是由玄武玻璃框架包裹的一柱符文石。
+
+1. **核心**：由符文石组成的正方形，宽 1 至 5 格，最高 20 格。方块必须在标签 `requiemunofficial:obelisk/core` 中。
+2. **底座与顶盖**：在核心外一格处的一圈框架方块，位于第一层之下和最后一层之上。方块位于 `requiemunofficial:obelisk/frame` 中（玄武玻璃、雕纹玄武玻璃、柱、刮削玄武玻璃）。
+3. **框架转角**：在每一层核心的每个外侧转角处各有一个框架方块。
+
+每一层核心都必须使用同一种符文石。每完成一层，就会增加一级该符文，直至该符文的上限。普通的玄武玻璃符文石不会增加任何效果。
+
+> [!TIP]
+> 安装 Universal Multiblock Viewer 后，在 JEI/EMI 中打开*方尖碑*指南，可查看包含小型和大型两种变体的 3D 模型。
+
+## 能量
+
+默认情况下，方尖碑会从周围的灵魂沙或灵魂土汲取能量（配置 `obeliskRequireSoulBlocks`）。符文石效果的持续时间为基础时间，外加宽度和符文等级的加成（参见[配置](commands.mdx)）。已激活的方尖碑会吸收满的灵魂容器并储存能量，仪式会消耗这些能量。*裂隙*符文石会打开裂隙界面，显示稳定度、已储存的能量和仪式状态。
+
+## 废弃的方尖碑
+
+世界中会生成已成废墟的方尖碑（8 种结构变体）。挖掘废弃的玄武玻璃可能掉落破碎的灵魂容器。它们的生成位置由 `tags/worldgen/biome/has_structure` 中的生物群系标签控制。

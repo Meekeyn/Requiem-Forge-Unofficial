@@ -1,0 +1,81 @@
+---
+title: "명령어, 게임 규칙, 키, 설정"
+icon: minecraft:command_block
+related_items: []
+---
+
+# 명령어, 게임 규칙, 키, 설정
+
+## 명령어
+
+모든 명령어는 `/requiem`으로 시작합니다. 대상을 생략하면 실행한 사람이 대상이 됩니다. 권한 레벨 2가 필요합니다.
+
+| 명령어 | 효과 |
+| --- | --- |
+| `/requiem remnant query [player]` | 플레이어의 잔재 유형을 보여 줍니다. |
+| `/requiem remnant set <remnant_type> [players]` | 잔재 유형을 설정합니다. 예: `requiemunofficial:remnant`, `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | 플레이어가 비물질 유령인지 확인합니다. |
+| `/requiem vagrant set <true or false> [players]` | 플레이어를 유령으로 만들거나 되돌립니다. |
+| `/requiem possession start <mob> [player]` | 방랑자가 몹에게 빙의하게 합니다. |
+| `/requiem possession stop [players]` | 빙의를 멈춥니다. |
+| `/requiem shell create [player]` | 명령어 위치에 플레이어를 복사한 껍데기를 만듭니다. |
+| `/requiem shell split [players]` | 분리 키를 누른 것처럼 플레이어를 분리합니다. |
+| `/requiem shell merge <shell> [player]` | 방랑자를 껍데기와 합칩니다. |
+| `/requiem shell identity set <shells> <profile>` | 껍데기의 이름과 스킨을 설정합니다. |
+| `/requiem soul query <entity>` | 개체에게 영혼이 있는지 확인합니다. |
+| `/requiem soul remove <entities>` | 그릇을 쓴 것처럼 영혼을 제거합니다. |
+| `/requiem soul restore <entities>` | 영혼을 복원합니다. |
+| `/requiemunofficial mortal [players]` | **포팅판 전용.** 플레이어를 필멸자로 만듭니다. |
+
+영혼 없는 몹을 바로 소환하려면 다음과 같이 합니다.
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(이것은 원작의 문법입니다. 이 포팅판에서는 소환한 뒤 `/requiem soul remove`를 사용하세요.)
+
+### 선택자와 조건
+
+원작에는 조건 `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`와 선택자 인자 `requiem:possessor`가 추가되어 있습니다. [전리품, 조건, 발동 조건](datapacks/loot.mdx)을 참고하세요.
+
+## 게임 규칙
+
+| 규칙 | 값 | 기본값 | 의미 |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | 숙주 위에 빙의자의 이름을 표시합니다. |
+| `requiem:disableCure` | true/false | false | 치료를 완전히 끕니다. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **포팅판 전용.** 빙의 중인 플레이어가 접속을 종료하면 그릇을 남깁니다. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | 새 플레이어가 영혼 유형을 고르는 방식입니다. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | 영혼이 숙주의 인벤토리를 유지할지 여부입니다. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | 적대적인 몹이 빙의된 숙주를 알아챌지 여부입니다. |
+
+## 키 설정
+
+| 키 | 기본값 | 용도 |
+| --- | --- | --- |
+| 분리 | `,` | 현재 몸에서 나옵니다(숙주가 마찰 없는 몸이 아니라면 해방이 필요합니다). |
+| 능력 | 마우스 우클릭 | 숙주의 특수 행동을 사용합니다. |
+| 무조건 몸에서 나오기 | `V` | **포팅판 전용.** 설정에서 켜져 있을 때만 어떤 몸에서든 나옵니다. |
+
+## 설정 파일
+
+![레퀴엠 설정 화면](@requiemunofficial:config_screen){center width=400}
+
+모드의 공통 설정 파일(`config` 폴더의 `requiemunofficial-common.toml`, 섹션 `requiemunofficial`)입니다.
+
+| 옵션 | 기본값 | 의미 |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | 죽인 몹의 영혼을 빈 그릇에 포획할 확률입니다. |
+| `rift.riftTeleportEnergyCost` | 0 | 균열 순간이동 한 번에 쓰는 영혼 에너지입니다. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | 룬 효과의 기본 지속 시간입니다. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | 오벨리스크 너비가 1을 넘을 때마다 추가되는 시간입니다. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | 룬 레벨이 1을 넘을 때마다 추가되는 시간입니다. |
+| `runestones.obeliskRequireSoulBlocks` | true | 오벨리스크 근처에 영혼 모래나 영혼 흙이 필요합니다. |
+| `runestones.obeliskStoredEnergyBonus` | false | **포팅판 전용.** 저장된 에너지가 위력을 최대 +0.5까지 높입니다. |
+| `extras.runeCraftingRecipes` | false | **포팅판 전용.** 룬이 새겨진 타킬라이트의 제작법입니다. |
+| `extras.ichorVesselUseConditions` | false | **포팅판 전용.** 회수는 체력이 깎여 있어야 하며, 소모와 속죄의 이코르는 마실 수 없습니다. |
+| `possession.allowUnconditionalPossessionExit` | false | **포팅판 전용.** `V` 키를 활성화합니다. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **포팅판 전용.** 살아 있는 잔재가 `,`로 자기 몸에서 나올 수 있습니다. |
+
+클라이언트 전용 옵션 **화려한 비물질 셰이더 렌더링**(`fancyDemonRender`, 기본값 켜짐)도 같은 설정 화면에 있습니다. 실체 없는 영혼에 표시되는 특수 시각 효과를 전환하며, 프레임이 떨어지면 끌 수 있습니다.

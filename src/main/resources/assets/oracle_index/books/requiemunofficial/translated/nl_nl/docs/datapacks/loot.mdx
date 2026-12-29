@@ -1,0 +1,56 @@
+---
+title: "Datapacks: buit, predicaten en criteria"
+icon: minecraft:chest
+related_items: []
+---
+
+# Datapacks: buit, predicaten en criteria
+
+## Buittabellen voor bezit
+
+Pad: `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`, waarbij namespace en id die van de mob zijn (voor een skelet: `data/minecraft/loot_table/requiem/possession/skeleton.json`). De tabel wordt **één keer gegooid, de eerste keer dat een speler dat lichaam bezit**, en de voorwerpen gaan naar de inventaris van de speler (gedropt als die vol is). Het standaardvoorbeeld is een skelet dat 1 tot 5 pijlen geeft. De buitcontext levert `this_entity` (de gastheer) en `origin`, dus de onderstaande voorwaarden werken. Het lichaam wordt daarna gemarkeerd als eerder bezeten, en de markering overleeft transformaties.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Buitvoorwaarden
+
+| Voorwaarde | Velden |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: test de bezeten mob. |
+| `requiem:possessor` | `entity`, `predicate`: test de bezittende speler. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): test het gebonden schil van een zwerverspeler. |
+| `requiem:rift_mortician` | `entity`: of een Mortician uit een kloof is verschenen. |
+
+`entity` is een van `this`, `killer`, `killer_player`, `direct_killer`. De port levert ook aliassen met `requiemunofficial:`.
+
+## Predicaten
+
+- Entiteitspredicaat `requiem:can_be_cured` (port: `requiemunofficial:can_be_cured`): true of false.
+- Entiteitspredicaat `requiem:health_fraction`: bereik van 0 tot 1 van gezondheid gedeeld door maximale gezondheid.
+- Voorwerppredicaat `requiem:food`: `hunger`, `saturation_modifier` (bereiken), `meat`, `always_edible`, `snack` (booleans).
+- Commandopredicaten: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Selectorargument `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## Triggers voor voortgang
+
+De mod voegt eigen criteria toe die door zijn voortgangen worden gebruikt, bijvoorbeeld wanneer een bezeten mob iets raakt, wanneer een bezeten entiteit transformeert (inclusief genezing) en wanneer een kloof wordt aanschouwd. Gebruik ze in je eigen voortgangen met de criteria die onder de mod-id zijn geregistreerd.
+
+## Schadetypen
+
+`mortal_dysmorphia` en `attrition_hardcore_death` zijn schadetypen; de tags `is_suffocation`, `is_drowning`, `is_lava` bestaan in de schadetags van de mod en worden gebruikt door wederopstandingsregels.

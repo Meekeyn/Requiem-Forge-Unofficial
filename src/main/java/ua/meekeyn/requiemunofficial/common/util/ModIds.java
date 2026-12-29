@@ -10,6 +10,6 @@ public final class ModIds {
 
     public static ResourceLocation id(String path) {
         // Створює ідентифікатор ресурсу мода
-        return ResourceLocation.fromNamespaceAndPath(RequiemUnofficial.MODID, path);
+        return new ResourceLocation(RequiemUnofficial.MODID, path);
     }
 }

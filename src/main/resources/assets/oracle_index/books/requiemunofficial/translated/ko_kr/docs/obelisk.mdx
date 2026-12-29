@@ -1,0 +1,26 @@
+---
+title: "오벨리스크"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# 오벨리스크
+
+오벨리스크는 타킬라이트 틀 안에 룬석을 기둥처럼 쌓은 구조물입니다.
+
+1. **중심부**: 너비 1에서 5블록, 높이 최대 20블록인 정사각형 룬석 기둥입니다. 블록은 태그 `requiemunofficial:obelisk/core`에 속해야 합니다.
+2. **밑면과 윗면**: 중심부보다 한 블록 바깥쪽에 두르는 틀 블록의 고리로, 첫 층 아래와 마지막 층 위에 놓입니다. 블록은 `requiemunofficial:obelisk/frame`(타킬라이트, 조각된 타킬라이트, 기둥, 긁힌 타킬라이트)에 속합니다.
+3. **틀 모서리**: 중심부의 모든 층에서 바깥쪽 모서리마다 놓는 틀 블록입니다.
+
+중심부의 모든 층은 한 종류의 룬석만 써야 합니다. 완성된 층 하나는 그 룬의 레벨을 하나 올리며, 룬의 최대치까지 올라갑니다. 일반 타킬라이트 룬석은 아무것도 더하지 않습니다.
+
+> [!TIP]
+> Universal Multiblock Viewer가 설치되어 있으면 JEI/EMI에서 *오벨리스크* 안내를 열어 작은 형태와 큰 형태가 모두 있는 3D 모델을 볼 수 있습니다.
+
+## 동력
+
+기본적으로 오벨리스크는 주변의 영혼 모래나 영혼 흙에서 동력을 얻습니다(설정 `obeliskRequireSoulBlocks`). 룬석 효과는 기본 시간에 너비와 룬 레벨에 따른 보너스를 더한 만큼 지속됩니다([설정](commands.mdx) 참고). 활성화된 오벨리스크는 채워진 영혼 그릇을 흡수해 에너지를 저장하며, 의식이 이 에너지를 소모합니다. *균열* 룬석은 안정도, 저장된 에너지, 의식 상태를 보여 주는 균열 화면을 엽니다.
+
+## 버려진 오벨리스크
+
+폐허가 된 오벨리스크(구조물 변형 8종)가 월드에 생성됩니다. 버려진 타킬라이트를 캐면 깨진 영혼 그릇이 나올 수 있습니다. 생성 위치는 `tags/worldgen/biome/has_structure`의 바이옴 태그로 정해집니다.

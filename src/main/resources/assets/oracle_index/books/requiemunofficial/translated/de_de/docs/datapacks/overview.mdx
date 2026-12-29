@@ -1,0 +1,46 @@
+---
+title: "Datenpakete: Übersicht"
+icon: minecraft:knowledge_book
+related_items: []
+---
+
+# Datenpakete: Übersicht
+
+Requiem ist datengesteuert. Alles Folgende lässt sich mit einem gewöhnlichen Datenpaket (`data/<namespace>/...`) ändern, ohne Java-Code. Pakete werden mit `/reload` neu geladen.
+
+## Was allgemein und was Requiem-spezifisch ist
+
+Rezepte, Beutetabellen, Fortschritte, Schadensarten und Weltgenerierung verwenden die normalen Minecraft-Formate. Die Mod liefert dafür eigene Einträge mit, und du kannst sie wie bei jeder Mod überschreiben oder erweitern:
+
+| Ordner | Inhalt |
+| --- | --- |
+| `recipe/tachylite`, `recipe/ritual` | Tachylit-Rezepte und Bewitchment-Ritualrezepte. |
+| `loot_table/blocks`, `loot_table/entities` | Blockdrops, Drops des Morticians und geheilter Mobs. |
+| `advancement/requiem` | Acht Fortschritte: `root`, `first_possession`, `good_as_new`, `i_hate_sand`, `kung_fu_panda`, `makeshift_makeover`, `classic_look`, `piglin_seppukku`. |
+| `damage_type` | `mortal_dysmorphia`, `attrition_hardcore_death`. |
+| `worldgen/*`, `structure` | Strukturen verfallener Obelisken und Biom-Tags `has_structure/derelict_obelisk`. |
+
+## Requiem-spezifische Daten
+
+Diese gibt es nur in dieser Mod, und sie sind die eigentliche Konfigurationsoberfläche:
+
+| Seite | Ordner oder Datei | Steuert |
+| --- | --- | --- |
+| [Fähigkeiten](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Was Seelen und Wirte können. |
+| [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Welche Mobs Wirte sind, welche Gegenstände tragen, Nahrung, Sicht, Obelisk-Blöcke. |
+| [Mob-Gegenstände](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Was besessene Mobs fressen, womit sie heilen und wie Untote geheilt werden. |
+| [Wiederbelebungen](resurrections.mdx) | `requiem_resurrections` | Wie ein sterbender Überrest zu einem Zombie, Wüstenzombie, Ertrunkenen oder Skelett wird. |
+| [Entitätsmobilität](mobility.mdx) | `entity_mobility.json` | Flug, Schwimmen, Klettern, Schwerkraft von Wirten. |
+| [Beute und Prädikate](loot.mdx) | `loot_table/requiem/possession`, Beutebedingungen, Prädikate | Drops während der Besessenheit, eigene Bedingungen. |
+
+## Namespaces
+
+In deinem Paket kannst du beide Namespaces verwenden. Die Tags der Mod in `requiemunofficial:` enthalten die entsprechenden Tags in `requiem:`, sodass ein für das originale Requiem geschriebenes Paket weiter funktioniert. Siehe [Unterschiede](../differences.mdx).
+
+Optionale Einträge werden als `{ "id": "othermod:mob", "required": false }` geschrieben, damit das Paket nicht fehlschlägt, wenn die andere Mod fehlt.
+
+## Faustregeln
+
+- Füge lieber zu einem Tag hinzu, statt es zu ersetzen. Verwende `"replace": false`.
+- Höhere `priority` gewinnt. Der Standard ist 100 für die meisten Dateien.
+- Alles hier wird auf dem Server gelesen, außer Sicht, Shader und Tooltips, die auf dem Client gelesen werden.

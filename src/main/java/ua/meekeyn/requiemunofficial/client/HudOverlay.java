@@ -49,6 +49,16 @@ public final class HudOverlay {
             return;
         }
 
+        if (isPossessing(minecraft) && event.getOverlay() == VanillaGuiOverlay.PLAYER_HEALTH.type()) {
+            // Здоров'я тіла стає на місце ванільних сердець.
+            event.setCanceled(true);
+            LivingEntity body = ClientPossessionRenderHelper.getPossessedHost(minecraft.player);
+            if (body != null && !minecraft.player.isCreative() && !minecraft.options.hideGui
+                    && minecraft.gui instanceof net.minecraftforge.client.gui.overlay.ForgeGui gui) {
+                renderBodyHealth(event.getGuiGraphics(), gui, minecraft, displayedBodyHealthEntity(body));
+            }
+            return;
+        }
         if (isFreeVagrant(minecraft) && isBodyStatusOverlay(event)
                 || isPossessing(minecraft) && isHiddenPossessedOverlay(minecraft, event)) {
             event.setCanceled(true);
@@ -72,10 +82,6 @@ public final class HudOverlay {
     }
 
     private static boolean isHiddenPossessedOverlay(Minecraft minecraft, RenderGuiOverlayEvent.Pre event) {
-        // Здоров'я тіла малюється окремо в renderBodyHealth, тож ванільний рядок сердець зайвий.
-        if (event.getOverlay() == VanillaGuiOverlay.PLAYER_HEALTH.type()) {
-            return true;
-        }
         // Смуга голоду лишається тільки для regular eater: лише їхній голод справжній.
         if (event.getOverlay() != VanillaGuiOverlay.FOOD_LEVEL.type()) {
             return false;
@@ -113,10 +119,6 @@ public final class HudOverlay {
         }
 
         if (!Boolean.getBoolean("requiemunofficial.debugHud")) {
-            LivingEntity possessedHost = ClientPossessionRenderHelper.getPossessedHost(minecraft.player);
-            if (possessedHost != null && !minecraft.player.isCreative() && !minecraft.player.isSpectator()) {
-                renderBodyHealth(event, minecraft, displayedBodyHealthEntity(possessedHost));
-            }
             return;
         }
 
@@ -165,11 +167,6 @@ public final class HudOverlay {
                 resurrectionBound ? 0x7A4CC2 : 0x777777,
                 false
         );
-
-        LivingEntity possessedHost = ClientPossessionRenderHelper.getPossessedHost(minecraft.player);
-        if (possessedHost != null && !minecraft.player.isCreative() && !minecraft.player.isSpectator()) {
-            renderBodyHealth(event, minecraft, displayedBodyHealthEntity(possessedHost));
-        }
     }
 
     private static void renderVagrantBlockOcclusion(Minecraft minecraft, GuiGraphics guiGraphics) {
@@ -276,18 +273,14 @@ public final class HudOverlay {
         }
     }
 
-    private static void renderBodyHealth(RenderGuiOverlayEvent.Post event,
+    private static void renderBodyHealth(GuiGraphics guiGraphics,
+                                         net.minecraftforge.client.gui.overlay.ForgeGui gui,
                                          Minecraft minecraft,
                                          LivingEntity possessedHost) {
-        if (event.getOverlay() != VanillaGuiOverlay.HOTBAR.type()) {
-            return;
-        }
-
-        GuiGraphics guiGraphics = event.getGuiGraphics();
         int health = Mth.ceil(possessedHost.getHealth());
         int maxHealth = Math.max(1, Mth.ceil(possessedHost.getMaxHealth()));
         int left = minecraft.getWindow().getGuiScaledWidth() / 2 - 91;
-        int top = minecraft.getWindow().getGuiScaledHeight() - 39;
+        int top = minecraft.getWindow().getGuiScaledHeight() - gui.leftHeight;
         int hearts = Mth.ceil(maxHealth / 2.0F);
 
         for (int i = 0; i < hearts; i++) {
@@ -303,6 +296,8 @@ public final class HudOverlay {
                 guiGraphics.blit(GUI_ICONS, slotX, slotY, HEART_HALF_U, HEART_V, 9, 9);
             }
         }
+        // Броня й повітря мають стати над усіма рядками сердець, а не поверх них.
+        gui.leftHeight += Mth.ceil(hearts / 10.0F) * 10;
 
     }
 

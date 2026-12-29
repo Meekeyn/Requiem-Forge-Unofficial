@@ -1,0 +1,54 @@
+---
+title: "Suflete, corpuri și vindecare"
+icon: requiemunofficial:sealed_remnant_vessel
+related_items: ["requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization"]
+---
+
+# Suflete, corpuri și vindecare
+
+## Tipuri de suflet
+
+Fiecare jucător are un *tip de suflet*:
+
+- **Muritor**: un jucător obișnuit. Când mori, renaști ca de obicei.
+- **Rămășiță** (numită *Demon* în ecranul Origins): la moarte, sufletul tău se disociază de corp și devii **vagabond**, o fantomă care trebuie să-și găsească un corp nou.
+- **Vagabond**: o rămășiță aflată în afara oricărui corp. Vezi [Posedare și gazde](possession.mdx).
+
+## Prima moarte și devenirea rămășiță
+
+Implicit, regula de joc `requiem:startingRemnantType` este `CHOOSE`: prima dată când un jucător moare, un dialog îl întreabă dacă vrea să devină rămășiță. Alegerea acordă realizarea *O dilemă diabolică*, iar dialogul nu mai apare. Alegerea poate fi schimbată mai târziu cu un Vas de rămășiță sigilat de la Funerar (pentru a deveni rămășiță) sau cu un Vas de suflet pur (pentru a fi vindecat înapoi spre starea de muritor). Operatorii o pot seta cu `/requiem remnant set` și `/requiemunofficial mortal`.
+
+`FORCE_REMNANT` face din fiecare jucător o rămășiță, `FORCE_VANILLA` îi păstrează pe toți muritori. Când Origins este instalat, tipul de suflet se alege pe ecranul Origins (stratul `requiemunofficial:soul_type`, originile *Muritor* și *Demon*).
+
+## Disociere
+
+Sufletul unei rămășițe moarte părăsește corpul. Ca vagabond ai zbor în stil creativ, vedere pe timp de noapte și poți trece prin majoritatea blocurilor (mergi spre un perete câteva secunde). Poți părăsi intenționat un corp viu cu tasta de disociere (implicit `,`) cât timp efectul **Emancipare** este activ. Dacă o faci ca jucător obișnuit, rămâne în urmă o *carcasă de jucător*, o copie inertă a corpului tău, în care poți reintra cât timp este vie. Golemii și alte *gazde fără frecare* pot fi părăsite oricând.
+
+## Devenirea mort-vie
+
+Dacă mori ca rămășiță și sufletul tău păstrează corpul, corpul se poate transforma. Regulile sunt livrate ca date, vezi [Reînvieri](datapacks/resurrections.mdx):
+
+| Cauza morții | Rezultat |
+| --- | --- |
+| Ucis de un mob de tip zombi (eticheta `zombies`) la nivel de lumină 8 sau mai mic | Zombi |
+| Înecat într-un biom de ocean la nivel de lumină 10 sau mai mic | Înecat |
+| Ucis de lavă în Nether | Schelet Wither |
+| Sufocat cu capul în nisip | Husk |
+| Moarte cu un Totem al scheletizării în inventar | Schelet, sau Schelet Wither dacă ai efectul Wither |
+| Același totem în timp ce posezi un mob scheletizabil | Schelet, sau Schelet Wither dacă gazda are efectul Wither |
+
+Sufletul tău își păstrează inventarul și controlul asupra noului corp.
+
+## Vindecare: redevenirea om
+
+O rămășiță mort-vie este vindecată ca un sătean zombi: primește **Slăbiciune**, apoi mănâncă un **Măr de aur**. Când Forța rezultată se epuizează, redevii om, iar Atriția este eliminată. Alți jucători te pot vindeca în același fel. Doar mort-viii umanoizi (etichetele `humanoid_zombies` și `humanoid_skeletons`) pot fi transformați în corpuri de jucător. Un Sătean zombi vindecat devine un *Sătean vindecat*; un Piglin zombificat devine un *Piglin vindecat* sau un *Piglin Brute vindecat*; aceștia pot fi posedați fără a elimina un suflet. Obiectele de vindecare se află în eticheta de obiecte `requiemunofficial:undead_cures` și sunt configurate în [Obiecte pentru mobi](datapacks/mob-items.mdx).
+
+Regula de joc `requiem:disableCure` dezactivează vindecarea.
+
+## Atriția și modul hardcore
+
+Fiecare moarte a unui corp adaugă **Atriție** (vezi [Efectele sufletului](effects.mdx)). În hardcore crește de două ori mai repede, iar moartea cu o gazdă la Atriție IV pierde lumea.
+
+## Energia sufletului
+
+Sufletele capturate se măsoară în *energie de suflet*: sufletele de muritori și mort-vii dau 2 pe suflet, fiarele 1, agregatele (Warden, Wither) 3. Obeliscurile absorb vasele pline ca energie stocată, pe care o consumă ritualurile.

@@ -1,0 +1,96 @@
+---
+title: "Packs de données : tags"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Packs de données : tags
+
+Les fichiers de tags vont dans `data/<namespace>/tags/entity_type/...`, `tags/block/...` ou `tags/item/...`. Dans un pack, utilise l'espace de noms `requiemunofficial` ou `requiem`. Format par défaut :
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Tags de types d'entités
+
+### Possession
+
+| Tag | Signification |
+| --- | --- |
+| `possession/soulless` | Mobs sans âme (zombies, squelettes, golems, fantômes, zoglins). Toujours des hôtes valides. |
+| `possession/possessables` | Hôtes prévus (environ 150 entrées). Ne bloque **pas** la possession d'un mob sans âme ; voir [Possession](../possession.mdx). |
+| `possession/possession_blacklist` | Jamais possédable : `bosses`, `ghosts`, croque-mort. Vérifié en premier. |
+| `possession/frictionless_hosts` | Peut être quitté à tout moment sans Émancipation (golems, mobs immobiles). |
+
+### Comportement
+
+| Tag | Signification |
+| --- | --- |
+| `behavior/immovable` | Ne peut pas se déplacer normalement (shulker, golem de pierre de Biomes Makeover). |
+| `behavior/regular_eaters` | Utilise une barre de faim normale (humains, piglins). |
+| `behavior/arrow_generators` | Les arcs et arbalètes n'utilisent pas de munitions (par défaut : squelettes humanoïdes, golem de pierre). |
+| `behavior/regular_sleepers` | Peut dormir quand il est possédé. |
+
+### Inventaire
+
+| Tag | Signification |
+| --- | --- |
+| `inventory/item_users` | Peut tenir et utiliser des objets. |
+| `inventory/armor_users` / `armor_banned` | Armure autorisée ou interdite (l'interdiction l'emporte). |
+| `inventory/inventory_carriers` | Inventaire complet du joueur. |
+| `inventory/hotbar_carriers` | Barre d'action uniquement. |
+| `inventory/supercrafters` | Grille de fabrication portable 3x3. |
+
+### Vision
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (vision nocturne), `vision/hemeralopes` (cécité nocturne).
+
+### Transformation
+
+| Tag | Signification |
+| --- | --- |
+| `transformation/skeletonizable` | Peut utiliser un Totem de squelettisation (zombies humanoïdes, squelettes, humains, piglins). |
+| `transformation/replaceable_skeletons` | Squelettes remplacés par un squelette ordinaire (par défaut : Squelette Wither). |
+
+### Capture d'âme
+
+| Tag | Signification |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Valent plus d'énergie (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | Ne peuvent pas être capturés (boss, fantômes, joueurs, croque-mort). |
+
+### Groupes
+
+Groupes réutilisables : `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, ainsi que les groupes d'Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Ils alimentent les règles de régime et de guérison.
+
+## Tags de blocs
+
+| Tag | Signification |
+| --- | --- |
+| `obelisk/core` | Pierres runiques autorisées dans le noyau d'un obélisque. |
+| `obelisk/frame` | Blocs de cadre d'un obélisque. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Familles de blocs. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Façon dont les âmes interagissent. |
+
+## Tags d'objets
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## Pourquoi utiliser des tags d'entités si tout mob sans âme peut être possédé ?
+
+La possession elle-même n'exige qu'un corps sans âme, et n'importe quel mob, même issu d'un autre mod, en devient un quand un réceptacle retire son âme. Les tags décident de **tout ce qui se passe ensuite** :
+
+- comment il se déplace, mange et voit ;
+- s'il peut porter des objets ou une armure ;
+- s'il peut être quitté librement, guéri, squelettisé ou capturé ;
+- s'il est une cible valide (`possession_blacklist`) ou considéré comme naturellement sans âme (`soulless`).
+
+Un nouveau mob de mod fonctionne par défaut comme hôte brut. Ajoute-le à des tags pour lui donner des mains, un régime ou un profil de vol.

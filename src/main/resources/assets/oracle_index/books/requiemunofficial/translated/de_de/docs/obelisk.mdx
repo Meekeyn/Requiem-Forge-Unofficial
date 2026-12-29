@@ -1,0 +1,26 @@
+---
+title: "Obelisken"
+icon: requiemunofficial:tachylite_runestone
+related_items: ["requiemunofficial:tachylite_runestone", "requiemunofficial:tachylite", "requiemunofficial:rift_rune"]
+---
+
+# Obelisken
+
+Ein Obelisk ist eine Säule aus Runensteinen in einem Rahmen aus Tachylit.
+
+1. **Kern**: ein Quadrat aus Runensteinen, 1 bis 5 Blöcke breit und bis zu 20 hoch. Die Blöcke müssen im Tag `requiemunofficial:obelisk/core` stehen.
+2. **Basis und Abschluss**: ein Ring aus Rahmenblöcken einen Block außerhalb des Kerns, unter der ersten und über der letzten Schicht. Die Blöcke stehen in `requiemunofficial:obelisk/frame` (Tachylit, gemeißelter Tachylit, Säule, abgeschabt).
+3. **Rahmenecken**: ein Rahmenblock an jeder äußeren Ecke jeder Kernschicht.
+
+Jede Kernschicht muss einen Runenstein-Typ verwenden. Eine vollständige Schicht fügt eine Stufe dieser Rune hinzu, bis zum Maximum der Rune. Einfache Tachylit-Runensteine fügen nichts hinzu.
+
+> [!TIP]
+> Ist Universal Multiblock Viewer installiert, öffne in JEI/EMI den Leitfaden *Obelisk* für ein 3D-Modell mit einer kleinen und einer großen Variante.
+
+## Energie
+
+Standardmäßig bezieht ein Obelisk Energie aus Seelensand oder Seelenerde in seiner Umgebung (Konfiguration `obeliskRequireSoulBlocks`). Runenstein-Effekte halten eine Grundzeit plus Boni für Breite und Runenstufe (siehe [Konfiguration](commands.mdx)). Ein aktiver Obelisk nimmt gefüllte Seelengefäße auf und speichert die Energie, die Rituale verbrauchen. Der *Riss*-Runenstein öffnet den Rissbildschirm mit Stabilität, gespeicherter Energie und Ritualstatus.
+
+## Verfallene Obelisken
+
+Ruinierte Obelisken (8 Strukturvarianten) werden in der Welt generiert. Beim Abbau von Verfallenem Tachylit können Zerbrochene Seelengefäße fallen. Wo sie erscheinen, wird durch Biom-Tags in `tags/worldgen/biome/has_structure` gesteuert.

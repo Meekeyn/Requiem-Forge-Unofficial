@@ -1,0 +1,133 @@
+---
+title: "Data packs: possession abilities"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Data packs: possession abilities
+
+What a possessed mob does on the attack key or the ability key, without Java.
+
+Folder: `data/<namespace>/requiem/possession_abilities/*.json`. Any namespace works. Reload with `/reload`. The mod ships no such files: its abilities for other mods are written in Java, and a file of yours takes priority over them.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `entities` | Required list of entity ids and `#entity_type_tags`. |
+| `attack`, `ability` | Optional, one object per key. |
+| `cooldown` | Ticks, 1 to 72000. Default 20 for `attack`, 40 for `ability`. |
+| `reach` | Targeting distance, above 0 and at most 64. Default 4.5 for `attack`, 16 for `ability`. |
+| `actions` | Required list, run in order on one key press. |
+
+## Priority
+
+For each key separately:
+
+1. files in data packs and other mods;
+2. abilities [registered in Java](../developers/api.mdx) by addons;
+3. this mod's own integration with other mods;
+4. built-in behaviour.
+
+Between files of level 1, an exact entity id beats a tag match, even if the tag is in a higher pack. Among equal matches the higher pack wins.
+
+`"actions": []` disables the key: nothing happens, not even the built-in behaviour (for `attack` also no normal melee).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Actions
+
+| Type | Parameters and defaults | Needs target | Effect |
+| --- | --- | --- | --- |
+| `melee` | - | yes | The host's own melee hit; 1 damage if it has no attack attribute |
+| `damage` | `amount` (0 - 1000000) | yes | Fixed damage from the host |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | yes | Status effect on the target |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | no | Status effect on the host |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | yes | Pushes the target away |
+| `pull` | `strength` 0.85 (0 - 10) | yes | Drags the target to the host |
+| `ignite` | `seconds` 4 (0 - 3600) | yes | Sets the target on fire |
+| `freeze` | `ticks` 100 (1 - 72000) | yes | Adds freezing |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | no | Jump in the look direction |
+| `teleport` | `distance` 16 (1 - 64) | no | Teleport forward to a free spot |
+| `teleport_behind` | - | yes | Teleport behind the target |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | no | Fires a projectile entity along the look direction |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | no | Push (and damage) in a cone in front of the host |
+| `ranged_attack` | - | yes | The mob's own ranged attack; skipped if the mob has none |
+| `sound` | `sound` | no | Plays a sound; cosmetic |
+| `breath` | `range` 8 (1 - 64); `angle` 40 (1 - 180, full cone); `damage` 2 per hit; `duration_ticks` 40 (1 - 600); `interval` 10 (ticks between hits); `block_effects` false; style | no | Sustained cone that follows the player's look. With `block_effects`, fire lights fires and frost freezes water or leaves snow |
+| `beam` | `range` 16 (1 - 64); `radius` 0.4 (0 - 8); `damage` 4 per hit; `duration_ticks` 1 (1 - 600); `interval` 10; `pierce` false; style | no | Ray along the look, stopped by blocks. Hits the first mob, or all of them with `pierce` |
+| `explosion` | `power` 2 (0.1 - 16); `block_damage` false; `fire` false; `at` `host` | see `at` | Explosion that spares the host and the player |
+| `slam` | `radius` 4 (0.5 - 32); `damage` 6; `knockback` 0.8 (-10 - 10, negative pulls in); `lift` 0.4 (-10 - 10); `at` `host`; style | see `at` | Hits and throws everything around a point |
+| `cloud` | `radius` 3 (0.5 - 16); `damage` 0; `duration_ticks` 100 (1 - 1200); `interval` 20; `at` `look`; style (default element `poison`) | see `at` | Lingering area; stays even if the player leaves the body |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | see `at` | Temporary allies: they never attack the player, the host or each other, vanish after `lifetime` and drop nothing. At most 24 per player |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | see `at` | Temporary blocks, only in air, e.g. cobwebs |
+
+### Shared parameters
+
+**Style** (`breath`, `beam`, `slam`, `cloud`), all optional:
+
+| Parameter | Meaning |
+| --- | --- |
+| `element` | `generic` (default), `fire`, `frost`, `lightning`, `poison`, `water`. Sets particles, sound and the effect of a hit: burning, freezing and slowness, a short stun, poison, extinguishing. Fire does not hurt fire-immune mobs; water hurts water-sensitive mobs twice as much |
+| `particle` | Particle id instead of the element's; only particles without parameters |
+| `sound` | Sound id instead of the element's |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Extra status effect on every victim |
+
+**`at`**: `host`; `target` (the action then needs a target); `look` (the target, or the point the player looks at within `reach`).
+
+**Timing**, for every action: `delay` 0 (0 - 200 ticks), `repeat` 1 (1 - 20 times), `repeat_interval` 5 (1 - 100 ticks). Delayed actions are dropped if the player has left the body or the target is gone. The cooldown is never shorter than the whole sequence.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Rules
+
+- Blocks change only if the `mobGriefing` game rule allows it, including fire, frost, cobwebs and explosions.
+- Areas, beams and breaths need line of sight from the host and follow the same PvP and team rules as targets.
+- The target is the visible mob aimed at within `reach`. PvP, team rules, creative players and free ghosts are respected.
+- If there is no target and every non-sound action needs one, nothing happens and no cooldown starts. The cooldown also does not start if all actions were skipped.
+- An action referring to an effect, entity or sound that is not registered is skipped with a warning. If all actions of a key are skipped this way, the key falls back to the next priority level. This lets a file name mobs and effects of a mod that is not installed.
+- An unknown `type` or a value out of range rejects the whole file; the error is in the log.
+- `self_effect` with slow falling, levitation, dolphin's grace or night vision is also given to the player.
+
+> [!NOTE]
+> The ability key is the right mouse button by default and shares it with item use. If an ability does not fire, rebind **Ability** in Options, Controls, Requiem. This was read from code and has not been tested in game.

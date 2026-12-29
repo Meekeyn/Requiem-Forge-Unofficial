@@ -1,0 +1,25 @@
+---
+title: "Créatures : nourriture et soin"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# Créatures : nourriture et soin
+
+Régimes, nourritures spéciales et règles de guérison qui s'appliquent aux créatures vanilla, issus de `requiem/mob_items`. Format : [Objets des mobs](../datapacks/mob-items.mdx).
+
+| Type | Fichier | Qui | Quoi |
+| --- | --- | --- | --- |
+| régime | `illager_diet` | `evoker`, `pillager`, `vindicator` | `#requiemunofficial:food/illager_diet` |
+| régime | `piglin_diet` | `piglin`, `piglin_brute` | `#requiemunofficial:food/piglin_diet` |
+| régime | `piglin_diet_always_edible` | `piglin`, `piglin_brute` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| régime | `villager_base_diet` | `evoker`, `pillager`, `villager`, `vindicator`, `wandering_trader`, `witch` | `#requiemunofficial:food/villager_base_diet` |
+| régime | `villager_diet` | `villager`, `wandering_trader` | `#requiemunofficial:food/villager_diet` |
+| régime | `witch_diet` | `witch` | `#requiemunofficial:food/witch_diet` |
+| régime | `witch_diet_always_edible` | `witch` | `{"requiemunofficial:food": {"always_edible": true}}` |
+| soin | `bony_prosthesis` | `bogged`, `skeleton`, `stray`, `wither_skeleton` | `#requiemunofficial:bones` (replace_bone) |
+| soin | `drowned_delicacy` | `drowned` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| soin | `enderman_pearl` | `enderman` | `minecraft:ender_pearl` (eat_to_heal) |
+| soin | `foxy_berry` | `fox` | `minecraft:sweet_berries` (eat_to_heal) |
+| soin | `zombie_snack` | `drowned`, `giant`, `husk`, `zombie`, `zombie_horse`, `zombie_villager`, `zombified_piglin` | `#requiemunofficial:raw_meats` (eat_to_heal) |
+| guérison | `undead_cure` | `can_be_cured` | `#requiemunofficial:undead_cures` |

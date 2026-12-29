@@ -1,0 +1,39 @@
+---
+title: "Pietre runice și ritualuri"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Pietre runice și ritualuri
+
+Tachylitul runic dintr-un obelisc activ aplică efectul corespunzător jucătorilor din apropiere.
+
+| Piatră runică | Nivel maxim | Efect |
+| --- | --- | --- |
+| Piatră runică a Atriției | 3 | Atriție |
+| Piatră runică a Emancipării | 1 | Emancipare |
+| Piatră runică a Penitenței | 3 | Penitență |
+| Piatră runică a Recuperării | 1 | Recuperare |
+| Piatră runică a fisurii de suflet | 1 | Deschide fisura, necesară pentru ritualuri |
+| Piatră runică de tachylit | 0 | Umplutură neutră |
+
+Durata efectului pornește de la `runeEffectBaseDurationTicks` (220 de ticuri), plus `runeEffectWidthDurationBonusTicks` (40) per lățime suplimentară și `runeEffectLevelDurationBonusTicks` (0) per nivel suplimentar.
+
+## Ritualuri
+
+Ritualurile pornesc de pe ecranul Fisurii. Piatra runică din vârf trebuie să fie activată și alimentată, structura validă, runa necesară prezentă și suficientă energie de suflet stocată.
+
+> [!WARNING]
+> Ecranul Fisurii se deschide doar pentru un **suflet liber**: trebuie să fii vagabond și să nu te afli într-un corp gazdă. Un muritor, o rămășiță în propriul corp sau un jucător care posedă primește doar mesajul „Simți fisura". Dacă ecranul nu se deschide, jocul spune acum motivul în chat și îl scrie în `latest.log`.
+
+| Ritual | Rună | Energie | Timp |
+| --- | --- | --- | --- |
+| Reînviere | Fisură, nivel 1 | 5 | 5 s |
+| Descompunere: Zombi | Fisură, nivel 1 | 3 | 3 s |
+| Descompunere: Schelet | Fisură, nivel 1 | 3 | 3 s |
+
+*Reînvierea* stabilește un punct de reînviere pentru suflet. *Descompunere: Zombi* transformă un schelet umanoid într-un zombi, *Descompunere: Schelet* transformă un zombi umanoid într-un schelet (etichetele `humanoid_skeletons` și `humanoid_zombies`; vezi [Reînvieri](datapacks/resurrections.mdx)). Teleportarea de la o fisură la alta costă `riftTeleportEnergyCost` energie (implicit 0).
+
+Dacă Bewitchment este instalat, modul include și două rețete de ritual Bewitchment (*decay*), activate doar când acel mod este încărcat.
+
+Blocurile runice pot fi create dintr-o piatră runică și un vas de ichor doar dacă opțiunea exclusivă portării `runeCraftingRecipes` este activată.

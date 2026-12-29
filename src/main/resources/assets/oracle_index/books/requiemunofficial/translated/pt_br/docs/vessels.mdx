@@ -1,0 +1,46 @@
+---
+title: "Recipientes de alma e o Agente funerário"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Recipientes de alma e o Agente funerário
+
+## Recipientes
+
+| Item | Uso |
+| --- | --- |
+| Recipiente de alma estilhaçado | Encontrado ao minerar Taquilita abandonada (20 por cento, +10 por cento por nível de Fortuna). O Agente funerário o repara por 1 barra de ouro. |
+| Recipiente de alma vazio | Mantenha o botão de uso em um mob vivo para canalizar a captura de alma. A alma só é removida se a canalização terminar e o teste for bem-sucedido; caso contrário, o recipiente se estilhaça e você ganha Atrito. Não funciona em chefes nem em mobs que já estão sem alma. |
+| Recipiente de alma cheio | Armazena uma alma. Libere-o à mão ou com um dispensador para trazer o mob de volta (se ele morreu, desaba). Troque-o com o Agente funerário. Obeliscos ativos o absorvem como energia da alma. |
+| Recipiente de alma criativo | Somente no criativo. Sempre tem sucesso. |
+| Recipiente de remanescente selado | Amaldiçoa uma alma mortal ao estado remanescente; devolve um recipiente vazio. |
+| Recipiente de alma puro | Cura uma alma remanescente ou errante em direção ao estado mortal; devolve um recipiente vazio. Um corpo possuído ainda segue as regras de cura. |
+| Recipientes de icor | Dão Emancipação, Recuperação, Atrito ou Penitência por 10 minutos. Veja [Efeitos da alma](effects.mdx). |
+| Totem de esqueletização | Uma variante do Totem da Imortalidade que revive você como esqueleto. Veja [Ressurreições](datapacks/resurrections.mdx). |
+
+![Capturando uma alma com um recipiente](@requiemunofficial:vessel_capture){center width=400}
+
+### Chance de captura
+
+A chance depende do seu Atrito e da vida, vida máxima, armadura e resistência do alvo. Os mobs diferem na defesa da alma. A opção de configuração `soulCaptureChance` (0 a 1, padrão 1) escala a chance para mortes feitas com um recipiente vazio.
+
+Chefes e fantasmas estão na tag `soul_capture/soul_capture_blacklist`. O Warden e o Wither são *agregados de almas* e valem mais energia.
+
+## O Agente funerário
+
+![Trocas do Agente funerário](@requiemunofficial:mortician_trades){center width=400}
+
+O Agente funerário é um mercador errante que nunca desaparece. Ele não pode ser possuído nem capturado. Ele negocia:
+
+| Você dá | Você recebe |
+| --- | --- |
+| 32 barras de ouro + 1 barra de netherita | Recipiente de remanescente selado |
+| Recipiente de alma estilhaçado + 1 barra de ouro | Recipiente de alma vazio |
+| Livro de Humanidade I + 20 barras de ouro | Livro de Humanidade II (5 usos) |
+| Recipiente cheio com alma de aldeão + 5 de ouro | Recipiente de icor da Emancipação |
+| Recipiente cheio com alma de axolote + 5 de ouro | Recipiente de icor da Recuperação |
+| Recipiente cheio com alma de ghast + 5 de ouro | Recipiente de icor do Atrito |
+| Recipiente cheio com alma de saqueador + 5 de ouro | Recipiente de icor da Penitência |
+
+Livros de Humanidade I podem ser encontrados em fortalezas do Nether.

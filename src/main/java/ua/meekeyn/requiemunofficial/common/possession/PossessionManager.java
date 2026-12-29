@@ -1,5 +1,6 @@
 package ua.meekeyn.requiemunofficial.common.possession;
 
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -89,7 +90,10 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import ua.meekeyn.requiemunofficial.RequiemUnofficial;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
 import ua.meekeyn.requiemunofficial.common.config.RequiemConfig;
+import ua.meekeyn.requiemunofficial.common.hook.ApiEvents;
 import ua.meekeyn.requiemunofficial.common.soul.SoulManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulLifecycleManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulState;
@@ -203,6 +207,8 @@ public final class PossessionManager {
     // власне тіло гравця.
     private static final int OWN_BODY_SPLIT_AFTER_RELEASE_GUARD_TICKS = 10;
     private static final Map<UUID, Long> LAST_HOST_RELEASE_AT = new HashMap<>();
+    private static final int MODDED_ATTACK_TICKS = 30;
+    private static final Map<UUID, HeldTarget> HELD_TARGETS = new HashMap<>();
     /** Тіло після входу може з'явитися лише коли довантажиться його чанк: не викидаємо душу одразу. */
     private static final Map<UUID, Integer> RECONNECT_HOST_GRACE = new HashMap<>();
     private static final int RECONNECT_HOST_GRACE_TICKS = 100;
@@ -239,7 +245,7 @@ public final class PossessionManager {
     private static final Set<UUID> HOST_NIGHT_VISION_OWNED = new HashSet<>();
     private static final int HOST_NIGHT_VISION_DURATION = 260;
     private static final Set<String> ALEX_NIGHT_EYED = Set.of(
-            "cave_centipede",
+            "centipede_head",
             "cockroach",
             "dropbear",
             "endergrade",
@@ -331,66 +337,6 @@ public final class PossessionManager {
             "stradpole",
             "sunbird"
     );
-    private static final Set<String> ALEX_LONG_REACH = Set.of(
-            "bone_serpent",
-            "cachalot_whale",
-            "crocodile",
-            "elephant",
-            "giant_squid",
-            "laviathan",
-            "orca",
-            "rhinoceros",
-            "straddler",
-            "void_worm"
-    );
-    private static final Set<String> ALEX_POISON_ATTACKERS = Set.of(
-            "cave_centipede",
-            "komodo_dragon",
-            "rattlesnake",
-            "tarantula_hawk",
-            "warped_toad"
-    );
-    private static final Set<String> ALEX_HEAVY_ATTACKERS = Set.of(
-            "bison",
-            "bunfungus",
-            "elephant",
-            "gorilla",
-            "grizzly_bear",
-            "kangaroo",
-            "laviathan",
-            "mantis_shrimp",
-            "moose",
-            "rhinoceros",
-            "rocky_roller",
-            "sea_bear",
-            "tiger",
-            "tusklin",
-            "void_worm",
-            "warped_mosco"
-    );
-    private static final Set<String> ALEX_SLOWING_ATTACKERS = Set.of(
-            "alligator_snapping_turtle",
-            "anaconda",
-            "crocodile",
-            "froststalker",
-            "giant_squid",
-            "mimic_octopus",
-            "skreecher"
-    );
-    private static final Set<String> ALEX_CHARGING_ATTACKERS = Set.of(
-            "bison",
-            "elephant",
-            "gazelle",
-            "moose",
-            "rhinoceros",
-            "tusklin"
-    );
-    private static final Set<String> ALEX_TELEPORTERS = Set.of(
-            "cosmaw",
-            "endergrade",
-            "enderiophage",
-            "spectre"
-    );
 
     private PossessionManager() {
     }
@@ -449,13 +395,17 @@ public final class PossessionManager {
 
     private static boolean beginPossessionAttempt(ServerPlayer player, LivingEntity target, boolean feedback) {
         if (target instanceof PlayerShellEntity shell
-                && SoulLifecycleManager.tryReclaimShell(player, shell)) {
-            return true;
+                && SoulLifecycleManager.canReclaimShell(player, shell)) {
+            return allowsPossession(player, shell, PossessionAttemptEvent.Phase.COMPLETE)
+                    && SoulLifecycleManager.tryReclaimShell(player, shell);
         }
 
         Component failure = possessionFailureMessage(player, target);
         if (failure != null) {
             sendSystemMessage(player, failure);
+            return false;
+        }
+        if (!allowsPossession(player, target, PossessionAttemptEvent.Phase.START)) {
             return false;
         }
 
@@ -482,16 +432,58 @@ public final class PossessionManager {
         return true;
     }
 
+    /** Подія API: доповнення може заборонити вселення (наприклад, спійманому привиду). */
+    private static boolean allowsPossession(ServerPlayer player,
+                                            LivingEntity target,
+                                            PossessionAttemptEvent.Phase phase) {
+        PossessionAttemptEvent event = ApiEvents.possessionAttempt(player, target, phase);
+        if (event.isCanceled()) {
+            if (event.getMessage() != null) {
+                sendSystemMessage(player, event.getMessage());
+            }
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Перевіряє тіло і публікує подію API ще до незворотних змін (смерть remnant, тотем), коли гравець
+     * поки не є привидом. Після true вселення завершує {@link #tryPossessApproved}, без другої події.
+     */
+    public static boolean approvePossession(ServerPlayer player, LivingEntity target) {
+        Component failure = possessionTargetFailure(player, target);
+        if (failure != null) {
+            sendSystemMessage(player, failure);
+            return false;
+        }
+        return allowsPossession(player, target, PossessionAttemptEvent.Phase.COMPLETE)
+                && possessionTargetFailure(player, target) == null;
+    }
+
+    public static boolean tryPossessApproved(ServerPlayer player, LivingEntity target) {
+        return tryPossess(player, target, true);
+    }
+
     public static boolean tryPossess(ServerPlayer player, LivingEntity target) {
+        return tryPossess(player, target, false);
+    }
+
+    private static boolean tryPossess(ServerPlayer player, LivingEntity target, boolean approved) {
         PENDING_POSSESSIONS.remove(player.getUUID());
         if (target instanceof PlayerShellEntity shell
-                && SoulLifecycleManager.tryReclaimShell(player, shell)) {
-            return true;
+                && SoulLifecycleManager.canReclaimShell(player, shell)) {
+            return allowsPossession(player, shell, PossessionAttemptEvent.Phase.COMPLETE)
+                    && SoulLifecycleManager.tryReclaimShell(player, shell);
         }
 
         Component failure = possessionFailureMessage(player, target);
         if (failure != null) {
             sendSystemMessage(player, failure);
+            return false;
+        }
+        // Слухач події міг змінити стан гравця чи тіла, тому умови перевіряються ще раз.
+        if (!approved && (!allowsPossession(player, target, PossessionAttemptEvent.Phase.COMPLETE)
+                || !canPossess(player, target))) {
             return false;
         }
 
@@ -544,6 +536,7 @@ public final class PossessionManager {
         ModCriteria.PLAYER_POSSESSED_ENTITY.trigger(player, target);
         // beta.16 LootingPossessedData#giftFirstPossessionLoot (requiem/possession/<entity>).
         ua.meekeyn.requiemunofficial.common.loot.PossessionLootManager.giftFirstPossessionLoot(player, target);
+        ApiEvents.possessionStarted(player, target, false);
         return true;
     }
 
@@ -597,6 +590,8 @@ public final class PossessionManager {
             syncPossessorToHost(player, replacement, true);
         }
         syncPossessorNameTag(player, replacement);
+        ApiEvents.possessionEnded(player, source, true);
+        ApiEvents.possessionStarted(player, replacement, true);
         return true;
     }
 
@@ -619,10 +614,25 @@ public final class PossessionManager {
     }
 
     public static boolean isPossessorHostCollisionPair(Entity first, Entity second) {
-        if (first instanceof Player player && isBeta16HostForPlayer(player, second)) {
+        if (first instanceof Player player && isOwnBody(player, second)) {
             return true;
         }
-        return second instanceof Player player && isBeta16HostForPlayer(player, first);
+        return second instanceof Player player && isOwnBody(player, first);
+    }
+
+    /** Тіло гравця або його окремий сегмент (хробак порожнечі, багатоніжка): вони не штовхають власника. */
+    private static boolean isOwnBody(Player player, Entity entity) {
+        if (isBeta16HostForPlayer(player, entity)) {
+            return true;
+        }
+        // Окремі сегменти є лише в модів; перевірка дешева, бо викликається на кожне зіткнення.
+        if (!(entity instanceof LivingEntity part) || SoulManager.getPossessedEntityId(player) == null
+                || "minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace())) {
+            return false;
+        }
+        LivingEntity host = player instanceof ServerPlayer serverPlayer
+                ? findPossessedHost(serverPlayer) : getBeta16PlayerBodyHost(player);
+        return host != null && usesBeta16PlayerBody(host) && PossessionAbilityManager.isSameBody(host, part);
     }
 
     public static LivingEntity findPossessedHost(ServerPlayer player) {
@@ -979,16 +989,53 @@ public final class PossessionManager {
         host.hasImpulse = true;
     }
 
+    /**
+     * Фантоми полюють лише на гравців, не на мобів. Гравець у чужому тілі для них — цей моб, тож його не чіпають.
+     */
+    private static boolean isPossessing(LivingEntity target) {
+        return target instanceof Player player && SoulManager.getPossessedEntityId(player) != null;
+    }
+
+    /** Фантом, що вже пікірував на гравця до вселення, кидає його. */
+    @SubscribeEvent
+    public static void onPhantomTick(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
+        if (event.getEntity() instanceof net.minecraft.world.entity.monster.Phantom phantom
+                && !phantom.level().isClientSide && isPossessing(phantom.getTarget())) {
+            phantom.setTarget(null);
+        }
+    }
+
     @SubscribeEvent
     public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity attacker = event.getEntity();
         LivingEntity target = event.getNewTarget();
+        if (attacker instanceof net.minecraft.world.entity.monster.Phantom && isPossessing(target)) {
+            event.setCanceled(true);
+            return;
+        }
+        // Тіло гравця стоїть там само, де й хост, тож розлючений монстр легко «перемикається» на нього.
+        // Це та сама ціль: лишаємо злість на тілі моба, а не стираємо її нижче.
+        if (attacker instanceof Monster monster && target instanceof ServerPlayer possessorPlayer) {
+            UUID bodyId = SoulManager.getPossessedEntityId(possessorPlayer);
+            LivingEntity body = bodyId == null ? null : findHost(possessorPlayer, bodyId);
+            if (body != null && wasProvokedByPossessedHost(monster, body)) {
+                event.setNewTarget(body);
+                target = body;
+            }
+        }
         if (attacker instanceof Monster monster
                 && monster.getPersistentData().getLong(PROVOKED_BY_POSSESSED_HOST_UNTIL) == Long.MAX_VALUE
-                && (target == null || !monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
+                // ШІ лука тощо на мить скидає ціль одразу після удару: поки моб пам'ятає кривдника, злість лишається.
+                && (target == null ? !isLastAttackedByProvoker(monster)
+                : !monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
                 || !monster.getPersistentData().getUUID(PROVOKED_BY_POSSESSED_HOST).equals(target.getUUID()))) {
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST);
             monster.getPersistentData().remove(PROVOKED_BY_POSSESSED_HOST_UNTIL);
+        }
+        // Тілом керує гравець: власні цілі тіла (зокрема боса) дозволені лише через holdTarget.
+        if (target != null && getPossessor(attacker) != null && heldTarget(attacker) != target) {
+            event.setCanceled(true);
+            return;
         }
         if (target != null && shouldCancelPossessedTarget(attacker, target)) {
             event.setCanceled(true);
@@ -1183,8 +1230,32 @@ public final class PossessionManager {
             RECONNECT_HOST_GRACE.remove(player.getUUID());
         }
 
-        if (event.getEntity() instanceof ServerPlayer player
-                && SoulManager.getPossessedEntityId(player) != null) {
+        if (event.getEntity() instanceof ServerPlayer player && !STOP_HANDLED.remove(player.getUUID())) {
+            handleDisconnect(player);
+        }
+    }
+
+    private static final Set<UUID> STOP_HANDLED = new HashSet<>();
+
+    /**
+     * Singleplayer / server shutdown saves player data BEFORE the logout events fire, so the stored
+     * host would never reach disk. Suspend every possessing player here, while data is still unsaved.
+     */
+    @SubscribeEvent
+    public static void onServerStopping(net.minecraftforge.event.server.ServerStoppingEvent event) {
+        HELD_TARGETS.clear();
+        for (ServerPlayer player : List.copyOf(event.getServer().getPlayerList().getPlayers())) {
+            if (SoulManager.getPossessedEntityId(player) == null) {
+                continue;
+            }
+            RequiemUnofficial.LOGGER.info("Suspending possession of {} before shutdown save", player.getGameProfile().getName());
+            handleDisconnect(player);
+            STOP_HANDLED.add(player.getUUID());
+        }
+    }
+
+    private static void handleDisconnect(ServerPlayer player) {
+        if (SoulManager.getPossessedEntityId(player) != null) {
             POSSESSION_TARGET_HINTS.remove(player.getUUID());
             POSSESSION_INPUTS.remove(player.getUUID());
             ACTIVE_POSSESSORS.remove(player.getUUID());
@@ -1195,10 +1266,12 @@ public final class PossessionManager {
             }
             LivingEntity host = findHost(player, SoulManager.getPossessedEntityId(player));
             if (host != null) {
-                suspendForDisconnect(player, host);
+                boolean ok = suspendForDisconnect(player, host);
+                RequiemUnofficial.LOGGER.info("Disconnect: stored host {} for {} -> {}", host.getType(), player.getGameProfile().getName(), ok);
+            } else {
+                RequiemUnofficial.LOGGER.warn("Disconnect: host of {} not found, possession cannot be restored", player.getGameProfile().getName());
             }
-        } else if (event.getEntity() instanceof ServerPlayer player
-                && player.level().getGameRules().getBoolean(ModGameRules.DROP_VESSEL_ON_DISCONNECT)) {
+        } else if (player.level().getGameRules().getBoolean(ModGameRules.DROP_VESSEL_ON_DISCONNECT)) {
             POSSESSION_TARGET_HINTS.remove(player.getUUID());
             DroppedVesselTracker.dropVessel(player);
         }
@@ -1634,7 +1707,7 @@ public final class PossessionManager {
         return EntityMobilityManager.get(host).canFly();
     }
 
-    private static ServerPlayer beta16Possessor(LivingEntity host) {
+    static ServerPlayer beta16Possessor(LivingEntity host) {
         UUID possessorId = getPossessor(host);
         if (possessorId == null) {
             return null;
@@ -1984,7 +2057,9 @@ public final class PossessionManager {
 
     private static void attack(ServerPlayer player, LivingEntity host) {
         long gameTime = host.level().getGameTime();
-        if (host.getPersistentData().getLong(NEXT_ATTACK_TIME) > gameTime) {
+        if (host.getPersistentData().getLong(NEXT_ATTACK_TIME) > gameTime
+                || ApiEvents.isActionCancelled(player, host, AbilityKey.ATTACK)
+                || PossessionAbilityManager.tryUse(player, host, AbilityKey.ATTACK, NEXT_ATTACK_TIME)) {
             return;
         }
 
@@ -2022,9 +2097,11 @@ public final class PossessionManager {
         boolean vanillaMobAttack = false;
         if (trySpecialAttack(player, host, target)) {
             hit = true;
-        } else if (host instanceof Mob mob) {
+        } else if (host instanceof Mob mob && hasAttackDamage(host)) {
             vanillaMobAttack = true;
-            hit = mob.doHurtTarget(target) || tryAttributeAttack(host, target);
+            holdTargetForModdedAttack(host, target);
+            // Мод міг лише почати анімацію, яка завдасть шкоди згодом: другого, миттєвого удару не додаємо.
+            hit = mob.doHurtTarget(target) || isVanillaBody(host) && tryAttributeAttack(host, target);
         } else {
             hit = tryAttributeAttack(host, target);
         }
@@ -2051,8 +2128,8 @@ public final class PossessionManager {
         );
     }
 
-    private static boolean tryAttributeAttack(LivingEntity host, LivingEntity target) {
-        double attackDamage = host.getAttributeValue(Attributes.ATTACK_DAMAGE);
+    static boolean tryAttributeAttack(LivingEntity host, LivingEntity target) {
+        double attackDamage = attackDamageOrDefault(host, 1.0D);
         if (attackDamage <= 0.0D && host instanceof Mob) {
             return false;
         }
@@ -2122,29 +2199,14 @@ public final class PossessionManager {
             shootSnowballForward(snowGolem);
             return true;
         }
-
-        String alexPath = alexPath(type);
-        if (alexPath == null) {
-            return false;
-        }
-        if (alexPath.equals("sunbird")) {
-            shootSmallFireball(host, 0.2D);
-            return true;
-        }
-        if (alexPath.equals("straddler")) {
-            shootLargeFireball(host, 1);
-            return true;
-        }
-        if (alexPath.equals("guster")) {
-            gustForward(host);
-            return true;
-        }
         return false;
     }
 
     private static void interact(ServerPlayer player, LivingEntity host) {
         long gameTime = host.level().getGameTime();
-        if (host.getPersistentData().getLong(NEXT_INTERACT_TIME) > gameTime) {
+        if (host.getPersistentData().getLong(NEXT_INTERACT_TIME) > gameTime
+                || ApiEvents.isActionCancelled(player, host, AbilityKey.ABILITY)
+                || PossessionAbilityManager.tryUse(player, host, AbilityKey.ABILITY, NEXT_INTERACT_TIME)) {
             return;
         }
         EntityType<?> type = host.getType();
@@ -2184,53 +2246,10 @@ public final class PossessionManager {
             host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 20L);
             return;
         }
-
-        String alexPath = alexPath(type);
-        if (alexPath == null) {
-            return;
-        }
-        if (ALEX_TELEPORTERS.contains(alexPath) || alexPath.equals("farseer")) {
-            if (blinkForward(host)) {
-                host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 40L);
-            }
-            return;
-        }
-        if (alexPath.equals("guster")) {
-            gustForward(host);
-            host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 30L);
-            return;
-        }
-        if (alexPath.equals("kangaroo")) {
-            leapForward(host, 1.2D, 0.7D);
-            host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 30L);
-            return;
-        }
-        if (alexPath.equals("roadrunner") || alexPath.equals("gazelle")) {
-            leapForward(host, 1.8D, 0.25D);
-            host.getPersistentData().putLong(NEXT_INTERACT_TIME, gameTime + 40L);
-        }
     }
 
     private static long getAttackCooldown(LivingEntity host) {
         EntityType<?> type = host.getType();
-        String alexPath = alexPath(type);
-        if (alexPath != null) {
-            if (alexPath.equals("sunbird")
-                    || alexPath.equals("guster")
-                    || alexPath.equals("straddler")
-                    || ALEX_TELEPORTERS.contains(alexPath)) {
-                return 24L;
-            }
-            if (ALEX_HEAVY_ATTACKERS.contains(alexPath) || ALEX_LONG_REACH.contains(alexPath)) {
-                return 22L;
-            }
-            if (ALEX_POISON_ATTACKERS.contains(alexPath) || ALEX_SLOWING_ATTACKERS.contains(alexPath)) {
-                return 18L;
-            }
-        }
-        if (type == EntityType.WITHER) {
-            return 40L;
-        }
         if (type == EntityType.GHAST || type == EntityType.EVOKER) {
             return 30L;
         }
@@ -2259,24 +2278,6 @@ public final class PossessionManager {
 
     private static double getAttackReach(LivingEntity host) {
         EntityType<?> type = host.getType();
-        if (type == EntityType.WITHER) {
-            return 20.0D;
-        }
-        String alexPath = alexPath(type);
-        if (alexPath != null) {
-            if (alexPath.equals("sunbird") || alexPath.equals("guster") || alexPath.equals("straddler")) {
-                return 15.0D;
-            }
-            if (alexPath.equals("crimson_mosquito") || alexPath.equals("tarantula_hawk")) {
-                return 5.5D;
-            }
-            if (ALEX_LONG_REACH.contains(alexPath)) {
-                return 6.5D;
-            }
-            if (alexPath.equals("elephant") || alexPath.equals("rhinoceros") || alexPath.equals("void_worm")) {
-                return 7.5D;
-            }
-        }
         if (type == EntityType.GHAST) {
             return 32.0D;
         }
@@ -2305,9 +2306,6 @@ public final class PossessionManager {
 
     private static boolean trySpecialAttack(ServerPlayer player, LivingEntity host, LivingEntity target) {
         EntityType<?> type = host.getType();
-        if (tryAlexMobsSpecialAttack(player, host, target, type)) {
-            return true;
-        }
         if (type == EntityType.BLAZE) {
             startBlazeAttack(host, target);
             return true;
@@ -2386,123 +2384,13 @@ public final class PossessionManager {
         return false;
     }
 
-    private static boolean tryAlexMobsSpecialAttack(ServerPlayer player,
-                                                    LivingEntity host,
-                                                    LivingEntity target,
-                                                    EntityType<?> type) {
-        String path = alexPath(type);
-        if (path == null) {
-            return false;
-        }
-
-        triggerAlexAttackCue(host, path);
-        if (path.equals("sunbird")) {
-            shootSmallFireball(host, 0.2D);
-            return true;
-        }
-        if (path.equals("straddler")) {
-            shootLargeFireball(host, 1);
-            return true;
-        }
-        if (path.equals("guster")) {
-            knockTarget(host, target, 1.6D, 0.6D);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 0));
-            return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 4.0F));
-        }
-        if (path.equals("kangaroo")) {
-            triggerAlexAnimation(host, host.getRandom().nextBoolean() ? "ANIMATION_KICK" : "ANIMATION_PUNCH_R");
-            knockTarget(host, target, 1.05D, 0.8D);
-            return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 3.0F));
-        }
-        if (ALEX_TELEPORTERS.contains(path)) {
-            blinkNearTarget(host, target);
-            return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 3.0F));
-        }
-
-        boolean handled = false;
-        if (ALEX_POISON_ATTACKERS.contains(path)) {
-            target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, path.equals("rattlesnake") ? 1 : 0));
-            handled = true;
-        }
-        if (ALEX_SLOWING_ATTACKERS.contains(path)) {
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            handled = true;
-        }
-        if (path.equals("skunk")) {
-            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
-            handled = true;
-        }
-        if (path.equals("soul_vulture")) {
-            target.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
-            handled = true;
-        }
-        if (path.equals("crimson_mosquito")) {
-            target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
-            host.heal(2.0F);
-            handled = true;
-        }
-        if (path.equals("cachalot_whale") || path.equals("orca")) {
-            knockTarget(host, target, 1.2D, 0.15D);
-            target.setDeltaMovement(target.getDeltaMovement().add(0.0D, -0.25D, 0.0D));
-            handled = true;
-        }
-        if (path.equals("alligator_snapping_turtle")
-                || path.equals("anaconda")
-                || path.equals("crocodile")
-                || path.equals("giant_squid")
-                || path.equals("mimic_octopus")) {
-            pullTargetToHost(host, target, 0.85D);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
-            handled = true;
-        }
-        if (path.equals("froststalker")) {
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 2));
-            target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze() + 60, target.getTicksFrozen() + 80));
-            handled = true;
-        }
-        if (path.equals("skreecher")) {
-            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            handled = true;
-        }
-        if (ALEX_CHARGING_ATTACKERS.contains(path)) {
-            ramTowardTarget(host, target, type);
-            handled = true;
-        }
-        if (ALEX_HEAVY_ATTACKERS.contains(path)) {
-            knockTarget(host, target, heavyKnockback(path), heavyLift(path));
-            handled = true;
-        }
-
-        if (!handled) {
-            return false;
-        }
-        return target.hurt(player.damageSources().mobAttack(host), alexAttackDamage(host, 2.0F));
+    // У пасивних мобів (корова тощо) атрибута немає: getAttributeValue кинув би виняток.
+    private static boolean hasAttackDamage(LivingEntity host) {
+        return host.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE);
     }
 
-    private static float alexAttackDamage(LivingEntity host, float fallback) {
-        return (float) Math.max(fallback, host.getAttributeValue(Attributes.ATTACK_DAMAGE));
-    }
-
-    private static double heavyKnockback(String path) {
-        if (path.equals("rhinoceros") || path.equals("elephant") || path.equals("void_worm")) {
-            return 1.8D;
-        }
-        if (path.equals("bison") || path.equals("tusklin") || path.equals("laviathan")) {
-            return 1.4D;
-        }
-        return 1.0D;
-    }
-
-    private static double heavyLift(String path) {
-        if (path.equals("kangaroo") || path.equals("mantis_shrimp")) {
-            return 0.8D;
-        }
-        if (path.equals("rhinoceros") || path.equals("elephant")) {
-            return 0.55D;
-        }
-        return 0.35D;
+    private static double attackDamageOrDefault(LivingEntity host, double fallback) {
+        return hasAttackDamage(host) ? host.getAttributeValue(Attributes.ATTACK_DAMAGE) : fallback;
     }
 
     private static void shootSmallFireball(LivingEntity host, double spread) {
@@ -2659,74 +2547,17 @@ public final class PossessionManager {
         host.level().addFreshEntity(fireball);
     }
 
-    private static void gustForward(LivingEntity host) {
-        Vec3 look = host.getLookAngle().normalize();
-        AABB area = host.getBoundingBox().inflate(6.0D);
-        for (LivingEntity target : host.level().getEntitiesOfClass(LivingEntity.class, area, entity -> entity != host && entity.isAlive())) {
-            Vec3 offset = target.position().subtract(host.position());
-            if (offset.lengthSqr() < 1.0E-4D || offset.normalize().dot(look) < 0.45D) {
-                continue;
+    /** Тілом рухає гравець: швидкість самого тіла наступної ж миті замінилася б швидкістю гравця. */
+    private static void launchHost(LivingEntity host, Vec3 motion) {
+        ServerPlayer player = beta16Possessor(host);
+        LivingEntity body = player == null ? host : player;
+        body.setDeltaMovement(motion);
+        body.hasImpulse = true;
+        if (player != null) {
+            player.fallDistance = 0.0F;
+            if (player.connection != null) {
+                player.connection.send(new ClientboundSetEntityMotionPacket(player));
             }
-            target.push(look.x * 1.1D, 0.35D, look.z * 1.1D);
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
-            target.hasImpulse = true;
-        }
-        host.level().playSound(null, host.blockPosition(), SoundEvents.PHANTOM_FLAP, SoundSource.HOSTILE, 1.0F, 0.75F);
-        if (host.level() instanceof ServerLevel level) {
-            level.sendParticles(
-                    ParticleTypes.CLOUD,
-                    host.getX() + look.x,
-                    host.getY() + host.getBbHeight() * 0.5D,
-                    host.getZ() + look.z,
-                    24,
-                    0.4D,
-                    0.4D,
-                    0.4D,
-                    0.08D
-            );
-        }
-    }
-
-    private static void leapForward(LivingEntity host, double horizontal, double vertical) {
-        Vec3 look = host.getLookAngle();
-        Vec3 flat = new Vec3(look.x, 0.0D, look.z);
-        if (flat.lengthSqr() < 1.0E-4D) {
-            return;
-        }
-        flat = flat.normalize();
-        host.setDeltaMovement(flat.x * horizontal, vertical, flat.z * horizontal);
-        host.hasImpulse = true;
-        host.fallDistance = 0.0F;
-    }
-
-    private static void pullTargetToHost(LivingEntity host, LivingEntity target, double strength) {
-        Vec3 pull = target.position().vectorTo(host.position());
-        if (pull.lengthSqr() < 1.0E-4D) {
-            return;
-        }
-        Vec3 current = target.getDeltaMovement();
-        Vec3 impulse = pull.normalize().scale(strength);
-        target.setDeltaMovement(current.add(impulse.x, Math.max(0.05D, impulse.y), impulse.z));
-        target.hasImpulse = true;
-    }
-
-    private static void blinkNearTarget(LivingEntity host, LivingEntity target) {
-        if (!(host.level() instanceof ServerLevel level)) {
-            return;
-        }
-        Vec3 away = host.position().subtract(target.position());
-        if (away.lengthSqr() < 1.0E-4D) {
-            away = target.getLookAngle().reverse();
-        }
-        away = away.normalize();
-        BlockPos targetPos = BlockPos.containing(target.position().add(away.scale(1.8D)));
-        for (BlockPos candidate : BlockPos.betweenClosed(targetPos.offset(-1, -1, -1), targetPos.offset(1, 1, 1))) {
-            if (!canStandAt(level, host, candidate)) {
-                continue;
-            }
-            teleportControlledBody(host, candidate.getX() + 0.5D, candidate.getY(), candidate.getZ() + 0.5D);
-            host.level().playSound(null, host.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.0F);
-            return;
         }
     }
 
@@ -2810,7 +2641,7 @@ public final class PossessionManager {
 
     private static void shootSkeletonArrowForward(LivingEntity host) {
         Arrow arrow = new Arrow(host.level(), host);
-        arrow.setBaseDamage(Math.max(2.0D, host.getAttributeValue(Attributes.ATTACK_DAMAGE)));
+        arrow.setBaseDamage(Math.max(2.0D, attackDamageOrDefault(host, 2.0D)));
         arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
         arrow.setPos(host.getX(), host.getEyeY() - 0.1D, host.getZ());
         arrow.shootFromRotation(host, host.getXRot(), host.getYRot(), 0.0F, 1.6F, 6.0F);
@@ -2827,7 +2658,7 @@ public final class PossessionManager {
 
     private static void shootSkeletonArrowAt(LivingEntity host, LivingEntity target) {
         Arrow arrow = new Arrow(host.level(), host);
-        arrow.setBaseDamage(Math.max(2.0D, host.getAttributeValue(Attributes.ATTACK_DAMAGE)));
+        arrow.setBaseDamage(Math.max(2.0D, attackDamageOrDefault(host, 2.0D)));
         arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
         arrow.setPos(host.getX(), host.getEyeY() - 0.1D, host.getZ());
         double x = target.getX() - host.getX();
@@ -3005,6 +2836,12 @@ public final class PossessionManager {
         markProvokedByPossessedHost(host, target);
     }
 
+    private static boolean isLastAttackedByProvoker(Monster monster) {
+        LivingEntity attacker = monster.getLastHurtByMob();
+        return attacker != null && attacker.isAlive() && monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
+                && monster.getPersistentData().getUUID(PROVOKED_BY_POSSESSED_HOST).equals(attacker.getUUID());
+    }
+
     private static boolean wasProvokedByPossessedHost(Monster monster, LivingEntity host) {
         if (!monster.getPersistentData().hasUUID(PROVOKED_BY_POSSESSED_HOST)
                 || !monster.getPersistentData().getUUID(PROVOKED_BY_POSSESSED_HOST).equals(host.getUUID())) {
@@ -3075,8 +2912,7 @@ public final class PossessionManager {
         }
         direction = direction.normalize();
         double speed = type == EntityType.RAVAGER ? 1.6D : type == EntityType.HOGLIN ? 1.25D : 1.05D;
-        host.setDeltaMovement(direction.x * speed, Math.max(host.getDeltaMovement().y, 0.05D), direction.z * speed);
-        host.hasImpulse = true;
+        launchHost(host, new Vec3(direction.x * speed, Math.max(host.getDeltaMovement().y, 0.05D), direction.z * speed));
         if (type == EntityType.GOAT) {
             host.level().playSound(
                     null,
@@ -3226,8 +3062,7 @@ public final class PossessionManager {
             host.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 260, 0, true, false, false));
         }
         if (type == EntityType.CHICKEN || type == EntityType.PARROT || type == EntityType.ALLAY
-                || type == EntityType.BAT || type == EntityType.BEE
-                || EntityMobilityManager.get(type).canFly()) {
+                || type == EntityType.BAT || type == EntityType.BEE) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0, true, false, false));
         }
     }
@@ -3251,7 +3086,8 @@ public final class PossessionManager {
     }
 
     private static boolean hasUnderwaterVision(EntityType<?> type) {
-        return isAlexBody(type, ALEX_AQUATIC)
+        return type.is(ModTags.UNDERWATER_VISION)
+                || isAlexBody(type, ALEX_AQUATIC)
                 || type == EntityType.COD
                 || type == EntityType.DOLPHIN
                 || type == EntityType.GLOW_SQUID
@@ -3265,6 +3101,9 @@ public final class PossessionManager {
     }
 
     private static boolean canBodyBreatheUnderwater(EntityType<?> type) {
+        if (type.is(ModTags.WATER_BREATHING)) {
+            return true;
+        }
         String alexPath = alexPath(type);
         if (alexPath != null) {
             return ALEX_WATER_BREATHERS.contains(alexPath);
@@ -3289,12 +3128,13 @@ public final class PossessionManager {
     }
 
     private static boolean isFireproofBody(EntityType<?> type) {
-        return isAlexBody(type, ALEX_FIREPROOF);
+        return type.is(ModTags.FIRE_IMMUNE) || isAlexBody(type, ALEX_FIREPROOF);
     }
 
     private static boolean isWaterHurtBody(EntityType<?> type) {
         return type == EntityType.BLAZE
                 || type == EntityType.STRIDER
+                || type.is(ModTags.WATER_HURT)
                 || isAlexBody(type, ALEX_WATER_HURT);
     }
 
@@ -3324,63 +3164,6 @@ public final class PossessionManager {
         try {
             host.getClass().getMethod("setMovementSpeed", double.class).invoke(host, speed);
         } catch (ReflectiveOperationException ignored) {
-        }
-    }
-
-    private static void triggerAlexAttackCue(LivingEntity host, String path) {
-        switch (path) {
-            case "anteater" -> triggerAlexAnimation(host, "ANIMATION_SLASH_R", "ANIMATION_SLASH_L");
-            case "bison" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_PREPARE_CHARGE");
-            case "bunfungus" -> triggerAlexAnimation(host, "ANIMATION_SLAM", "ANIMATION_BELLY");
-            case "capuchin_monkey" -> triggerAlexAnimation(host, "ANIMATION_THROW", "ANIMATION_SCRATCH");
-            case "catfish" -> invokeNoArg(host, "spit");
-            case "crimson_mosquito" -> invokeNoArg(host, "setupShooting");
-            case "crocodile" -> triggerAlexAnimation(host, "ANIMATION_LUNGE", "ANIMATION_DEATHROLL");
-            case "dropbear" -> triggerAlexAnimation(host, "ANIMATION_BITE", "ANIMATION_SWIPE_R", "ANIMATION_SWIPE_L");
-            case "elephant" -> triggerAlexAnimation(host, "ANIMATION_STOMP", "ANIMATION_FLING");
-            case "emu" -> triggerAlexAnimation(host, "ANIMATION_SCRATCH");
-            case "endergrade" -> invokeNoArg(host, "bite");
-            case "frilled_shark" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "froststalker" -> triggerAlexAnimation(host, "ANIMATION_BITE", "ANIMATION_SLASH_L", "ANIMATION_SLASH_R", "ANIMATION_SHOVE");
-            case "gelada_monkey" -> triggerAlexAnimation(host, "ANIMATION_SWIPE_R", "ANIMATION_SWIPE_L", "ANIMATION_CHEST");
-            case "gorilla" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_POUNDCHEST");
-            case "grizzly_bear" -> triggerAlexAnimation(host, "ANIMATION_MAUL", "ANIMATION_SWIPE_R", "ANIMATION_SWIPE_L");
-            case "kangaroo" -> triggerAlexAnimation(host, "ANIMATION_KICK", "ANIMATION_PUNCH_R", "ANIMATION_PUNCH_L");
-            case "leafcutter_ant" -> triggerAlexAnimation(host, "ANIMATION_BITE");
-            case "mantis_shrimp" -> invokeNoArg(host, "punch");
-            case "moose" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "orca" -> triggerAlexAnimation(host, "ANIMATION_BITE", "ANIMATION_TAILSWING");
-            case "raccoon" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "rattlesnake" -> triggerAlexAnimation(host, "ANIMATION_BITE");
-            case "rhinoceros" -> triggerAlexAnimation(host, "ANIMATION_FLING", "ANIMATION_SLASH");
-            case "sea_bear" -> triggerAlexAnimation(host, "ANIMATION_ATTACK");
-            case "shoebill" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_BEAKSHAKE");
-            case "skelewag" -> triggerAlexAnimation(host, "ANIMATION_STAB", "ANIMATION_SLASH");
-            case "straddler" -> triggerAlexAnimation(host, "ANIMATION_LAUNCH");
-            case "tasmanian_devil" -> triggerAlexAnimation(host, "ANIMATION_ATTACK", "ANIMATION_HOWL");
-            case "tiger" -> triggerAlexAnimation(host, "ANIMATION_PAW_R", "ANIMATION_PAW_L", "ANIMATION_LEAP");
-            case "tusklin" -> triggerAlexAnimation(host, "ANIMATION_GORE_L", "ANIMATION_GORE_R", "ANIMATION_FLING", "ANIMATION_BUCK");
-            case "warped_mosco" -> triggerAlexAnimation(host, "ANIMATION_PUNCH_R", "ANIMATION_PUNCH_L", "ANIMATION_SLAM", "ANIMATION_SPIT");
-            default -> {
-            }
-        }
-    }
-
-    private static void triggerAlexAnimation(LivingEntity host, String animationField) {
-        try {
-            Object animation = host.getClass().getField(animationField).get(null);
-            host.getClass().getMethod("setAnimation", animation.getClass()).invoke(host, animation);
-            host.getClass().getMethod("setAnimationTick", int.class).invoke(host, 0);
-        } catch (ReflectiveOperationException ignored) {
-        }
-    }
-
-    private static void triggerAlexAnimation(LivingEntity host, String firstField, String... fallbackFields) {
-        int index = host.getRandom().nextInt(fallbackFields.length + 1);
-        if (index == 0) {
-            triggerAlexAnimation(host, firstField);
-        } else {
-            triggerAlexAnimation(host, fallbackFields[index - 1]);
         }
     }
 
@@ -3509,6 +3292,12 @@ public final class PossessionManager {
     }
 
     public static LivingEntity findAttackTarget(ServerPlayer player, LivingEntity host, double reach) {
+        return findAttackTarget(player, host, reach, entity -> true);
+    }
+
+    static LivingEntity findAttackTarget(ServerPlayer player, LivingEntity host, double baseReach,
+                                         java.util.function.Predicate<LivingEntity> filter) {
+        double reach = baseReach + largeBodyReach(host);
         Vec3 origin = host.getEyePosition();
         Vec3 look = player.getLookAngle().normalize();
         AABB searchBox = host.getBoundingBox().expandTowards(look.scale(reach)).inflate(1.0D);
@@ -3519,6 +3308,8 @@ public final class PossessionManager {
                         && entity != player
                         && entity.isAlive()
                         && !entity.isPassengerOfSameVehicle(player)
+                        && !PossessionAbilityManager.isSameBody(host, entity)
+                        && filter.test(entity)
         );
 
         // Primary: exact crosshair ray against the target hitboxes (what the player actually sees).
@@ -3544,6 +3335,12 @@ public final class PossessionManager {
                 .orElse(null);
     }
 
+    /** Очі дракона чи гідри далеко від краю тіла: без поправки ближній бій не дістав би навіть впритул. */
+    private static double largeBodyReach(LivingEntity host) {
+        return host.getBbWidth() <= 2.5F || host.getType() == EntityType.GHAST ? 0.0D
+                : host.getBbWidth() * 0.5D + host.getEyeHeight() * 0.5D;
+    }
+
     public static boolean isInAttackCone(Vec3 origin, Vec3 look, LivingEntity target, double reach) {
         Vec3 toTarget = target.getBoundingBox().getCenter().subtract(origin);
         double distance = toTarget.length();
@@ -3566,6 +3363,7 @@ public final class PossessionManager {
     }
 
     private static void release(ServerPlayer player, LivingEntity host, boolean notify, boolean transferInventory) {
+        boolean wasPossessing = SoulManager.getPossessedEntityId(player) != null;
         Vec3 releasePosition = host == null ? player.position() : findReleasePosition(host);
         player.stopUsingItem();
         if (host != null) {
@@ -3620,7 +3418,7 @@ public final class PossessionManager {
                 );
             }
         }
-        SoulManager.clearPossession(player);
+        SoulManager.clearPossessionSilently(player);
         if (host != null) {
             passProvokedAggroToPlayer(player, host);
         }
@@ -3640,6 +3438,9 @@ public final class PossessionManager {
         restoreBeta16PlayerBodyParameters(player);
         restorePossessorBody(player);
         VagrantEvents.refreshAfterSoulStateChange(player);
+        if (wasPossessing) {
+            ApiEvents.possessionEnded(player, host, false);
+        }
     }
 
     private static void releaseFromHostDeath(ServerPlayer player, LivingEntity host) {
@@ -3721,6 +3522,7 @@ public final class PossessionManager {
         // Physics first, so nothing below can leave the released body hanging in the air.
         restoreHostPhysics(host);
         PossessionMovementController.restoreFlightState(host);
+        HELD_TARGETS.remove(host.getUUID());
         host.xxa = host.yya = host.zza = 0.0F;
         host.setShiftKeyDown(false);
         host.setJumping(false);
@@ -3947,6 +3749,11 @@ public final class PossessionManager {
         if (SoulManager.getPossessedEntityId(player) != null) {
             return Component.translatable("message.requiemunofficial.possession.already_possessing");
         }
+        return possessionTargetFailure(player, target);
+    }
+
+    /** Умови, що не залежать від поточного стану душі гравця. */
+    private static Component possessionTargetFailure(ServerPlayer player, LivingEntity target) {
         if (hasPossessionBlockingPenance(player)) {
             return Component.translatable("message.requiemunofficial.possession.penance");
         }
@@ -3956,7 +3763,7 @@ public final class PossessionManager {
         if (!target.isAlive()) {
             return Component.translatable("message.requiemunofficial.possession.dead");
         }
-        if (target.getType().is(ModTags.POSSESSION_BLACKLIST)
+        if (ModTags.isPossessionBlocked(target.getType())
                 || ua.meekeyn.requiemunofficial.common.config.EntityTypeMatcher.matches(
                         target.getType(), RequiemConfig.EXTRA_UNPOSSESSABLE_ENTITIES.get())) {
             return Component.translatable("message.requiemunofficial.possession.blacklisted");
@@ -4398,9 +4205,44 @@ public final class PossessionManager {
 
     private static void suppressControlledMobAi(LivingEntity entity) {
         if (entity instanceof Mob mob) {
-            mob.setTarget(null);
+            mob.setTarget(heldTarget(entity));
             mob.getNavigation().stop();
         }
+    }
+
+    /**
+     * Дозволяє тілу певний час мати ціль: атаки інших модів, розтягнуті на кілька тіків, читають getTarget().
+     * Без цього ціль одержимого тіла завжди порожня, і його власний ШІ нікого не атакує.
+     */
+    public static void holdTarget(LivingEntity host, LivingEntity target, int ticks) {
+        HELD_TARGETS.put(host.getUUID(), new HeldTarget(target, host.level().getGameTime() + ticks));
+        if (host instanceof Mob mob) {
+            mob.setTarget(target);
+        }
+    }
+
+    /** Багато модів у doHurtTarget лише запускають анімацію, а шкоду завдають пізніше тому, хто в getTarget(). */
+    static void holdTargetForModdedAttack(LivingEntity host, LivingEntity target) {
+        if (!isVanillaBody(host)) {
+            holdTarget(host, target, MODDED_ATTACK_TICKS);
+        }
+    }
+
+    static boolean isVanillaBody(LivingEntity host) {
+        return "minecraft".equals(BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace());
+    }
+
+    private static LivingEntity heldTarget(LivingEntity host) {
+        HeldTarget held = HELD_TARGETS.get(host.getUUID());
+        if (held == null) {
+            return null;
+        }
+        if (host.level().getGameTime() >= held.until() || !held.target().isAlive()
+                || held.target().level() != host.level()) {
+            HELD_TARGETS.remove(host.getUUID());
+            return null;
+        }
+        return held.target();
     }
 
     private static boolean tryDismountControlledSpider(LivingEntity host, PossessionInput input) {
@@ -4453,9 +4295,10 @@ public final class PossessionManager {
         } else if (host.onGround()) {
             multiplier += mobility.landedSpeedModifier();
         }
-        return Math.max(0.02D, host.getAttributeValue(Attributes.MOVEMENT_SPEED))
+        double speed = Math.max(0.02D, host.getAttributeValue(Attributes.MOVEMENT_SPEED))
                 * Math.max(0.05D, multiplier)
                 * SPECIAL_MOBILITY_CONTROL_SCALE;
+        return isModdedBody(host) ? Math.min(speed, MODDED_MAX_SPECIAL_SPEED) : speed;
     }
 
     private static boolean usesVanillaTravel(LivingEntity host,
@@ -4701,6 +4544,21 @@ public final class PossessionManager {
         }
     }
 
+    /** Швидкість гравця в тілі моба з іншого мода: від 0,7 до 1,3 звичайної на землі, до 2 — у польоті й воді. */
+    private static final double MODDED_MIN_SPEED = 0.07D;
+    private static final double MODDED_MAX_GROUND_SPEED = 0.13D;
+    private static final double MODDED_MAX_SPECIAL_SPEED = 0.2D;
+    private static final double MODDED_GROUND_SPEED_SCALE = 0.4D;
+
+    /**
+     * Атрибути модових мобів розраховані на їхні власні цілі з множниками швидкості: Умвутани мають
+     * стандартні 0,7, нага — 12. Напряму на гравця це переносити не можна.
+     */
+    static boolean isModdedBody(LivingEntity host) {
+        String namespace = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(host.getType()).getNamespace();
+        return !namespace.equals("minecraft") && !namespace.equals(ua.meekeyn.requiemunofficial.RequiemUnofficial.MODID);
+    }
+
     private static double beta16PlayerBodyMovementSpeed(ServerPlayer player, LivingEntity host) {
         double hostSpeed = Math.max(0.0D, hostMovementSpeedIgnoringWitchDrinking(host));
         if (host.isSprinting()) {
@@ -4711,6 +4569,12 @@ public final class PossessionManager {
         }
         EntityMobilityManager.MobilityProfile mobility = EntityMobilityManager.get(host);
         double targetSpeed;
+        if (isModdedBody(host)) {
+            boolean special = mobility.canFly()
+                    || mobility.canSwim() && (host.isInWater() || isInPossessedLavaFluid(host));
+            return net.minecraft.util.Mth.clamp(hostSpeed * MODDED_GROUND_SPEED_SCALE, MODDED_MIN_SPEED,
+                    special ? MODDED_MAX_SPECIAL_SPEED : MODDED_MAX_GROUND_SPEED);
+        }
         if (PlayerBodyMovement.usesGroundMoveControl(host) && !player.isInWater() && !player.isInLava()) {
             // Cat.customServerAiStep selects MoveControl's 1.33 speed modifier when sprinting.
             double controlSpeed = host instanceof net.minecraft.world.entity.npc.Villager
@@ -4938,6 +4802,9 @@ public final class PossessionManager {
 
     private static boolean isFinite(float value) {
         return !Float.isNaN(value) && !Float.isInfinite(value);
+    }
+
+    private record HeldTarget(LivingEntity target, long until) {
     }
 
     private record PendingPossession(UUID targetId, long completeGameTime) {

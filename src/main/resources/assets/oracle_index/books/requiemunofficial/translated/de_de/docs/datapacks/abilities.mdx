@@ -1,0 +1,105 @@
+---
+title: "Datenpakete: Fähigkeiten"
+icon: requiemunofficial:humanity_enchanted_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# Datenpakete: Fähigkeiten
+
+*Fähigkeiten* in Requiem gibt es in drei Schichten. Nur die zweite und dritte lassen sich mit Daten ändern.
+
+## 1. Seelenfähigkeiten (fest eingebaut)
+
+Was eine Seele kann, hängt von ihrem Zustand ab, nicht von Daten:
+
+| Zustand | Fähigkeiten |
+| --- | --- |
+| Sterblicher | Gewöhnlicher Spieler. |
+| Überrest (lebendig in einem Körper) | Kann sich mit der Dissoziationstaste lösen, solange Emanzipation aktiv ist. |
+| Vagabund | Flug wie im Kreativmodus, Nachtsicht, Phasen durch die meisten Blöcke (außer `soul_impermeable`), Besessenheit seelenloser Körper, Rechtsklick auf `soul_interactable`-Blöcke. |
+
+Blöcke, mit denen Seelen interagieren, sind die Block-Tags `soul_impermeable` (kein Phasen hindurch möglich), `soul_interactable` (können von einem körperlosen Spieler per Rechtsklick benutzt werden) und `wandering_soul_traversable` (freigesetzte Seelen können hindurch). Siehe [Tags](tags.mdx).
+
+## 2. Wirtsfähigkeiten (Daten)
+
+Was ein besessener Körper kann:
+
+- **Bewegung**: [Entitätsmobilität](mobility.mdx) legt Flug, Schwimmen, Wandklettern, Phasen durch Wände, Schwerkraft und Trägheit pro Mob fest.
+- **Gegenstände und Inventar**: Die Tags `inventory/*` bestimmen Hände, Rüstung, das gesamte Inventar und das 3x3-Handwerksraster.
+- **Nahrung und Heilung**: [Mob-Gegenstände](mob-items.mdx) bestimmen Nahrung, besondere Speisen, Heilung und Kur.
+- **Kampfextras**: Das Tag `behavior/arrow_generators` sorgt dafür, dass Bögen und Armbrüste keine Munition verbrauchen. Eingebaute Aktionen: Ein Creeper zündet beim Angriff; ein Shulker zielt automatisch.
+- **Sicht**: die Tags `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`.
+- **Besondere Regeln**: `behavior/immovable`, `possession/frictionless_hosts`, `behavior/regular_eaters`, `transformation/skeletonizable`.
+
+## 3. Origins-Fähigkeiten (optional, mit installiertem Origins)
+
+Mit der Mod Origins wird der Seelentyp im Origins-Bildschirm gewählt. Die Mod liefert die folgenden Fähigkeiten mit, alle vom Typ `origins:simple` (sie sind benannte Markierungen, die auf dem Bildschirm angezeigt werden):
+
+| Fähigkeits-ID | Name im Spiel | Beschreibung |
+| --- | --- | --- |
+| `requiemunofficial:mortal` | Wiedergeburt | Wenn du stirbst, erwachst du an deinem letzten Ruheplatz. |
+| `requiemunofficial:remnant` | Dissoziation | Wenn du stirbst, löst sich deine Seele und wandert als Geist umher. |
+| `requiemunofficial:freeform` | Freiform | Geister fliegen und können durch Wände phasen. |
+| `requiemunofficial:possession` | Besessenheit | Übernimm leere Körper. |
+| `requiemunofficial:resurrection` | Todesgriff | Unter bestimmten Bedingungen hält deine Seele nach dem Tod an einem entstellten Körper fest. |
+| `requiemunofficial:damned` | Verdammt | Einen neuen menschlichen Körper erhältst du nur, indem du in einer geeigneten Kreatur geheilt wirst. |
+| `requiemunofficial:soul_mending` | Seelenheilung | Deine Seele heilt sich während der Besessenheit langsam selbst. |
+| `requiemunofficial:banished` | Verbannt | Du kannst keinen menschlichen Körper erhalten, indem du andere Kreaturen heilst. |
+
+Mitgelieferte Origins:
+
+| Origin | Fähigkeiten |
+| --- | --- |
+| `requiemunofficial:mortal` | `mortal` |
+| `requiemunofficial:remnant` (Dämon) | `remnant`, `freeform`, `possession`, `resurrection`, `damned` |
+| `requiemunofficial:vagrant` (nicht wählbar) | keine |
+
+Die Ebene `requiemunofficial:soul_type` wählt automatisch zwischen Sterblicher und Dämon.
+
+Beispiel für eine Fähigkeit:
+
+```json
+{
+  "type": "origins:simple",
+  "name": "origins:power.requiemunofficial.possession.name",
+  "description": "origins:power.requiemunofficial.possession.description"
+}
+```
+
+Beispiel für einen Origin (der Dämon):
+
+```json
+{
+  "powers": [
+    "requiemunofficial:remnant",
+    "requiemunofficial:freeform",
+    "requiemunofficial:possession",
+    "requiemunofficial:resurrection",
+    "requiemunofficial:damned"
+  ],
+  "icon": "requiemunofficial:sealed_remnant_vessel",
+  "name": "origins:origin.requiemunofficial.remnant.name",
+  "description": "origins:origin.requiemunofficial.remnant.description",
+  "order": 1,
+  "impact": 3
+}
+```
+
+Ebene:
+
+```json
+{
+  "replace": false,
+  "enabled": true,
+  "order": -1,
+  "auto_choose": true,
+  "name": "origins:layer.requiemunofficial.soul_type.name",
+  "origins": [ "requiemunofficial:remnant", "requiemunofficial:mortal" ]
+}
+```
+
+> [!WARNING]
+> Diese Fähigkeiten sind beschreibende Markierungen. Das Verhalten selbst ist fest in die Mod eingebaut und folgt dem Seelenzustand und den Spielregeln. Wenn du einem normalen Spieler die Fähigkeit `possession` gibst, kann er deshalb allein dadurch noch keine Mobs besitzen. Um Fähigkeiten zu gewähren, setze den Seelentyp mit `/requiem remnant set` oder über die Origins-Auswahl.
+
+> [!NOTE]
+> Jeder Fähigkeitsname und jede Beschreibung braucht einen Übersetzungsschlüssel wie `origins:power.requiemunofficial.possession.name` in einer Lang-Datei eines Ressourcenpakets, so wie es die Mod tut.

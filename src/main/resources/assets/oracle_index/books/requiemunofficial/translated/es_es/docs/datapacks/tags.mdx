@@ -1,0 +1,96 @@
+---
+title: "Paquetes de datos: etiquetas"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Paquetes de datos: etiquetas
+
+Los archivos de etiquetas van en `data/<namespace>/tags/entity_type/...`, `tags/block/...` o `tags/item/...`. En un paquete usa el espacio de nombres `requiemunofficial` o `requiem`. Formato por defecto:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Etiquetas de tipo de entidad
+
+### Posesión
+
+| Etiqueta | Significado |
+| --- | --- |
+| `possession/soulless` | Mobs sin alma (zombis, esqueletos, golems, phantoms, zoglins). Siempre son huéspedes válidos. |
+| `possession/possessables` | Huéspedes previstos (unas 150 entradas). **No** bloquea la posesión de ningún mob sin alma; consulta [Posesión](../possession.mdx). |
+| `possession/possession_blacklist` | Nunca se pueden poseer: `bosses`, `ghosts`, funerario. Se comprueba primero. |
+| `possession/frictionless_hosts` | Se pueden abandonar en cualquier momento sin Emancipación (golems, mobs inmóviles). |
+
+### Comportamiento
+
+| Etiqueta | Significado |
+| --- | --- |
+| `behavior/immovable` | No se pueden mover normalmente (shulker, golem de piedra de Biomes Makeover). |
+| `behavior/regular_eaters` | Usan una barra de hambre normal (humanos, piglins). |
+| `behavior/arrow_generators` | Los arcos y las ballestas no gastan munición (por defecto: esqueletos humanoides, golem de piedra). |
+| `behavior/regular_sleepers` | Pueden dormir cuando están poseídos. |
+
+### Inventario
+
+| Etiqueta | Significado |
+| --- | --- |
+| `inventory/item_users` | Pueden sostener y usar objetos. |
+| `inventory/armor_users` / `armor_banned` | Armadura permitida o prohibida (la prohibición gana). |
+| `inventory/inventory_carriers` | Inventario completo del jugador. |
+| `inventory/hotbar_carriers` | Solo la barra de acceso rápido. |
+| `inventory/supercrafters` | Cuadrícula de fabricación 3x3 portátil. |
+
+### Visión
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (visión nocturna), `vision/hemeralopes` (ceguera nocturna).
+
+### Transformación
+
+| Etiqueta | Significado |
+| --- | --- |
+| `transformation/skeletonizable` | Pueden usar un Tótem de esqueletización (zombis humanoides, esqueletos, humanos, piglins). |
+| `transformation/replaceable_skeletons` | Esqueletos sustituidos por un esqueleto normal (por defecto: esqueleto wither). |
+
+### Captura de almas
+
+| Etiqueta | Significado |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Valen más energía (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | No se pueden capturar (jefes, fantasmas, jugadores, funerario). |
+
+### Grupos
+
+Grupos reutilizables: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, y los grupos de Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Alimentan las reglas de dieta y de cura.
+
+## Etiquetas de bloque
+
+| Etiqueta | Significado |
+| --- | --- |
+| `obelisk/core` | Piedras rúnicas permitidas en el núcleo de un obelisco. |
+| `obelisk/frame` | Bloques de marco de un obelisco. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Familias de bloques. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Cómo interactúan las almas. |
+
+## Etiquetas de objeto
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## ¿Para qué usar etiquetas de entidad si se puede poseer cualquier mob sin alma?
+
+La posesión en sí solo necesita un cuerpo sin alma, y cualquier mob, incluso de otro mod, se convierte en uno cuando una vasija le quita el alma. Las etiquetas deciden **todo lo que ocurre después**:
+
+- cómo se mueve, come y ve;
+- si puede llevar objetos o armadura;
+- si se puede abandonar libremente, curar, esqueletizar o capturar;
+- si es siquiera un objetivo válido (`possession_blacklist`) o se cuenta como sin alma natural (`soulless`).
+
+Un mob nuevo de otro mod funciona como huésped básico por defecto. Añádelo a las etiquetas para darle manos, una dieta o un perfil de vuelo.

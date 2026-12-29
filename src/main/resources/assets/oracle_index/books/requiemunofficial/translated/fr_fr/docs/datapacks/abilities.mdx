@@ -1,0 +1,105 @@
+---
+title: "Packs de données : capacités"
+icon: requiemunofficial:humanity_enchanted_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# Packs de données : capacités
+
+Les *capacités* dans Requiem se répartissent en trois couches. Seules la deuxième et la troisième sont modifiables par les données.
+
+## 1. Capacités d'âme (intégrées)
+
+Ce qu'une âme peut faire dépend de son état, pas des données :
+
+| État | Capacités |
+| --- | --- |
+| Mortel | Joueur ordinaire. |
+| Rémanent (vivant dans un corps) | Peut se dissocier avec la touche de dissociation tant que l'Émancipation est active. |
+| Vagabond | Vol comme en mode créatif, vision nocturne, traversée de la plupart des blocs (sauf `soul_impermeable`), possession de corps sans âme, clic droit sur les blocs `soul_interactable`. |
+
+Les blocs avec lesquels les âmes interagissent sont les tags de blocs `soul_impermeable` (impossible à traverser), `soul_interactable` (peut recevoir un clic droit d'un joueur incorporel) et `wandering_soul_traversable` (les âmes libérées peuvent passer à travers). Voir [Tags](tags.mdx).
+
+## 2. Capacités d'hôte (données)
+
+Ce qu'un corps possédé peut faire :
+
+- **Déplacement** : la [mobilité des entités](mobility.mdx) définit, pour chaque mob, le vol, la nage, l'escalade des murs, la traversée des murs, la gravité et l'inertie.
+- **Objets et inventaire** : les tags `inventory/*` décident des mains, de l'armure, de l'inventaire entier et de la grille de fabrication 3x3.
+- **Nourriture et soin** : les [objets des mobs](mob-items.mdx) décident des régimes, des nourritures spéciales, du soin et de la guérison.
+- **Extras de combat** : le tag `behavior/arrow_generators` fait que les arcs et arbalètes n'utilisent pas de munitions. Actions intégrées : un creeper s'amorce en attaquant ; un shulker vise automatiquement.
+- **Vision** : tags `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`.
+- **Règles spéciales** : `behavior/immovable`, `possession/frictionless_hosts`, `behavior/regular_eaters`, `transformation/skeletonizable`.
+
+## 3. Pouvoirs Origins (facultatif, avec Origins installé)
+
+Avec le mod Origins, le type d'âme se choisit sur l'écran Origins. Le mod fournit ces pouvoirs, tous de type `origins:simple` (ce sont des marqueurs nommés affichés à l'écran) :
+
+| Id du pouvoir | Nom en jeu | Description |
+| --- | --- | --- |
+| `requiemunofficial:mortal` | Réapparition | Quand tu meurs, tu te réveilles à ton dernier point de repos. |
+| `requiemunofficial:remnant` | Dissociation | Quand tu meurs, ton âme se dissocie et erre comme un fantôme. |
+| `requiemunofficial:freeform` | Forme libre | Les fantômes volent et peuvent traverser les murs. |
+| `requiemunofficial:possession` | Possession | Prends possession de corps vides. |
+| `requiemunofficial:resurrection` | Emprise de la mort | Sous certaines conditions, ton âme s'accroche à un corps défiguré après la mort. |
+| `requiemunofficial:damned` | Damné | Tu ne peux obtenir un nouveau corps humain qu'en étant guéri dans une créature adéquate. |
+| `requiemunofficial:soul_mending` | Réparation de l'âme | Ton âme se répare lentement pendant la possession. |
+| `requiemunofficial:banished` | Banni | Tu ne peux pas obtenir de corps humain en guérissant d'autres créatures. |
+
+Origines fournies :
+
+| Origine | Pouvoirs |
+| --- | --- |
+| `requiemunofficial:mortal` | `mortal` |
+| `requiemunofficial:remnant` (Démon) | `remnant`, `freeform`, `possession`, `resurrection`, `damned` |
+| `requiemunofficial:vagrant` (non sélectionnable) | aucun |
+
+La couche `requiemunofficial:soul_type` choisit automatiquement entre Mortel et Démon.
+
+Exemple de pouvoir :
+
+```json
+{
+  "type": "origins:simple",
+  "name": "origins:power.requiemunofficial.possession.name",
+  "description": "origins:power.requiemunofficial.possession.description"
+}
+```
+
+Exemple d'origine (le Démon) :
+
+```json
+{
+  "powers": [
+    "requiemunofficial:remnant",
+    "requiemunofficial:freeform",
+    "requiemunofficial:possession",
+    "requiemunofficial:resurrection",
+    "requiemunofficial:damned"
+  ],
+  "icon": "requiemunofficial:sealed_remnant_vessel",
+  "name": "origins:origin.requiemunofficial.remnant.name",
+  "description": "origins:origin.requiemunofficial.remnant.description",
+  "order": 1,
+  "impact": 3
+}
+```
+
+Couche :
+
+```json
+{
+  "replace": false,
+  "enabled": true,
+  "order": -1,
+  "auto_choose": true,
+  "name": "origins:layer.requiemunofficial.soul_type.name",
+  "origins": [ "requiemunofficial:remnant", "requiemunofficial:mortal" ]
+}
+```
+
+> [!WARNING]
+> Ces pouvoirs sont des marqueurs descriptifs. Le comportement lui-même est intégré au mod et suit l'état de l'âme et les règles de jeu ; donner le pouvoir `possession` à un joueur normal ne lui permet donc pas, à lui seul, de posséder des mobs. Pour accorder des capacités, définis le type d'âme avec `/requiem remnant set` ou par le choix Origins.
+
+> [!NOTE]
+> Le nom et la description de chaque pouvoir ont besoin d'une clé de traduction comme `origins:power.requiemunofficial.possession.name` dans un fichier de langue de resource pack, comme le fait le mod.

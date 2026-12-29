@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {"id": "born_in_chaos_v1:thornshell_crab", "required": false},
+    {"id": "iceandfire:siren", "required": false},
+    {"id": "grimoireofgaia:cecaelia", "required": false},
+    {"id": "grimoireofgaia:mermaid", "required": false},
+    {"id": "grimoireofgaia:sharko", "required": false},
+    {"id": "grimoireofgaia:siren", "required": false},
+    {"id": "grimoireofgaia:werecat", "required": false},
+    {"id": "hmag:swamper", "required": false},
+    {"id": "hmag:kasha", "required": false},
+    {"id": "iceandfire:sea_serpent", "required": false}
+  ]
+}

@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+Id-ul modului `biomemakeover`. Intrările se aplică doar când acest mod este instalat.
+
+Creaturi cu date: **12**.
+
+## Tabelul creaturilor
+
+| Creatură | Suflet / gazdă | Inventar | Vedere | Comportament | Mișcare | Altele |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `cowboy` | - | inventar complet | - | foame normală | - | scheletizabil |
+| `decayed` | fără suflet | inventar complet, armură | vedere de noapte, orbire de noapte | - | - | scheletizabil |
+| `ghost` | blocat | fără obiecte | - | - | zbor forțat, înot dezactivat | nu poate fi capturat |
+| `giant_slime` | - | fără obiecte | - | - | înot plutitor, mers în salturi | - |
+| `lightning_bug` | - | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `lightning_bug_alternate` | - | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `moth` | - | fără obiecte | - | - | zbor forțat, înot dezactivat | - |
+| `mushroom_trader` | - | inventar complet | - | foame normală | - | scheletizabil |
+| `owl` | - | fără obiecte | - | - | zbor activat, înot dezactivat | - |
+| `stone_golem` | fără suflet, ieșire liberă | obiect în mână | - | imobil, muniție gratuită | - | - |
+| `tadpole` | - | fără obiecte | - | - | înot forțat, se zbate pe uscat | - |
+
+## Posedare și suflet
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Fără suflet (întotdeauna o gazdă validă) | 2 | `decayed`, `stone_golem` |
+| Gazde listate (posedabile) | 2 | `decayed`, `stone_golem` |
+| Nu pot fi posedate niciodată (lista neagră) | 1 | `ghost` |
+| Pot fi părăsite oricând (fără frecare) | 1 | `stone_golem` |
+
+## Inventar și echipament
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Poate ține și folosi un obiect (utilizatori de obiecte) | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| Poate purta armură | 1 | `decayed` |
+| Inventar complet de jucător | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Vedere
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Vedere pe timp de noapte | 1 | `decayed` |
+| Orbire de noapte | 1 | `decayed` |
+
+## Comportament
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Imobil | 1 | `stone_golem` |
+| Bară de foame obișnuită | 2 | `cowboy`, `mushroom_trader` |
+| Arcurile și arbaletele nu necesită muniție | 1 | `stone_golem` |
+
+## Capturarea sufletului
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Nu pot fi capturate | 1 | `ghost` |
+
+## Transformare
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Pot folosi un Totem al scheletizării | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Grupuri folosite de diete și reguli
+
+| Etichetă | Total | Creaturi |
+| --- | --- | --- |
+| Mort-vii | 1 | `decayed` |
+| Zombi | 1 | `decayed` |
+| Zombi umanoizi | 1 | `decayed` |
+| Oameni | 2 | `cowboy`, `mushroom_trader` |
+| Neam de săteni | 2 | `cowboy`, `mushroom_trader` |
+| Illageri | 1 | `cowboy` |
+| Neam de ciuperci | 1 | `mushroom_trader` |
+| Golemi | 1 | `stone_golem` |
+| Fantome | 1 | `ghost` |
+
+## Profiluri de mișcare
+
+| Creatură | flightMode | swimMode | walkMode | climbsWalls | trece prin pereți / se zbate | gravity | inertia | fallSpeedModifier | viteză |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | viteză pe uscat -0.8 |
+| `tadpole` | - | FORCED | - | - | se zbate | - | - | - | - |
+
+## Hrană, vindecare și cură
+
+| Tip | Fișier | Cine | Ce |
+| --- | --- | --- | --- |
+| dietă | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| dietă | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| dietă | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| vindecare | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     "#requiemunofficial:humanoid_skeletons",
-    "minecraft:skeleton_horse"
+    "minecraft:skeleton_horse",
+    {"id": "born_in_chaos_v1:decrepit_skeleton", "required": false},
+    {"id": "born_in_chaos_v1:skeleton_demoman", "required": false},
+    {"id": "born_in_chaos_v1:baby_skeleton", "required": false},
+    {"id": "born_in_chaos_v1:siamese_skeletons", "required": false},
+    {"id": "born_in_chaos_v1:siamese_skeletonsleft", "required": false},
+    {"id": "born_in_chaos_v1:siamese_skeletonsright", "required": false},
+    {"id": "born_in_chaos_v1:skeleton_thrasher", "required": false},
+    {"id": "born_in_chaos_v1:skeleton_thrasher_not_despawn", "required": false}
   ]
 }
 

@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -200,14 +201,16 @@ public final class SoulLifecycleManager {
         transferSoulboundOrKeptStacks(shell, player);
     }
 
+    public static boolean canReclaimShell(ServerPlayer player, PlayerShellEntity shell) {
+        return SoulManager.getState(player) == SoulState.VAGRANT
+                && shell.belongsTo(player.getUUID())
+                && shell.hasCapturedBodyInventory()
+                && shell.isAlive()
+                && !PenanceMobEffect.blocksMerge(player.getEffect(ModEffects.PENANCE.get()));
+    }
+
     public static boolean tryReclaimShell(ServerPlayer player, PlayerShellEntity shell) {
-        if (SoulManager.getState(player) != SoulState.VAGRANT
-                || !shell.belongsTo(player.getUUID())
-                || !shell.hasCapturedBodyInventory()
-                || !shell.isAlive()) {
-            return false;
-        }
-        if (PenanceMobEffect.blocksMerge(player.getEffect(ModEffects.PENANCE.get()))) {
+        if (!canReclaimShell(player, shell)) {
             return false;
         }
 
@@ -219,6 +222,53 @@ public final class SoulLifecycleManager {
         SoulManager.setState(player, SoulState.REMNANT);
         player.setInvisible(false);
         return true;
+    }
+
+    /** Відпускає носія (якщо є) і повертає блукаючу душу у власну завантажену оболонку. */
+    public static boolean returnToShell(ServerPlayer player) {
+        // Спершу перевіряємо оболонку, щоб не випустити гравця з носія даремно; далі відпускаємо носія.
+        PlayerShellEntity shell = findShell(player);
+        if (shell == null) {
+            return false;
+        }
+        LivingEntity host = PossessionManager.findPossessedHost(player);
+        if (host != null) {
+            PossessionManager.release(player, host);
+        }
+        return tryReclaimShell(player, shell);
+    }
+
+    public static void makeRemnant(ServerPlayer player) {
+        SoulManager.setState(player, SoulState.REMNANT);
+        player.setInvisible(false);
+    }
+
+    /** @param returnBodyItems повернути гравцеві речі з його порожнього тіла, а не знищити разом із ним */
+    public static void makeMortal(ServerPlayer player, boolean returnBodyItems) {
+        LivingEntity host = PossessionManager.findPossessedHost(player);
+        if (host != null) {
+            PossessionManager.release(player, host);
+        } else {
+            SoulManager.clearPossession(player);
+        }
+        PlayerShellEntity shell = returnBodyItems ? findShell(player) : null;
+        if (shell == null) {
+            removeShell(player);
+        } else {
+            SoulManager.clearPlayerShell(player);
+        }
+        player.stopUsingItem();
+        SoulManager.clearResurrectionPoint(player);
+        SoulManager.setState(player, SoulState.MORTAL);
+        player.setInvisible(false);
+        VagrantEvents.refreshAfterSoulStateChange(player);
+        SoulManager.sync(player);
+        if (shell != null) {
+            // Лише тепер: привид не може викидати предмети, і надлишок просто зник би.
+            shell.returnInventoryTo(player);
+            ua.meekeyn.requiemunofficial.common.possession.PossessionInventoryManager.restoreStoredInventory(player, shell);
+            shell.discard();
+        }
     }
 
     public static boolean mergeShellForCommand(ServerPlayer player, PlayerShellEntity shell) {

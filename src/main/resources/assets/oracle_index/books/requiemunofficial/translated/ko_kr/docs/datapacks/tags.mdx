@@ -1,0 +1,96 @@
+---
+title: "데이터 팩: 태그"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# 데이터 팩: 태그
+
+태그 파일은 `data/<namespace>/tags/entity_type/...`, `tags/block/...`, `tags/item/...`에 둡니다. 팩에서는 네임스페이스 `requiemunofficial` 또는 `requiem`을 사용하세요. 기본 형식:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## 개체 유형 태그
+
+### 빙의
+
+| 태그 | 의미 |
+| --- | --- |
+| `possession/soulless` | 영혼이 없는 몹(좀비, 스켈레톤, 골렘, 팬텀, 조글린). 항상 유효한 숙주입니다. |
+| `possession/possessables` | 숙주로 의도된 몹(약 150개 항목). 영혼이 없는 몹의 빙의를 **막지 않습니다**. [빙의](../possession.mdx)를 참고하세요. |
+| `possession/possession_blacklist` | 절대 빙의할 수 없음: `bosses`, `ghosts`, 장의사. 가장 먼저 검사합니다. |
+| `possession/frictionless_hosts` | 해방 없이 언제든 나올 수 있음(골렘, 움직일 수 없는 몹). |
+
+### 행동
+
+| 태그 | 의미 |
+| --- | --- |
+| `behavior/immovable` | 정상적으로 움직일 수 없음(셜커, Biomes Makeover의 돌 골렘). |
+| `behavior/regular_eaters` | 일반 허기 바를 사용(인간, 피글린). |
+| `behavior/arrow_generators` | 활과 쇠뇌가 탄약을 쓰지 않음(기본값: 인간형 스켈레톤, 돌 골렘). |
+| `behavior/regular_sleepers` | 빙의된 상태에서도 잘 수 있음. |
+
+### 인벤토리
+
+| 태그 | 의미 |
+| --- | --- |
+| `inventory/item_users` | 아이템을 들고 사용할 수 있음. |
+| `inventory/armor_users` / `armor_banned` | 방어구 허용 또는 금지(금지가 우선). |
+| `inventory/inventory_carriers` | 플레이어 인벤토리 전체. |
+| `inventory/hotbar_carriers` | 핫바만. |
+| `inventory/supercrafters` | 휴대용 3x3 제작 칸. |
+
+### 시야
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`(야간 투시), `vision/hemeralopes`(야맹증).
+
+### 변환
+
+| 태그 | 의미 |
+| --- | --- |
+| `transformation/skeletonizable` | 백골화의 토템을 쓸 수 있음(인간형 좀비, 스켈레톤, 인간, 피글린). |
+| `transformation/replaceable_skeletons` | 일반 스켈레톤으로 교체되는 스켈레톤(기본값: 위더 스켈레톤). |
+
+### 영혼 포획
+
+| 태그 | 의미 |
+| --- | --- |
+| `soul_capture/soul_aggregates` | 더 많은 에너지를 줌(워든, 위더). |
+| `soul_capture/soul_capture_blacklist` | 포획할 수 없음(보스, 유령, 플레이어, 장의사). |
+
+### 그룹
+
+재사용할 수 있는 그룹: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, 그리고 Alex's Mobs 그룹 `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. 식단과 치료 규칙에 쓰입니다.
+
+## 블록 태그
+
+| 태그 | 의미 |
+| --- | --- |
+| `obelisk/core` | 오벨리스크 중심부에 허용되는 룬석. |
+| `obelisk/frame` | 오벨리스크의 틀 블록. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | 블록 계열. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | 영혼이 상호작용하는 방식. |
+
+## 아이템 태그
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*`(`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## 영혼 없는 몹은 모두 빙의할 수 있는데 왜 개체 태그를 쓰나요?
+
+빙의 자체에는 영혼 없는 몸만 있으면 되며, 다른 모드의 몹이라도 그릇으로 영혼을 제거하면 영혼 없는 몸이 됩니다. 태그는 **그 이후에 일어나는 모든 일**을 결정합니다.
+
+- 어떻게 움직이고, 먹고, 보는지
+- 아이템이나 방어구를 지닐 수 있는지
+- 자유롭게 나올 수 있는지, 치료, 백골화, 포획이 가능한지
+- 애초에 유효한 대상인지(`possession_blacklist`), 또는 원래 영혼이 없는 것으로 취급되는지(`soulless`)
+
+새로운 모드 몹은 기본적으로 단순한 숙주로 작동합니다. 손, 식단, 비행 특성을 주려면 태그에 추가하세요.

@@ -31,7 +31,6 @@ import ua.meekeyn.requiemunofficial.common.soul.EntitySoulManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulLifecycleManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulState;
-import ua.meekeyn.requiemunofficial.common.soul.VagrantEvents;
 import ua.meekeyn.requiemunofficial.common.util.ModTags;
 
 import java.util.Collection;
@@ -413,10 +412,9 @@ public final class RequiemCommands {
                 continue;
             }
             if (targetRemnant) {
-                SoulManager.setState(player, SoulState.REMNANT);
-                player.setInvisible(false);
+                SoulLifecycleManager.makeRemnant(player);
             } else {
-                makeMortal(player);
+                SoulLifecycleManager.makeMortal(player, false);
             }
             sendSetRemnantFeedback(source, player, type);
             count++;
@@ -449,16 +447,7 @@ public final class RequiemCommands {
                     throw VAGRANT_FAILED.create(player.getDisplayName());
                 }
             } else {
-                // Спершу перевіряємо оболонку, щоб не випустити гравця з носія даремно; далі відпускаємо носія.
-                PlayerShellEntity shell = SoulLifecycleManager.findShell(player);
-                if (shell == null) {
-                    throw VAGRANT_FAILED.create(player.getDisplayName());
-                }
-                LivingEntity host = PossessionManager.findPossessedHost(player);
-                if (host != null) {
-                    PossessionManager.release(player, host);
-                }
-                if (!SoulLifecycleManager.tryReclaimShell(player, shell)) {
+                if (!SoulLifecycleManager.returnToShell(player)) {
                     throw VAGRANT_FAILED.create(player.getDisplayName());
                 }
             }
@@ -476,7 +465,7 @@ public final class RequiemCommands {
                     && SoulLifecycleManager.findShell(player) == null) {
                 continue;
             }
-            makeMortal(player);
+            SoulLifecycleManager.makeMortal(player, false);
             sendSetRemnantFeedback(source, player, SoulState.MORTAL);
             count++;
         }
@@ -572,22 +561,6 @@ public final class RequiemCommands {
 
     private static boolean isPermanentlySoulless(LivingEntity entity) {
         return entity instanceof PlayerShellEntity || entity.getType().is(ModTags.SOULLESS);
-    }
-
-    private static void makeMortal(ServerPlayer player) {
-        LivingEntity host = PossessionManager.findPossessedHost(player);
-        if (host != null) {
-            PossessionManager.release(player, host);
-        } else {
-            SoulManager.clearPossession(player);
-        }
-        SoulLifecycleManager.removeShell(player);
-        player.stopUsingItem();
-        SoulManager.clearResurrectionPoint(player);
-        SoulManager.setState(player, SoulState.MORTAL);
-        player.setInvisible(false);
-        VagrantEvents.refreshAfterSoulStateChange(player);
-        SoulManager.sync(player);
     }
 
     private static void sendSetRemnantFeedback(CommandSourceStack source, ServerPlayer player, SoulState type) {

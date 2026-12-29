@@ -1,0 +1,54 @@
+---
+title: "Habilidades por criatura"
+icon: minecraft:ender_pearl
+related_items: []
+---
+
+# Habilidades por criatura
+
+Estas acciones están escritas en el código del mod, no en paquetes de datos. Activadores: la **Tecla de ataque** es el botón de ataque normal, la **Tecla de habilidad** es la tecla separada de Requiem (botón derecho del ratón por defecto), **Pasivo** no necesita ninguna entrada. Los números (alcance, enfriamiento en ticks, 20 ticks = 1 segundo) se leen de `PossessionManager`.
+
+> [!WARNING]
+> Según el código, con la tecla de habilidad por defecto en el botón derecho del ratón, es posible que la habilidad no se active en la mayoría de los cuerpos de mobs (se activa con la misma tecla que el uso de objetos y requiere una mano vacía). Si la habilidad no hace nada, reasigna **Habilidad del cuerpo** a otra tecla en Opciones, Controles, Requiem. Esto se dedujo del código y no se ha probado en el juego.
+
+Aquí solo hay criaturas vanilla. Las habilidades de Alex's Mobs están en la página de [Alex's Mobs](../mods/alexsmobs.mdx).
+
+| Criatura | Activador | Qué ocurre |
+| --- | --- | --- |
+| `creeper` | Tecla de ataque | Inicia o cancela la mecha (pulsa de nuevo para cancelar). Funciona sin objetivo. |
+| `enderman` | Tecla de habilidad | Se teletransporta hasta 32 bloques en la dirección de la mirada (sobre el bloque golpeado, o al punto transitable más cercano). Enfriamiento de 20 ticks, solo se gasta si tiene éxito. El enfriamiento de ataque es de 80 ticks. |
+| `shulker` | Tecla de ataque | Dispara una bala de shulker (alcance 16, enfriamiento 20). Sin objetivo a la vista, apunta automáticamente a la entidad viva más cercana en una caja de 16x4x16. |
+| `shulker` | Tecla de habilidad | Abre o cierra la concha (enfriamiento 20). No se puede mover; Mayús o `,` abandona el cuerpo en cualquier momento. |
+| `ghast` | Tecla de ataque | Gran bola de fuego, potencia de explosión 1 (alcance 32, enfriamiento 30). Funciona con o sin objetivo. Vuela. |
+| `blaze` | Tecla de ataque | Ráfaga de 3 bolas de fuego pequeñas tras una carga (enfriamiento 20, alcance 15). Recibe 1 de daño por ahogamiento cada 20 ticks en agua o bajo la lluvia. Resistencia al fuego mientras está poseído. Vuela. |
+| `evoker` | Tecla de ataque | Línea de 5 colmillos de evoker, el objetivo recibe Lentitud (enfriamiento 30, alcance 15). |
+| `evoker` | Tecla de habilidad | Apuntando a una oveja azul a menos de 16 bloques: la vuelve roja (enfriamiento 140). En otro caso invoca 3 vexes (enfriamiento 340). |
+| `snow_golem` | Tecla de ataque | Lanza una bola de nieve (alcance 10, enfriamiento 20), también sin objetivo. |
+| `snow_golem` | Tecla de habilidad | Lanza una bola de nieve hacia delante (enfriamiento 20). |
+| `iron_golem` | Tecla de ataque | Golpe fuerte: 10 de daño más retroceso y elevación (alcance 5.5, enfriamiento 24). |
+| `witch` | Tecla de ataque | Lanza una poción (alcance 10, enfriamiento 24); elige Debilidad contra los no-muertos. Nunca se bebe nada automáticamente mientras está poseída. |
+| `guardian` | Tecla de ataque | Rayo láser: 40 ticks de calentamiento, luego 6 de daño mágico si el objetivo sigue a la vista (enfriamiento 80, alcance 15). Se seca en tierra. |
+| `elder_guardian` | Tecla de ataque | El mismo rayo que el guardián, 8 de daño. |
+| `llama` | Tecla de ataque | Escupe (alcance 10, enfriamiento 20). Igual para `trader_llama`. |
+| `ravager` | Tecla de ataque | Embiste al objetivo: 9 de daño, fuerte retroceso (alcance 5.5, enfriamiento 24). No rompe bloques en el cliente. |
+| `hoglin` | Tecla de ataque | Embestida con 6 de daño y retroceso. Se convierte en zoglin tras 300 ticks en el Mundo superior. |
+| `goat` | Tecla de ataque | Cabezazo: 6 de daño y retroceso (enfriamiento 24). |
+| `polar_bear` | Tecla de ataque | 6 de daño y retroceso (enfriamiento 24). |
+| `bee` | Tecla de ataque | Veneno 120 ticks más 2 de daño. Vuela, caída lenta. |
+| `cave_spider` | Tecla de ataque | Veneno 120 ticks más 2 de daño. Trepa paredes, visión nocturna. |
+| `pufferfish` | Tecla de ataque | Alterna el hinchado; el veneno y el daño aumentan con el estado de hinchazón. |
+| `frog` | Tecla de ataque | Lengua: atrae al objetivo; 10 de daño si la rana podría comérselo, en otro caso 1. Potencia de salto 0.72, extracción de alma más fácil. |
+| `axolotl` | Tecla de habilidad | Se hace el muerto durante 200 ticks: Regeneración, movimiento muy lento (necesita salud perdida, enfriamiento 600). El cuerpo respira bajo el agua. |
+| `panda` | Pasivo | Mayús asusta al panda y agranda su hitbox (x1.85). Solo come la comida que sostiene. |
+| `fox` | Pasivo | Agacharse replica Mayús. Se cura con bayas dulces. Visión nocturna. |
+| `drowned` | Pasivo | Los tridentes lanzados no se consumen el 80% de las veces. Se cura con pescado crudo; el cuerpo respira bajo el agua. |
+| `skeleton` | Pasivo | Los arcos conservan la flecha el 80% de las veces, las ballestas el 50%; se da una flecha gratis cuando no tienes ninguna. Cura 4 por hueso. Igual para `stray`, `bogged`, `wither_skeleton`. Un esqueleto wither alimentado con suficientes huesos se convierte en un esqueleto normal (Fácil más de 8, Normal más de 4, Difícil más de 2). |
+| `zombie` | Pasivo | Se cura con carne cruda. Se aplican las reglas del husk y del aldeano zombi; la conversión bajo el agua a ahogado sigue funcionando. `zombie_villager` y `zombified_piglin` se pueden curar. |
+| `spider` | Pasivo | Trepa paredes. Un esqueleto humanoide puede montarla y dirigirla. |
+| `piglin` | Pasivo | Se convierte en piglin zombificado tras 300 ticks en el Mundo superior (la posesión pasa al nuevo cuerpo). Se permite montar un strider. |
+| `pig` | Pasivo | Un rayo lo convierte en piglin zombificado, la posesión lo acompaña. La misma idea: `villager` a bruja, `mooshroom` a vaca esquilada. |
+| `vex` | Pasivo | Vuela y atraviesa paredes; visión nocturna. |
+| `phantom` | Pasivo | Vuela; sin alma. |
+| `strider` | Pasivo | Flota sobre la lava, visión de fuego, recibe daño por agua como un blaze. |
+| `magma_cube` | Pasivo | Resistencia al fuego, la lava cuenta como nadable. Potencia de salto 0.52. |
+| `enderman` | Pasivo | Se cura con perlas de ender; visión nocturna. |

@@ -1,5 +1,6 @@
 package ua.meekeyn.requiemunofficial.gametest;
 
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -100,6 +101,18 @@ public final class CoreDataGameTests {
     );
 
     private CoreDataGameTests() {
+    }
+
+    @GameTest(template = "empty")
+    public static void soullessPlayerKeepsOwnRotation(GameTestHelper helper) {
+        var player = helper.makeMockPlayer();
+        player.setYRot(10.0F);
+        ua.meekeyn.requiemunofficial.common.soul.EntitySoulManager.removeSoul(player);
+        player.setYRot(90.0F);
+        ua.meekeyn.requiemunofficial.common.soul.EntitySoulManager.onLivingTick(
+                new net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent(player));
+        helper.assertTrue(player.getYRot() == 90.0F, "A soulless player must not be frozen at the old rotation");
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

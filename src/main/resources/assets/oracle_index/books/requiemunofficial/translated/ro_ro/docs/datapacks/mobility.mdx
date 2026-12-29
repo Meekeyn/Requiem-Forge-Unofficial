@@ -1,0 +1,39 @@
+---
+title: "Pachete de date: mobilitatea entităților"
+icon: minecraft:feather
+related_items: []
+---
+
+# Pachete de date: mobilitatea entităților
+
+Fișier: `data/requiem/entity_mobility.json` (portarea citește și `data/requiemunofficial/entity_mobility.json`). Un obiect pentru fiecare id de tip de entitate, fiecare câmp opțional. Descrie cum se mișcă un mob posedat.
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| Câmp | Valori | Semnificație |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Dacă gazda zboară. `UNSPECIFIED` înseamnă detectare automată. |
+| `swimMode` | la fel, plus `FLOATING` (folosit de slimeuri și magma cubes) | Dacă gazda înoată. |
+| `flopsOnLand` | true/false | Sare automat ca un pește scos din apă. |
+| `climbsWalls` | true/false | Se cațără ca un păianjen. |
+| `phasesThroughWalls` | true/false | Ca un vex. |
+| `gravity` | float | Scăzută din viteza verticală la fiecare tick. Poate fi negativă. |
+| `fallSpeedModifier` | float | Înmulțește viteza verticală în timpul căderii. |
+| `walkSpeedModifier` | float | Modificator multiplicativ al atributului de viteză; negativ încetinește. |
+| `landedSpeedModifier`, `waterSpeedModifier` | float | Modificatori de viteză pe uscat sau în apă (datele portării le folosesc pentru mobii acvatici). |
+| `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` se mișcă în salturi (iepure, magma cube). |
+| `inertia` | 0 la 1 | 1 înseamnă că direcția și viteza nu se schimbă niciodată. |
+| `required` | true/false | Prezent în unele intrări livrate; portarea îl ignoră. |
+
+Fișierul livrat are 172 de intrări, inclusiv creaturi din Alex's Mobs. Adaugă id-ul mobului tău ca o cheie nouă. Dacă mai multe pachete definesc același mob, pachetul ulterior înlocuiește întreaga intrare pentru acel mob; câmpurile nu se îmbină.

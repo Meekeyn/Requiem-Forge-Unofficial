@@ -1,0 +1,46 @@
+---
+title: "Réceptacles d'âme et croque-mort"
+icon: requiemunofficial:empty_soul_vessel
+related_items: ["requiemunofficial:empty_soul_vessel", "requiemunofficial:filled_soul_vessel", "requiemunofficial:shattered_soul_vessel", "requiemunofficial:creative_soul_vessel", "requiemunofficial:sealed_remnant_vessel", "requiemunofficial:pure_soul_vessel", "requiemunofficial:totem_of_skeletonization", "requiemunofficial:humanity_enchanted_book"]
+---
+
+# Réceptacles d'âme et croque-mort
+
+## Réceptacles
+
+| Objet | Utilisation |
+| --- | --- |
+| Réceptacle d'âme brisé | Trouvé en minant de la Tachylite abandonnée (20 pour cent, +10 pour cent par niveau de Fortune). Le croque-mort le répare pour 1 lingot d'or. |
+| Réceptacle d'âme vide | Maintiens l'utilisation sur un mob vivant pour canaliser la capture d'âme. L'âme n'est retirée que si la canalisation se termine et que le jet réussit ; sinon le réceptacle se brise et tu gagnes de l'Usure. Ne fonctionne pas sur les boss ni sur les mobs déjà sans âme. |
+| Réceptacle d'âme rempli | Stocke une âme. Libère-la à la main ou avec un distributeur pour faire revenir le mob (s'il est mort, il s'effondre). Échange-le avec le croque-mort. Les obélisques actifs l'absorbent sous forme d'énergie d'âme. |
+| Réceptacle d'âme créatif | Mode créatif uniquement. Réussit toujours. |
+| Réceptacle de rémanent scellé | Maudit une âme mortelle en état de rémanent ; renvoie un réceptacle vide. |
+| Réceptacle d'âme pure | Guérit une âme de rémanent ou de vagabond vers l'état mortel ; renvoie un réceptacle vide. Un corps possédé suit toujours les règles de guérison. |
+| Réceptacles d'ichor | Donnent Émancipation, Récupération, Usure ou Pénitence pendant 10 minutes. Voir [Effets d'âme](effects.mdx). |
+| Totem de squelettisation | Une variante du Totem d'immortalité qui te ressuscite en squelette. Voir [Résurrections](datapacks/resurrections.mdx). |
+
+![Capture d'une âme avec un réceptacle](@requiemunofficial:vessel_capture){center width=400}
+
+### Chance de capture
+
+La chance dépend de ton Usure, de la santé de la cible, de sa santé maximale, de son armure et de sa résistance. Les mobs diffèrent par leur défense d'âme. L'option de configuration `soulCaptureChance` (de 0 à 1, 1 par défaut) module la chance pour les morts causées avec un réceptacle vide.
+
+Les boss et les fantômes figurent dans le tag `soul_capture/soul_capture_blacklist`. Le Warden et le Wither sont des *agrégats d'âmes* et valent davantage d'énergie.
+
+## Le croque-mort
+
+![Échanges du croque-mort](@requiemunofficial:mortician_trades){center width=400}
+
+Le croque-mort est un marchand ambulant qui ne disparaît jamais. Il ne peut être ni possédé ni capturé. Il propose :
+
+| Tu donnes | Tu obtiens |
+| --- | --- |
+| 32 lingots d'or + 1 lingot de netherite | Réceptacle de rémanent scellé |
+| Réceptacle d'âme brisé + 1 lingot d'or | Réceptacle d'âme vide |
+| Livre Humanité I + 20 lingots d'or | Livre Humanité II (5 utilisations) |
+| Réceptacle rempli d'une âme de villageois + 5 d'or | Réceptacle d'ichor d'Émancipation |
+| Réceptacle rempli d'une âme d'axolotl + 5 d'or | Réceptacle d'ichor de Récupération |
+| Réceptacle rempli d'une âme de ghast + 5 d'or | Réceptacle d'ichor d'Usure |
+| Réceptacle rempli d'une âme de pillard + 5 d'or | Réceptacle d'ichor de Pénitence |
+
+Les livres Humanité I se trouvent dans les forteresses du Nether.

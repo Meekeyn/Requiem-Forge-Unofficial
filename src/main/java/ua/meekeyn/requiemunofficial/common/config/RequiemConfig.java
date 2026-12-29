@@ -52,6 +52,7 @@ public final class RequiemConfig {
     public static final ForgeConfigSpec.IntValue RUNE_EFFECT_WIDTH_DURATION_BONUS_TICKS;
     public static final ForgeConfigSpec.IntValue RUNE_EFFECT_LEVEL_DURATION_BONUS_TICKS;
     public static final ForgeConfigSpec.BooleanValue ALLOW_UNCONDITIONAL_POSSESSION_EXIT;
+    public static final ForgeConfigSpec.BooleanValue IGNORE_ABILITY_CONDITIONS;
     public static final ForgeConfigSpec.BooleanValue OBELISK_REQUIRE_SOUL_BLOCKS;
     public static final ForgeConfigSpec.BooleanValue OBELISK_STORED_ENERGY_BONUS;
     public static final ForgeConfigSpec.BooleanValue RUNE_CRAFTING_RECIPES;
@@ -120,6 +121,12 @@ public final class RequiemConfig {
                 .comment("Test option: the exit key (M) always leaves the body (own or possessed).",
                         "When false, exit follows the original beta.16 conditions (Emancipation, or a frictionless host).")
                 .define("allowUnconditionalPossessionExit", true);
+        IGNORE_ABILITY_CONDITIONS = builder
+                .comment("Let abilities of bodies from other mods activate without their conditions:",
+                        "health threshold, water, ground or sky, minimum distance, stored resource, food,",
+                        "the mod's own recharge. A target is still required where the attack needs one.",
+                        "Some animations may stop early outside their natural environment.")
+                .define("ignoreAbilityConditions", false);
         POSSESS_ANY_MOB = builder
                 .comment("Allow possession of every living mob that is not in the possession blacklist.",
                         "Useful for modpacks: mobs from other mods become possessable without writing a datapack.",

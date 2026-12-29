@@ -1,0 +1,56 @@
+---
+title: "Pachete de date: pradă, predicate și criterii"
+icon: minecraft:chest
+related_items: []
+---
+
+# Pachete de date: pradă, predicate și criterii
+
+## Tabele de pradă pentru posedare
+
+Cale: `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`, unde spațiul de nume și id-ul sunt ale mobului (pentru un schelet: `data/minecraft/loot_table/requiem/possession/skeleton.json`). Tabelul este aruncat **o singură dată, prima oară când un jucător posedă acel corp**, iar obiectele ajung în inventarul jucătorului (se aruncă dacă este plin). Exemplul standard este un schelet care dă de la 1 la 5 săgeți. Contextul de pradă oferă `this_entity` (gazda) și `origin`, deci condițiile de mai jos funcționează. Corpul este apoi marcat ca posedat anterior, iar marcajul supraviețuiește transformărilor.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Condiții de pradă
+
+| Condiție | Câmpuri |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: testează mobul posedat. |
+| `requiem:possessor` | `entity`, `predicate`: testează jucătorul care posedă. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): testează carcasa legată a unui jucător vagabond. |
+| `requiem:rift_mortician` | `entity`: dacă un Funerar a apărut dintr-o fisură. |
+
+`entity` este unul dintre `this`, `killer`, `killer_player`, `direct_killer`. Portarea oferă și alias-uri `requiemunofficial:`.
+
+## Predicate
+
+- Predicat de entitate `requiem:can_be_cured` (portare: `requiemunofficial:can_be_cured`): true sau false.
+- Predicat de entitate `requiem:health_fraction`: interval de la 0 la 1 al sănătății raportate la sănătatea maximă.
+- Predicat de obiect `requiem:food`: `hunger`, `saturation_modifier` (intervale), `meat`, `always_edible`, `snack` (booleeni).
+- Predicate pentru comenzi: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Argument de selector `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## Declanșatoare de realizări
+
+Modul adaugă propriile criterii folosite de realizările sale, de exemplu când un mob posedat lovește ceva, când o entitate posedată se transformă (inclusiv vindecarea) și când o fisură este observată. Folosește-le în propriile realizări cu criteriile înregistrate sub id-ul modului.
+
+## Tipuri de daune
+
+`mortal_dysmorphia` și `attrition_hardcore_death` sunt tipuri de daune; etichetele `is_suffocation`, `is_drowning`, `is_lava` există în etichetele de daune ale modului și sunt folosite de regulile de reînviere.

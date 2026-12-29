@@ -1,0 +1,81 @@
+---
+title: "Comenzi, reguli de joc, taste și configurare"
+icon: minecraft:command_block
+related_items: []
+---
+
+# Comenzi, reguli de joc, taste și configurare
+
+## Comenzi
+
+Toate comenzile încep cu `/requiem`. Țintele sunt implicit cel care execută comanda. Necesită nivelul de permisiune 2.
+
+| Comandă | Efect |
+| --- | --- |
+| `/requiem remnant query [player]` | Afișează tipul de rămășiță al jucătorului. |
+| `/requiem remnant set <remnant_type> [players]` | Setează tipul de rămășiță, de exemplu `requiemunofficial:remnant` sau `requiemunofficial:mortal`. |
+| `/requiem vagrant query [player]` | Dacă jucătorul este o fantomă eterică. |
+| `/requiem vagrant set <true or false> [players]` | Transformă jucătorii în fantome sau îi readuce. |
+| `/requiem possession start <mob> [player]` | Face un vagabond să posede un mob. |
+| `/requiem possession stop [players]` | Oprește posedarea. |
+| `/requiem shell create [player]` | Creează o carcasă care copiază jucătorul, la poziția comenzii. |
+| `/requiem shell split [players]` | Separă jucătorii ca și cum ar fi apăsat tasta de disociere. |
+| `/requiem shell merge <shell> [player]` | Unește un vagabond cu o carcasă. |
+| `/requiem shell identity set <shells> <profile>` | Setează numele și skinul carcaselor. |
+| `/requiem soul query <entity>` | Dacă entitatea are suflet. |
+| `/requiem soul remove <entities>` | Elimină sufletele ca și cum s-ar fi folosit un vas. |
+| `/requiem soul restore <entities>` | Restaurează sufletele. |
+| `/requiemunofficial mortal [players]` | **Doar în portare.** Face jucătorii muritori. |
+
+Invocă direct un mob fără suflet:
+
+```
+summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"removed_soul":1b}}}
+```
+
+(Aceasta este sintaxa originalului; în această portare folosește `/requiem soul remove` după invocare.)
+
+### Selectori și predicate
+
+Originalul adaugă predicatele `requiem:live_shell`, `requiem:possessing`, `requiem:possessed` și un argument de selector `requiem:possessor`. Vezi [Pradă, predicate și criterii](datapacks/loot.mdx).
+
+## Reguli de joc
+
+| Regulă | Valori | Implicit | Semnificație |
+| --- | --- | --- | --- |
+| `requiem:showPossessorNameTag` | true/false | false | Afișează numele posesorului deasupra gazdei. |
+| `requiem:disableCure` | true/false | false | Dezactivează complet vindecarea. |
+| `requiem:dropVesselOnDisconnect` | true/false | false | **Doar în portare.** Lasă vasul când un jucător care posedă se deconectează. |
+| `requiem:startingRemnantType` | CHOOSE, FORCE_REMNANT, FORCE_VANILLA | CHOOSE | Cum își aleg jucătorii noi tipul de suflet. |
+| `requiem:possessionKeepInventory` | NEVER, LIVING, ALWAYS | NEVER | Dacă sufletul păstrează inventarul gazdei. |
+| `requiem:possessionDetection` | DISABLED, NORMAL, HARD | NORMAL | Dacă mobii ostili observă gazdele posedate. |
+
+## Combinații de taste
+
+| Tastă | Implicit | Utilizare |
+| --- | --- | --- |
+| Disociere | `,` | Părăsește corpul curent (necesită Emancipare, cu excepția gazdelor fără frecare). |
+| Abilitatea corpului | Clic dreapta | Folosește acțiunea specială a gazdei. |
+| Ieșire necondiționată din corp | `V` | **Doar în portare.** Părăsește orice corp, doar dacă configurarea o permite. |
+
+## Fișier de configurare
+
+![Ecranul de setări Requiem](@requiemunofficial:config_screen){center width=400}
+
+Fișierul de configurare comun al modului (`requiemunofficial-common.toml` în folderul `config`, secțiunea `requiemunofficial`):
+
+| Opțiune | Implicit | Semnificație |
+| --- | --- | --- |
+| `soul.soulCaptureChance` | 1.0 | Șansa de a captura sufletul unui mob ucis într-un vas gol. |
+| `rift.riftTeleportEnergyCost` | 0 | Energia de suflet consumată la fiecare teleportare prin fisură. |
+| `runestones.runeEffectBaseDurationTicks` | 220 | Durata de bază a efectelor runelor. |
+| `runestones.runeEffectWidthDurationBonusTicks` | 40 | Bonus per lățime a obeliscului peste 1. |
+| `runestones.runeEffectLevelDurationBonusTicks` | 0 | Bonus per nivel al runei peste 1. |
+| `runestones.obeliskRequireSoulBlocks` | true | Obeliscurile au nevoie de nisip sau pământ al sufletelor în apropiere. |
+| `runestones.obeliskStoredEnergyBonus` | false | **Doar în portare.** Energia stocată adaugă până la +0.5 putere. |
+| `extras.runeCraftingRecipes` | false | **Doar în portare.** Rețete de creare pentru tachylitul runic. |
+| `extras.ichorVesselUseConditions` | false | **Doar în portare.** Recuperarea necesită sănătate lipsă; ichorul Atriției și al Penitenței nu poate fi băut. |
+| `possession.allowUnconditionalPossessionExit` | false | **Doar în portare.** Activează tasta `V`. |
+| `possession.allowOwnBodyExitWithoutEmancipation` | false | **Doar în portare.** O rămășiță vie își poate părăsi propriul corp cu `,`. |
+
+Opțiunea exclusiv pentru client **Randare elaborată prin shader incorporal** (`fancyDemonRender`, implicit activată) se află în același ecran de setări. Comută efectul vizual special afișat pe sufletul incorporal și poate fi oprită dacă scade rata de cadre.

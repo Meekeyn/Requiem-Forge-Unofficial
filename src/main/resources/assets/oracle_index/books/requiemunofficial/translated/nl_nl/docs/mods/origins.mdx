@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+Optioneel. De Origins-data staat in `data/requiemunofficial/origins`. Hij voegt een laag **Zieltype** toe met drie origins en meerdere krachten, zodat een speler zijn startziel in het Origins-scherm kan kiezen.
+
+| Soort | Id | Betekenis |
+| --- | --- | --- |
+| Laag | `requiemunofficial:soul_type` | Keuzescherm voor het zieltype |
+| Origin | `mortal` | Begint als gewone sterveling |
+| Origin | `remnant` | Begint als overblijfsel (kan bezitten) |
+| Origin | `vagrant` | Begint als vrije ziel |
+| Krachten | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | Markeringskrachten (`origins:simple`); het gedrag zit in de Java-code van de mod |
+
+> [!WARNING]
+> De leescode van Origins gebruikt de klassenaam van Forge Origins (`io.github.edwinmindcraft...`). Of dit met de NeoForge-build van Origins werkt, is niet geverifieerd, en het codepad dat hem aanroept is niet gevonden. Beschouw de keuze als onbevestigd totdat ze in het spel is getest.
+
+Zonder geïnstalleerde Origins heeft niets hiervan enig effect.

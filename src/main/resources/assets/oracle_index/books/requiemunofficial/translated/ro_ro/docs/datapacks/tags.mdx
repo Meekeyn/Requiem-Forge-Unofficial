@@ -1,0 +1,96 @@
+---
+title: "Pachete de date: etichete"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Pachete de date: etichete
+
+Fișierele de etichete se pun în `data/<namespace>/tags/entity_type/...`, `tags/block/...` sau `tags/item/...`. Într-un pachet folosește spațiul de nume `requiemunofficial` sau `requiem`. Format implicit:
+
+```json
+{
+  "replace": false,
+  "values": [
+    "modid:my_ghoul",
+    "#c:some_group",
+    { "id": "othermod:optional_mob", "required": false }
+  ]
+}
+```
+
+## Etichete de tip de entitate
+
+### Posedare
+
+| Etichetă | Semnificație |
+| --- | --- |
+| `possession/soulless` | Mobi fără suflet (zombi, schelete, golemi, phantomi, zoglini). Gazde întotdeauna valide. |
+| `possession/possessables` | Gazde intenționate (aproximativ 150 de intrări). **Nu** blochează posedarea niciunui mob fără suflet; vezi [Posedare](../possession.mdx). |
+| `possession/possession_blacklist` | Nu pot fi posedate niciodată: `bosses`, `ghosts`, Funerarul. Verificată prima. |
+| `possession/frictionless_hosts` | Pot fi părăsite oricând fără Emancipare (golemi, mobi imobili). |
+
+### Comportament
+
+| Etichetă | Semnificație |
+| --- | --- |
+| `behavior/immovable` | Nu se pot mișca normal (shulker, golemul de piatră din Biomes Makeover). |
+| `behavior/regular_eaters` | Folosesc o bară de foame normală (oameni, piglini). |
+| `behavior/arrow_generators` | Arcurile și arbaletele nu consumă muniție (implicit: schelete umanoide, golemul de piatră). |
+| `behavior/regular_sleepers` | Pot dormi când sunt posedate. |
+
+### Inventar
+
+| Etichetă | Semnificație |
+| --- | --- |
+| `inventory/item_users` | Pot ține și folosi obiecte. |
+| `inventory/armor_users` / `armor_banned` | Armură permisă sau interzisă (interdicția câștigă). |
+| `inventory/inventory_carriers` | Inventarul complet al jucătorului. |
+| `inventory/hotbar_carriers` | Doar bara rapidă. |
+| `inventory/supercrafters` | Grilă de crafting 3x3 portabilă. |
+
+### Vedere
+
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (vedere pe timp de noapte), `vision/hemeralopes` (orbire de noapte).
+
+### Transformare
+
+| Etichetă | Semnificație |
+| --- | --- |
+| `transformation/skeletonizable` | Pot folosi un Totem al scheletizării (zombi umanoizi, schelete, oameni, piglini). |
+| `transformation/replaceable_skeletons` | Schelete înlocuite cu un schelet obișnuit (implicit: Schelet Wither). |
+
+### Capturarea sufletului
+
+| Etichetă | Semnificație |
+| --- | --- |
+| `soul_capture/soul_aggregates` | Valorează mai multă energie (Warden, Wither). |
+| `soul_capture/soul_capture_blacklist` | Nu pot fi capturate (bossi, fantome, jucători, Funerarul). |
+
+### Grupuri
+
+Grupuri reutilizabile: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, și grupurile Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Acestea alimentează regulile de dietă și de vindecare.
+
+## Etichete de bloc
+
+| Etichetă | Semnificație |
+| --- | --- |
+| `obelisk/core` | Pietrele runice permise în miezul unui obelisc. |
+| `obelisk/frame` | Blocurile de cadru ale unui obelisc. |
+| `tachylite`, `tachylite_runestones`, `tachylite_slabs`, `tachylite_stairs` | Familii de blocuri. |
+| `soul_impermeable`, `soul_interactable`, `wandering_soul_traversable` | Cum interacționează sufletele. |
+
+## Etichete de obiect
+
+`undead_cures`, `bones`, `pork`, `raw_meats`, `raw_fishes`, `food/*` (`baked_goods`, `cooked_meats`, `cooked_fishes`, `golden`, `illager_diet`, `meat_based`, `mushroom_based`, `piglin_diet`, `plant_based`, `vegetarian`, `villager_diet`, `villager_base_diet`, `witch_diet`).
+
+## De ce să folosim etichete de entitate dacă orice mob fără suflet poate fi posedat?
+
+Posedarea în sine necesită doar un corp fără suflet, iar orice mob, chiar și dintr-un alt mod, devine unul când un vas îi elimină sufletul. Etichetele decid **tot ce se întâmplă după**:
+
+- cum se mișcă, mănâncă și vede;
+- dacă poate purta obiecte sau armură;
+- dacă poate fi părăsit liber, vindecat, scheletizat sau capturat;
+- dacă este vreodată o țintă validă (`possession_blacklist`) sau este considerat fără suflet de la natură (`soulless`).
+
+Un mob nou dintr-un mod funcționează implicit ca o gazdă simplă. Adaugă-l la etichete pentru a-i da mâini, o dietă sau un profil de zbor.

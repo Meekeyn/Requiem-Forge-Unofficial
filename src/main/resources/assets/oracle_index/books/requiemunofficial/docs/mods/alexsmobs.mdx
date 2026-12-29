@@ -1,0 +1,357 @@
+---
+title: "Alex's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Alex's Mobs
+
+> [!IMPORTANT]
+> Versions and links: [Supported mods](supported.mdx). The Forge 1.20.1 branch is developed with Alex's Mobs 1.22.9 and Citadel 2.6.3. On NeoForge 1.21.1 only unofficial ports and forks exist, and **none has been tested in game** with Requiem. A port with renamed methods keeps the effects but silently loses animations; a port with another mod id gets nothing.
+
+Mod id `alexsmobs`. Entries apply only when this mod is installed.
+
+Creatures with data: **101**.
+
+## Abilities
+
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
+
+**Status:** keys run the mod's own mechanics with its conditions (age, health, time of day, item in hand, target distance); when a condition is not met, a hint appears on screen. A creature with no such mechanic in the mod has no ability of its own. Checked by automated server tests; in game only the dragon breath has been confirmed by hand. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+
+**No ability of their own:** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad.
+
+| Creature | Attack key | Ability key | Cooldown | How it is made |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | Opens its jaws and snaps them; the target must be very close. | — | — | — |
+| Anaconda (`anaconda`) | Ordinary melee attack. | Coils around a target next to it and strangles it; sneak to let go. Not for very wide targets. | 1 s | mod's own logic |
+| Anteater (`anteater`) | Slashes with its claws and knocks the target aside. | Licks up a leafcutter ant nearby and heals; up to three in a row. | 2 s | mod's own logic |
+| Bald Eagle (`bald_eagle`) | Ordinary melee attack. | Dives in flight: strikes the target or carries off small prey; press again to drop it. | 3 s | mod's own logic |
+| Banana Slug (`banana_slug`) | Ordinary melee attack. | — | — | — |
+| Bison (`bison`) | Butts the target and throws it back. | Paws the ground, then charges and tosses the target. Adults on land, target at least 5 blocks away. | 2 s | mod's own logic |
+| Blobfish (`blobfish`) | Ordinary melee attack. | — | — | — |
+| Blue Jay (`blue_jay`) | Ordinary melee attack. | Sings and highlights monsters around. Needs seeds in hand or lying nearby. | 2 s | mod's own logic |
+| Bone Serpent (`bone_serpent`) | Ordinary melee attack. | Leaps out of lava or water at the target. | 4 s | mod's own logic |
+| Bunfungus (`bunfungus`) | Slams or belly-bumps the target and monsters nearby. | Leaps from the ground at a target at least 5 blocks away and hits it in mid-air. | 0.5 s | mod's own logic |
+| Cachalot Whale (`cachalot_whale`) | Ordinary melee attack. | Rams the target you are facing, seizing a giant squid. Both must be in water. | 5 s | mod's own logic |
+| Caiman (`caiman`) | Bites, shakes and pulls the target. | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | Scratches and knocks the target back. | Throws a stone at the target, or an ancient dart if it has one. | 1 s | mod's own logic |
+| Catfish (`catfish`) | Ordinary melee attack. | Swallows a small mob if large, or items if smaller, and spits them out later. Swallows only in water. | 3 s | mod's own logic |
+| Cave Centipede (`centipede_head`) | Bites and strongly poisons the target. | — | — | — |
+| Cockroach (`cockroach`) | Ordinary melee attack. | — | — | — |
+| Comb Jelly (`comb_jelly`) | Ordinary melee attack. | — | — | — |
+| Cosmaw (`cosmaw`) | Bites the target. | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | Ordinary melee attack. | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | Sips blood from the target, storing up to four drops. | Spits a drop of stored blood at the target. Needs blood from its attack. | 1 s | mod's own logic |
+| Crocodile (`crocodile`) | Lunges with its jaws and holds prey narrower than itself. | Death roll: tears prey already held in its jaws. Only in water. | 2 s | mod's own logic |
+| Crow (`crow`) | Ordinary melee attack. | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | Ordinary melee attack. | — | — | — |
+| Dropbear (`dropbear`) | Bites the target or swipes at it; falling more than 3 blocks slams everyone around on landing. | — | — | — |
+| Elephant (`elephant`) | Flings the target with its trunk or stomps on it. | Charges the target, hitting everyone in the way. Tusked adults only. | 20 s | mod's own logic |
+| Emu (`emu`) | Scratches the target twice. | — | — | — |
+| Endergrade (`endergrade`) | Ordinary melee attack. | — | — | — |
+| Enderiophage (`enderiophage`) | Ordinary melee attack. | — | — | — |
+| Farseer (`farseer`) | Strikes a nearby target with its hands. | Fires a series of laser shots at a visible target more than 2 blocks away. Not while blinded. | 5 s | mod's own logic |
+| Flutter (`flutter`) | Shoots a pollen ball at the target. Adults only. | — | — | — |
+| Fly (`fly`) | Ordinary melee attack. | — | — | — |
+| Flying Fish (`flying_fish`) | Ordinary melee attack. | — | — | — |
+| Frilled Shark (`frilled_shark`) | Bites and causes exsanguination. | — | — | — |
+| Froststalker (`froststalker`) | Bites, slashes or shoves the target. | Shakes ice shards off in all directions and may lose its spikes. Needs spikes. | 4 s | mod's own logic |
+| Gazelle (`gazelle`) | Ordinary melee attack. | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | Swipes at the target. | — | — | — |
+| Giant Squid (`giant_squid`) | Ordinary melee attack. | Grabs a target within 7 blocks and crushes it for up to 10 seconds. Only in water. | 2 s | mod's own logic |
+| Gorilla (`gorilla`) | Hits the target with its fists. | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | Swipes with its claws and knocks the target aside. | — | — | — |
+| Guster (`guster`) | Shoots sand at the target. | Lifts a target next to it and whirls it around. | 3.25 s | mod's own logic |
+| Hammerhead Shark (`hammerhead_shark`) | Ordinary melee attack. | — | — | — |
+| Hummingbird (`hummingbird`) | Ordinary melee attack. | Pollinates the flower or crop you look at; every fourth time a crop grows. Adults only. | 10 s | mod's own logic |
+| Jerboa (`jerboa`) | Ordinary melee attack. | — | — | — |
+| Kangaroo (`kangaroo`) | Kicks or punches the target. | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | Bites and poisons the target. | — | — | — |
+| Laviathan (`laviathan`) | Ordinary melee attack. | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | Bites the target. | — | — | — |
+| Lobster (`lobster`) | Ordinary melee attack. | — | — | — |
+| Maned Wolf (`maned_wolf`) | Ordinary melee attack. | Shakes and lures animals with its scent. Needs an apple in hand or lying nearby. | 6.5 s | mod's own logic |
+| Mantis Shrimp (`mantis_shrimp`) | Punches with huge knockback; ignites targets out of water. | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | Ordinary melee attack. | Camouflages as the block below; a tamed one scares a target by mimicking other mobs. | 10 s | mod's own logic |
+| Mimicube (`mimicube`) | Ordinary melee attack. | Throws a trident at the target. Needs a trident in hand. | 1.5 s | mod's own logic |
+| Moose (`moose`) | Strikes with its antlers. | — | — | — |
+| Mudskipper (`mudskipper`) | Spits a mud ball at a target within 8 blocks. | — | — | — |
+| Mungus (`mungus`) | Ordinary melee attack. | Shines a beam on a mushroom like its own for 10 seconds and spreads it, spending one mushroom from its back. | 60 s | mod's own logic |
+| Murmur (`murmur`) | Ordinary melee attack. | Sends its head to bite the target for 8 seconds. | 3 s | mod's own logic |
+| Murmur (`murmur_head`) | Ordinary melee attack. | — | — | — |
+| Orca (`orca`) | Bites the target; in water it may also hit with its tail. | Leaps out of the water at a target near the surface. | 4 s | mod's own logic |
+| Platypus (`platypus`) | Ordinary melee attack. | Digs items out of the bottom while you stay in place. In water, needs redstone in hand or lying nearby. | 5 s | mod's own logic |
+| Potoo (`potoo`) | Ordinary melee attack. | — | — | — |
+| Raccoon (`raccoon`) | Scratches the target. | — | — | — |
+| Rain Frog (`rain_frog`) | Ordinary melee attack. | — | — | — |
+| Rattlesnake (`rattlesnake`) | Bites at close range and poisons. | — | — | — |
+| Rhinoceros (`rhinoceros`) | Slashes or flings targets with its horn, applying the potion rubbed on it. | — | — | — |
+| Roadrunner (`roadrunner`) | Ordinary melee attack. | — | — | — |
+| Rocky Roller (`rocky_roller`) | Ordinary melee attack. | Rolls forward; with a target it hurts everyone it touches and quakes on hitting a wall. | 1 s | mod's own logic |
+| Sea Bear (`sea_bear`) | Mauls a target that is in water; a sand circle protects from it. | — | — | — |
+| Seagull (`seagull`) | Ordinary melee attack. | — | — | — |
+| Seal (`seal`) | Ordinary melee attack. | — | — | — |
+| Shoebill (`shoebill`) | Pecks the target. | Catches fishing loot while standing still in water for about 2 seconds, once every 1 to 2 minutes. | 90 s | mod's own logic |
+| Skelewag (`skelewag`) | Stabs the target or slashes around it several times. | — | — | — |
+| Skreecher (`skreecher`) | Ordinary melee attack. | — | — | — |
+| Skunk (`skunk`) | Ordinary melee attack. | Sprays behind itself, causing nausea and leaving stains; turn your back to the enemy. Adults only. | 15 s | mod's own logic |
+| Snow Leopard (`snow_leopard`) | Swipes with a paw and knocks the target aside. | Leaps at a target more than 4 blocks away for 2.5 times the damage. Adults only. | 1 s | mod's own logic |
+| Soul Vulture (`soul_vulture`) | Ordinary melee attack. | Swoops at the target in flight; heals if wounded and not full of souls. | 10 s | mod's own logic |
+| Spectre (`spectre`) | Ordinary melee attack. | — | — | — |
+| Straddler (`straddler`) | Launches a stradpole at the target. | — | — | — |
+| Stradpole (`stradpole`) | Ordinary melee attack. | — | — | — |
+| Sugar Glider (`sugar_glider`) | Ordinary melee attack. | — | — | — |
+| Sunbird (`sunbird`) | Ordinary melee attack. | Burns undead around with sunlight and curses phantoms. Works only when they are near. | 5 s | mod's own logic |
+| Tarantula Hawk (`tarantula_hawk`) | Stings and causes a debilitating sting; an already stung target is only bitten. | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | Bites and knocks the target back. | Howls and scares monsters away. Needs rotten flesh in hand or lying nearby. | 4 s | mod's own logic |
+| Terrapin (`terrapin`) | Ordinary melee attack. | Spins in its shell, bouncing off walls; adults hurt everyone they touch. On land only. | 5 s | mod's own logic |
+| Tiger (`tiger`) | Strikes the target with a paw. | Leaps from the ground at a target within 12 blocks, pins it and mauls it for up to 5 seconds; sneak to let go. | 3.5 s | mod's own logic |
+| Toucan (`toucan`) | Ordinary melee attack. | — | — | — |
+| Triops (`triops`) | Ordinary melee attack. | — | — | — |
+| Tusklin (`tusklin`) | Gores or flings the target with its tusks. | — | — | — |
+| Underminer (`underminer`) | Ordinary melee attack. | — | — | — |
+| Void Worm (`void_worm`) | Bites and throws the target away. | Spits four shots that home in on the target. | 2 s | mod's own logic |
+| Warped Mosco (`warped_mosco`) | Punches with strong knockback; in flight it rams the target. | Slams the ground next to a close target; below a quarter of its health it spits hemolymph instead. | 3 s | mod's own logic |
+| Warped Toad (`warped_toad`) | Catches a target within 8 blocks with its tongue and pulls it in. | — | — | — |
+
+## Creature table
+
+| Creature | Soul / host | Inventory | Vision | Behaviour | Movement | Other |
+| --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | host | no items | - | - | swim enabled | - |
+| `anaconda` | host | no items | - | - | swim enabled | - |
+| `anaconda_part` | blocked | no items | - | - | - | cannot be captured |
+| `anteater` | host | no items | - | - | - | - |
+| `bald_eagle` | host | no items | - | - | flight enabled, swim disabled | - |
+| `banana_slug` | host | no items | - | - | - | - |
+| `bison` | host | no items | - | - | - | - |
+| `blobfish` | host | no items | - | - | swim forced, flops on land | - |
+| `blue_jay` | host | no items | - | - | flight enabled, swim disabled | - |
+| `bone_serpent` | host | no items | - | - | swim floating | - |
+| `bone_serpent_part` | blocked | no items | - | - | - | cannot be captured |
+| `bunfungus` | host | no items | - | - | walk jumpy | - |
+| `cachalot_part` | blocked | no items | - | - | - | cannot be captured |
+| `cachalot_whale` | host | no items | - | - | swim forced, flops on land | - |
+| `caiman` | host | no items | - | - | swim enabled | - |
+| `capuchin_monkey` | host | item in hand | - | - | climbs walls | - |
+| `catfish` | host | no items | - | - | swim forced, flops on land | - |
+| `cave_centipede` | host | no items | - | - | climbs walls | - |
+| `centipede_body` | blocked | no items | - | - | - | cannot be captured |
+| `centipede_head` | host | no items | - | - | climbs walls | - |
+| `centipede_tail` | blocked | no items | - | - | - | cannot be captured |
+| `cockroach` | host | no items | - | - | climbs walls | - |
+| `comb_jelly` | host | no items | - | - | swim forced, flops on land | - |
+| `cosmaw` | host | no items | - | - | flight forced | - |
+| `cosmic_cod` | host | no items | - | - | swim forced, flops on land | - |
+| `crimson_mosquito` | host | no items | - | - | flight forced, swim disabled | - |
+| `crocodile` | host | no items | - | - | swim enabled | - |
+| `crow` | host | item in hand | - | - | flight enabled, swim disabled | - |
+| `devils_hole_pupfish` | host | no items | - | - | swim forced, flops on land | - |
+| `dropbear` | host | no items | - | - | climbs walls | - |
+| `elephant` | host | no items | - | - | - | - |
+| `emu` | host | no items | - | - | - | - |
+| `endergrade` | host | no items | - | - | flight forced | - |
+| `enderiophage` | host | no items | - | - | flight forced | - |
+| `farseer` | blocked | no items | - | - | flight forced | cannot be captured |
+| `flutter` | host | no items | - | - | flight forced, swim disabled | - |
+| `fly` | host | no items | - | - | flight forced, swim disabled | - |
+| `flying_fish` | host | no items | - | - | flight enabled, swim forced, flops on land | - |
+| `frilled_shark` | host | no items | - | - | swim forced, flops on land | - |
+| `froststalker` | host | no items | - | - | - | - |
+| `gazelle` | host | no items | - | - | - | - |
+| `gelada_monkey` | host | no items | - | - | climbs walls | - |
+| `ghost_miner` | host | no items | - | - | - | - |
+| `giant_squid` | host | no items | - | - | swim forced, flops on land | - |
+| `giant_squid_part` | blocked | no items | - | - | - | cannot be captured |
+| `gorilla` | host | item in hand | - | - | climbs walls | - |
+| `grizzly_bear` | host | no items | - | - | swim enabled | - |
+| `guster` | host | no items | - | - | flight forced | - |
+| `hammerhead_shark` | host | no items | - | - | swim forced, flops on land | - |
+| `hummingbird` | host | no items | - | - | flight forced, swim disabled | - |
+| `jerboa` | host | no items | - | - | walk jumpy | - |
+| `kangaroo` | host | no items | - | - | walk jumpy | - |
+| `komodo_dragon` | host | no items | - | - | - | - |
+| `laviathan` | host | no items | - | - | swim floating | - |
+| `laviathan_part` | blocked | no items | - | - | - | cannot be captured |
+| `leafcutter_ant` | host | no items | - | - | climbs walls | - |
+| `leafcutter_ant_queen` | host | no items | - | - | climbs walls | - |
+| `lobster` | host | no items | - | - | swim enabled | - |
+| `maned_wolf` | host | no items | - | - | - | - |
+| `mantis_shrimp` | host | no items | - | - | swim enabled | - |
+| `mimic_octopus` | host | no items | - | - | swim forced, flops on land | - |
+| `mimicube` | host | no items | - | - | swim floating, walk jumpy | - |
+| `moose` | host | no items | - | - | - | - |
+| `mudskipper` | host | no items | - | - | swim enabled, walk jumpy | - |
+| `mungus` | host | no items | - | - | - | - |
+| `murmur` | host | no items | - | - | climbs walls | - |
+| `murmur_head` | host | no items | - | - | flight forced | - |
+| `orca` | host | no items | - | - | swim forced, flops on land | - |
+| `platypus` | host | no items | - | - | swim enabled | - |
+| `potoo` | host | no items | - | - | flight enabled, swim disabled | - |
+| `raccoon` | host | item in hand | - | - | climbs walls | - |
+| `rain_frog` | host | no items | - | - | walk jumpy | - |
+| `rattlesnake` | host | no items | - | - | - | - |
+| `rhinoceros` | host | no items | - | - | - | - |
+| `roadrunner` | host | no items | - | - | - | - |
+| `rocky_roller` | host | no items | - | - | walk jumpy | - |
+| `sea_bear` | host | no items | - | - | swim enabled | - |
+| `seagull` | host | no items | - | - | flight enabled, swim disabled | - |
+| `seal` | host | no items | - | - | swim enabled | - |
+| `shoebill` | host | no items | - | - | flight enabled | - |
+| `skelewag` | host | no items | - | - | swim forced, flops on land | - |
+| `skreecher` | host | no items | - | - | climbs walls | - |
+| `skunk` | host | no items | - | - | - | - |
+| `snow_leopard` | host | no items | - | - | - | - |
+| `soul_vulture` | host | no items | - | - | flight enabled, swim disabled | - |
+| `spectre` | host | no items | - | - | flight forced | - |
+| `straddler` | host | no items | - | - | swim floating | - |
+| `stradpole` | host | no items | - | - | swim floating | - |
+| `sugar_glider` | host | no items | - | - | flight enabled, swim disabled | - |
+| `sunbird` | host | no items | - | - | flight forced, swim disabled | - |
+| `tarantula_hawk` | host | no items | - | - | flight enabled, swim disabled | - |
+| `tasmanian_devil` | host | no items | - | - | - | - |
+| `terrapin` | host | no items | - | - | swim enabled | - |
+| `tiger` | host | no items | - | - | - | - |
+| `toucan` | host | no items | - | - | flight enabled, swim disabled | - |
+| `triops` | host | no items | - | - | swim forced, flops on land | - |
+| `tusklin` | host | no items | - | - | - | - |
+| `underminer` | host | no items | - | - | - | - |
+| `void_worm` | blocked | no items | - | - | flight forced | cannot be captured |
+| `warped_mosco` | host | no items | - | - | flight enabled, swim disabled | - |
+| `warped_toad` | host | no items | - | - | swim enabled, walk jumpy | - |
+
+## Possession and soul
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Listed hosts (possessables) | 94 | `alligator_snapping_turtle`, `anaconda`, `anteater`, `bald_eagle`, `banana_slug`, `bison`, `blobfish`, `blue_jay`, `bone_serpent`, `bunfungus`, `cachalot_whale`, `caiman`, `capuchin_monkey`, `catfish`, `cave_centipede`, `centipede_head`, `cockroach`, `comb_jelly`, `cosmaw`, `cosmic_cod`, `crimson_mosquito`, `crocodile`, `crow`, `devils_hole_pupfish`, `dropbear`, `elephant`, `emu`, `endergrade`, `enderiophage`, `farseer`, `flutter`, `fly`, `flying_fish`, `frilled_shark`, `froststalker`, `gazelle`, `gelada_monkey`, `ghost_miner`, `giant_squid`, `gorilla`, `grizzly_bear`, `guster`, `hammerhead_shark`, `hummingbird`, `jerboa`, `kangaroo`, `komodo_dragon`, `laviathan`, `leafcutter_ant`, `leafcutter_ant_queen`, `lobster`, `maned_wolf`, `mantis_shrimp`, `mimic_octopus`, `mimicube`, `moose`, `mudskipper`, `mungus`, `murmur`, `murmur_head`, `orca`, `platypus`, `potoo`, `raccoon`, `rain_frog`, `rattlesnake`, `rhinoceros`, `roadrunner`, `rocky_roller`, `sea_bear`, `seagull`, `seal`, `shoebill`, `skelewag`, `skreecher`, `skunk`, `snow_leopard`, `soul_vulture`, `spectre`, `straddler`, `stradpole`, `sugar_glider`, `sunbird`, `tarantula_hawk`, `tasmanian_devil`, `terrapin`, `tiger`, `toucan`, `triops`, `tusklin`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad` |
+| Never possessable (blacklist) | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Inventory and equipment
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Can hold and use an item (item users) | 4 | `capuchin_monkey`, `crow`, `gorilla`, `raccoon` |
+
+## Soul capture
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Cannot be captured | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+
+## Groups used by diets and rules
+
+| Tag | Total | Creatures |
+| --- | --- | --- |
+| Bosses | 9 | `anaconda_part`, `bone_serpent_part`, `cachalot_part`, `centipede_body`, `centipede_tail`, `farseer`, `giant_squid_part`, `laviathan_part`, `void_worm` |
+| Herbivores (plant healing) | 19 | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` |
+| Carnivores (raw meat healing) | 21 | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` |
+| Fish eaters (raw fish healing) | 13 | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` |
+
+## Movement profiles
+
+| Creature | flightMode | swimMode | walkMode | climbsWalls | phases / flops | gravity | inertia | fallSpeedModifier | speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alligator_snapping_turtle` | - | ENABLED | - | - | - | 0.08 | 0.55 | - | speed on land -0.35, speed in water 0.45 |
+| `anaconda` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | speed in water 0.35 |
+| `anteater` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `bald_eagle` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | speed on land -0.45 |
+| `banana_slug` | - | - | - | - | - | 0.08 | 0.65 | - | speed on land -0.65 |
+| `bison` | - | - | - | - | - | 0.08 | 0.5 | - | - |
+| `blobfish` | - | FORCED | - | - | flops | - | - | - | - |
+| `blue_jay` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | speed on land -0.55 |
+| `bone_serpent` | - | FLOATING | - | - | - | 0.04 | 0.55 | - | speed in water 0.25 |
+| `bunfungus` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `cachalot_whale` | - | FORCED | - | - | flops | - | 0.75 | - | - |
+| `caiman` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | speed in water 0.45 |
+| `capuchin_monkey` | - | - | - | yes | - | 0.06 | 0.25 | - | - |
+| `catfish` | - | FORCED | - | - | flops | - | - | - | - |
+| `cave_centipede` | - | - | - | yes | - | 0.08 | 0.25 | - | - |
+| `centipede_head` | - | - | - | yes | - | 0.08 | 0.25 | - | - |
+| `cockroach` | - | - | - | yes | - | 0.08 | 0.2 | - | - |
+| `comb_jelly` | - | FORCED | - | - | flops | - | - | - | - |
+| `cosmaw` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `cosmic_cod` | - | FORCED | - | - | flops | - | - | - | - |
+| `crimson_mosquito` | FORCED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `crocodile` | - | ENABLED | - | - | - | 0.08 | 0.5 | - | speed in water 0.45 |
+| `crow` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | speed on land -0.55 |
+| `devils_hole_pupfish` | - | FORCED | - | - | flops | - | - | - | - |
+| `dropbear` | - | - | - | yes | - | 0.08 | 0.35 | - | - |
+| `elephant` | - | - | - | - | - | 0.08 | 0.65 | - | - |
+| `emu` | - | - | - | - | - | 0.08 | 0.3 | 0.35 | - |
+| `endergrade` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `enderiophage` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `farseer` | FORCED | - | - | - | - | 0.004 | 0.85 | - | - |
+| `flutter` | FORCED | DISABLED | - | - | - | 0.006 | 0.65 | - | - |
+| `fly` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `flying_fish` | ENABLED | FORCED | - | - | flops | - | - | 0.65 | - |
+| `frilled_shark` | - | FORCED | - | - | flops | - | - | - | - |
+| `froststalker` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `gazelle` | - | - | - | - | - | 0.08 | 0.2 | - | - |
+| `gelada_monkey` | - | - | - | yes | - | 0.06 | 0.3 | - | - |
+| `ghost_miner` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `giant_squid` | - | FORCED | - | - | flops | - | 0.65 | - | - |
+| `gorilla` | - | - | - | yes | - | 0.08 | 0.45 | - | - |
+| `grizzly_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | - |
+| `guster` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `hammerhead_shark` | - | FORCED | - | - | flops | - | - | - | - |
+| `hummingbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.55 | - | - |
+| `jerboa` | - | - | JUMPY | - | - | 0.06 | 0.18 | - | - |
+| `kangaroo` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `komodo_dragon` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `laviathan` | - | FLOATING | - | - | - | 0.04 | 0.7 | - | speed in water 0.35 |
+| `leafcutter_ant` | - | - | - | yes | - | 0.08 | 0.2 | - | - |
+| `leafcutter_ant_queen` | - | - | - | yes | - | 0.08 | 0.3 | - | - |
+| `lobster` | - | ENABLED | - | - | - | 0.08 | 0.35 | - | speed in water 0.4 |
+| `maned_wolf` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `mantis_shrimp` | - | ENABLED | - | - | - | 0.08 | 0.3 | - | speed in water 0.45 |
+| `mimic_octopus` | - | FORCED | - | - | flops | - | - | - | - |
+| `mimicube` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `moose` | - | - | - | - | - | 0.08 | 0.55 | - | - |
+| `mudskipper` | - | ENABLED | JUMPY | - | - | 0.08 | 0.25 | - | speed in water 0.45 |
+| `mungus` | - | - | - | - | - | 0.08 | 0.4 | - | - |
+| `murmur` | - | - | - | yes | - | 0.08 | 0.35 | - | - |
+| `murmur_head` | FORCED | - | - | - | - | 0.004 | 0.8 | - | - |
+| `orca` | - | FORCED | - | - | flops | - | 0.65 | - | - |
+| `platypus` | - | ENABLED | - | - | - | 0.06 | 0.25 | - | speed in water 0.45 |
+| `potoo` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | speed on land -0.55 |
+| `raccoon` | - | - | - | yes | - | 0.06 | 0.25 | - | - |
+| `rain_frog` | - | - | JUMPY | - | - | 0.08 | 0.25 | - | - |
+| `rattlesnake` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `rhinoceros` | - | - | - | - | - | 0.08 | 0.6 | - | - |
+| `roadrunner` | - | - | - | - | - | 0.06 | 0.2 | 0.25 | - |
+| `rocky_roller` | - | - | JUMPY | - | - | 0.08 | 0.45 | - | - |
+| `sea_bear` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | speed in water 0.45 |
+| `seagull` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | speed on land -0.55 |
+| `seal` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | speed on land -0.45, speed in water 0.5 |
+| `shoebill` | ENABLED | - | - | - | - | 0.02 | - | 0.55 | - |
+| `skelewag` | - | FORCED | - | - | flops | - | - | - | - |
+| `skreecher` | - | - | - | yes | - | 0.06 | 0.3 | - | - |
+| `skunk` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `snow_leopard` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `soul_vulture` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.8 | speed on land -0.45 |
+| `spectre` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `straddler` | - | FLOATING | - | - | - | 0.08 | 0.45 | - | - |
+| `stradpole` | - | FLOATING | - | - | - | 0.06 | 0.35 | - | - |
+| `sugar_glider` | ENABLED | DISABLED | - | - | - | 0.02 | - | 0.8 | speed on land -0.25 |
+| `sunbird` | FORCED | DISABLED | - | - | - | 0.004 | 0.85 | - | - |
+| `tarantula_hawk` | ENABLED | DISABLED | - | - | - | 0.008 | - | 0.75 | - |
+| `tasmanian_devil` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `terrapin` | - | ENABLED | - | - | - | 0.08 | 0.45 | - | speed on land -0.35, speed in water 0.45 |
+| `tiger` | - | - | - | - | - | 0.06 | 0.25 | - | - |
+| `toucan` | ENABLED | DISABLED | - | - | - | 0.012 | - | 0.75 | speed on land -0.55 |
+| `triops` | - | FORCED | - | - | flops | - | - | - | - |
+| `tusklin` | - | - | - | - | - | 0.08 | 0.45 | - | - |
+| `underminer` | - | - | - | - | - | 0.08 | 0.35 | - | - |
+| `void_worm` | FORCED | - | - | - | - | 0.003 | 0.9 | - | - |
+| `warped_mosco` | ENABLED | DISABLED | - | - | - | 0.006 | 0.75 | - | - |
+| `warped_toad` | - | ENABLED | JUMPY | - | - | 0.08 | 0.35 | - | speed in water 0.25 |
+
+## Food, healing and cure
+
+| Kind | File | Who | What |
+| --- | --- | --- | --- |
+| healing | `alexsmobs_plants` | `anteater`, `banana_slug`, `bison`, `bunfungus`, `elephant`, `emu`, `gazelle`, `gelada_monkey`, `gorilla`, `hummingbird`, `jerboa`, `kangaroo`, `leafcutter_ant`, `moose`, `rain_frog`, `rhinoceros`, `roadrunner`, `terrapin`, `toucan` | `#requiemunofficial:food/plant_based` (eat_to_heal) |
+| healing | `alexsmobs_raw_fish` | `bald_eagle`, `catfish`, `crocodile`, `frilled_shark`, `giant_squid`, `grizzly_bear`, `hammerhead_shark`, `mimic_octopus`, `orca`, `seagull`, `seal`, `shoebill`, `skelewag` | `#requiemunofficial:raw_fishes` (eat_to_heal) |
+| healing | `alexsmobs_raw_meat` | `alligator_snapping_turtle`, `anaconda`, `bald_eagle`, `bone_serpent`, `caiman`, `crocodile`, `dropbear`, `frilled_shark`, `grizzly_bear`, `hammerhead_shark`, `komodo_dragon`, `maned_wolf`, `orca`, `rattlesnake`, `sea_bear`, `snow_leopard`, `soul_vulture`, `tarantula_hawk`, `tasmanian_devil`, `tiger`, `warped_mosco` | `#requiemunofficial:raw_meats` (eat_to_heal) |

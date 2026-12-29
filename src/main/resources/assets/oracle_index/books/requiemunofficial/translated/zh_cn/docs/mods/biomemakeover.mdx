@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+模组 id `biomemakeover`。仅当安装了该模组时，这些条目才会生效。
+
+有数据的生物：**12**。
+
+## 生物表
+
+| 生物 | 灵魂 / 宿主 | 物品栏 | 视觉 | 行为 | 移动 | 其他 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `cowboy` | - | 完整物品栏 | - | 普通饥饿 | - | 可骷髅化 |
+| `decayed` | 无魂 | 完整物品栏，盔甲 | 夜视，夜盲 | - | - | 可骷髅化 |
+| `ghost` | 已阻止 | 无物品 | - | - | 强制飞行，禁止游泳 | 无法被捕获 |
+| `giant_slime` | - | 无物品 | - | - | 漂浮游泳，跳跃行走 | - |
+| `lightning_bug` | - | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `lightning_bug_alternate` | - | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `moth` | - | 无物品 | - | - | 强制飞行，禁止游泳 | - |
+| `mushroom_trader` | - | 完整物品栏 | - | 普通饥饿 | - | 可骷髅化 |
+| `owl` | - | 无物品 | - | - | 可飞行，禁止游泳 | - |
+| `stone_golem` | 无魂，自由离开 | 手持物品 | - | 不可移动，免费弹药 | - | - |
+| `tadpole` | - | 无物品 | - | - | 强制游泳，在陆地上扑腾 | - |
+
+## 附身与灵魂
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 无魂（始终是有效宿主） | 2 | `decayed`, `stone_golem` |
+| 列出的宿主（可附身） | 2 | `decayed`, `stone_golem` |
+| 永远无法附身（黑名单） | 1 | `ghost` |
+| 可随时离开（无摩擦） | 1 | `stone_golem` |
+
+## 物品栏与装备
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 可以持有并使用物品（物品使用者） | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| 可以穿戴盔甲 | 1 | `decayed` |
+| 完整的玩家物品栏 | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## 视觉
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 夜视 | 1 | `decayed` |
+| 夜盲 | 1 | `decayed` |
+
+## 行为
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 不可移动 | 1 | `stone_golem` |
+| 普通饥饿条 | 2 | `cowboy`, `mushroom_trader` |
+| 弓和弩无需弹药 | 1 | `stone_golem` |
+
+## 灵魂捕获
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 无法被捕获 | 1 | `ghost` |
+
+## 转化
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 可以使用骷髅化图腾 | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## 饮食与规则所用的分组
+
+| 标签 | 总数 | 生物 |
+| --- | --- | --- |
+| 亡灵 | 1 | `decayed` |
+| 僵尸 | 1 | `decayed` |
+| 类人僵尸 | 1 | `decayed` |
+| 人类 | 2 | `cowboy`, `mushroom_trader` |
+| 村民一族 | 2 | `cowboy`, `mushroom_trader` |
+| 灾厄村民 | 1 | `cowboy` |
+| 蘑菇一族 | 1 | `mushroom_trader` |
+| 傀儡 | 1 | `stone_golem` |
+| 幽灵 | 1 | `ghost` |
+
+## 移动配置
+
+| 生物 | flightMode | swimMode | walkMode | climbsWalls | 穿墙 / 扑腾 | gravity | inertia | fallSpeedModifier | 速度 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | 陆地速度 -0.8 |
+| `tadpole` | - | FORCED | - | - | 扑腾 | - | - | - | - |
+
+## 食物、治疗与治愈
+
+| 类型 | 文件 | 对象 | 内容 |
+| --- | --- | --- | --- |
+| 饮食 | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| 饮食 | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| 饮食 | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| 治疗 | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

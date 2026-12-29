@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Mod id `mowziesmobs`. Optional; see [versions and links](supported.mdx). Creatures are shown by registry id.
+
+## Possession
+
+| Group | Creatures |
+| --- | --- |
+| Possessable right away (soulless) | - |
+| Possessable after removing the soul | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Cannot be possessed or captured | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+A soul is removed with an [Empty Soul Vessel](../vessels.mdx) or `/requiem soul remove`. Mobs that are not listed and not blocked can also be possessed after that, with default behaviour.
+
+## Movement
+
+| Movement | Creatures |
+| --- | --- |
+| always flies | `lantern` |
+| can fly | `naga`, `bluff` |
+
+## Abilities
+
+Both keys act while you possess the creature. Creatures with a dash have no ability of their own. A datapack can change or disable any of these ([datapack abilities](../datapacks/possession-abilities.mdx)).
+
+**Status:** keys run the mod's own mechanics with its conditions (age, health, time of day, item in hand, target distance); when a condition is not met, a hint appears on screen. A creature with no such mechanic in the mod has no ability of its own. Checked by automated server tests; in game only the dragon breath has been confirmed by hand. The ability key shares the right mouse button: it needs an empty main hand and no block under the crosshair, or bind it to another key in Controls.
+
+**No ability of their own:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Creature | Attack key | Ability key | Cooldown | How it is made |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Ordinary melee attack. | Freezes for half a second, drops to the ground and sends a fissure at the target within 12 blocks, or straight ahead. | 3.5 s | mod's own logic |
+| Elokosa (`elokosa_follower_howler`) | Night form only: a single claw strike or a combo at a target within 4.75 blocks. | Night form only, from the ground: backflips away from a target within 4.5 blocks, or leaps at a farther one it can reach and slashes on landing. | 5 s | mod's own logic |
+| Elokosa Howler (`elokosa_howler`) | Night form only: a single claw strike or a combo that can end with a tail scythe, at a target within 4.75 blocks. | Night form only, from the ground: backflips away from a target within 4.5 blocks, or leaps at a farther one it can reach and slashes on landing. | 5 s | mod's own logic |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Wide axe swing that can chain when wounded, or sometimes an overhead strike that leaves its back open to damage. | Stomps the ground with a shockwave that hits everything standing within 6 blocks. | 10 s | mod's own logic |
+| Foliaath (`foliaath`) | Bites a target within 4 blocks, only when fully out of the ground. | Hides in the ground, where ordinary damage cannot reach it; pressed again, it emerges and bites its target if it is within 4 blocks. | 1.5 s | mod's own logic |
+| Frostmaw (`frostmaw`) | Sweeping claw swipe over 6.5 blocks, one time in four a double one. | With its ice crystal, on the ground or in water: ice breath along your gaze (13 s), or an ice ball at a target 14.5 blocks away or farther (10 s); while sneaking and below 60% health, a ground slam (25 s). | 13 s | mod's own logic |
+| Grottol (`grottol`) | Ordinary melee attack. | — | — | — |
+| Lantern (`lantern`) | Ordinary melee attack. | — | — | — |
+| Naga (`naga`) | Ordinary melee attack. | At a target below it: spits a poison ball from at least 2 blocks above (6 s), or swoops on it while sneaking (4.5 s); being hurt during the wind-up knocks the naga down. | 6 s | mod's own logic |
+| Tongbi, the Sculptor (`sculptor`) | Ordinary melee attack. | — | — | — |
+| Umvuthana (`umvuthana`) | Slashes a target within 3.75 blocks with a short lunge, once every 4 seconds; blocks and counters by itself when hit, if its mask allows. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Slashes a target within 3.75 blocks with a short lunge, once every 4 seconds. | Only for Umvuthi: gives the one you look at Sunblock and slowly heals it for 5 seconds. | 5 s | mod's own logic |
+| Umvuthana Raptor (`umvuthana_raptor`) | Slashes a target within 3.75 blocks with a short lunge, every 2 seconds plus 0.4 per pack member; blocks and counters by itself when hit. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Solar flare when the target is within 4 blocks, or 6 if it is approaching; otherwise a sunstrike on a target under open sky (every 1.5-2.5 s). | At 60% health or less: solar beam along your gaze (11.5 s), or a supernova while sneaking if an enemy is within 10.5 blocks and there is no Sunblock (11.5 s); otherwise calls three Umvuthana if fewer than four are nearby (10 s). | 11.5 s | mod's own logic |
+
+## Traits, inventory and food
+
+| Trait | Creatures |
+| --- | --- |
+| Night vision | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Immovable | `foliaath` |
+| Hold one item | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Heal with raw meat | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Heal with plant food | `lantern` |
+
+## Limitations
+
+- Every ability in the table was run in automated tests with the mod installed; animations and looks were not checked by eye.
+- Movement and traits are approximations chosen for the port, not copies of the mob's AI.
+- Entity ids come from the 1.21.1 source. Bosses can be possessed after removing the soul.

@@ -91,10 +91,7 @@ public final class TotemResurrectionManager implements ResourceManagerReloadList
             if (!rule.matches(player, host, stack)) {
                 continue;
             }
-            if (apply(player, host, rule.result())) {
-                if (!player.getAbilities().instabuild) {
-                    stack.shrink(1);
-                }
+            if (apply(player, host, rule.result(), stack)) {
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.CONSUME);
             }
@@ -102,7 +99,14 @@ public final class TotemResurrectionManager implements ResourceManagerReloadList
         }
     }
 
-    private static boolean apply(ServerPlayer player, LivingEntity host, EntityType<? extends Mob> resultType) {
+    private static boolean apply(ServerPlayer player,
+                                 LivingEntity host,
+                                 EntityType<? extends Mob> resultType,
+                                 ItemStack totem) {
+        SoulState previousState = SoulManager.getState(player);
+        if (host == null && SoulManager.getPossessedEntityId(player) != null) {
+            return false;
+        }
         Mob result = resultType.create(player.serverLevel());
         if (result == null) {
             return false;
@@ -117,17 +121,38 @@ public final class TotemResurrectionManager implements ResourceManagerReloadList
             return false;
         }
 
+        // Тотем, старе тіло і стан душі чіпаємо лише після дозволу на вселення.
+        java.util.UUID possessedId = SoulManager.getPossessedEntityId(player);
+        if (!PossessionManager.approvePossession(player, result)
+                || SoulManager.getState(player) != previousState
+                || !java.util.Objects.equals(possessedId, SoulManager.getPossessedEntityId(player))) {
+            result.discard();
+            return false;
+        }
+        ItemStack spent = totem.copyWithCount(1);
+        if (!player.getAbilities().instabuild) {
+            totem.shrink(1);
+        }
+
         if (host != null) {
             PossessionManager.releaseForHostReplacement(player, host);
-            host.discard();
         } else {
             SoulManager.setState(player, SoulState.VAGRANT);
             player.teleportTo(result.getX(), result.getY(), result.getZ());
         }
 
-        if (!PossessionManager.tryPossess(player, result)) {
+        if (!PossessionManager.tryPossessApproved(player, result)) {
             result.discard();
+            if (host == null) {
+                SoulManager.setState(player, previousState);
+            }
+            if (!player.getAbilities().instabuild && !player.getInventory().add(spent)) {
+                result.spawnAtLocation(spent);
+            }
             return false;
+        }
+        if (host != null) {
+            host.discard();
         }
         ModCriteria.PLAYER_RESURRECTED_AS_ENTITY.trigger(player, result);
         return true;
@@ -142,13 +167,7 @@ public final class TotemResurrectionManager implements ResourceManagerReloadList
             if (stack.isEmpty() || !rule.matches(player, host, stack)) {
                 continue;
             }
-            if (!player.getAbilities().instabuild) {
-                stack.shrink(1);
-            }
-            if (apply(player, host, rule.result())) {
-                return true;
-            }
-            return false;
+            return apply(player, host, rule.result(), stack);
         }
         return false;
     }

@@ -1,0 +1,62 @@
+---
+title: "Possessão e hospedeiros"
+icon: requiemunofficial:filled_soul_vessel
+related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:empty_soul_vessel"]
+---
+
+# Possessão e hospedeiros
+
+Como errante, clique com o botão direito em um mob para tentar tomá-lo. Um ícone de alma aparece nos hospedeiros válidos.
+
+![Vida do hospedeiro desenhada no lugar dos corações](@requiemunofficial:possessed_hud){center width=400}
+
+## Quais corpos podem ser tomados
+
+Um alvo é aceito quando todas estas condições são verdadeiras:
+
+1. Você é um errante, não está possuindo ninguém e não está sob uma Penitência que bloqueia a possessão.
+2. O alvo está vivo, não é um jogador e não tem passageiros.
+3. Ele **não** está na tag `requiemunofficial:possession/possession_blacklist` (chefes, fantasmas, o Agente funerário).
+4. Ele é **sem alma**: ou está na tag `requiemunofficial:possession/soulless` (zumbis, esqueletos, golens, phantoms, zoglins), ou sua alma foi removida com um [Recipiente de alma vazio](vessels.mdx) ou `/requiem soul remove`.
+5. Ele não está possuído por outra pessoa no momento.
+
+Tudo que tem alma falha com a mensagem *"Este corpo ainda tem uma alma."*. É por isso que mobs de outros mods também funcionam: depois que a alma é removida, qualquer mob vivo pode ser um hospedeiro. A tag `possession/possessables` lista mobs que são hospedeiros pretendidos, mas com esta regra ela não bloqueia nada que já esteja sem alma (o original documenta o mesmo: é irrelevante quando o Pandemonium está instalado).
+
+Jogadores não podem ser possuídos. Tentar possuir um enderman antes de remover sua alma o teletransporta, arrastando você junto.
+
+![Ícone de possessão na mira](@requiemunofficial:vagrant_possess){center width=400}
+
+## Movimento e combate
+
+Mobs possuídos são mais lentos, não regeneram naturalmente, não podem fazer ataques em área e não podem dormir (exceto aldeões, gatos e raposas). Os ataques usam o comportamento do próprio hospedeiro: creepers se preparam ao atacar, shulkers miram automaticamente no alvo mais próximo quando não há nada na sua mira. As peculiaridades de movimento (voo, natação, escalada de paredes, gravidade) vêm de [Mobilidade das entidades](datapacks/mobility.mdx).
+
+Mobs possuídos não dão XP de combate nem itens raros, porque a morte não é creditada a um jogador. Uma arma com **Humanidade I** permite itens raros sem XP; **Humanidade II** também permite XP.
+
+## Detecção
+
+Mobs hostis podem perceber um hospedeiro possuído e atacar. A regra do jogo `requiem:possessionDetection` é `DISABLED`, `NORMAL` (padrão) ou `HARD`.
+
+## Fome e dietas
+
+Mobs possuídos geralmente não usam a barra de fome. A barra de fome comum é usada pela tag `behavior/regular_eaters` (humanos e piglins). As dietas são restritas:
+
+| Grupo de mobs | Come |
+| --- | --- |
+| Aldeões | Comida vegetariana e assados |
+| Illagers | Comida à base de carne e assados |
+| Bruxas | Cogumelos e comida "sem cabimento", assados |
+| Piglins | Carne de porco e comida dourada |
+
+Comidas especiais (configuradas em [Itens de mobs](datapacks/mob-items.mdx)): zumbis comem carne crua e Petisco de zumbi; afogados comem peixe cru e Iguaria de afogado; esqueletos usam ossos para a Prótese óssea (cura 2 corações) e leite para a Bondade de cálcio; raposas se curam com frutinhas.
+
+## Inventário
+
+O que um hospedeiro pode carregar depende de tags: `inventory/item_users` (um item na mão), `inventory/armor_users`, `inventory/inventory_carriers` (inventário inteiro), `inventory/hotbar_carriers`, `inventory/supercrafters` (criação 3x3 portátil) e `inventory/armor_banned`. A regra do jogo `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controla se a alma mantém o inventário quando sai.
+
+## Visão
+
+Alguns hospedeiros enxergam de forma diferente: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Os shaders correspondentes estão incluídos.
+
+## Deixar um hospedeiro
+
+Saia com a tecla de dissociação (`,`) quando tiver Emancipação, ou a qualquer momento de um hospedeiro sem atrito. O port adiciona uma tecla opcional para sair em qualquer lugar (veja [Diferenças](differences.mdx)).

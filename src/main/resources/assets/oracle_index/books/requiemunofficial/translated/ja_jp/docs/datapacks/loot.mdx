@@ -1,0 +1,56 @@
+---
+title: "データパック: 戦利品、プレディケート、進捗条件"
+icon: minecraft:chest
+related_items: []
+---
+
+# データパック: 戦利品、プレディケート、進捗条件
+
+## 憑依の戦利品テーブル
+
+パス: `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`。名前空間とIDはモブのものを使います(スケルトンの場合: `data/minecraft/loot_table/requiem/possession/skeleton.json`)。テーブルは、**プレイヤーがその体に初めて憑依したときに1回だけ**抽選され、アイテムはプレイヤーのインベントリに入ります(いっぱいなら落とされます)。標準的な例は、スケルトンが矢を1から5本与えるものです。戦利品コンテキストは `this_entity`(宿主)と `origin` を提供するため、下記の条件が機能します。その後、体は憑依済みとして記録され、その記録は変換後も引き継がれます。
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## 戦利品条件
+
+| 条件 | フィールド |
+| --- | --- |
+| `requiem:host` | `entity`、`predicate`: 憑依されたモブを判定する。 |
+| `requiem:possessor` | `entity`、`predicate`: 憑依しているプレイヤーを判定する。 |
+| `requiem:bound_shell` | `entity`、`predicate`(`distance`、`location`、`entity`): 放浪者のプレイヤーに紐づいたシェルを判定する。 |
+| `requiem:rift_mortician` | `entity`: モーティシャンが裂け目から出現したかどうか。 |
+
+`entity` は `this`、`killer`、`killer_player`、`direct_killer` のいずれかです。移植版は `requiemunofficial:` の別名も提供します。
+
+## プレディケート
+
+- エンティティのプレディケート `requiem:can_be_cured`(移植版: `requiemunofficial:can_be_cured`): trueまたはfalse。
+- エンティティのプレディケート `requiem:health_fraction`: 最大体力に対する体力の割合の、0から1の範囲。
+- アイテムのプレディケート `requiem:food`: `hunger`、`saturation_modifier`(範囲)、`meat`、`always_edible`、`snack`(真偽値)。
+- コマンド用のプレディケート: `requiem:live_shell`、`requiem:possessing`、`requiem:possessed`。セレクター引数 `requiem:possessor`。
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## 進捗のトリガー
+
+このModは、独自の進捗が使う条件を追加しています。たとえば、憑依したモブが何かを攻撃したとき、憑依したエンティティが変換されたとき(治療を含む)、裂け目を目撃したときです。Modのid配下に登録された条件を、自分の進捗で使ってください。
+
+## ダメージタイプ
+
+`mortal_dysmorphia` と `attrition_hardcore_death` はダメージタイプです。タグ `is_suffocation`、`is_drowning`、`is_lava` はModのダメージタグに存在し、蘇生ルールで使われています。

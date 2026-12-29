@@ -1,0 +1,39 @@
+---
+title: "Piedras rúnicas y rituales"
+icon: requiemunofficial:rift_rune
+related_items: ["requiemunofficial:runic_tachylite_attrition", "requiemunofficial:runic_tachylite_emancipation", "requiemunofficial:runic_tachylite_penance", "requiemunofficial:runic_tachylite_reclamation", "requiemunofficial:rift_rune"]
+---
+
+# Piedras rúnicas y rituales
+
+La taquilita rúnica en un obelisco activo aplica el efecto correspondiente a los jugadores cercanos.
+
+| Piedra rúnica | Nivel máx. | Efecto |
+| --- | --- | --- |
+| Piedra rúnica de desgaste | 3 | Desgaste |
+| Piedra rúnica de emancipación | 1 | Emancipación |
+| Piedra rúnica de penitencia | 3 | Penitencia |
+| Piedra rúnica de recuperación | 1 | Recuperación |
+| Piedra rúnica de grieta de almas | 1 | Abre la grieta, necesaria para los rituales |
+| Piedra rúnica de taquilita | 0 | Relleno neutro |
+
+La duración del efecto empieza en `runeEffectBaseDurationTicks` (220 ticks), más `runeEffectWidthDurationBonusTicks` (40) por cada anchura extra y `runeEffectLevelDurationBonusTicks` (0) por cada nivel extra.
+
+## Rituales
+
+Los rituales se inician desde la pantalla de la grieta. La piedra rúnica de la cabeza debe estar activada y con energía, la estructura debe ser válida, la runa necesaria debe estar presente y debe haber suficiente energía de almas almacenada.
+
+> [!WARNING]
+> La pantalla de la grieta solo se abre para un **alma libre**: debes ser un vagabundo y no estar dentro de un cuerpo huésped. Un mortal, un remanente en su propio cuerpo o un jugador que esté poseyendo solo recibe el mensaje "Sientes la grieta". Si la pantalla no se abre, ahora el juego indica el motivo en el chat y escribe la razón en `latest.log`.
+
+| Ritual | Runa | Energía | Tiempo |
+| --- | --- | --- | --- |
+| Resurrección | Grieta, nivel 1 | 5 | 5 s |
+| Descomposición de zombi | Grieta, nivel 1 | 3 | 3 s |
+| Descomposición de esqueleto | Grieta, nivel 1 | 3 | 3 s |
+
+*Resurrección* establece un punto de resurrección para el alma. *Descomposición de zombi* convierte un esqueleto humanoide en zombi y *Descomposición de esqueleto* convierte un zombi humanoide en esqueleto (las etiquetas `humanoid_skeletons` y `humanoid_zombies`; consulta [Resurrecciones](datapacks/resurrections.mdx)). El teletransporte de grieta a grieta cuesta `riftTeleportEnergyCost` de energía (por defecto 0).
+
+Si Bewitchment está instalado, el mod también incluye dos recetas de ritual de Bewitchment (*decay*), activadas solo cuando ese mod está cargado.
+
+Los bloques rúnicos se pueden fabricar con una piedra rúnica y una vasija de icor únicamente si la opción exclusiva del port `runeCraftingRecipes` está activada.

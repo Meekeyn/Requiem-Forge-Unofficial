@@ -1,0 +1,39 @@
+---
+title: "数据包：实体移动"
+icon: minecraft:feather
+related_items: []
+---
+
+# 数据包：实体移动
+
+文件：`data/requiem/entity_mobility.json`（移植版也会读取 `data/requiemunofficial/entity_mobility.json`）。每个实体类型 id 对应一个对象，所有字段均为可选。它描述了被附身的生物如何移动。
+
+```json
+{
+  "minecraft:bat": {
+    "fallSpeedModifier": 0.9,
+    "flightMode": "FORCED",
+    "swimMode": "DISABLED",
+    "inertia": 0.5,
+    "gravity": 0.03
+  },
+  "minecraft:cave_spider": { "climbsWalls": true }
+}
+```
+
+| 字段 | 取值 | 含义 |
+| --- | --- | --- |
+| `flightMode` | `DISABLED`、`ENABLED`、`FORCED`、`UNSPECIFIED` | 宿主是否飞行。`UNSPECIFIED` 表示自动检测。 |
+| `swimMode` | 同上，另有 `FLOATING`（史莱姆和岩浆怪使用） | 宿主是否游泳。 |
+| `flopsOnLand` | true/false | 像离开水的鱼一样自动跳跃。 |
+| `climbsWalls` | true/false | 像蜘蛛一样攀爬。 |
+| `phasesThroughWalls` | true/false | 像恼鬼一样穿墙。 |
+| `gravity` | 浮点数 | 每刻从垂直速度中减去的值。可以为负。 |
+| `fallSpeedModifier` | 浮点数 | 下落时乘以垂直速度的系数。 |
+| `walkSpeedModifier` | 浮点数 | 乘法速度属性修饰符；负值会减速。 |
+| `landedSpeedModifier`、`waterSpeedModifier` | 浮点数 | 在陆地或水中的速度修饰符（移植版数据将其用于水生生物）。 |
+| `walkMode` | `NORMAL`、`JUMPY` | `JUMPY` 以跳跃方式移动（兔子、岩浆怪）。 |
+| `inertia` | 0 到 1 | 1 表示方向和速度永不改变。 |
+| `required` | true/false | 出现在部分附带条目中；移植版会忽略它。 |
+
+附带的文件有 172 个条目，其中包括 Alex's Mobs 的生物。请将你的生物 id 添加为新的键。如果多个数据包定义了同一种生物，后加载的数据包会替换该生物的整个条目；字段不会合并。

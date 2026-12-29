@@ -1,0 +1,105 @@
+---
+title: "数据包：能力"
+icon: requiemunofficial:humanity_enchanted_book
+related_items: ["requiemunofficial:rift_rune"]
+---
+
+# 数据包：能力
+
+Requiem 中的*能力*分为三层。只有第二层和第三层可以通过数据修改。
+
+## 1. 灵魂能力（内置）
+
+灵魂能做什么取决于它的状态，而非数据：
+
+| 状态 | 能力 |
+| --- | --- |
+| 凡人 | 普通玩家。 |
+| 残魂（在身体中存活） | 解放效果生效时，可以用解离键解离。 |
+| 游魂 | 创造模式式飞行、夜视、穿过大多数方块（`soul_impermeable` 除外）、附身无魂的身体、右键点击 `soul_interactable` 方块。 |
+
+灵魂能够交互的方块由以下方块标签决定：`soul_impermeable`（无法穿过）、`soul_interactable`（无形玩家可以右键点击）和 `wandering_soul_traversable`（被释放的灵魂可以通过）。参见[标签](tags.mdx)。
+
+## 2. 宿主能力（数据）
+
+被附身的身体能做什么：
+
+- **移动**：[实体移动](mobility.mdx)为每种生物设定飞行、游泳、攀墙、穿墙、重力和惯性。
+- **物品与物品栏**：标签 `inventory/*` 决定双手、盔甲、整个物品栏以及 3x3 合成网格。
+- **食物与治疗**：[生物物品](mob-items.mdx)决定饮食、特殊食物、治疗和治愈。
+- **战斗附加项**：标签 `behavior/arrow_generators` 让弓和弩不消耗弹药。内置动作：苦力怕在攻击时点燃；潜影贝自动瞄准。
+- **视觉**：标签 `vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`、`vision/hemeralopes`。
+- **特殊规则**：`behavior/immovable`、`possession/frictionless_hosts`、`behavior/regular_eaters`、`transformation/skeletonizable`。
+
+## 3. Origins 能力（可选，需安装 Origins）
+
+安装 Origins 模组后，灵魂类型在 Origins 界面中选择。本模组附带以下能力，均为 `origins:simple` 类型（即界面上显示的命名标记）：
+
+| 能力 id | 游戏内名称 | 描述 |
+| --- | --- | --- |
+| `requiemunofficial:mortal` | 重生 | 你死亡后，会在上一个安息之处醒来。 |
+| `requiemunofficial:remnant` | 解离 | 你死亡后，灵魂会解离并化作幽灵游荡。 |
+| `requiemunofficial:freeform` | 自由形态 | 幽灵可以飞行，并能穿过墙壁。 |
+| `requiemunofficial:possession` | 附身 | 夺取空的身体。 |
+| `requiemunofficial:resurrection` | 死亡之握 | 在某些条件下，你的灵魂会在死后依附于残破的身体。 |
+| `requiemunofficial:damned` | 受诅者 | 你只能在合适的生物体内被治愈，才能获得新的人类身体。 |
+| `requiemunofficial:soul_mending` | 灵魂修补 | 你的灵魂会在附身期间缓慢自我修复。 |
+| `requiemunofficial:banished` | 放逐 | 你无法通过治愈其他生物来获得人类身体。 |
+
+附带的起源：
+
+| 起源 | 能力 |
+| --- | --- |
+| `requiemunofficial:mortal` | `mortal` |
+| `requiemunofficial:remnant`（恶魔） | `remnant`、`freeform`、`possession`、`resurrection`、`damned` |
+| `requiemunofficial:vagrant`（不可选择） | 无 |
+
+图层 `requiemunofficial:soul_type` 会在凡人和恶魔之间自动选择。
+
+能力示例：
+
+```json
+{
+  "type": "origins:simple",
+  "name": "origins:power.requiemunofficial.possession.name",
+  "description": "origins:power.requiemunofficial.possession.description"
+}
+```
+
+起源示例（恶魔）：
+
+```json
+{
+  "powers": [
+    "requiemunofficial:remnant",
+    "requiemunofficial:freeform",
+    "requiemunofficial:possession",
+    "requiemunofficial:resurrection",
+    "requiemunofficial:damned"
+  ],
+  "icon": "requiemunofficial:sealed_remnant_vessel",
+  "name": "origins:origin.requiemunofficial.remnant.name",
+  "description": "origins:origin.requiemunofficial.remnant.description",
+  "order": 1,
+  "impact": 3
+}
+```
+
+图层：
+
+```json
+{
+  "replace": false,
+  "enabled": true,
+  "order": -1,
+  "auto_choose": true,
+  "name": "origins:layer.requiemunofficial.soul_type.name",
+  "origins": [ "requiemunofficial:remnant", "requiemunofficial:mortal" ]
+}
+```
+
+> [!WARNING]
+> 这些能力只是描述性的标记。实际行为内置于模组中，遵循灵魂状态和游戏规则，因此仅仅给普通玩家 `possession` 能力并不会让他们能够附身生物。要授予能力，请使用 `/requiem remnant set` 设置灵魂类型，或通过 Origins 的选择来设置。
+
+> [!NOTE]
+> 每个能力的名称和描述都需要在资源包的语言文件中提供翻译键，例如 `origins:power.requiemunofficial.possession.name`，模组本身就是这样做的。

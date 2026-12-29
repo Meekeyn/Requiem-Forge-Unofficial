@@ -1,0 +1,56 @@
+---
+title: "Датапаки: лут, предикаты и критерии"
+icon: minecraft:chest
+related_items: []
+---
+
+# Датапаки: лут, предикаты и критерии
+
+## Таблицы лута вселения
+
+Путь: `data/<пространство>/loot_table/requiem/possession/<id_моба>.json`, где пространство и id принадлежат мобу (для скелета: `data/minecraft/loot_table/requiem/possession/skeleton.json`). Таблица выбрасывается **один раз, когда игрок впервые вселяется в это тело**, и предметы попадают в инвентарь игрока (выпадают на землю, если места нет). Типичный пример — скелет, дающий от 1 до 5 стрел. В контексте лута есть `this_entity` (тело) и `origin`, поэтому работают условия ниже. После этого тело помечается как уже занятое, и метка сохраняется при превращениях.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Условия лута
+
+| Условие | Поля |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: проверяет занятого моба. |
+| `requiem:possessor` | `entity`, `predicate`: проверяет вселившегося игрока. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): проверяет привязанную оболочку игрока-скитальца. |
+| `requiem:rift_mortician` | `entity`: был ли Гробовщик создан из разлома. |
+
+`entity` — одно из `this`, `killer`, `killer_player`, `direct_killer`. Порт также предоставляет псевдонимы `requiemunofficial:`.
+
+## Предикаты
+
+- Предикат сущности `requiem:can_be_cured` (в порте `requiemunofficial:can_be_cured`): true или false.
+- Предикат сущности `requiem:health_fraction`: диапазон от 0 до 1 отношения здоровья к максимуму.
+- Предикат предмета `requiem:food`: `hunger`, `saturation_modifier` (диапазоны), `meat`, `always_edible`, `snack` (булевы).
+- Командные предикаты: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Аргумент селектора `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say Я занят
+```
+
+## Триггеры достижений
+
+Мод добавляет собственные критерии, которые используют его достижения, например когда занятый моб кого-то бьёт, когда занятая сущность превращается (включая исцеление) и когда виден разлом. Используйте их в своих достижениях по идентификатору мода.
+
+## Типы урона
+
+`mortal_dysmorphia` и `attrition_hardcore_death` — типы урона; теги `is_suffocation`, `is_drowning`, `is_lava` есть среди тегов урона мода и используются правилами воскрешения.

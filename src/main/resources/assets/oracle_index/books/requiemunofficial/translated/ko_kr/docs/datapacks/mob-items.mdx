@@ -1,0 +1,92 @@
+---
+title: "데이터 팩: 몹 아이템"
+icon: requiemunofficial:totem_of_skeletonization
+related_items: []
+---
+
+# 데이터 팩: 몹 아이템
+
+폴더: `data/<namespace>/requiem/mob_items/{diets,healing,cure}`. 파일 하나가 재정의 하나입니다.
+
+공통 필드:
+
+| 필드 | 의미 |
+| --- | --- |
+| `schema_version` | 현재 파일은 `1`, 이전 형식은 `0`입니다. |
+| `priority` | 높을수록 먼저 적용됩니다. 기본값 100. |
+| `enabled` | 기본값 true. |
+| `tooltip` | 아이템에 표시되는 선택적 텍스트 컴포넌트입니다. |
+| `mob` | 개체 조건: 빙의된 몹입니다. `#tag`를 쓰는 `type`이나 포팅판 조건 `requiemunofficial:can_be_cured`를 쓸 수 있습니다. |
+| `override` | 아래에 설명하는 동작입니다. |
+
+`override.type`은 `requiemunofficial:<name>` 또는 `requiem:<name>`으로 쓸 수 있습니다.
+
+## 식단 (diet)
+
+몹이 먹을 수 있는 것(일치하는 식단은 모두 합쳐집니다):
+
+```json
+{
+  "schema_version": 1,
+  "tooltip": { "translate": "requiemunofficial:tooltip.illager_food", "color": "dark_gray" },
+  "mob": { "type": "#requiemunofficial:illagers" },
+  "override": {
+    "type": "requiemunofficial:diet",
+    "food": { "tag": "requiemunofficial:food/illager_diet" }
+  }
+}
+```
+
+`food`는 아이템 조건입니다. 선택 사항인 `filter`는 `none` 또는 `remove_harmful_effects`입니다.
+
+## 회복 (healing)
+
+체력을 회복시키는 특수 아이템입니다. `usage`는 `eat_to_heal` 또는 `replace_bone`(스켈레톤의 뼈 교체, 하트 2칸 회복)입니다.
+
+```json
+{
+  "schema_version": 1,
+  "priority": 80,
+  "enabled": true,
+  "mob": { "type": "#requiemunofficial:alexsmobs_herbivores" },
+  "override": {
+    "type": "requiemunofficial:healing",
+    "item": { "tag": "requiemunofficial:food/plant_based" },
+    "use_time": 32,
+    "cooldown": 120,
+    "usage": "eat_to_heal"
+  }
+}
+```
+
+`use_time`과 `cooldown`의 단위는 틱입니다.
+
+## 치료 (cure)
+
+언데드를 치료하는 방법입니다. 시약은 숙주에게 나약함이 걸려 있는 동안 적용됩니다.
+
+```json
+{
+  "schema_version": 1,
+  "mob": { "requiemunofficial:can_be_cured": true },
+  "override": {
+    "type": "requiemunofficial:cure",
+    "possessed_state": {
+      "effects": { "minecraft:weakness": { "duration": { "min": 1 } } }
+    },
+    "reagent": { "tag": "requiemunofficial:undead_cures" }
+  }
+}
+```
+
+아이템 태그 `undead_cures`에는 황금 사과가 들어 있습니다. `undead_cure_catalyst.json`과 `undead_cure_catalyst_long.json` 파일은 스키마 0을 사용해 나약함 물약을 촉매로 쓸 수 있게 합니다.
+
+## 포함된 파일
+
+| 폴더 | 파일 |
+| --- | --- |
+| `diets` | `illager_diet`, `mushroom_diet`, `piglin_diet`, `piglin_diet_always_edible`, `villager_base_diet`, `villager_diet`, `witch_diet`, `witch_diet_always_edible` |
+| `healing` | `alexsmobs_plants`, `alexsmobs_raw_fish`, `alexsmobs_raw_meat`, `bony_prosthesis`, `drowned_delicacy`, `enderman_pearl`, `foxy_berry`, `zombie_snack` |
+| `cure` | `undead_cure`, `undead_cure_catalyst`, `undead_cure_catalyst_long` |
+
+자신의 모드 몹을 위한 음식을 추가하려면 식단 파일을 복사해 `mob.type`을 자신의 태그로, `food`를 자신의 아이템 태그로 바꾸세요.

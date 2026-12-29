@@ -16,6 +16,8 @@ import ua.meekeyn.requiemunofficial.RequiemUnofficial;
 /** Єдина підготовка руху перед штатним викликом travel, без додаткової фізики. */
 public final class PossessionMovementController {
     private static final String ORIGINAL_FLYING = "RequiemOriginalFlying";
+    /** Моди, чиї літуни мають власний прапорець польоту (isFlying/setFlying) для анімації крил. */
+    private static final Set<String> OWN_FLIGHT_STATE = Set.of("alexsmobs", "iceandfire");
     private static final Set<Class<?>> FAILED_FLIGHT_SETTERS = ConcurrentHashMap.newKeySet();
     private static final ClassValue<Optional<Method>> FLIGHT_SETTERS = new ClassValue<>() {
         @Override
@@ -65,7 +67,10 @@ public final class PossessionMovementController {
 
     public static void updateFlightState(LivingEntity body, EntityMobilityManager.MobilityProfile profile, boolean flying) {
         if (profile.canFly() && !FAILED_FLIGHT_SETTERS.contains(body.getClass())
-                && "alexsmobs".equals(BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).getNamespace())) {
+                && OWN_FLIGHT_STATE.contains(BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).getNamespace())
+                // Дракони Ice and Fire мають ще й зависання: обидва прапорці веде IceAndFireAbilities.
+                && !(body.getType().builtInRegistryHolder().key().location().getPath().endsWith("_dragon")
+                        && body.getType().builtInRegistryHolder().key().location().getNamespace().equals("iceandfire"))) {
             // Використовуємо власний стан польоту мода для навігації та анімації крил.
             FLIGHT_SETTERS.get(body.getClass()).ifPresent(setter -> {
                 try {
@@ -101,7 +106,7 @@ public final class PossessionMovementController {
 
         // Squid і FlyingMob мають власний travel; передаємо швидкість, а не викликаємо move.
         double modifier = body.isInWater() ? profile.waterSpeedModifier()
-                : body.onGround() ? profile.landedSpeedModifier() : 0.0D;
+                : (body.onGround() ? profile.landedSpeedModifier() : 0.0D) + profile.flightSpeedModifier();
         double speed = Math.max(0.02D, body.getAttributeValue(Attributes.MOVEMENT_SPEED))
                 * Math.max(0.05D, 1.0D + modifier) * 0.4D;
         Vec3 requested = input.lengthSqr() > 1.0D ? input.normalize() : input;

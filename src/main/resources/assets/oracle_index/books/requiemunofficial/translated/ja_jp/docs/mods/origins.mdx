@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+任意です。Originsのデータは `data/requiemunofficial/origins` にあります。**魂の種類**というレイヤーと、3つのオリジン、いくつかの能力を追加するため、プレイヤーはOriginsの画面で最初の魂を選べます。
+
+| 種類 | ID | 意味 |
+| --- | --- | --- |
+| レイヤー | `requiemunofficial:soul_type` | 魂の種類の選択画面 |
+| オリジン | `mortal` | 通常の定命として開始する |
+| オリジン | `remnant` | レムナントとして開始する(憑依できる) |
+| オリジン | `vagrant` | 自由な魂として開始する |
+| 能力 | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | マーカーとしての能力(`origins:simple`)。挙動はModのJavaコードにある |
+
+> [!WARNING]
+> Originsを読み込むコードは、ForgeのOriginsのクラス名(`io.github.edwinmindcraft...`)を使っています。NeoForge版のOriginsで動作するかどうかは未検証で、それを呼び出すコードの経路も見つかっていません。ゲーム内でテストするまでは、この選択は未確認として扱ってください。
+
+Originsを導入していない場合、ここにあるものは何の効果もありません。

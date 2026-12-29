@@ -1,0 +1,56 @@
+---
+title: "Data packs: loot, predicates and criteria"
+icon: minecraft:chest
+related_items: []
+---
+
+# Data packs: loot, predicates and criteria
+
+## Possession loot tables
+
+Path: `data/<namespace>/loot_table/requiem/possession/<mob_id>.json`, where the namespace and id are the mob's (for a skeleton: `data/minecraft/loot_table/requiem/possession/skeleton.json`). The table is rolled **once, the first time a player possesses that body**, and the items go to the player's inventory (dropped if full). The standard example is a skeleton giving 1 to 5 arrows. The loot context provides `this_entity` (the host) and `origin`, so the conditions below work. The body is then marked as previously possessed, and the mark survives transformations.
+
+```json
+{
+  "type": "requiem:possession",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        { "condition": "requiem:possessor", "entity": "killer_player" }
+      ],
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ]
+    }
+  ]
+}
+```
+
+## Loot conditions
+
+| Condition | Fields |
+| --- | --- |
+| `requiem:host` | `entity`, `predicate`: tests the possessed mob. |
+| `requiem:possessor` | `entity`, `predicate`: tests the possessing player. |
+| `requiem:bound_shell` | `entity`, `predicate` (`distance`, `location`, `entity`): tests the bound shell of a vagrant player. |
+| `requiem:rift_mortician` | `entity`: whether a Mortician was spawned from a rift. |
+
+`entity` is one of `this`, `killer`, `killer_player`, `direct_killer`. The port also provides `requiemunofficial:` aliases.
+
+## Predicates
+
+- Entity predicate `requiem:can_be_cured` (port: `requiemunofficial:can_be_cured`): true or false.
+- Entity predicate `requiem:health_fraction`: range 0 to 1 of health over max health.
+- Item predicate `requiem:food`: `hunger`, `saturation_modifier` (ranges), `meat`, `always_edible`, `snack` (booleans).
+- Command predicates: `requiem:live_shell`, `requiem:possessing`, `requiem:possessed`. Selector argument `requiem:possessor`.
+
+```
+execute as @e[predicate="requiem:possessed"] run say I am possessed
+```
+
+## Advancement triggers
+
+The mod adds its own criteria used by its advancements, for example when a possessed mob hits something, when a possessed entity transforms (including cure), and when a rift is witnessed. Use them in your own advancements with the criteria registered under the mod id.
+
+## Damage types
+
+`mortal_dysmorphia` and `attrition_hardcore_death` are damage types; tags `is_suffocation`, `is_drowning`, `is_lava` exist in the mod's damage tags and are used by resurrection rules.

@@ -1,0 +1,108 @@
+---
+title: "Biome Makeover"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Biome Makeover
+
+Id мода `biomemakeover`. Записи действуют, только если мод установлен.
+
+Существ с данными: **12**.
+
+## Таблица существ
+
+| Существо | Душа / тело | Инвентарь | Зрение | Поведение | Движение | Прочее |
+| --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | - | без предметов | - | - | полёт forced, плавание disabled | - |
+| `cowboy` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `decayed` | бездушное | весь инвентарь, броня | ночное зрение, куриная слепота | - | - | скелетизируемое |
+| `ghost` | запрещено | без предметов | - | - | полёт forced, плавание disabled | нельзя поймать |
+| `giant_slime` | - | без предметов | - | - | плавание floating, ходьба jumpy | - |
+| `lightning_bug` | - | без предметов | - | - | полёт forced, плавание disabled | - |
+| `lightning_bug_alternate` | - | без предметов | - | - | полёт forced, плавание disabled | - |
+| `moth` | - | без предметов | - | - | полёт forced, плавание disabled | - |
+| `mushroom_trader` | - | весь инвентарь | - | обычный голод | - | скелетизируемое |
+| `owl` | - | без предметов | - | - | полёт enabled, плавание disabled | - |
+| `stone_golem` | бездушное, свободный выход | предмет в руке | - | неподвижное, бесплатные стрелы | - | - |
+| `tadpole` | - | без предметов | - | - | плавание forced, бьётся на суше | - |
+
+## Вселение и душа
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Бездушные (всегда подходящие тела) | 2 | `decayed`, `stone_golem` |
+| Перечисленные тела (possessables) | 2 | `decayed`, `stone_golem` |
+| Нельзя занять (чёрный список) | 1 | `ghost` |
+| Можно покинуть в любой момент (без трения) | 1 | `stone_golem` |
+
+## Инвентарь и снаряжение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Держат и используют предмет (item users) | 4 | `cowboy`, `decayed`, `mushroom_trader`, `stone_golem` |
+| Носят броню | 1 | `decayed` |
+| Весь инвентарь игрока | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Зрение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Ночное зрение | 1 | `decayed` |
+| Куриная слепота | 1 | `decayed` |
+
+## Поведение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Неподвижные | 1 | `stone_golem` |
+| Обычная шкала голода | 2 | `cowboy`, `mushroom_trader` |
+| Луки и арбалеты без боеприпасов | 1 | `stone_golem` |
+
+## Захват души
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Нельзя поймать | 1 | `ghost` |
+
+## Превращение
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Могут использовать Тотем скелетизации | 3 | `cowboy`, `decayed`, `mushroom_trader` |
+
+## Группы для диет и правил
+
+| Тег | Всего | Существа |
+| --- | --- | --- |
+| Нежить | 1 | `decayed` |
+| Зомби | 1 | `decayed` |
+| Гуманоидные зомби | 1 | `decayed` |
+| Люди | 2 | `cowboy`, `mushroom_trader` |
+| Жителеподобные | 2 | `cowboy`, `mushroom_trader` |
+| Разбойники | 1 | `cowboy` |
+| Грибной народ | 1 | `mushroom_trader` |
+| Големы | 1 | `stone_golem` |
+| Призраки | 1 | `ghost` |
+
+## Профили движения
+
+| Существо | flightMode | swimMode | walkMode | climbsWalls | phases / flops | gravity | inertia | fallSpeedModifier | speed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `blightbat` | FORCED | DISABLED | - | - | - | 0.03 | 0.5 | 0.9 | - |
+| `ghost` | FORCED | DISABLED | - | - | - | 0.01 | 0.8 | 0.9 | - |
+| `giant_slime` | - | FLOATING | JUMPY | - | - | - | - | - | - |
+| `lightning_bug` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `lightning_bug_alternate` | FORCED | DISABLED | - | - | - | - | 0.1 | - | - |
+| `moth` | FORCED | DISABLED | - | - | - | 0.008 | 0.65 | - | - |
+| `owl` | ENABLED | DISABLED | - | - | - | 0.01 | - | 0.7 | скорость на суше -0.8 |
+| `tadpole` | - | FORCED | - | - | flops | - | - | - | - |
+
+## Еда, лечение и исцеление
+
+| Вид | Файл | Кто | Что |
+| --- | --- | --- | --- |
+| диета | `illager_diet` | `cowboy` | `#requiemunofficial:food/illager_diet` |
+| диета | `mushroom_diet` | `mushroom_trader` | `#requiemunofficial:food/mushroom_based` |
+| диета | `villager_base_diet` | `cowboy`, `mushroom_trader` | `#requiemunofficial:food/villager_base_diet` |
+| лечение | `zombie_snack` | `decayed` | `#requiemunofficial:raw_meats` (eat_to_heal) |

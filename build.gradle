@@ -108,7 +108,17 @@ minecraft {
         // By default, the server will crash when no gametests are provided.
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            if (project.hasProperty('compatMods')) {
+                // Only CompatModsGameTests runs; own folder per filter, so several filters can run side by side.
+                def compatFilter = project.findProperty('compatFilter') ?: ''
+                def compatName = compatFilter ? compatFilter.replaceAll('[^A-Za-z0-9_.-]', '_') : 'all'
+                workingDirectory project.file("build/compat-run/${compatName}")
+                property 'forge.enabledGameTestNamespaces', 'minecraft'
+                property 'requiem.compatFilter', compatFilter
+                property 'requiem.compatReport', project.file("build/compat-report/${compatName}.md").absolutePath
+            } else {
+                property 'forge.enabledGameTestNamespaces', mod_id
+            }
         }
 
         data {
@@ -139,6 +149,9 @@ repositories {
         content {
             includeGroup "maven.modrinth"
         }
+    }
+    flatDir {
+        dirs layout.buildDirectory.dir('devlibs')
     }
     maven {
         name = "Illusive Soulworks"
@@ -207,6 +220,17 @@ dependencies {
     // Mods with possession integration, dev environment only; none of them is a dependency of the mod.
     // devMods=true (gradle.properties) loads them in every run; -PcompatMods also runs the ability harness.
     if (project.hasProperty('compatMods') || project.findProperty('devMods') == 'true') {
+        // Uranus nests Architectury (META-INF/jars) and fg.deobf does not remap nested jars: add a remapped copy.
+        // Taken from the already downloaded Uranus jar; on a fresh clone it appears from the second Gradle run on.
+        def uranusJars = fileTree(new File(gradle.gradleUserHomeDir, 'caches/modules-2/files-2.1/maven.modrinth/uranus/py0cld87'))
+                .matching { include '**/*.jar' }.files
+        if (!uranusJars.isEmpty()) {
+            copy {
+                from zipTree(uranusJars.first()).matching { include 'META-INF/jars/architectury-*.jar' }.files
+                into layout.buildDirectory.dir('devlibs').get().asFile
+            }
+            runtimeOnly fg.deobf("devlibs:architectury-forge:9.2.14")
+        }
         runtimeOnly fg.deobf("maven.modrinth:borninchaos:8wmEhUSt")
         runtimeOnly fg.deobf("maven.modrinth:mowzies-mobs:acYEfsJa")
         runtimeOnly fg.deobf("maven.modrinth:iceandfire-ce:er2PNtdp")

@@ -1,0 +1,102 @@
+---
+title: "기타 모드"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# 기타 모드
+
+모드 id는 `artifacts, battletowers, betterend, betternether, bosses_of_mass_destruction, hugetater, hwg, intotheomega, lint, snowmercy, terrarianslimes, thehallow`입니다. 해당 모드가 설치되어 있을 때만 항목이 적용됩니다.
+
+데이터가 있는 생물: **22**.
+
+이 문서는 규모가 작은 모드들을 한데 모았습니다. 표에는 각 생물이 모드 id 접두사와 함께 나와 있습니다.
+
+`artifacts`, `battletowers`, `betterend`, `betternether`, `bosses_of_mass_destruction`, `hugetater`, `hwg`, `intotheomega`, `lint`, `snowmercy`, `terrarianslimes`, `thehallow`
+
+## 생물 표
+
+| 생물 | 영혼 / 숙주 | 인벤토리 | 시야 | 행동 | 이동 | 기타 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mimic` | - | 인벤토리 전체 | - | - | - | - |
+| `tower_guard` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `shadow_walker` | 숙주 | 손에 든 아이템 | - | - | - | - |
+| `jungle_skeleton` | 영혼 없음 | 인벤토리 전체, 방어구 | 야간 투시, 야맹증 | 무료 탄약 | - | 백골화 가능 |
+| `gauntlet` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `lich` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `obsidilith` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `potato` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `merc` | - | 인벤토리 전체 | - | 일반 허기 | - | 백골화 가능 |
+| `spy` | - | 인벤토리 전체 | - | 일반 허기 | - | 백골화 가능 |
+| `technodemon_greater_1` | - | 손에 든 아이템 | - | - | - | - |
+| `technodemon_lesser_1` | - | 손에 든 아이템 | - | - | - | - |
+| `enigma_king` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `i509vcb` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `king_tater` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `aftermarket_snowman` | 영혼 없음, 자유롭게 나옴 | 아이템 없음 | - | - | - | - |
+| `ice_mortar` | 영혼 없음, 자유롭게 나옴 | 아이템 없음 | - | - | - | - |
+| `mister_chill_snuggles` | 영혼 없음, 자유롭게 나옴 | 아이템 없음 | - | - | - | - |
+| `mister_snuggles` | 영혼 없음, 자유롭게 나옴 | 아이템 없음 | - | - | - | - |
+| `sawman` | 영혼 없음, 자유롭게 나옴 | 아이템 없음 | - | - | - | - |
+| `king_slime` | 차단 | 아이템 없음 | - | - | - | 포획 불가 |
+| `mummy` | - | 손에 든 아이템 | - | - | - | - |
+
+## 빙의와 영혼
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 영혼 없음 (항상 유효한 숙주) | 6 | `betternether:jungle_skeleton`, `snowmercy:aftermarket_snowman`, `snowmercy:ice_mortar`, `snowmercy:mister_chill_snuggles`, `snowmercy:mister_snuggles`, `snowmercy:sawman` |
+| 목록에 있는 숙주 (빙의 가능) | 7 | `betterend:shadow_walker`, `betternether:jungle_skeleton`, `snowmercy:aftermarket_snowman`, `snowmercy:ice_mortar`, `snowmercy:mister_chill_snuggles`, `snowmercy:mister_snuggles`, `snowmercy:sawman` |
+| 절대 빙의할 수 없음 (블랙리스트) | 9 | `battletowers:tower_guard`, `bosses_of_mass_destruction:gauntlet`, `bosses_of_mass_destruction:lich`, `bosses_of_mass_destruction:obsidilith`, `hugetater:potato`, `intotheomega:enigma_king`, `lint:i509vcb`, `lint:king_tater`, `terrarianslimes:king_slime` |
+| 언제든 나올 수 있음 (마찰 없음) | 5 | `snowmercy:aftermarket_snowman`, `snowmercy:ice_mortar`, `snowmercy:mister_chill_snuggles`, `snowmercy:mister_snuggles`, `snowmercy:sawman` |
+
+## 인벤토리와 장비
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 아이템을 들고 사용할 수 있음 (아이템 사용자) | 8 | `artifacts:mimic`, `betterend:shadow_walker`, `betternether:jungle_skeleton`, `hwg:merc`, `hwg:spy`, `hwg:technodemon_greater_1`, `hwg:technodemon_lesser_1`, `thehallow:mummy` |
+| 방어구 착용 가능 | 1 | `betternether:jungle_skeleton` |
+| 플레이어 인벤토리 전체 | 4 | `artifacts:mimic`, `betternether:jungle_skeleton`, `hwg:merc`, `hwg:spy` |
+
+## 시야
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 야간 투시 | 1 | `betternether:jungle_skeleton` |
+| 야맹증 | 1 | `betternether:jungle_skeleton` |
+
+## 행동
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 일반 허기 바 | 2 | `hwg:merc`, `hwg:spy` |
+| 활과 쇠뇌에 탄약이 필요 없음 | 1 | `betternether:jungle_skeleton` |
+
+## 영혼 포획
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 포획할 수 없음 | 9 | `battletowers:tower_guard`, `bosses_of_mass_destruction:gauntlet`, `bosses_of_mass_destruction:lich`, `bosses_of_mass_destruction:obsidilith`, `hugetater:potato`, `intotheomega:enigma_king`, `lint:i509vcb`, `lint:king_tater`, `terrarianslimes:king_slime` |
+
+## 변환
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 백골화의 토템 사용 가능 | 3 | `betternether:jungle_skeleton`, `hwg:merc`, `hwg:spy` |
+
+## 식단과 규칙에 쓰이는 그룹
+
+| 태그 | 합계 | 생물 |
+| --- | --- | --- |
+| 언데드 | 1 | `betternether:jungle_skeleton` |
+| 스켈레톤 | 1 | `betternether:jungle_skeleton` |
+| 인간형 스켈레톤 | 1 | `betternether:jungle_skeleton` |
+| 인간 | 2 | `hwg:merc`, `hwg:spy` |
+| 골렘 | 5 | `snowmercy:aftermarket_snowman`, `snowmercy:ice_mortar`, `snowmercy:mister_chill_snuggles`, `snowmercy:mister_snuggles`, `snowmercy:sawman` |
+| 보스 | 9 | `battletowers:tower_guard`, `bosses_of_mass_destruction:gauntlet`, `bosses_of_mass_destruction:lich`, `bosses_of_mass_destruction:obsidilith`, `hugetater:potato`, `intotheomega:enigma_king`, `lint:i509vcb`, `lint:king_tater`, `terrarianslimes:king_slime` |
+
+## 음식, 회복, 치료
+
+| 종류 | 파일 | 대상 | 내용 |
+| --- | --- | --- | --- |
+| 회복 | `bony_prosthesis` | `jungle_skeleton` | `#requiemunofficial:bones` (replace_bone) |

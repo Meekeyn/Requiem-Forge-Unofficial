@@ -1,0 +1,118 @@
+---
+title: "MobZ"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# MobZ
+
+Mod ID `mobz`。項目は、このModが導入されている場合にのみ適用されます。
+
+データのある生物: **33**
+
+## 生物の一覧
+
+| 生物 | 魂 / 宿主 | インベントリ | 視界 | 行動 | 移動 | その他 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `archer2_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `archer_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `armored_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | - | - | 骨格化可 |
+| `bigboss_entity` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `boss_entity` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `dwarf_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `enderzombie_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | - | - | 骨格化可 |
+| `fast_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | - | - | 骨格化可 |
+| `friend_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `frost_entity` | - | アイテムなし | - | - | 飛行強制 | - |
+| `fulliron_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `gchicken_entity` | - | アイテムなし | - | - | - | - |
+| `illusioner_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `islandking_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `islandknightnormal_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `islandknightspecial2_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `islandknightspecial_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `islandvex_entity` | - | アイテムなし | - | - | 飛行強制、壁すり抜け | - |
+| `knight2_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `knight3_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `knight4_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `knight5_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `knight_entity` | - | 全インベントリ、防具 | - | 通常の空腹 | - | 骨格化可 |
+| `mage2_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `mage_entity` | - | 全インベントリ | - | 通常の空腹 | - | 骨格化可 |
+| `pillagerboss_entity` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+| `skeli1_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `skeli2_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `skeli3_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `skeli4_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | 矢弾消費なし | - | 骨格化可 |
+| `smallzombie_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | - | - | 骨格化可 |
+| `tank_entity` | 魂なし | 全インベントリ、防具 | 暗視、夜盲 | - | - | 骨格化可 |
+| `test_entity` | 不可 | アイテムなし | - | - | - | 捕獲不可 |
+
+## 憑依と魂
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 魂なし(常に有効な宿主) | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| 一覧に載っている宿主(憑依可能) | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| 憑依不可(ブラックリスト) | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## インベントリと装備
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アイテムを持って使える(アイテム使用者) | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| 防具を着られる | 16 | `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| プレイヤーのインベントリ全体 | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## 視界
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 暗視 | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| 夜盲 | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## 行動
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 通常の空腹ゲージ | 17 | `archer2_entity`, `archer_entity`, `dwarf_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity` |
+| 弓とクロスボウが矢弾を必要としない | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+
+## 魂の捕獲
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 捕獲不可 | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## 変容
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| 骨格化のトーテムを使える | 26 | `archer2_entity`, `archer_entity`, `armored_entity`, `dwarf_entity`, `enderzombie_entity`, `fast_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+
+## 食事とルールに使われるグループ
+
+| タグ | 合計 | 生物 |
+| --- | --- | --- |
+| アンデッド | 9 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity`, `smallzombie_entity`, `tank_entity` |
+| ゾンビ | 5 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` |
+| 人型のゾンビ | 5 | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` |
+| スケルトン | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+| 人型のスケルトン | 4 | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` |
+| 人間 | 17 | `archer2_entity`, `archer_entity`, `dwarf_entity`, `friend_entity`, `fulliron_entity`, `illusioner_entity`, `islandking_entity`, `islandknightnormal_entity`, `islandknightspecial2_entity`, `islandknightspecial_entity`, `knight2_entity`, `knight3_entity`, `knight4_entity`, `knight5_entity`, `knight_entity`, `mage2_entity`, `mage_entity` |
+| ボス | 4 | `bigboss_entity`, `boss_entity`, `pillagerboss_entity`, `test_entity` |
+
+## 移動のプロファイル
+
+| 生物 | flightMode | swimMode | walkMode | climbsWalls | すり抜け / のたうち | gravity | inertia | fallSpeedModifier | 速度 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `frost_entity` | FORCED | - | - | - | - | 0.005 | 0.95 | - | - |
+| `gchicken_entity` | - | - | - | - | - | - | - | 0.6 | - |
+| `islandvex_entity` | FORCED | - | - | - | あり | - | - | - | - |
+
+## 食事、回復、治療
+
+| 種類 | ファイル | 対象 | 内容 |
+| --- | --- | --- | --- |
+| 回復 | `bony_prosthesis` | `skeli1_entity`, `skeli2_entity`, `skeli3_entity`, `skeli4_entity` | `#requiemunofficial:bones` (replace_bone) |
+| 回復 | `zombie_snack` | `armored_entity`, `enderzombie_entity`, `fast_entity`, `smallzombie_entity`, `tank_entity` | `#requiemunofficial:raw_meats` (eat_to_heal) |

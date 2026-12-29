@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+可选。Origins 数据位于 `data/requiemunofficial/origins`。它添加了一个包含三种起源和若干能力的**灵魂类型**图层，使玩家可以在 Origins 界面中选择自己初始的灵魂。
+
+| 类型 | Id | 含义 |
+| --- | --- | --- |
+| 图层 | `requiemunofficial:soul_type` | 灵魂类型的选择界面 |
+| 起源 | `mortal` | 以普通凡人身份开始 |
+| 起源 | `remnant` | 以残魂身份开始（可以附身） |
+| 起源 | `vagrant` | 以自由的灵魂身份开始 |
+| 能力 | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | 标记型能力（`origins:simple`）；具体行为在模组的 Java 代码中 |
+
+> [!WARNING]
+> Origins 的读取代码使用的是 Forge 版 Origins 的类名（`io.github.edwinmindcraft...`）。它能否与 NeoForge 版的 Origins 配合使用尚未验证，也没有找到调用它的代码路径。在游戏中测试之前，请将这个选择视为未经确认。
+
+没有安装 Origins 时，这里的内容不会产生任何效果。

@@ -1,0 +1,159 @@
+---
+title: "Addon developers: the API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# Addon API
+
+Addons can query and control souls, react to possession and add abilities and movement profiles for mobs. Both versions have the API. The code samples on these pages are for NeoForge 1.21.1 (Java 21). On Forge 1.20.1 (Java 17) events are posted on `MinecraftForge.EVENT_BUS`, and `PossessionAttemptEvent#getPhase()` is called `getAttemptPhase()`.
+
+Only the classes in `ua.meekeyn.requiemunofficial.api` and `api.event` are public. Everything else may change without notice.
+
+> [!TIP]
+> If you only want your mobs to have abilities, movement or traits, you do not need Java: use a [data pack](../datapacks/overview.mdx) and [datapack abilities](../datapacks/possession-abilities.mdx).
+
+## Compile setup
+
+There is no published Maven artifact. Build the mod from the `1.21-neoforge` branch of the [source repository](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge) (`gradlew build`, the jar appears in `build/libs/`) and reference the local jar. Older released jars may not contain the `api` package.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+If the dependency is optional for your mod, set `type = "optional"` and keep all code that imports the API in classes that are loaded only when `ModList.get().isLoaded("requiemunofficial")` is true. This includes `@EventBusSubscriber` classes that listen to Requiem events: register them by hand instead.
+
+## What is in the API
+
+| Class | Purpose |
+| --- | --- |
+| `RequiemApi` | Soul state queries, list of ghosts, possess, release, change soul state. |
+| `PossessionAbilities` | Register a Java ability for an entity type and key. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | The ability handler and its input. |
+| `PossessionMobility`, `MobilityProfile` | Flight, swimming, climbing and speed of hosts. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | See [API events](events.mdx). |
+
+## Abilities and movement
+
+Register from the mod constructor or common setup. The entity type does not have to exist, so you need no mod-loaded check.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+Rules for abilities:
+
+- Priority per key: files of data packs and other mods, then Java registration, then everything this mod ships itself (integration with other mods and built-in behaviour). Registering the same type and key again replaces the old handler.
+- `cooldownTicks` is 1 to 72000, `reach` is above 0 and at most 64, otherwise `IllegalArgumentException`.
+- Return `true` to start the cooldown. Return `false` if nothing happened. The built-in behaviour is not used as a fallback in either case.
+- `context.target()` can be `null`. It is already filtered by `context.canAffect` and line of sight. Use `canAffect` to filter victims of area effects too.
+- Handlers run on the server thread. An exception is logged and the cooldown still starts.
+
+Rules for movement:
+
+- Priority: `entity_mobility.json` entry, then `registerProfile`, then resolvers in registration order, then automatic detection.
+- Movement is predicted by the client, so register on both sides. A resolver is called several times per tick: keep it fast, side-effect free and use only synced data.
+- Builder defaults are the datapack defaults. `Mode.AUTO` detects that one mode from the entity class and navigation.
+
+## Queries and control
+
+Query methods taking a `Player` also work on the client, but only for the local player. `getPossessor` returns `null` on the client. `release`, `tryPossess` and `setSoulState` must run on the server thread, otherwise they throw `IllegalStateException`.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| Method | Result |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | Soul state of the player. |
+| `isGhost` | Vagrant and not possessing. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | Who possesses what. The host can be `null` while it is still loading. |
+| `getGhosts(level)`, `getGhosts(server)` | All free ghosts, including creative and spectator players. |
+| `tryPossess(player, target)` | Possess at any distance, normal rules otherwise. |
+| `release(player)` | Leave the host, ignoring Emancipation. |
+| `setSoulState(player, state)` | Change the soul state the way the mod does. Returns whether the state was reached. |
+
+Next: [events](events.mdx) and a sketch of a [ghost hunting addon](ghost-addon.mdx).

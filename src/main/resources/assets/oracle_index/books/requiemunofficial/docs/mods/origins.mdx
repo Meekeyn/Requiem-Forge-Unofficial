@@ -1,0 +1,22 @@
+---
+title: "Origins"
+icon: minecraft:book
+related_items: []
+---
+
+# Origins
+
+Optional. The Origins data lives in `data/requiemunofficial/origins`. It adds a layer **Soul type** with three origins and several powers, so a player can pick their starting soul in the Origins screen.
+
+| Kind | Id | Meaning |
+| --- | --- | --- |
+| Layer | `requiemunofficial:soul_type` | Choice screen for the soul type |
+| Origin | `mortal` | Starts as a normal mortal |
+| Origin | `remnant` | Starts as a remnant (can possess) |
+| Origin | `vagrant` | Starts as a free soul |
+| Powers | `banished`, `damned`, `freeform`, `mortal`, `possession`, `remnant`, `resurrection`, `soul_mending` | Marker powers (`origins:simple`); the behaviour is in the mod's Java code |
+
+> [!WARNING]
+> The Origins reading code uses the Forge Origins class name (`io.github.edwinmindcraft...`). Whether it works with the NeoForge build of Origins is not verified, and the code path that calls it was not found. Treat the choice as unconfirmed until tested in game.
+
+Without Origins installed nothing here has any effect.
