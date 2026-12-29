@@ -16,7 +16,7 @@ Ein Ziel wird akzeptiert, wenn alle folgenden Bedingungen erfüllt sind:
 
 1. Du bist ein Vagabund, besitzt noch keinen Körper und stehst nicht unter einer Buße, die Besessenheit blockiert.
 2. Das Ziel lebt, ist kein Spieler und hat keine Passagiere.
-3. Es steht **nicht** im Tag `requiemunofficial:possession/possession_blacklist` (Bosse, Geister, der Mortician).
+3. Es steht **nicht** im Tag `requiemunofficial:possession/possession_blacklist` (Bosse, Geister, der Mortician), oder es steht in `possession/possessable_bosses` (Bosse der unterstützten Mods).
 4. Es ist **seelenlos**: Entweder steht es im Tag `requiemunofficial:possession/soulless` (Zombies, Skelette, Golems, Phantome, Zoglins), oder seine Seele wurde mit einem [Leeren Seelengefäß](vessels.mdx) oder `/requiem soul remove` entfernt.
 5. Es ist derzeit nicht von jemand anderem besessen.
 
@@ -34,7 +34,7 @@ Besessene Mobs erhalten keine Kampf-EP und keine seltenen Drops, weil der Kill k
 
 ## Erkennung
 
-Feindliche Mobs können einen besessenen Wirt bemerken und angreifen. Die Spielregel `requiem:possessionDetection` steht auf `DISABLED`, `NORMAL` (Standard) oder `HARD`.
+Feindliche Mobs können einen besessenen Wirt bemerken und angreifen. Die Spielregel `requiem:possessionDetection` steht auf `DISABLED`, `NORMAL` (Standard) oder `HARD`. Phantome lassen einen besitzenden Spieler in Ruhe: Sie jagen nur Spieler, und ein Spieler in einem Körper zählt als dieser Mob.
 
 ## Hunger und Nahrung
 
@@ -53,6 +53,10 @@ Besondere Nahrung (konfiguriert unter [Mob-Gegenstände](datapacks/mob-items.mdx
 
 Was ein Wirt tragen kann, hängt von Tags ab: `inventory/item_users` (ein gehaltener Gegenstand), `inventory/armor_users`, `inventory/inventory_carriers` (das gesamte Inventar), `inventory/hotbar_carriers`, `inventory/supercrafters` (tragbares 3x3-Handwerk) und `inventory/armor_banned`. Die Spielregel `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) bestimmt, ob die Seele das Inventar behält, wenn sie den Körper verlässt.
 
+Humanoide Mobs der [unterstützten Mods](mods/overview.mdx) haben eine Schnellzugriffsleiste, Rüstungsplätze und Hände, sodass ein Umvuthana seine Maske behält. Getragene Rüstung wird auf ihren Modellen möglicherweise nicht angezeigt.
+
+Die Laufgeschwindigkeit eines Körpers aus einer anderen Mod ist auf das 0,7- bis 1,3-Fache der normalen Spielergeschwindigkeit begrenzt, und auch die Flug- und Schwimmgeschwindigkeit ist gedeckelt: Die eigenen Geschwindigkeitswerte der Mods sind für ihre KI gedacht.
+
 ## Sicht
 
 Manche Wirte sehen anders: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shader dafür sind enthalten.
@@ -60,3 +64,7 @@ Manche Wirte sehen anders: `vision/dichromats`, `vision/tetrachromats`, `vision/
 ## Einen Wirt verlassen
 
 Verlasse ihn mit der Dissoziationstaste (`,`), wenn du Emanzipation hast, oder jederzeit von einem reibungslosen Wirt aus. Der Port fügt eine optionale Taste hinzu, mit der du überall austreten kannst (siehe [Unterschiede](differences.mdx)).
+
+## Fliegende Körper
+
+Ein geflügelter Körper läuft und fällt wie jeder andere. Springe und drücke dann in der Luft erneut Springen, um abzuheben; Springen steigt, Umschalt sinkt. Landen, Wasser oder ein schneller Doppeldruck beendet den Flug. Große Körper steigen einen Block hoch.

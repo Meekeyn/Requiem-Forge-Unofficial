@@ -1,0 +1,85 @@
+---
+title: "Pacotes de dados: configurações de uma criatura"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Pacotes de dados: configurações de uma criatura
+
+Esta página é um livro de receitas. Cada linha responde a "Eu quero que o meu mob ...". Tudo são dados simples: sem código Java, aplicados com `/reload`. Os arquivos ficam em `data/<namespace>/...`. Para adicionar um mob a uma das tags do mod, a pasta **precisa** ser `requiemunofficial` (ou `requiem`). Uma pasta com o seu próprio nome, como `data/mypack/`, cria uma tag diferente que o mod nunca lê. `replace: false` significa "adicionar à lista existente"; `replace: true` joga fora a lista inteira, então nunca o use nas tags incluídas. `required: false` significa "ignore esta entrada se o mod dela não estiver instalado"; sem isso, um mob ausente quebra a tag inteira.
+
+| Eu quero que o mob ... | Onde | O que escrever |
+| --- | --- | --- |
+| possa ser possuído **de imediato**, sem um recipiente | tag `possession/soulless` | adicione o id do mob |
+| precise ter a **alma removida primeiro** (Recipiente de alma vazio ou `/requiem soul remove`) | tag `possession/soulless` | deixe o mob **fora** dela |
+| **nunca** possa ser possuído | tag `possession/possession_blacklist` | adicione o id do mob (verificada primeiro, sempre vence) |
+| tenha **mãos**: segurar e usar um item | tag `inventory/item_users` | adicione o id do mob |
+| tenha um **inventário completo** (27 espaços e a barra de atalhos) | tag `inventory/inventory_carriers` | adicione o id do mob, normalmente também em `item_users` |
+| tenha uma **grade de criação 3x3** no inventário | tag `inventory/supercrafters` | adicione o id do mob |
+| possa **vestir armadura** | tag `inventory/armor_users` | adicione o id do mob |
+| seja **proibido** de vestir armadura | tag `inventory/armor_banned` | adicione o id do mob (vence `armor_users`) |
+| tenha uma **barra de fome normal** | tag `behavior/regular_eaters` | adicione o id do mob |
+| coma somente **certos alimentos** e se cure com eles | `requiem/mob_items/diets` e `healing` | veja [Itens de mobs](mob-items.mdx) |
+| possa ser **deixado a qualquer momento** sem Emancipação | tag `possession/frictionless_hosts` | adicione o id do mob |
+| voe, nade, escale, salte, seja lento ou leve | `entity_mobility.json` | veja [Mobilidade das entidades](mobility.mdx) |
+| faça algo especial na tecla de ataque ou de habilidade | `requiem/possession_abilities` | veja [Habilidades de possessão](possession-abilities.mdx) |
+| respire debaixo d'água, resista ao fogo, seja ferido pela água, enxergue debaixo d'água | tags `traits/*`, `vision/underwater` | veja [Tags](tags.mdx) |
+| enxergue no escuro, ou enxergue em duas cores | tags `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | adicione o id do mob |
+| seja **capturado por mais energia** por um recipiente | tag `soul_capture/soul_aggregates` | adicione o id do mob |
+| **nunca** seja capturado | tag `soul_capture/soul_capture_blacklist` | adicione o id do mob |
+
+## Exemplo: um ghoul completo de outro mod
+
+Dê a `mymod:ghoul` um corpo sem alma, mãos e um inventário completo, mas sem armadura. Três arquivos pequenos:
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+Para uma criatura que segura apenas um item, escreva somente `item_users`. Para nenhum inventário, não escreva nenhum dos dois. Se o outro mod puder estar ausente, escreva o valor como `{ "id": "mymod:ghoul", "required": false }`.
+
+## Como as configurações de inventário se combinam
+
+| Tags no mob | O que o jogador que possui recebe |
+| --- | --- |
+| nenhuma | Sem mãos, sem bolsa. O inventário do jogador fica com a alma. |
+| `item_users` | Mão principal e mão secundária. Todo o resto fica com a alma e é bloqueado. |
+| `item_users` + `inventory_carriers` | Mãos, a bolsa de 27 espaços e a barra de atalhos. |
+| `inventory_carriers` | Os espaços da bolsa e da barra de atalhos, mas sem mãos utilizáveis. Normalmente adicione `item_users` também. |
+| `hotbar_carriers` | Somente a barra de atalhos. A tag está vazia nos dados incluídos, porque quem tem uma bolsa já tem uma barra de atalhos. |
+| `supercrafters` | Adiciona uma grade de criação 3x3 portátil (incluída para piglins e aldeões). |
+
+Um mob que consegue pegar saques sozinho conta como tendo mãos mesmo sem `item_users`. Itens em espaços que o corpo não pode carregar não são perdidos: eles esperam com a alma e voltam quando ela sai.
+
+## Armadura
+
+`armor_users` permite armadura nos espaços da cabeça, do peito, das pernas e dos pés. Um mob que já usa um capacete, ou cuja própria IA aceita armadura, também conta. `armor_banned` sempre vence (o arquivo incluído a proíbe para o piglin bruto).
+
+**Não há configuração por espaço**. Não dá para dizer "somente botas": a armadura é permitida nos quatro espaços ou em nenhum. Uma regra por espaço exige código Java.
+
+## Fome
+
+Somente mobs em `behavior/regular_eaters` (humanos, piglins e aldeões nos dados incluídos) recebem uma barra de fome. Ela pertence ao corpo: um corpo com fome continua com fome quando você sai e volta. Todos os outros hospedeiros não têm barra de fome nem valor de fome a definir. A comida apenas cura, e qual comida funciona é decidido pelos [itens de mobs](mob-items.mdx) (`diets` e `healing`).
+
+## O que os pacotes de dados não podem mudar
+
+- **Luz do sol.** O mod não tem configuração para queimar à luz do dia. Um zumbi queima porque o Minecraft vanilla diz assim, e a imunidade ao fogo é um efeito normal ou uma regra do próprio mod.
+- **Armadura por espaço** e **tamanhos separados de barra de atalhos e bolsa** (veja acima).
+- **As tags `behavior/regular_sleepers` e `vision/hemeralopes`.** Os arquivos vêm nos dados, mas neste port nada os lê ainda, então adicionar mobs a eles não tem efeito.
+- **Valores exatos de fome.** Um mob tem a barra de fome normal ou não tem nenhuma.
+
+Habilidades (o que um hospedeiro faz ao pressionar uma tecla) são embutidas para algumas criaturas e podem ser adicionadas ou desativadas com [habilidades de possessão](possession-abilities.mdx) ou com a [API](../developers/api.mdx). Os poderes do Origins em [Habilidades](abilities.mdx) são apenas marcadores.

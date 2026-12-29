@@ -6,7 +6,7 @@ related_items: []
 
 # Datapacks: overzicht
 
-Requiem is datagestuurd. Alles hieronder kan worden gewijzigd met een gewone datapack (`data/<namespace>/...`) zonder Java-code. Packs worden herladen met `/reload`.
+Requiem is datagestuurd. Alles hieronder kan worden gewijzigd met een gewone datapack (`.../data/<namespace>/...`) zonder Java-code. Om de eigen tags van de mod uit te breiden (bijvoorbeeld `possession/soulless`), moet de map precies `data/requiemunofficial/...` (of `data/requiem/...`) zijn; zie [Instellingen van een wezen](mob-parameters.mdx). Packs worden herladen met `/reload`.
 
 ## Wat is generiek en wat is Requiem-specifiek
 
@@ -27,7 +27,9 @@ Deze bestaan alleen in deze mod en vormen het echte configuratieoppervlak:
 | Pagina | Map of bestand | Bepaalt |
 | --- | --- | --- |
 | [Vaardigheden](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Wat zielen en gastheren kunnen. |
+| [Bezitsvaardigheden](possession-abilities.mdx) | `requiem/possession_abilities` | Wat een gastheer doet met de aanvals- en vaardigheidstoets. |
 | [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Welke mobs gastheren zijn, welke voorwerpen dragen, diëten, zicht, obeliskblokken. |
+| [Wezeninstellingen](mob-parameters.mdx) | tags, `entity_mobility.json`, `mob_items` | Een receptenboek voor één wezen: bezit, inventaris, bepantsering, honger, dieet. |
 | [Mobvoorwerpen](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Wat bezeten mobs eten, waarmee ze genezen en hoe ondoden worden genezen. |
 | [Wederopstandingen](resurrections.mdx) | `requiem_resurrections` | Hoe een stervend overblijfsel een zombie, woestijnzombie, verdronkene of skelet wordt. |
 | [Mobiliteit van entiteiten](mobility.mdx) | `entity_mobility.json` | Vlucht, zwemmen, klimmen, zwaartekracht van gastheren. |

@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Mod-ID `mowziesmobs`. Optional; siehe [Versionen und Links](supported.mdx). Kreaturen werden mit ihrer Registry-ID angezeigt.
+
+## Besessenheit
+
+| Gruppe | Kreaturen |
+| --- | --- |
+| Sofort besitzbar (seelenlos) | - |
+| Besitzbar nach dem Entfernen der Seele | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Kann nicht besessen oder eingefangen werden | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+Eine Seele wird mit einem [Leeren Seelengefäß](../vessels.mdx) oder `/requiem soul remove` entfernt. Mobs, die nicht aufgeführt und nicht blockiert sind, können danach ebenfalls besessen werden, mit Standardverhalten.
+
+## Bewegung
+
+| Bewegung | Kreaturen |
+| --- | --- |
+| fliegt immer | `lantern` |
+| kann fliegen | `naga`, `bluff` |
+
+## Fähigkeiten
+
+Beide Tasten wirken, während du die Kreatur besitzt. Kreaturen mit einem Strich haben keine eigene Fähigkeit. Ein Datenpaket kann jede davon ändern oder deaktivieren ([Datenpaket-Fähigkeiten](../datapacks/possession-abilities.mdx)).
+
+**Status:** Die Tasten führen die eigenen Mechaniken der Mod mit deren Bedingungen aus (Alter, Gesundheit, Tageszeit, Gegenstand in der Hand, Entfernung zum Ziel); ist eine Bedingung nicht erfüllt, erscheint ein Hinweis auf dem Bildschirm. Eine Kreatur ohne solche Mechanik in der Mod hat keine eigene Fähigkeit. Geprüft durch automatisierte Servertests; im Spiel wurde nur der Drachenatem von Hand bestätigt. Die Fähigkeitstaste teilt sich die rechte Maustaste: Sie braucht eine leere Haupthand und keinen Block unter dem Fadenkreuz, oder du belegst sie in der Steuerung auf eine andere Taste.
+
+**Keine eigene Fähigkeit:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Kreatur | Angriffstaste | Fähigkeitstaste | Abklingzeit | Umsetzung |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Gewöhnlicher Nahkampfangriff. | Erstarrt eine halbe Sekunde, lässt sich zu Boden fallen und schickt einen Riss zum Ziel innerhalb von 12 Blöcken oder geradeaus. | 3.5 s | Logik der Mod |
+| Elokosa (`elokosa_follower_howler`) | Nur in Nachtform: ein einzelner Klauenschlag oder eine Kombo gegen ein Ziel innerhalb von 4,75 Blöcken. | Nur in Nachtform, vom Boden aus: Rückwärtssalto weg von einem Ziel innerhalb von 4,5 Blöcken, oder Sprung zu einem weiter entfernten, erreichbaren Ziel mit Hieb beim Landen. | 5 s | Logik der Mod |
+| Elokosa Howler (`elokosa_howler`) | Nur in Nachtform: ein einzelner Klauenschlag oder eine Kombo, die mit einer Schwanzsense enden kann, gegen ein Ziel innerhalb von 4,75 Blöcken. | Nur in Nachtform, vom Boden aus: Rückwärtssalto weg von einem Ziel innerhalb von 4,5 Blöcken, oder Sprung zu einem weiter entfernten, erreichbaren Ziel mit Hieb beim Landen. | 5 s | Logik der Mod |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Weiter Axtschwung, der bei Verwundung verketten kann, oder manchmal ein Überkopfschlag, der seinen Rücken für Schaden offen lässt. | Stampft auf den Boden und erzeugt eine Schockwelle, die alles trifft, was innerhalb von 6 Blöcken steht. | 10 s | Logik der Mod |
+| Foliaath (`foliaath`) | Beißt ein Ziel innerhalb von 4 Blöcken, nur wenn er vollständig aus dem Boden ist. | Versteckt sich im Boden, wo gewöhnlicher Schaden ihn nicht erreicht; erneut gedrückt taucht er auf und beißt sein Ziel, wenn es innerhalb von 4 Blöcken ist. | 1.5 s | Logik der Mod |
+| Frostmaw (`frostmaw`) | Schwungvoller Klauenhieb über 6,5 Blöcke, in einem von vier Fällen doppelt. | Mit seinem Eiskristall, am Boden oder im Wasser: Eisatem entlang deines Blicks (13 s) oder eine Eiskugel auf ein Ziel ab 14,5 Blöcken Entfernung (10 s); beim Schleichen und unter 60 % Gesundheit ein Bodenschlag (25 s). | 13 s | Logik der Mod |
+| Grottol (`grottol`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Lantern (`lantern`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Naga (`naga`) | Gewöhnlicher Nahkampfangriff. | Gegen ein Ziel unter ihr: spuckt aus mindestens 2 Blöcken Höhe eine Giftkugel (6 s) oder stürzt beim Schleichen darauf herab (4,5 s); Schaden während des Ausholens wirft die Naga zu Boden. | 6 s | Logik der Mod |
+| Tongbi, the Sculptor (`sculptor`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Umvuthana (`umvuthana`) | Schlitzt ein Ziel innerhalb von 3,75 Blöcken mit kurzem Ausfallschritt, einmal alle 4 Sekunden; blockt und kontert bei Treffern von selbst, wenn die Maske es erlaubt. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Schlitzt ein Ziel innerhalb von 3,75 Blöcken mit kurzem Ausfallschritt, einmal alle 4 Sekunden. | Nur für Umvuthi: gibt dem, den du ansiehst, Sonnenschutz und heilt ihn 5 Sekunden lang langsam. | 5 s | Logik der Mod |
+| Umvuthana Raptor (`umvuthana_raptor`) | Schlitzt ein Ziel innerhalb von 3,75 Blöcken mit kurzem Ausfallschritt, alle 2 Sekunden plus 0,4 pro Rudelmitglied; blockt und kontert bei Treffern von selbst. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Sonnenfackel, wenn das Ziel innerhalb von 4 Blöcken ist, oder 6, wenn es sich nähert; sonst ein Sonnenschlag auf ein Ziel unter freiem Himmel (alle 1,5-2,5 s). | Ab 60 % Gesundheit oder weniger: Sonnenstrahl entlang deines Blicks (11,5 s), oder beim Schleichen eine Supernova, wenn ein Feind innerhalb von 10,5 Blöcken ist und kein Sonnenschutz besteht (11,5 s); sonst ruft es drei Umvuthana, wenn weniger als vier in der Nähe sind (10 s). | 11.5 s | Logik der Mod |
+
+## Eigenschaften, Inventar und Nahrung
+
+| Eigenschaft | Kreaturen |
+| --- | --- |
+| Nachtsicht | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Unbeweglich | `foliaath` |
+| Hält einen Gegenstand | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Heilt mit rohem Fleisch | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Heilt mit pflanzlicher Nahrung | `lantern` |
+
+## Einschränkungen
+
+- Jede Fähigkeit in der Tabelle wurde in automatisierten Tests mit installierter Mod ausgeführt; Animationen und Aussehen wurden nicht per Augenschein geprüft.
+- Bewegung und Eigenschaften sind für den Port gewählte Näherungen, keine Kopien der Mob-KI.
+- Entitäts-IDs stammen aus dem 1.21.1-Quellcode. Bosse können nach dem Entfernen der Seele besessen werden.

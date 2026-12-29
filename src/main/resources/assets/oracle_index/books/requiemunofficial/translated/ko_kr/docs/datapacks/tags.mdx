@@ -28,6 +28,7 @@ related_items: []
 | `possession/soulless` | 영혼이 없는 몹(좀비, 스켈레톤, 골렘, 팬텀, 조글린). 항상 유효한 숙주입니다. |
 | `possession/possessables` | 숙주로 의도된 몹(약 150개 항목). 영혼이 없는 몹의 빙의를 **막지 않습니다**. [빙의](../possession.mdx)를 참고하세요. |
 | `possession/possession_blacklist` | 절대 빙의할 수 없음: `bosses`, `ghosts`, 장의사. 가장 먼저 검사합니다. |
+| `possession/possessable_bosses` | 두 블랙리스트의 예외: 지원 모드의 보스. 보스를 다시 금지하려면 로더의 `"remove"` 목록으로 항목을 제거하세요. |
 | `possession/frictionless_hosts` | 해방 없이 언제든 나올 수 있음(골렘, 움직일 수 없는 몹). |
 
 ### 행동
@@ -37,7 +38,7 @@ related_items: []
 | `behavior/immovable` | 정상적으로 움직일 수 없음(셜커, Biomes Makeover의 돌 골렘). |
 | `behavior/regular_eaters` | 일반 허기 바를 사용(인간, 피글린). |
 | `behavior/arrow_generators` | 활과 쇠뇌가 탄약을 쓰지 않음(기본값: 인간형 스켈레톤, 돌 골렘). |
-| `behavior/regular_sleepers` | 빙의된 상태에서도 잘 수 있음. |
+| `behavior/regular_sleepers` | 빙의된 상태에서 잘 수 있음. 이 포팅판은 아직 읽지 않습니다. |
 
 ### 인벤토리
 
@@ -51,7 +52,20 @@ related_items: []
 
 ### 시야
 
-`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`(야간 투시), `vision/hemeralopes`(야맹증).
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`(야간 투시), `vision/hemeralopes`(야맹증. 이 포팅판은 아직 읽지 않습니다).
+
+### 특성과 수중 시야
+
+다음 네 가지는 모드가 `requiemunofficial:`에서만 읽습니다.
+
+| 태그 (`requiemunofficial:`) | 빙의한 몸에 미치는 효과 |
+| --- | --- |
+| `traits/water_breathing` | 몸이 익사하지 않습니다. |
+| `traits/fire_immune` | 몸과 플레이어가 화염 저항을 얻습니다. |
+| `traits/water_hurt` | 블레이즈처럼 물이 몸에 피해를 줍니다. |
+| `vision/underwater` | 플레이어가 물속에서 선명하게 봅니다(수중 호흡과 전달체의 힘). |
+
+파일은 `data/requiemunofficial/tags/entity_type/`에 둡니다.
 
 ### 변환
 
@@ -70,6 +84,8 @@ related_items: []
 ### 그룹
 
 재사용할 수 있는 그룹: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, 그리고 Alex's Mobs 그룹 `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. 식단과 치료 규칙에 쓰입니다.
+
+식단 그룹 `modded_carnivores`, `modded_herbivores`, `modded_fish_eaters`(네임스페이스 `requiemunofficial`)는 [지원 모드](../mods/supported.mdx)의 몹이 날고기, 식물, 날생선으로 회복할 수 있게 합니다.
 
 ## 블록 태그
 

@@ -455,5 +455,6 @@
   "block.requiemunofficial.tachylite": "Tachylite",
   "itemGroup.requiemunofficial": "Requiem Unofficial",
   "entity.requiemunofficial.obelisk_soul": "Obelisk Soul",
-  "entity.requiemunofficial.released_soul": "Released Soul"
+  "entity.requiemunofficial.released_soul": "Released Soul",
+  "requiemunofficial:subtitles.item.opus.use": "Opus Daemonium activates"
 }

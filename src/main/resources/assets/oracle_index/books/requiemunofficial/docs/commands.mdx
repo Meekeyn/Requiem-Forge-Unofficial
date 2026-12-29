@@ -78,5 +78,18 @@ The common config file of the mod (`requiemunofficial-common.toml` in the `confi
 | `possession.allowUnconditionalPossessionExit` | false | **Port-only.** Enables the `V` key. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Port-only.** A living remnant may leave their own body with `,`. |
 | `possession.ignoreAbilityConditions` | false | **Port-only.** Abilities of bodies from other mods activate without their conditions (health threshold, water, ground or sky, minimum distance, stored resource, food, the mod's own recharge). A target is still needed where the attack requires one; some animations may stop early outside their natural environment. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Multiplier for the soul capture chance. |
+| `possession.possessAnyMob` | false | Every living mob outside the possession blacklist can be possessed. |
+| `possession.extraPossessableEntities` | [] | Extra entity ids or `#tags` that can be possessed. |
+| `possession.extraUnpossessableEntities` | [] | Entity ids or `#tags` that can never be possessed. |
+| `aggro.aggroOnRelease` | HOST | What hostile mobs hunting a possessed body do when the soul leaves it. |
+| `aggro.rememberPlayerHostility` | true | Monsters already hunting the player switch to the possessed body. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Which bodies wear Curios accessories. |
+| `compat.curios.extraAccessoryCarriers` | [] | Extra ids or `#tags` treated as humanoid for accessories. |
+| `compat.curios.respectDropRules` | true | Follow drop rules of Curios and other mods. |
+| `compat.curios.dropOnHostDeath` | true | Accessories of a possessed body drop when it dies. |
+| `compat.origins.mode` | BODY | Who owns an origin and its powers: the body or the soul. |
+| `compat.origins.shellsKeepOrigin` | true | Player shells remember the origin of the body left in them. |
+| `compat.origins.generatedShellsUseInitialOrigin` | true | Shells created without a real body get the origin chosen at the start. |
 
 Client-only option **Fancy incorporeal shader render** (`fancyDemonRender`, default on) is in the same settings screen. It switches the special visual effect shown on the incorporeal soul and can be turned off if it costs frames.

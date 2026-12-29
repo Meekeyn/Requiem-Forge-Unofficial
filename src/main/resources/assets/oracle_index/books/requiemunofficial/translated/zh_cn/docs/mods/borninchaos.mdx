@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+模组 id `born_in_chaos_v1`。可选；参见[版本与链接](supported.mdx)。生物以注册 id 显示。
+
+## 附身
+
+| 分组 | 生物 |
+| --- | --- |
+| 可立即附身（无魂） | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| 移除灵魂后可附身 | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| 无法被附身或捕获 | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+灵魂可用[空灵魂容器](../vessels.mdx)或 `/requiem soul remove` 移除。未列出且未被阻止的生物之后也可以被附身，并采用默认行为。
+
+## 移动
+
+| 移动 | 生物 |
+| --- | --- |
+| 始终飞行 | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| 可以飞行 | `corpse_fly`, `bloody_gadfly` |
+| 水生生物，在陆地上扑腾 | `corpse_fish`, `glutton_fish` |
+| 可游泳 | `thornshell_crab` |
+| 可攀墙 | `baby_spider` |
+| 沉重（惯性更大） | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## 能力
+
+附身该生物时两个按键都会生效。标记为短横线的生物没有自己的能力。数据包可以更改或禁用其中任何一项（[数据包能力](../datapacks/possession-abilities.mdx)）。
+
+**状态：**按键会按模组自身的条件（年龄、生命值、时间、手持物品、目标距离）运行模组自身的机制；条件不满足时，屏幕上会出现提示。模组中没有此类机制的生物没有自己的能力。已通过自动化服务器测试检查；游戏内只有龙息经过手动确认。能力键与鼠标右键共用：需要主手为空且准星下没有方块，或在按键设置中绑定到其他按键。
+
+**没有自身能力的生物：**小骷髅、木桶僵尸、血虻、骨小鬼、尸鱼、尸蝇、黑暗漩涡、腐烂僵尸、腐烂僵尸、衰朽骷髅、钻石白蚁、恐惧猎犬、恐惧猎犬、堕落混沌骑士、邪马、火光、火光、贪食鱼、炼狱之灵、坎卜斯的爪牙、噬命者、无头领主、领主的邪马、尸蛆、南瓜先生、南瓜夫人、梦魇潜行者、南瓜重拳手、南瓜笨蛋、南瓜之灵、不安之灵、猩红迫害者、灼烧之灵、灼烧之灵、南瓜老爷、连体骷髅、连体骷髅（右）、连体骷髅（右）、无头爵士、混沌之灵、棘壳蟹、僵尸重拳手、僵尸渔夫、僵尸伐木工。
+
+| 生物 | 攻击键 | 能力键 | 冷却 | 实现方式 |
+| --- | --- | --- | --- | --- |
+| 小骷髅（`baby_skeleton`） | 近战攻击。 | — | — | — |
+| 小蜘蛛（`baby_spider`） | 近战攻击，困难难度下使目标中毒。 | 在地面上使用蜘蛛自身的扑击，目标距离 2 到 4 格。 | 1 秒 | 模组自身逻辑 |
+| 木桶僵尸（`barrel_zombie`） | 近战攻击。 | — | — | — |
+| 血虻（`bloody_gadfly`） | 近战攻击；动物和玩家会患上蝇蛆病，并使此身体恢复生命。 | — | — | — |
+| 骨小鬼（`bone_imp`） | 近战攻击。 | — | — | — |
+| 唤骨者（`bonescaller`） | 发射一支魔法箭，即模组自身的远程攻击。 | 唤起最多两只小骷髅并获得抗性提升。仅在损失至少 2 点生命且未着火时可用。 | 8 秒 | 模组自身逻辑 |
+| 唤骨者（`bonescaller_not_despawn`） | 发射一支魔法箭，即模组自身的远程攻击。 | 唤起最多两只小骷髅并获得抗性提升。仅在损失至少 2 点生命且未着火时可用。 | 8 秒 | 模组自身逻辑 |
+| 尸鱼（`corpse_fish`） | 近战攻击。 | — | — | — |
+| 尸蝇（`corpse_fly`） | 近战攻击；使腐烂僵尸生蝇。与模组中不同，你的身体会存活下来。 | — | — | — |
+| 黑暗漩涡（`dark_vortex`） | 发射一枚致盲弹射物，即模组自身的远程攻击。 | — | — | — |
+| 腐烂僵尸（`decaying_zombie`） | 近战攻击，造成饥饿和腐臭气味。 | — | — | — |
+| 腐烂僵尸（`decaying_zombie_not_despawn`） | 近战攻击，造成饥饿和腐臭气味。 | — | — | — |
+| 衰朽骷髅（`decrepit_skeleton`） | 近战攻击。 | — | — | — |
+| 钻石白蚁（`diamond_termite`） | 近战攻击。 | — | — | — |
+| 恐惧猎犬首领（`dire_hound_leader`） | 近战攻击，使目标骨折。 | 呼唤最多两只恐惧猎犬并获得抗性提升。仅在损失至少 20 点生命后可用。 | 7 秒 | 模组自身逻辑 |
+| 门板骑士（`door_knight`） | 近战攻击。 | 用门格挡：获得一秒强力抗性提升。需要至少 5 点生命，且未着火、不在岩浆块上。 | 1 秒 | 模组自身逻辑 |
+| 门板骑士（`door_knight_not_despawn`） | 近战攻击。 | 用门格挡：获得一秒强力抗性提升。需要至少 5 点生命，且未着火、不在岩浆块上。 | 1 秒 | 模组自身逻辑 |
+| 恐惧猎犬（`dread_hound`） | 近战攻击；攻击亡灵使此身体获得力量。 | — | — | — |
+| 恐惧猎犬（`dread_hound_not_despawn`） | 近战攻击；攻击亡灵使此身体获得力量。 | — | — | — |
+| 堕落混沌骑士（`fallen_chaos_knight`） | 近战攻击，给玩家打上诅咒印记。 | — | — | — |
+| 邪马（`felsteed`） | 近战攻击。 | — | — | — |
+| 火光（`firelight`） | 近战攻击，点燃目标。 | — | — | — |
+| 火光（`firelight_not_despawn`） | 近战攻击，点燃目标。 | — | — | — |
+| 贪食鱼（`glutton_fish`） | 近战攻击，使目标骨折。 | — | — | — |
+| 炼狱之灵（`infernal_spirit`） | 近战攻击，施加炼狱之火。 | — | — | — |
+| 坎卜斯（`krampus`） | 近战攻击，有时缴械玩家。 | 寒冰之怒：持续 40 秒的暴风雪，伤害并冻寒 3.75 格内的一切。仅在生命值不高于 60%、未着火，且距上次暴风雪后受击五次时可用。 | 40 秒 | 模组自身逻辑 |
+| 坎卜斯的爪牙（`krampus_henchman`） | 近战攻击，有时缴械玩家。 | — | — | — |
+| 噬命者（`lifestealer`） | 近战攻击，施加生命窃取并现出真身：你仍然控制着它。 | — | — | — |
+| 噬命者（`lifestealer_true_form`） | 近战攻击，施加生命窃取。 | 黑暗飞溅：蓄力 2.5 秒，然后对 5.5 格内造成 10 点伤害，施加生命窃取并回复 10 点。仅在损失至少 30 点生命且生命值高于 15 时可用。 | 15.5 秒 | 模组自身逻辑 |
+| 南瓜头领主（`lord_pumpkinhead`） | 近战攻击，给目标施加领主的诅咒之一。 | 投下南瓜炸弹或召唤南瓜仆从，然后传送 10 格。需要超过 40 点生命。 | 7 秒 | 模组自身逻辑 |
+| 南瓜头领主（`lord_pumpkinhead_head`） | 发射南瓜手枪：造成重创，并在命中处周围施加炼狱之火。 | 传送 13 格，有时留下一枚南瓜炸弹。需要至少 30 点生命。 | 2 秒 | 模组自身逻辑 |
+| 南瓜头领主（`lord_pumpkinhead_withouta_horse`） | 发射南瓜手枪：造成重创，并在命中处周围施加炼狱之火。 | 投下南瓜炸弹或召唤南瓜仆从，然后传送 10 格。仅在生命值高于 20 且损失超过 10 点后可用。 | 6 秒 | 模组自身逻辑 |
+| 无头领主（`lord_the_headless`） | 近战攻击，给目标施加领主的诅咒之一。 | — | — | — |
+| 领主的邪马（`lords_felsteed`） | 近战攻击，短暂击晕目标。 | — | — | — |
+| 尸蛆（`maggot`） | 近战攻击。 | — | — | — |
+| 传教士（`missionary_raider`） | 发射黑暗充能，在目标脚下召出利齿。 | 第一次按下：传送 8 格，3 秒后唤起亡灵帮手（每 15 秒）。在该时间内第二次按下：在身体周围发动击晕打击，造成 9 点伤害（每 25 秒）。仅在损失至少 10 点生命后可用。 | 1 秒 | 模组自身逻辑 |
+| 传教士（`missioner`） | 发射黑暗充能，在目标脚下召出利齿。 | 第一次按下：传送 8 格，3 秒后唤起亡灵帮手（每 15 秒）。在该时间内第二次按下：在身体周围发动击晕打击，造成 9 点伤害（每 25 秒）。仅在损失至少 10 点生命后可用。 | 1 秒 | 模组自身逻辑 |
+| 蜘蛛之母（`mother_spider`） | 近战攻击，使目标中毒并用茧裹住。 | 呼唤最多两只小蜘蛛并获得抗性提升。仅在受伤时可用。 | 5 秒 | 模组自身逻辑 |
+| 南瓜先生（`mr_pumpkin`） | 近战攻击。 | — | — | — |
+| 南瓜夫人（`mrs_pumpkin`） | 发射爆炸南瓜弹，即模组自身的远程攻击。 | — | — | — |
+| 梦魇潜行者（`nightmare_stalker`） | 近战攻击，施加恐惧凝视。 | — | — | — |
+| 幻影苦力怕（`phantom_creeper`） | 像普通苦力怕一样点燃引信，再次按下熄灭；爆炸会摧毁身体。 | 分裂为两个幻影复制体：你进入其中一个，另一个作为你的盟友持续 30 秒。 | 1 秒 | 模组自身逻辑 |
+| 南瓜重拳手（`pumpkin_bruiser`） | 近战攻击，施加炼狱之火。 | — | — | — |
+| 南瓜笨蛋（`pumpkin_dunce`） | 近战攻击。 | — | — | — |
+| 南瓜之灵（`pumpkin_spirit`） | 近战攻击。 | — | — | — |
+| 南瓜头（`pumpkinhead`） | 发射爆炸南瓜弹，即模组自身的远程攻击。 | 朝随机方向传送约 8 格（90% 几率）。需要至少 30 点生命。 | 1 秒 | 模组自身逻辑 |
+| 不安之灵（`restless_spirit`） | 近战攻击，使目标缓慢。 | — | — | — |
+| 猩红迫害者（`scarlet_persecutor`） | 近战攻击。 | — | — | — |
+| 灼烧之灵（`seared_spirit`） | 近战攻击，点燃目标。 | — | — | — |
+| 灼烧之灵（`seared_spirit_not_despawn`） | 近战攻击，点燃目标。 | — | — | — |
+| 南瓜老爷（`senor_pumpkin`） | 近战攻击。 | — | — | — |
+| 连体骷髅（`siamese_skeletons`） | 近战攻击。 | — | — | — |
+| 连体骷髅（左）（`siamese_skeletonsleft`） | 近战攻击。 | — | — | — |
+| 连体骷髅（右）（`siamese_skeletonsright`） | 近战攻击。 | — | — | — |
+| 南瓜头爵士（`sir_pumpkinhead`） | 近战攻击，施加灵魂分层。 | 召唤两只南瓜先生，获得抗性提升并传送 8 格。着火时不可用。 | 10 秒 | 模组自身逻辑 |
+| 南瓜头爵士（`sir_pumpkinhead_without_horse`） | 发射爆炸南瓜弹，即模组自身的远程攻击。 | 召唤南瓜先生，获得抗性提升并传送 8 格。仅在损失超过 5 点生命且未着火时可用。 | 10 秒 | 模组自身逻辑 |
+| 无头爵士（`sir_the_headless`） | 近战攻击，施加灵魂分层。 | — | — | — |
+| 骷髅爆破手（`skeleton_demoman`） | 近战攻击。 | 点燃炸弹：约 3 秒后爆炸，通常连此身体一起炸死。仅在生命值不高于 15 时可用。 | 4 秒 | 模组自身逻辑 |
+| 骷髅打击者（`skeleton_thrasher`） | 近战攻击，短暂击晕目标。 | 用盾牌格挡：获得一秒强力抗性提升。需要至少 5 点生命，且未着火、不在岩浆块上。 | 1 秒 | 模组自身逻辑 |
+| 骷髅打击者（`skeleton_thrasher_not_despawn`） | 近战攻击，短暂击晕目标。 | 用盾牌格挡：获得一秒强力抗性提升。需要至少 5 点生命，且未着火、不在岩浆块上。 | 1 秒 | 模组自身逻辑 |
+| 灵魂向导（`spirit_guide`） | 近战攻击，施加魔力枯竭和饥饿。 | 召唤最多两个灵魂助手并获得抗性提升。仅在损失至少 2 点生命且未着火时可用。 | 13 秒 | 模组自身逻辑 |
+| 混沌之灵（`spiritof_chaos`） | 近战攻击。 | — | — | — |
+| 至高唤骨者（`supreme_bonescaller`） | 发射一支魔法箭，即模组自身的远程攻击。 | 唤起最多两只骨小鬼并获得抗性提升。仅在损失至少 5 点生命且未着火时可用。 | 12 秒 | 模组自身逻辑 |
+| 至高唤骨者（`supreme_bonescaller_not_despawn`） | 发射一支魔法箭，即模组自身的远程攻击。 | 唤起最多两只骨小鬼并获得抗性提升。仅在损失至少 5 点生命且未着火时可用。 | 12 秒 | 模组自身逻辑 |
+| 至高唤骨者（`supreme_bonescaller_stage_2`） | 发射一支魔法箭，即模组自身的远程攻击。 | 唤起最多三只骨小鬼，获得抗性提升和力量。仅在损失超过 5 点生命且未着火时可用。 | 13 秒 | 模组自身逻辑 |
+| 虫群者（`swarmer`） | 近战攻击，造成饥饿和腐臭气味。 | 放出一只尸蝇（80% 几率）。着火时不可用。 | 4 秒 | 模组自身逻辑 |
+| 棘壳蟹（`thornshell_crab`） | 近战攻击。 | — | — | — |
+| 僵尸重拳手（`zombie_bruiser`） | 近战攻击，短暂击晕目标。 | — | — | — |
+| 僵尸小丑（`zombie_clown`） | 近战攻击，使目标中毒醉。 | 砸碎兴奋剂：此身体和 3.5 格内的所有怪物获得 20 秒兴奋。仅在损失至少 10 点生命且未着火时可用。 | 20 秒 | 模组自身逻辑 |
+| 僵尸小丑（`zombie_clown_not_despawn`） | 近战攻击，使目标中毒醉。 | 砸碎兴奋剂：此身体和 3.5 格内的所有怪物获得 20 秒兴奋。仅在损失至少 10 点生命且未着火时可用。 | 20 秒 | 模组自身逻辑 |
+| 僵尸渔夫（`zombie_fisherman`） | 近战攻击；玩家会沾上腐臭气味。 | — | — | — |
+| 僵尸伐木工（`zombie_lumberjack`） | 近战攻击，可破除举起的盾牌。 | — | — | — |
+
+## 特性、物品栏与食物
+
+| 特性 | 生物 |
+| --- | --- |
+| 不会溺水 | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| 免疫火焰 | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| 水下视物 | `corpse_fish`, `glutton_fish` |
+| 夜视 | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| 可持有一件物品 | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| 属于僵尸分组 | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| 属于骷髅分组 | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| 用生肉恢复生命 | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| 用植物类食物恢复生命 | `diamond_termite` |
+| 用生鱼恢复生命 | `thornshell_crab` |
+
+## 限制
+
+- 表中的每项能力都在安装该模组的情况下运行过自动化测试；动画和外观未经肉眼检查。
+- 当模组将生物转为下一形态（失去坐骑、第二阶段、僵尸变出骷髅）时，你会留在新的身体中。
+- 移动和特性是为移植版选定的近似处理，并非生物 AI 的复制。
+- 数据针对 1.7.x 的 id；比 1.19.2 版 jar 更新的生物是根据 wiki 和翻译文件描述的。已公布的 2.0 重写版可能会更改 id。

@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Mod-id `born_in_chaos_v1`. Optioneel; zie [versies en links](supported.mdx). Wezens worden met hun registry-id getoond.
+
+## Bezit
+
+| Groep | Wezens |
+| --- | --- |
+| Meteen te bezitten (zielloos) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Te bezitten na het verwijderen van de ziel | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| Niet te bezitten of te vangen | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+Een ziel wordt verwijderd met een [Leeg zielenvat](../vessels.mdx) of `/requiem soul remove`. Mobs die niet vermeld en niet geblokkeerd zijn, kunnen daarna ook worden bezeten, met standaardgedrag.
+
+## Beweging
+
+| Beweging | Wezens |
+| --- | --- |
+| vliegt altijd | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| kan vliegen | `corpse_fly`, `bloody_gadfly` |
+| waterwezen, spartelt op land | `corpse_fish`, `glutton_fish` |
+| zwemt | `thornshell_crab` |
+| beklimt muren | `baby_spider` |
+| zwaar (meer traagheid) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## Vaardigheden
+
+Beide toetsen werken terwijl je het wezen bezit. Wezens met een streepje hebben geen eigen vaardigheid. Een datapack kan elk hiervan wijzigen of uitschakelen ([datapackvaardigheden](../datapacks/possession-abilities.mdx)).
+
+**Status:** de toetsen voeren de eigen mechanieken van de mod uit, met de bijbehorende voorwaarden (leeftijd, gezondheid, tijdstip, voorwerp in de hand, afstand tot het doelwit); als niet aan een voorwaarde is voldaan, verschijnt er een hint op het scherm. Een wezen zonder zo'n mechaniek in de mod heeft geen eigen vaardigheid. Gecontroleerd met geautomatiseerde servertests; in het spel is alleen de drakenadem handmatig bevestigd. De vaardigheidstoets deelt de rechtermuisknop: daarvoor is een lege hoofdhand nodig en geen blok onder het dradenkruis, of wijs hem in Besturing aan een andere toets toe.
+
+**Geen eigen vaardigheid:** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack.
+
+| Wezen | Aanvalstoets | Vaardigheidstoets | Afkoeltijd | Hoe het gemaakt is |
+| --- | --- | --- | --- | --- |
+| Baby Skeleton (`baby_skeleton`) | Nabije aanval. | — | — | — |
+| Baby Spider (`baby_spider`) | Nabije aanval die het doelwit vergiftigt op moeilijkheidsgraad Moeilijk. | De eigen sprong van de spin op een doelwit op 2 tot 4 blokken, vanaf de grond. | 1 s | eigen logica van de mod |
+| Barrel Zombie (`barrel_zombie`) | Nabije aanval. | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | Nabije aanval; dieren en spelers krijgen myiasis en dit lichaam herstelt. | — | — | — |
+| Bone Imp (`bone_imp`) | Nabije aanval. | — | — | — |
+| Bonescaller (`bonescaller`) | Vuurt een magische pijl af, de eigen afstandsaanval van de mod. | Roept tot twee babyskeletten op en krijgt Weerstand. Alleen na minstens 2 gezondheid verlies en niet terwijl het brandt. | 8 s | eigen logica van de mod |
+| Bonescaller (`bonescaller_not_despawn`) | Vuurt een magische pijl af, de eigen afstandsaanval van de mod. | Roept tot twee babyskeletten op en krijgt Weerstand. Alleen na minstens 2 gezondheid verlies en niet terwijl het brandt. | 8 s | eigen logica van de mod |
+| Corpse Fish (`corpse_fish`) | Nabije aanval. | — | — | — |
+| Corpse Fly (`corpse_fly`) | Nabije aanval; besmet rottende zombies met vliegen. Je lichaam overleeft, anders dan in de mod. | — | — | — |
+| Dark Vortex (`dark_vortex`) | Vuurt een verblindend projectiel af, de eigen afstandsaanval van de mod. | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | Nabije aanval die honger en een rottende geur veroorzaakt. | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | Nabije aanval die honger en een rottende geur veroorzaakt. | — | — | — |
+| Decrepit Skeleton (`decrepit_skeleton`) | Nabije aanval. | — | — | — |
+| Diamond Termite (`diamond_termite`) | Nabije aanval. | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | Nabije aanval die de botten van het doelwit breekt. | Roept tot twee vreeshonden op en krijgt Weerstand. Alleen na minstens 20 gezondheid verlies. | 7 s | eigen logica van de mod |
+| Door Knight (`door_knight`) | Nabije aanval. | Blokkeert met de deur: sterke Weerstand gedurende één seconde. Vereist minstens 5 gezondheid, niet in brand en niet op magma. | 1 s | eigen logica van de mod |
+| Door Knight (`door_knight_not_despawn`) | Nabije aanval. | Blokkeert met de deur: sterke Weerstand gedurende één seconde. Vereist minstens 5 gezondheid, niet in brand en niet op magma. | 1 s | eigen logica van de mod |
+| Dread Hound (`dread_hound`) | Nabije aanval; ondoden raken geeft dit lichaam Kracht. | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | Nabije aanval; ondoden raken geeft dit lichaam Kracht. | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | Nabije aanval die spelers een vervloekt merk geeft. | — | — | — |
+| Felsteed (`felsteed`) | Nabije aanval. | — | — | — |
+| Firelight (`firelight`) | Nabije aanval die het doelwit in brand zet. | — | — | — |
+| Firelight (`firelight_not_despawn`) | Nabije aanval die het doelwit in brand zet. | — | — | — |
+| Glutton Fish (`glutton_fish`) | Nabije aanval die de botten van het doelwit breekt. | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | Nabije aanval die Infernale Vlam toebrengt. | — | — | — |
+| Krampus (`krampus`) | Nabije aanval die spelers soms ontwapent. | IJswoede: een sneeuwstorm van 40 seconden die alles binnen 3,75 blokken beschadigt en verkilt. Alleen bij 60% gezondheid of minder, niet in brand, en na vijf klappen sinds de vorige storm. | 40 s | eigen logica van de mod |
+| Krampus Henchman (`krampus_henchman`) | Nabije aanval die spelers soms ontwapent. | — | — | — |
+| Lifestealer (`lifestealer`) | Nabije aanval die Levensroof toebrengt en de ware vorm onthult: jij houdt de controle. | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | Nabije aanval die Levensroof toebrengt. | Duistere golf: laadt 2,5 seconden op, doet dan 10 schade binnen 5,5 blokken, brengt Levensroof toe en geneest 10. Alleen na minstens 30 gezondheid verlies en boven 15 gezondheid. | 15,5 s | eigen logica van de mod |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | Nabije aanval die een van de vloeken van de heer op het doelwit legt. | Laat een pompoenbom vallen of roept pompoendienaren op en teleporteert dan 10 blokken. Vereist meer dan 40 gezondheid. | 7 s | eigen logica van de mod |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Vuurt het pompoenpistool af: zware schade en Infernale Vlam rond de treffer. | Teleporteert 13 blokken en laat soms een pompoenbom achter. Vereist minstens 30 gezondheid. | 2 s | eigen logica van de mod |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Vuurt het pompoenpistool af: zware schade en Infernale Vlam rond de treffer. | Laat een pompoenbom vallen of roept pompoendienaren op en teleporteert dan 10 blokken. Alleen boven 20 gezondheid en na meer dan 10 verlies. | 6 s | eigen logica van de mod |
+| Lord The Headless (`lord_the_headless`) | Nabije aanval die een van de vloeken van de heer op het doelwit legt. | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | Nabije aanval die het doelwit kort verdooft. | — | — | — |
+| Corpse Maggot (`maggot`) | Nabije aanval. | — | — | — |
+| Missionary (`missionary_raider`) | Vuurt een duistere lading af die kaken onder het doelwit oproept. | Eerste druk: teleporteert 8 blokken en roept 3 seconden later ondode helpers op (elke 15 s). Tweede druk binnen die tijd: een verdovende slag rond het lichaam, 9 schade (elke 25 s). Alleen na minstens 10 gezondheid verlies. | 1 s | eigen logica van de mod |
+| Missionary (`missioner`) | Vuurt een duistere lading af die kaken onder het doelwit oproept. | Eerste druk: teleporteert 8 blokken en roept 3 seconden later ondode helpers op (elke 15 s). Tweede druk binnen die tijd: een verdovende slag rond het lichaam, 9 schade (elke 25 s). Alleen na minstens 10 gezondheid verlies. | 1 s | eigen logica van de mod |
+| Spiders Mother (`mother_spider`) | Nabije aanval die het doelwit vergiftigt en in een cocon wikkelt. | Roept tot twee babyspinnen op en krijgt Weerstand. Alleen wanneer gewond. | 5 s | eigen logica van de mod |
+| Mr. Pumpkin (`mr_pumpkin`) | Nabije aanval. | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | Vuurt een exploderende pompoenlading af, de eigen afstandsaanval van de mod. | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | Nabije aanval die Blik van Angst toebrengt. | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | Steekt de lont aan zoals een gewone creeper, een tweede druk dooft hem; de explosie vernietigt het lichaam. | Splitst in twee spookkopieën: jij gaat in de ene, de andere is 30 seconden je bondgenoot. | 1 s | eigen logica van de mod |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | Nabije aanval die Infernale Vlam toebrengt. | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | Nabije aanval. | — | — | — |
+| Pumpkin Spirit (`pumpkin_spirit`) | Nabije aanval. | — | — | — |
+| Pumpkinhead (`pumpkinhead`) | Vuurt een exploderende pompoenlading af, de eigen afstandsaanval van de mod. | Teleporteert ongeveer 8 blokken in een willekeurige richting (90% kans). Vereist minstens 30 gezondheid. | 1 s | eigen logica van de mod |
+| Restless Spirit (`restless_spirit`) | Nabije aanval die het doelwit vertraagt. | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | Nabije aanval. | — | — | — |
+| Seared Spirit (`seared_spirit`) | Nabije aanval die het doelwit in brand zet. | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | Nabije aanval die het doelwit in brand zet. | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | Nabije aanval. | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | Nabije aanval. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsleft`) | Nabije aanval. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | Nabije aanval. | — | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | Nabije aanval die Zielgelaagdheid toebrengt. | Roept twee Mr. Pumpkins op, krijgt Weerstand en teleporteert 8 blokken. Niet terwijl het brandt. | 10 s | eigen logica van de mod |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Vuurt een exploderende pompoenlading af, de eigen afstandsaanval van de mod. | Roept Mr. Pumpkin op, krijgt Weerstand en teleporteert 8 blokken. Alleen na meer dan 5 gezondheid verlies en niet terwijl het brandt. | 10 s | eigen logica van de mod |
+| Sir The Headless (`sir_the_headless`) | Nabije aanval die Zielgelaagdheid toebrengt. | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | Nabije aanval. | Steekt de bom aan: die explodeert na ongeveer 3 seconden en doodt meestal ook dit lichaam. Alleen bij 15 gezondheid of minder. | 4 s | eigen logica van de mod |
+| Skeleton Thrasher (`skeleton_thrasher`) | Nabije aanval die het doelwit kort verdooft. | Blokkeert met het schild: sterke Weerstand gedurende één seconde. Vereist minstens 5 gezondheid, niet in brand en niet op magma. | 1 s | eigen logica van de mod |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Nabije aanval die het doelwit kort verdooft. | Blokkeert met het schild: sterke Weerstand gedurende één seconde. Vereist minstens 5 gezondheid, niet in brand en niet op magma. | 1 s | eigen logica van de mod |
+| Spirit Guide (`spirit_guide`) | Nabije aanval die Magie-uitputting en honger toebrengt. | Roept tot twee geestenassistenten op en krijgt Weerstand. Alleen na minstens 2 gezondheid verlies en niet terwijl het brandt. | 13 s | eigen logica van de mod |
+| Spirit of Chaos (`spiritof_chaos`) | Nabije aanval. | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | Vuurt een magische pijl af, de eigen afstandsaanval van de mod. | Roept tot twee botimps op en krijgt Weerstand. Alleen na minstens 5 gezondheid verlies en niet terwijl het brandt. | 12 s | eigen logica van de mod |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Vuurt een magische pijl af, de eigen afstandsaanval van de mod. | Roept tot twee botimps op en krijgt Weerstand. Alleen na minstens 5 gezondheid verlies en niet terwijl het brandt. | 12 s | eigen logica van de mod |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Vuurt een magische pijl af, de eigen afstandsaanval van de mod. | Roept tot drie botimps op, krijgt Weerstand en Kracht. Alleen na meer dan 5 gezondheid verlies en niet terwijl het brandt. | 13 s | eigen logica van de mod |
+| Swarmer (`swarmer`) | Nabije aanval die honger en een rottende geur veroorzaakt. | Laat een lijkvlieg los (80% kans). Niet terwijl het brandt. | 4 s | eigen logica van de mod |
+| Thornshell Crab (`thornshell_crab`) | Nabije aanval. | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | Nabije aanval die het doelwit kort verdooft. | — | — | — |
+| Zombie Clown (`zombie_clown`) | Nabije aanval die het doelwit bedwelmt. | Slaat een stimulans kapot: dit lichaam en alle monsters binnen 3,5 blokken krijgen 20 seconden Stimulatie. Alleen na minstens 10 gezondheid verlies en niet terwijl het brandt. | 20 s | eigen logica van de mod |
+| Zombie Clown (`zombie_clown_not_despawn`) | Nabije aanval die het doelwit bedwelmt. | Slaat een stimulans kapot: dit lichaam en alle monsters binnen 3,5 blokken krijgen 20 seconden Stimulatie. Alleen na minstens 10 gezondheid verlies en niet terwijl het brandt. | 20 s | eigen logica van de mod |
+| Zombie Fisherman (`zombie_fisherman`) | Nabije aanval; spelers krijgen een rottende geur. | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | Nabije aanval die een geheven schild breekt. | — | — | — |
+
+## Eigenschappen, inventaris en voedsel
+
+| Eigenschap | Wezens |
+| --- | --- |
+| Verdrinkt niet | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Vuurbestendig | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| Ziet onder water | `corpse_fish`, `glutton_fish` |
+| Nachtzicht | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Houdt één voorwerp vast | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| In de zombiegroep | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| In de skeletgroep | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| Herstelt met rauw vlees | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| Herstelt met plantaardig voedsel | `diamond_termite` |
+| Herstelt met rauwe vis | `thornshell_crab` |
+
+## Beperkingen
+
+- Elke vaardigheid in de tabel is uitgevoerd in geautomatiseerde tests met de mod geïnstalleerd; animaties en uiterlijk zijn niet met het oog gecontroleerd.
+- Wanneer de mod de mob in zijn volgende vorm verandert (paard verloren, tweede fase, skelet uit een zombie), blijf je in het nieuwe lichaam.
+- Beweging en eigenschappen zijn benaderingen die voor de port zijn gekozen, geen kopieën van de AI van de mob.
+- De data richt zich op de id's van 1.7.x; mobs die nieuwer zijn dan de 1.19.2-jar zijn beschreven aan de hand van een wiki en vertaalbestanden. De aangekondigde herschrijving 2.0 kan id's veranderen.

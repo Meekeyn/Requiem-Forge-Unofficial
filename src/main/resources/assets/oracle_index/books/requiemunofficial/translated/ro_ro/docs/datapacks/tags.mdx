@@ -28,6 +28,7 @@ Fișierele de etichete se pun în `data/<namespace>/tags/entity_type/...`, `tags
 | `possession/soulless` | Mobi fără suflet (zombi, schelete, golemi, phantomi, zoglini). Gazde întotdeauna valide. |
 | `possession/possessables` | Gazde intenționate (aproximativ 150 de intrări). **Nu** blochează posedarea niciunui mob fără suflet; vezi [Posedare](../possession.mdx). |
 | `possession/possession_blacklist` | Nu pot fi posedate niciodată: `bosses`, `ghosts`, Funerarul. Verificată prima. |
+| `possession/possessable_bosses` | Excepții de la ambele liste negre: bosșii modurilor compatibile. Elimină o intrare cu lista `"remove"` a loader-ului pentru a interzice din nou un boss. |
 | `possession/frictionless_hosts` | Pot fi părăsite oricând fără Emancipare (golemi, mobi imobili). |
 
 ### Comportament
@@ -37,7 +38,7 @@ Fișierele de etichete se pun în `data/<namespace>/tags/entity_type/...`, `tags
 | `behavior/immovable` | Nu se pot mișca normal (shulker, golemul de piatră din Biomes Makeover). |
 | `behavior/regular_eaters` | Folosesc o bară de foame normală (oameni, piglini). |
 | `behavior/arrow_generators` | Arcurile și arbaletele nu consumă muniție (implicit: schelete umanoide, golemul de piatră). |
-| `behavior/regular_sleepers` | Pot dormi când sunt posedate. |
+| `behavior/regular_sleepers` | Pot dormi când sunt posedate. Încă necitită de această portare. |
 
 ### Inventar
 
@@ -51,7 +52,20 @@ Fișierele de etichete se pun în `data/<namespace>/tags/entity_type/...`, `tags
 
 ### Vedere
 
-`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (vedere pe timp de noapte), `vision/hemeralopes` (orbire de noapte).
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (vedere pe timp de noapte), `vision/hemeralopes` (orbire de noapte; încă necitită de această portare).
+
+### Trăsături și vedere sub apă
+
+Acestea patru sunt citite de mod doar sub `requiemunofficial:`.
+
+| Etichetă (`requiemunofficial:`) | Efect asupra unui corp posedat |
+| --- | --- |
+| `traits/water_breathing` | Corpul nu se îneacă. |
+| `traits/fire_immune` | Corpul și jucătorul primesc Rezistență la foc. |
+| `traits/water_hurt` | Apa rănește corpul, ca pe blaze. |
+| `vision/underwater` | Jucătorul vede clar sub apă (respirație sub apă și puterea conductului). |
+
+Fișierele se pun în `data/requiemunofficial/tags/entity_type/`.
 
 ### Transformare
 
@@ -70,6 +84,8 @@ Fișierele de etichete se pun în `data/<namespace>/tags/entity_type/...`, `tags
 ### Grupuri
 
 Grupuri reutilizabile: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, și grupurile Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Acestea alimentează regulile de dietă și de vindecare.
+
+Grupurile de dietă `modded_carnivores`, `modded_herbivores` și `modded_fish_eaters` (spațiul de nume `requiemunofficial`) permit mobilor [modurilor compatibile](../mods/supported.mdx) să se vindece cu carne crudă, plante și pește crud.
 
 ## Etichete de bloc
 

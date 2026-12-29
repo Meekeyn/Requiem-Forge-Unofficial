@@ -6,40 +6,114 @@ related_items: []
 
 # Alex's Mobs
 
+> [!IMPORTANT]
+> Versionen und Links: [Unterstützte Mods](supported.mdx). Der Zweig Forge 1.20.1 wird mit Alex's Mobs 1.22.9 und Citadel 2.6.3 entwickelt. Unter NeoForge 1.21.1 gibt es nur inoffizielle Ports und Forks, und **keiner wurde im Spiel** mit Requiem getestet. Ein Port mit umbenannten Methoden behält die Effekte, verliert aber stillschweigend die Animationen; ein Port mit anderer Mod-ID bekommt nichts.
+
 Mod-ID `alexsmobs`. Die Einträge gelten nur, wenn diese Mod installiert ist.
 
 Kreaturen mit Daten: **101**.
 
-## Fähigkeiten (aus dem Code)
+## Fähigkeiten
 
-Alex's Mobs wird nur über die Registry-ID erkannt, ohne Compile-Abhängigkeit. Animationsaufrufe nutzen Reflection und schlagen stillschweigend fehl, wenn Namen abweichen. Effekte der **Angriffstaste**:
+Beide Tasten wirken, während du die Kreatur besitzt. Kreaturen mit einem Strich haben keine eigene Fähigkeit. Ein Datenpaket kann jede davon ändern oder deaktivieren ([Datenpaket-Fähigkeiten](../datapacks/possession-abilities.mdx)).
 
-| Gruppe | Kreaturen | Wirkung |
-| --- | --- | --- |
-| Feuerbälle | `sunbird`, `straddler` | Kleiner Feuerball (sunbird) oder großer Feuerball (straddler), auch ohne Ziel nach vorn (Reichweite 15, Abklingzeit 24) |
-| Windstoß | `guster` | Rückstoß, Verlangsamung 50 Ticks, 4 Schaden; ohne Ziel ein Windstoß nach vorn in einem Radius von 6 Blöcken |
-| Tritt | `kangaroo` | Tritt oder Schlag, Rückstoß und Anheben, 3 Schaden |
-| Teleportierende Angreifer | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | Teleportiert etwa 1,8 Blöcke hinter das Ziel, dann 3 Schaden |
-| Gift | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | Vergiftung 100 Ticks (Klapperschlange stärker) |
-| Verlangsamende Greifer | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | Zieht das Ziel zu dir heran, Verlangsamung 60 Ticks (stark) |
-| Kalt und dunkel | `froststalker`, `skreecher` | Verlangsamung plus Erfrieren (froststalker), Dunkelheit plus Verlangsamung (skreecher) |
-| Status | `skunk` Blindheit und Übelkeit; `soul_vulture` Wither; `crimson_mosquito` Schwäche und heilt dich um 2 |  |
-| Wale | `cachalot_whale`, `orca` | Rückstoß und nach unten drücken |
-| Stürmer | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | Rennen in das Ziel hinein |
-| Schwere Schläger | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | Stärkerer Rückstoß und Anheben (rhinoceros, elephant, void_worm am stärksten) |
+**Status:** Die Tasten führen die eigenen Mechaniken der Mod mit deren Bedingungen aus (Alter, Gesundheit, Tageszeit, Gegenstand in der Hand, Entfernung zum Ziel); ist eine Bedingung nicht erfüllt, erscheint ein Hinweis auf dem Bildschirm. Eine Kreatur ohne solche Mechanik in der Mod hat keine eigene Fähigkeit. Geprüft durch automatisierte Servertests; im Spiel wurde nur der Drachenatem von Hand bestätigt. Die Fähigkeitstaste teilt sich die rechte Maustaste: Sie braucht eine leere Haupthand und keinen Block unter dem Fadenkreuz, oder du belegst sie in der Steuerung auf eine andere Taste.
 
-**Fähigkeitstaste:**
+**Keine eigene Fähigkeit:** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad.
 
-| Kreatur | Aktion | Abklingzeit |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | Teleportiert bis zu 32 Blöcke nach vorn | 40 |
-| `guster` | Windstoß nach vorn | 30 |
-| `kangaroo` | Sprung (1,2 nach vorn, 0,7 nach oben) | 30 |
-| `roadrunner`, `gazelle` | Weitsprung (1,8 nach vorn, 0,25 nach oben) | 40 |
-
-**Passive Regeln:** Die feuerfeste und wasserempfindliche Gruppe (`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`) erhält Feuerresistenz, schwimmt in Lava und nimmt Wasserschaden. Wasseratmer (`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`) atmen Wasser. Nachtsichtig: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. Sprungkraft: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
-
-Heilnahrung (Daten): Pflanzenfresser essen Pflanzen, Fleischfresser rohes Fleisch, Fischfresser rohen Fisch.
+| Kreatur | Angriffstaste | Fähigkeitstaste | Abklingzeit | Umsetzung |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | Öffnet die Kiefer und schnappt zu; das Ziel muss sehr nah sein. | — | — | — |
+| Anaconda (`anaconda`) | Gewöhnlicher Nahkampfangriff. | Umschlingt ein Ziel neben sich und würgt es; zum Loslassen schleichen. Nicht bei sehr breiten Zielen. | 1 s | Logik der Mod |
+| Anteater (`anteater`) | Schlitzt mit den Klauen und stößt das Ziel zur Seite. | Leckt eine nahe Blattschneiderameise auf und heilt; bis zu drei hintereinander. | 2 s | Logik der Mod |
+| Bald Eagle (`bald_eagle`) | Gewöhnlicher Nahkampfangriff. | Stürzt im Flug herab: trifft das Ziel oder trägt kleine Beute fort; zum Fallenlassen erneut drücken. | 3 s | Logik der Mod |
+| Banana Slug (`banana_slug`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Bison (`bison`) | Rammt das Ziel und schleudert es zurück. | Scharrt mit den Hufen, stürmt dann los und wirft das Ziel hoch. Erwachsene an Land, Ziel mindestens 5 Blöcke entfernt. | 2 s | Logik der Mod |
+| Blobfish (`blobfish`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Blue Jay (`blue_jay`) | Gewöhnlicher Nahkampfangriff. | Singt und hebt Monster in der Umgebung hervor. Braucht Samen in der Hand oder in der Nähe liegend. | 2 s | Logik der Mod |
+| Bone Serpent (`bone_serpent`) | Gewöhnlicher Nahkampfangriff. | Springt aus Lava oder Wasser auf das Ziel. | 4 s | Logik der Mod |
+| Bunfungus (`bunfungus`) | Schmettert oder rammt mit dem Bauch das Ziel und Monster in der Nähe. | Springt vom Boden aus auf ein mindestens 5 Blöcke entferntes Ziel und trifft es in der Luft. | 0.5 s | Logik der Mod |
+| Cachalot Whale (`cachalot_whale`) | Gewöhnlicher Nahkampfangriff. | Rammt das Ziel, dem du zugewandt bist, und packt einen Riesenkalmar. Beide müssen im Wasser sein. | 5 s | Logik der Mod |
+| Caiman (`caiman`) | Beißt, schüttelt und zieht das Ziel. | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | Kratzt und stößt das Ziel zurück. | Wirft einen Stein auf das Ziel oder einen uralten Pfeil, falls es einen hat. | 1 s | Logik der Mod |
+| Catfish (`catfish`) | Gewöhnlicher Nahkampfangriff. | Verschluckt einen kleinen Mob, wenn er selbst groß ist, oder Gegenstände, wenn er kleiner ist, und spuckt sie später aus. Verschluckt nur im Wasser. | 3 s | Logik der Mod |
+| Cave Centipede (`centipede_head`) | Beißt das Ziel und vergiftet es stark. | — | — | — |
+| Cockroach (`cockroach`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Comb Jelly (`comb_jelly`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Cosmaw (`cosmaw`) | Beißt das Ziel. | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | Saugt Blut vom Ziel und speichert bis zu vier Tropfen. | Spuckt einen Tropfen gespeicherten Blutes auf das Ziel. Braucht Blut aus seinem Angriff. | 1 s | Logik der Mod |
+| Crocodile (`crocodile`) | Schnellt mit den Kiefern vor und hält Beute fest, die schmaler ist als es selbst. | Todesrolle: reißt an Beute, die schon in den Kiefern steckt. Nur im Wasser. | 2 s | Logik der Mod |
+| Crow (`crow`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Dropbear (`dropbear`) | Beißt das Ziel oder schlägt danach; ein Fall von mehr als 3 Blöcken erschüttert beim Landen alle ringsum. | — | — | — |
+| Elephant (`elephant`) | Schleudert das Ziel mit dem Rüssel oder zertrampelt es. | Stürmt auf das Ziel zu und trifft alle im Weg. Nur Erwachsene mit Stoßzähnen. | 20 s | Logik der Mod |
+| Emu (`emu`) | Kratzt das Ziel zweimal. | — | — | — |
+| Endergrade (`endergrade`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Enderiophage (`enderiophage`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Farseer (`farseer`) | Schlägt ein nahes Ziel mit den Händen. | Feuert eine Reihe von Laserschüssen auf ein sichtbares, mehr als 2 Blöcke entferntes Ziel. Nicht während er geblendet ist. | 5 s | Logik der Mod |
+| Flutter (`flutter`) | Schießt eine Pollenkugel auf das Ziel. Nur Erwachsene. | — | — | — |
+| Fly (`fly`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Flying Fish (`flying_fish`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Frilled Shark (`frilled_shark`) | Beißt und lässt das Ziel ausbluten. | — | — | — |
+| Froststalker (`froststalker`) | Beißt, schlitzt oder stößt das Ziel. | Schüttelt Eissplitter in alle Richtungen ab und kann seine Stacheln verlieren. Braucht Stacheln. | 4 s | Logik der Mod |
+| Gazelle (`gazelle`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | Schlägt nach dem Ziel. | — | — | — |
+| Giant Squid (`giant_squid`) | Gewöhnlicher Nahkampfangriff. | Packt ein Ziel innerhalb von 7 Blöcken und zerquetscht es bis zu 10 Sekunden lang. Nur im Wasser. | 2 s | Logik der Mod |
+| Gorilla (`gorilla`) | Schlägt das Ziel mit den Fäusten. | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | Schlägt mit den Klauen und stößt das Ziel zur Seite. | — | — | — |
+| Guster (`guster`) | Schießt Sand auf das Ziel. | Hebt ein Ziel neben sich hoch und wirbelt es herum. | 3.25 s | Logik der Mod |
+| Hammerhead Shark (`hammerhead_shark`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Hummingbird (`hummingbird`) | Gewöhnlicher Nahkampfangriff. | Bestäubt die Blume oder Nutzpflanze, die du ansiehst; bei jedem vierten Mal wächst eine Nutzpflanze. Nur Erwachsene. | 10 s | Logik der Mod |
+| Jerboa (`jerboa`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Kangaroo (`kangaroo`) | Tritt oder boxt das Ziel. | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | Beißt das Ziel und vergiftet es. | — | — | — |
+| Laviathan (`laviathan`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | Beißt das Ziel. | — | — | — |
+| Lobster (`lobster`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Maned Wolf (`maned_wolf`) | Gewöhnlicher Nahkampfangriff. | Schüttelt sich und lockt Tiere mit seinem Duft an. Braucht einen Apfel in der Hand oder in der Nähe liegend. | 6.5 s | Logik der Mod |
+| Mantis Shrimp (`mantis_shrimp`) | Schlägt mit gewaltigem Rückstoß zu; entzündet Ziele außerhalb des Wassers. | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | Gewöhnlicher Nahkampfangriff. | Tarnt sich als der Block darunter; ein gezähmter verjagt ein Ziel, indem er andere Mobs nachahmt. | 10 s | Logik der Mod |
+| Mimicube (`mimicube`) | Gewöhnlicher Nahkampfangriff. | Wirft einen Dreizack auf das Ziel. Braucht einen Dreizack in der Hand. | 1.5 s | Logik der Mod |
+| Moose (`moose`) | Schlägt mit dem Geweih zu. | — | — | — |
+| Mudskipper (`mudskipper`) | Spuckt eine Schlammkugel auf ein Ziel innerhalb von 8 Blöcken. | — | — | — |
+| Mungus (`mungus`) | Gewöhnlicher Nahkampfangriff. | Strahlt 10 Sekunden lang einen Lichtstrahl auf einen Pilz wie seinen eigenen und verbreitet ihn, wobei ein Pilz von seinem Rücken verbraucht wird. | 60 s | Logik der Mod |
+| Murmur (`murmur`) | Gewöhnlicher Nahkampfangriff. | Schickt seinen Kopf 8 Sekunden lang los, um das Ziel zu beißen. | 3 s | Logik der Mod |
+| Murmur (`murmur_head`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Orca (`orca`) | Beißt das Ziel; im Wasser schlägt er manchmal auch mit dem Schwanz. | Springt aus dem Wasser auf ein Ziel nahe der Oberfläche. | 4 s | Logik der Mod |
+| Platypus (`platypus`) | Gewöhnlicher Nahkampfangriff. | Gräbt Gegenstände aus dem Grund, während du an Ort und Stelle bleibst. Im Wasser, braucht Redstone in der Hand oder in der Nähe liegend. | 5 s | Logik der Mod |
+| Potoo (`potoo`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Raccoon (`raccoon`) | Kratzt das Ziel. | — | — | — |
+| Rain Frog (`rain_frog`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Rattlesnake (`rattlesnake`) | Beißt aus der Nähe und vergiftet. | — | — | — |
+| Rhinoceros (`rhinoceros`) | Schlitzt oder schleudert Ziele mit seinem Horn und wendet dabei den daran verriebenen Trank an. | — | — | — |
+| Roadrunner (`roadrunner`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Rocky Roller (`rocky_roller`) | Gewöhnlicher Nahkampfangriff. | Rollt vorwärts; mit einem Ziel verletzt es alles, was es berührt, und erschüttert beim Aufprall an einer Wand. | 1 s | Logik der Mod |
+| Sea Bear (`sea_bear`) | Zerfleischt ein Ziel, das im Wasser ist; ein Sandkreis schützt davor. | — | — | — |
+| Seagull (`seagull`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Seal (`seal`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Shoebill (`shoebill`) | Pickt nach dem Ziel. | Fängt Angelbeute, während er etwa 2 Sekunden still im Wasser steht, alle 1 bis 2 Minuten einmal. | 90 s | Logik der Mod |
+| Skelewag (`skelewag`) | Sticht auf das Ziel ein oder schlitzt mehrmals um es herum. | — | — | — |
+| Skreecher (`skreecher`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Skunk (`skunk`) | Gewöhnlicher Nahkampfangriff. | Sprüht hinter sich, verursacht Übelkeit und hinterlässt Flecken; wende dem Feind den Rücken zu. Nur Erwachsene. | 15 s | Logik der Mod |
+| Snow Leopard (`snow_leopard`) | Schlägt mit der Pfote und stößt das Ziel zur Seite. | Springt ein mehr als 4 Blöcke entferntes Ziel mit dem 2,5-fachen Schaden an. Nur Erwachsene. | 1 s | Logik der Mod |
+| Soul Vulture (`soul_vulture`) | Gewöhnlicher Nahkampfangriff. | Stößt im Flug auf das Ziel herab; heilt, wenn verwundet und nicht voller Seelen. | 10 s | Logik der Mod |
+| Spectre (`spectre`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Straddler (`straddler`) | Schleudert eine Stradpole auf das Ziel. | — | — | — |
+| Stradpole (`stradpole`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Sugar Glider (`sugar_glider`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Sunbird (`sunbird`) | Gewöhnlicher Nahkampfangriff. | Verbrennt Untote ringsum mit Sonnenlicht und verflucht Phantome. Wirkt nur, wenn sie nah sind. | 5 s | Logik der Mod |
+| Tarantula Hawk (`tarantula_hawk`) | Sticht und verursacht einen lähmenden Stich; ein bereits gestochenes Ziel wird nur gebissen. | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | Beißt und stößt das Ziel zurück. | Heult und verjagt Monster. Braucht verrottetes Fleisch in der Hand oder in der Nähe liegend. | 4 s | Logik der Mod |
+| Terrapin (`terrapin`) | Gewöhnlicher Nahkampfangriff. | Dreht sich in seinem Panzer und prallt von Wänden ab; Erwachsene verletzen alles, was sie berühren. Nur an Land. | 5 s | Logik der Mod |
+| Tiger (`tiger`) | Schlägt das Ziel mit der Pranke. | Springt vom Boden aus auf ein Ziel innerhalb von 12 Blöcken, drückt es nieder und zerfleischt es bis zu 5 Sekunden lang; zum Loslassen schleichen. | 3.5 s | Logik der Mod |
+| Toucan (`toucan`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Triops (`triops`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Tusklin (`tusklin`) | Spießt das Ziel auf oder schleudert es mit den Stoßzähnen. | — | — | — |
+| Underminer (`underminer`) | Gewöhnlicher Nahkampfangriff. | — | — | — |
+| Void Worm (`void_worm`) | Beißt und schleudert das Ziel fort. | Spuckt vier Geschosse, die sich auf das Ziel ausrichten. | 2 s | Logik der Mod |
+| Warped Mosco (`warped_mosco`) | Schlägt mit starkem Rückstoß zu; im Flug rammt er das Ziel. | Schlägt neben einem nahen Ziel auf den Boden; unter einem Viertel seiner Gesundheit spuckt er stattdessen Hämolymphe. | 3 s | Logik der Mod |
+| Warped Toad (`warped_toad`) | Fängt ein Ziel innerhalb von 8 Blöcken mit der Zunge und zieht es heran. | — | — | — |
 
 ## Kreaturentabelle
 

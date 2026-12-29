@@ -6,14 +6,14 @@ related_items: ["requiemunofficial:rift_rune"]
 
 # Unterschiede zum originalen Requiem
 
-Das originale Requiem 2.0.0-beta.16 läuft auf Quilt für Minecraft 1.19.2. Requiem Unofficial ist ein Port auf **NeoForge 1.21.1** (mit einem separaten Forge-1.20.1-Zweig) und behält die Regeln von beta.16 bei. Das Verhalten wurde aus dem Code von beta.16 übernommen, aber der Port wurde vom Autor getestet, nicht vom ursprünglichen Team.
+Das originale Requiem 2.0.0-beta.16 läuft auf Quilt für Minecraft 1.19.2. Requiem Unofficial ist ein Port auf **Forge 1.20.1** (mit einem separaten NeoForge-1.21.1-Zweig) und behält die Regeln von beta.16 bei. Das Verhalten wurde aus dem Code von beta.16 übernommen, aber der Port wurde vom Autor getestet, nicht vom ursprünglichen Team.
 
 ## Plattform
 
 | | Original | Port |
 | --- | --- | --- |
-| Loader | Quilt (Fabric-Mods laufen) | NeoForge 1.21.1 |
-| Minecraft | 1.19.2 | 1.21.1 |
+| Loader | Quilt (Fabric-Mods laufen) | Forge 1.20.1 |
+| Minecraft | 1.19.2 | 1.20.1 |
 | Origins | Optional | Optional, Seelentyp-Ebene ist enthalten |
 | Pandemonium-Erweiterung | Ja | Nein |
 | Konfiguration | Spielregeln und Datenpakete | Spielregeln, Datenpakete **und** eine Konfigurationsdatei |
@@ -32,6 +32,7 @@ Der Port verwendet den Namespace `requiemunofficial` für seine eigenen Inhalte.
 
 ## Vom Port hinzugefügt
 
+- Eine öffentliche [Addon-API](developers/api.mdx), [Datenpaket-Fähigkeiten](datapacks/possession-abilities.mdx) und Daten für weitere [Mods](mods/supported.mdx).
 - Der Befehl `/requiemunofficial mortal`.
 - Die Spielregel `requiem:dropVesselOnDisconnect`.
 - Eine Konfigurationsdatei mit den Optionen, die unter [Befehle, Spielregeln, Tasten und Konfiguration](commands.mdx) aufgeführt sind. Alles, was mit *Nur im Port* markiert ist, ist standardmäßig aus, sodass das Standarderlebnis dem Original entspricht.

@@ -1,0 +1,133 @@
+---
+title: "Paquetes de datos: habilidades de posesión"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Paquetes de datos: habilidades de posesión
+
+Lo que hace un mob poseído con la tecla de ataque o la tecla de habilidad, sin Java.
+
+Carpeta: `data/<namespace>/requiem/possession_abilities/*.json`. Vale cualquier espacio de nombres. Se recarga con `/reload`. El mod no incluye ningún archivo de este tipo: sus habilidades para otros mods están escritas en Java, y un archivo tuyo tiene prioridad sobre ellas.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Campo | Significado |
+| --- | --- |
+| `entities` | Lista obligatoria de ids de entidad y `#entity_type_tags`. |
+| `attack`, `ability` | Opcional, un objeto por tecla. |
+| `cooldown` | Ticks, de 1 a 72000. Por defecto 20 para `attack`, 40 para `ability`. |
+| `reach` | Distancia de apuntado, mayor que 0 y como máximo 64. Por defecto 4.5 para `attack`, 16 para `ability`. |
+| `actions` | Lista obligatoria, ejecutada en orden con una pulsación. |
+
+## Prioridad
+
+Para cada tecla por separado:
+
+1. archivos en paquetes de datos y otros mods;
+2. habilidades [registradas en Java](../developers/api.mdx) por complementos;
+3. la integración propia de este mod con otros mods;
+4. comportamiento integrado.
+
+Entre archivos del nivel 1, un id exacto de entidad gana a una coincidencia por etiqueta, aunque la etiqueta esté en un paquete superior. Entre coincidencias iguales gana el paquete superior.
+
+`"actions": []` desactiva la tecla: no ocurre nada, ni siquiera el comportamiento integrado (en `attack` tampoco el golpe cuerpo a cuerpo normal).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Acciones
+
+| Tipo | Parámetros y valores por defecto | Necesita objetivo | Efecto |
+| --- | --- | --- | --- |
+| `melee` | - | sí | El golpe cuerpo a cuerpo propio del huésped; 1 de daño si no tiene atributo de ataque |
+| `damage` | `amount` (0 - 1000000) | sí | Daño fijo del huésped |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | sí | Efecto de estado sobre el objetivo |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | no | Efecto de estado sobre el huésped |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | sí | Empuja al objetivo lejos |
+| `pull` | `strength` 0.85 (0 - 10) | sí | Arrastra al objetivo hacia el huésped |
+| `ignite` | `seconds` 4 (0 - 3600) | sí | Prende fuego al objetivo |
+| `freeze` | `ticks` 100 (1 - 72000) | sí | Añade congelación |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | no | Salto en la dirección de la mirada |
+| `teleport` | `distance` 16 (1 - 64) | no | Teletransporte hacia delante a un punto libre |
+| `teleport_behind` | - | sí | Teletransporte detrás del objetivo |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | no | Dispara una entidad proyectil en la dirección de la mirada |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | no | Empujón (y daño) en un cono delante del huésped |
+| `ranged_attack` | - | sí | El ataque a distancia propio del mob; se omite si el mob no tiene ninguno |
+| `sound` | `sound` | no | Reproduce un sonido; cosmético |
+| `breath` | `range` 8 (1 - 64); `angle` 40 (1 - 180, cono completo); `damage` 2 por golpe; `duration_ticks` 40 (1 - 600); `interval` 10 (ticks entre golpes); `block_effects` false; estilo | no | Cono continuo que sigue la mirada del jugador. Con `block_effects`, el fuego enciende hogueras y la escarcha congela el agua o deja nieve |
+| `beam` | `range` 16 (1 - 64); `radius` 0.4 (0 - 8); `damage` 4 por golpe; `duration_ticks` 1 (1 - 600); `interval` 10; `pierce` false; estilo | no | Rayo en la dirección de la mirada, detenido por bloques. Golpea al primer mob, o a todos con `pierce` |
+| `explosion` | `power` 2 (0.1 - 16); `block_damage` false; `fire` false; `at` `host` | ver `at` | Explosión que no daña al huésped ni al jugador |
+| `slam` | `radius` 4 (0.5 - 32); `damage` 6; `knockback` 0.8 (-10 - 10, un valor negativo atrae); `lift` 0.4 (-10 - 10); `at` `host`; estilo | ver `at` | Golpea y lanza todo lo que rodea un punto |
+| `cloud` | `radius` 3 (0.5 - 16); `damage` 0; `duration_ticks` 100 (1 - 1200); `interval` 20; `at` `look`; estilo (elemento por defecto `poison`) | ver `at` | Zona persistente; permanece aunque el jugador abandone el cuerpo |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | ver `at` | Aliados temporales: nunca atacan al jugador, al huésped ni entre sí, desaparecen tras `lifetime` y no sueltan nada. Como máximo 24 por jugador |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | ver `at` | Bloques temporales, solo en aire, p. ej. telarañas |
+
+### Parámetros comunes
+
+**Estilo** (`breath`, `beam`, `slam`, `cloud`), todos opcionales:
+
+| Parámetro | Significado |
+| --- | --- |
+| `element` | `generic` (por defecto), `fire`, `frost`, `lightning`, `poison`, `water`. Define las partículas, el sonido y el efecto de un golpe: quemadura, congelación y lentitud, un breve aturdimiento, veneno, extinción. El fuego no daña a los mobs inmunes al fuego; el agua daña el doble a los mobs sensibles al agua |
+| `particle` | Id de partícula en lugar de la del elemento; solo partículas sin parámetros |
+| `sound` | Id de sonido en lugar del del elemento |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Efecto de estado adicional en cada víctima |
+
+**`at`**: `host`; `target` (la acción necesita entonces un objetivo); `look` (el objetivo, o el punto que mira el jugador dentro de `reach`).
+
+**Temporización**, para todas las acciones: `delay` 0 (0 - 200 ticks), `repeat` 1 (1 - 20 veces), `repeat_interval` 5 (1 - 100 ticks). Las acciones retrasadas se descartan si el jugador ha abandonado el cuerpo o el objetivo ya no está. El enfriamiento nunca es más corto que la secuencia completa.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Reglas
+
+- Los bloques solo cambian si la regla del juego `mobGriefing` lo permite, incluidos fuego, escarcha, telarañas y explosiones.
+- Las zonas, los rayos y los alientos necesitan línea de visión desde el huésped y siguen las mismas reglas de PvP y equipos que los objetivos.
+- El objetivo es el mob visible al que se apunta dentro de `reach`. Se respetan el PvP, las reglas de equipos, los jugadores en creativo y los fantasmas libres.
+- Si no hay objetivo y todas las acciones distintas de sonido necesitan uno, no ocurre nada y no empieza el enfriamiento. Tampoco empieza si se omitieron todas las acciones.
+- Una acción que se refiere a un efecto, entidad o sonido no registrado se omite con una advertencia. Si todas las acciones de una tecla se omiten así, la tecla pasa al siguiente nivel de prioridad. Esto permite que un archivo nombre mobs y efectos de un mod que no está instalado.
+- Un `type` desconocido o un valor fuera de rango rechaza el archivo entero; el error aparece en el registro.
+- `self_effect` con caída lenta, levitación, gracia del delfín o visión nocturna se aplica también al jugador.
+
+> [!NOTE]
+> La tecla de habilidad es por defecto el botón derecho del ratón y lo comparte con el uso de objetos. Si una habilidad no se activa, reasigna **Habilidad del cuerpo** en Opciones, Controles, Requiem. Esto se dedujo del código y no se ha probado en el juego.

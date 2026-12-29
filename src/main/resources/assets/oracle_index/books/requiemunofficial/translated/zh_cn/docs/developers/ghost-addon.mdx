@@ -1,0 +1,140 @@
+---
+title: "附属模组开发者：幽灵职业与幽灵狩猎"
+icon: minecraft:lantern
+related_items: []
+---
+
+# 草案：幽灵职业与幽灵狩猎
+
+这是与原版模组不同的想法，因此应当放在**独立的附属模组**中。这里的内容都不是 Requiem 的一部分；它只展示应使用哪些挂钩。
+
+| 功能 | 挂钩 |
+| --- | --- |
+| 死亡时提供幽灵职业 | 新状态为 `VAGRANT` 的 `SoulStateChangedEvent`，然后用你自己的界面或命令 |
+| 储存职业 | 你自己的玩家数据 |
+| 职业改变被附身生物的行为 | `PossessionAbility` 中的 `context.player()`，或取消 `PossessedActionEvent` |
+| 用装置寻找幽灵 | `RequiemApi.getGhosts(level)` |
+| 困住幽灵 | `PossessionAttemptEvent`：被困住的幽灵既不能附身也不能返回 |
+| 把幽灵逼出生物（驱魔） | `RequiemApi.release(player)` |
+| 把被捕获的玩家送回去 | `RequiemApi.setSoulState(player, ...)` |
+
+## API 未涵盖的内容
+
+没有用于改变自由幽灵飞行方式、外观或渲染的挂钩，也没有自由幽灵形态的能力。幽灵本身的职业能力、选择界面、网络通信、把被困幽灵固定在原地以及释放它的计时器，都需由你的附属模组实现。
+
+## 代码
+
+玩家的职业（玩家死亡时实体持久数据不会被复制，因此正式的附属模组请使用带 `copyOnDeath` 的 NeoForge 数据附件）：
+
+```java
+package com.example.addon;
+
+import net.minecraft.world.entity.player.Player;
+
+public enum GhostClass {
+    WRAITH, POLTERGEIST, PHANTOM;
+
+    private static final String KEY = "exampleaddon:ghost_class";
+
+    public static GhostClass of(Player player) {
+        int index = player.getPersistentData().getInt(KEY);
+        return values()[Math.floorMod(index, values().length)];
+    }
+
+    public void assign(Player player) {
+        player.getPersistentData().putInt(KEY, ordinal());
+    }
+}
+```
+
+困住机制和事件。`ExampleAddon` 是 [API 页面](api.mdx)中的模组主类：
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class GhostHunting {
+
+    private static final String CAUGHT = "exampleaddon:caught";
+
+    public static boolean isCaught(ServerPlayer player) {
+        return player.getPersistentData().getBoolean(CAUGHT);
+    }
+
+    public static void setCaught(ServerPlayer player, boolean caught) {
+        player.getPersistentData().putBoolean(CAUGHT, caught);
+    }
+
+    // A captured ghost can neither possess a mob nor return to its body.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (isCaught(event.getPlayer())) {
+            event.setMessage(Component.literal("You are trapped."));
+            event.setCanceled(true);
+        }
+    }
+
+    // New ghost: ask for a class. Stopped being a soul: forget the trap.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT) {
+            // Open your own selection screen here; it sends the choice back with your own packet.
+            player.sendSystemMessage(Component.literal("Choose your ghost class."));
+        } else {
+            setCaught(player, false);
+        }
+    }
+}
+```
+
+捕获装置：
+
+```java
+package com.example.addon;
+
+import java.util.Comparator;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+/** Register it with your own DeferredRegister. */
+public class GhostTrapItem extends Item {
+
+    public GhostTrapItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
+        ItemStack stack = user.getItemInHand(hand);
+        if (level instanceof ServerLevel serverLevel) {
+            // Ghosts are incorporeal, so pick by distance instead of clicking on them.
+            RequiemApi.getGhosts(serverLevel).stream()
+                    .filter(ghost -> ghost != user && !ghost.isSpectator() && !ghost.isCreative())
+                    .filter(ghost -> ghost.distanceToSqr(user) < 36.0D)
+                    .min(Comparator.comparingDouble((ServerPlayer ghost) -> ghost.distanceToSqr(user)))
+                    .ifPresent(ghost -> {
+                        GhostHunting.setCaught(ghost, true);
+                        user.getCooldowns().addCooldown(this, 100);
+                    });
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+}
+```

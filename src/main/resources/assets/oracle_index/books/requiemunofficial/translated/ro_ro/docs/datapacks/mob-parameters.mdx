@@ -1,0 +1,85 @@
+---
+title: "Pachete de date: setările unei creaturi"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Pachete de date: setările unei creaturi
+
+Această pagină este o carte de rețete. Fiecare rând răspunde la „Vreau ca mobul meu să ...”. Totul este date simple: fără cod Java, se aplică cu `/reload`. Fișierele se pun în `data/<namespace>/...`. Pentru a adăuga un mob la una dintre etichetele modului, folderul **trebuie** să fie `requiemunofficial` (sau `requiem`). Un folder cu un nume propriu, precum `data/mypack/`, creează o etichetă diferită, pe care modul nu o citește niciodată. `replace: false` înseamnă „adaugă la lista existentă”; `replace: true` aruncă toată lista, așa că nu îl folosi niciodată pe etichetele livrate. `required: false` înseamnă „sari peste această intrare dacă modul ei nu este instalat”; fără el, un mob lipsă strică toată eticheta.
+
+| Vreau ca mobul să ... | Unde | Ce să scrii |
+| --- | --- | --- |
+| poată fi posedat **imediat**, fără vas | eticheta `possession/soulless` | adaugă id-ul mobului |
+| aibă nevoie ca **sufletul să-i fie eliminat întâi** (Vas de suflet gol sau `/requiem soul remove`) | eticheta `possession/soulless` | **nu** îl pune în ea |
+| nu poată fi **niciodată** posedat | eticheta `possession/possession_blacklist` | adaugă id-ul mobului (verificată prima, câștigă întotdeauna) |
+| aibă **mâini**: să țină și să folosească un obiect | eticheta `inventory/item_users` | adaugă id-ul mobului |
+| aibă un **inventar complet** (27 de sloturi și bara rapidă) | eticheta `inventory/inventory_carriers` | adaugă id-ul mobului, de obicei și în `item_users` |
+| aibă o **grilă de crafting 3x3** în inventar | eticheta `inventory/supercrafters` | adaugă id-ul mobului |
+| poată **purta armură** | eticheta `inventory/armor_users` | adaugă id-ul mobului |
+| aibă **interzis** să poarte armură | eticheta `inventory/armor_banned` | adaugă id-ul mobului (câștigă în fața `armor_users`) |
+| aibă o **bară de foame normală** | eticheta `behavior/regular_eaters` | adaugă id-ul mobului |
+| mănânce doar **anumită mâncare** și să se vindece cu ea | `requiem/mob_items/diets` și `healing` | vezi [Obiecte pentru mobi](mob-items.mdx) |
+| poată fi **părăsit oricând** fără Emancipare | eticheta `possession/frictionless_hosts` | adaugă id-ul mobului |
+| zboare, înoate, se cațere, sară, fie lent sau ușor | `entity_mobility.json` | vezi [Mobilitatea entităților](mobility.mdx) |
+| facă ceva special la tasta de atac sau de abilitate | `requiem/possession_abilities` | vezi [Abilități de posedare](possession-abilities.mdx) |
+| respire sub apă, reziste la foc, fie rănit de apă, vadă sub apă | etichetele `traits/*`, `vision/underwater` | vezi [Etichete](tags.mdx) |
+| vadă în întuneric sau în două culori | etichetele `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | adaugă id-ul mobului |
+| fie **capturat pentru mai multă energie** de un vas | eticheta `soul_capture/soul_aggregates` | adaugă id-ul mobului |
+| nu poată fi **niciodată** capturat | eticheta `soul_capture/soul_capture_blacklist` | adaugă id-ul mobului |
+
+## Exemplu: un ghoul complet din alt mod
+
+Oferă-i lui `mymod:ghoul` un corp fără suflet, mâini și inventar complet, dar fără armură. Trei fișiere mici:
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+Pentru o creatură care ține un singur obiect, scrie doar `item_users`. Pentru nicio formă de inventar, nu scrie niciunul. Dacă celălalt mod poate lipsi, scrie valoarea ca `{ "id": "mymod:ghoul", "required": false }`.
+
+## Cum se combină setările de inventar
+
+| Etichetele mobului | Ce primește jucătorul care posedă |
+| --- | --- |
+| niciuna | Fără mâini, fără rucsac. Inventarul jucătorului rămâne cu sufletul. |
+| `item_users` | Mâna principală și mâna secundară. Tot restul rămâne cu sufletul și este blocat. |
+| `item_users` + `inventory_carriers` | Mâini, rucsacul de 27 de sloturi și bara rapidă. |
+| `inventory_carriers` | Sloturile rucsacului și ale barei rapide, dar fără mâini utilizabile. De obicei adaugă și `item_users`. |
+| `hotbar_carriers` | Doar bara rapidă. Eticheta este goală în datele livrate, fiindcă oricine are rucsac are deja o bară rapidă. |
+| `supercrafters` | Adaugă o grilă de crafting 3x3 portabilă (livrată pentru piglini și săteni). |
+
+Un mob care poate culege singur prada contează ca având mâini chiar și fără `item_users`. Obiectele din sloturile pe care corpul nu le poate căra nu se pierd: așteaptă cu sufletul și revin când acesta pleacă.
+
+## Armură
+
+`armor_users` permite armură în sloturile de cap, piept, picioare și tălpi. Un mob care poartă deja un coif sau al cărui IA acceptă armură contează și el. `armor_banned` câștigă întotdeauna (fișierul livrat o interzice pentru piglinul brută).
+
+**Nu există o setare per slot.** Nu poți spune „doar cizme”: armura este fie permisă în toate cele patru sloturi, fie deloc. O regulă per slot necesită cod Java.
+
+## Foame
+
+Doar mobii din `behavior/regular_eaters` (oameni, piglini, săteni în datele livrate) primesc o bară de foame. Ea aparține corpului: un corp flămând rămâne flămând când pleci și revii. Orice altă gazdă nu are bară de foame și nici vreo valoare de foame de setat. Mâncarea doar vindecă, iar ce mâncare funcționează decid [obiectele pentru mobi](mob-items.mdx) (`diets` și `healing`).
+
+## Ce nu pot schimba pachetele de date
+
+- **Lumina soarelui.** Modul nu are o setare pentru arderea la lumina zilei. Un zombi arde pentru că așa spune Minecraft vanilla, iar imunitatea la foc este un efect normal sau o regulă proprie a unui mod.
+- **Armura per slot** și **dimensiuni separate ale barei rapide și rucsacului** (vezi mai sus).
+- **Etichetele `behavior/regular_sleepers` și `vision/hemeralopes`.** Fișierele sunt livrate în date, dar în această portare încă nimic nu le citește, deci adăugarea de mobi în ele nu are niciun efect.
+- **Valorile exacte ale foamei.** Un mob fie are bara de foame normală, fie nu are deloc.
+
+Abilitățile (ce face o gazdă la apăsarea unei taste) sunt integrate pentru unele creaturi și pot fi adăugate sau dezactivate cu [abilități de posedare](possession-abilities.mdx) sau cu [API-ul](../developers/api.mdx). Puterile Origins din [Abilități](abilities.mdx) sunt doar marcaje.

@@ -23,17 +23,19 @@ Archivo: `data/requiem/entity_mobility.json` (el port también lee `data/requiem
 
 | Campo | Valores | Significado |
 | --- | --- | --- |
-| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Si el huésped vuela. `UNSPECIFIED` significa detección automática. |
-| `swimMode` | igual, y `FLOATING` (usado por slimes y cubos de magma) | Si el huésped nada. |
+| `flightMode` | `DISABLED`, `ENABLED`, `FORCED`, `UNSPECIFIED` | Si el huésped vuela. Si se omite, equivale a `DISABLED`. `UNSPECIFIED` lo detecta automáticamente a partir de la clase de la entidad y su navegación. |
+| `swimMode` | igual, y `FLOATING` (slimes, cubos de magma), `SINKING` (camina por el fondo) | Si el huésped nada. Si se omite, equivale a `DISABLED`; `UNSPECIFIED` lo detecta automáticamente. |
 | `flopsOnLand` | true/false | Salta automáticamente como un pez fuera del agua. |
 | `climbsWalls` | true/false | Trepa como una araña. |
 | `phasesThroughWalls` | true/false | Como un vex. |
 | `gravity` | float | Se resta a la velocidad vertical en cada tick. Puede ser negativo. |
 | `fallSpeedModifier` | float | Multiplica la velocidad vertical al caer. |
-| `walkSpeedModifier` | float | Modificador multiplicativo del atributo de velocidad; un valor negativo ralentiza. |
+| `flightSpeedModifier` | float | Se suma al multiplicador de velocidad al volar: 1.0 duplica la velocidad. |
 | `landedSpeedModifier`, `waterSpeedModifier` | float | Modificadores de velocidad en tierra o en el agua (los datos del port los usan para mobs acuáticos). |
 | `walkMode` | `NORMAL`, `JUMPY` | `JUMPY` se mueve a saltos (conejo, cubo de magma). |
 | `inertia` | 0 a 1 | 1 significa que la dirección y la velocidad nunca cambian. |
 | `required` | true/false | Presente en algunas entradas incluidas; el port lo ignora. |
 
-El archivo incluido tiene 172 entradas, entre ellas criaturas de Alex's Mobs. Añade el id de tu mob como una clave nueva. Si varios paquetes definen el mismo mob, el último paquete reemplaza la entrada completa de ese mob; los campos no se fusionan.
+Los mobs sin ninguna entrada se detectan automáticamente: los voladores vuelan, los acuáticos nadan y los demás caminan. Cuando un mob tiene una entrada, un `flightMode` o `swimMode` omitido es `DISABLED`, así que escribe `UNSPECIFIED` para mantener la detección. Las entradas se asocian por id de entidad; si varios paquetes definen el mismo mob, el paquete posterior reemplaza la entrada completa. Los complementos pueden registrar perfiles en Java ([API](../developers/api.mdx)); las entradas de los paquetes de datos tienen prioridad sobre ellos.
+
+El archivo incluido tiene 245 entradas, entre ellas criaturas de los [mods compatibles](../mods/supported.mdx). Añade el id de tu mob como una clave nueva.

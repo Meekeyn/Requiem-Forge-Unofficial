@@ -16,7 +16,7 @@ O țintă este acceptată când sunt îndeplinite toate condițiile:
 
 1. Ești vagabond, nu posezi deja un corp și nu ești sub o Penitență care blochează posedarea.
 2. Ținta este vie, nu este jucător și nu are pasageri.
-3. **Nu** se află în eticheta `requiemunofficial:possession/possession_blacklist` (bossi, fantome, Funerarul).
+3. **Nu** se află în eticheta `requiemunofficial:possession/possession_blacklist` (bossi, fantome, Funerarul) sau se află în `possession/possessable_bosses` (bosșii modurilor compatibile).
 4. Este **fără suflet**: fie se află în eticheta `requiemunofficial:possession/soulless` (zombi, schelete, golemi, phantomi, zoglini), fie sufletul i-a fost eliminat cu un [Vas de suflet gol](vessels.mdx) sau cu `/requiem soul remove`.
 5. Nu este posedată în prezent de altcineva.
 
@@ -34,7 +34,7 @@ Mobii posedați nu primesc XP de luptă și nici pradă rară, deoarece uciderea
 
 ## Detectare
 
-Mobii ostili pot observa o gazdă posedată și o pot ataca. Regula de joc `requiem:possessionDetection` este `DISABLED`, `NORMAL` (implicit) sau `HARD`.
+Mobii ostili pot observa o gazdă posedată și o pot ataca. Regula de joc `requiem:possessionDetection` este `DISABLED`, `NORMAL` (implicit) sau `HARD`. Phantomii lasă în pace un jucător care posedă: ei vânează doar jucători, iar un jucător într-un corp contează ca acel mob.
 
 ## Foame și diete
 
@@ -53,6 +53,10 @@ Mâncăruri speciale (configurate în [Obiecte pentru mobi](datapacks/mob-items.
 
 Ce poate ține o gazdă depinde de etichete: `inventory/item_users` (un obiect ținut în mână), `inventory/armor_users`, `inventory/inventory_carriers` (inventar complet), `inventory/hotbar_carriers`, `inventory/supercrafters` (crafting portabil 3x3) și `inventory/armor_banned`. Regula de joc `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controlează dacă sufletul păstrează inventarul când pleacă.
 
+Mobii umanoizi ai [modurilor compatibile](mods/overview.mdx) au bară rapidă, sloturi de armură și mâini, astfel că un Umvuthana își păstrează masca. Armura purtată poate să nu apară pe modelele lor.
+
+Viteza de mers a unui corp din alt mod este limitată la 0.7-1.3 din viteza normală a jucătorului, iar viteza de zbor și de înot este și ea plafonată: valorile de viteză ale modurilor sunt gândite pentru IA-ul lor.
+
 ## Vedere
 
 Unele gazde văd diferit: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shaderele pentru acestea sunt incluse.
@@ -60,3 +64,7 @@ Unele gazde văd diferit: `vision/dichromats`, `vision/tetrachromats`, `vision/n
 ## Părăsirea unei gazde
 
 Pleacă cu tasta de disociere (`,`) când ai Emancipare, sau oricând dintr-o gazdă fără frecare. Portarea adaugă o tastă opțională pentru a pleca de oriunde (vezi [Diferențe](differences.mdx)).
+
+## Corpuri zburătoare
+
+Un corp înaripat merge și cade ca oricare altul. Sari, apoi apasă din nou saltul în aer pentru a decola; saltul te ridică, Shift te coboară. Aterizarea, apa sau o apăsare dublă rapidă încheie zborul. Corpurile mari urcă trepte de un bloc.

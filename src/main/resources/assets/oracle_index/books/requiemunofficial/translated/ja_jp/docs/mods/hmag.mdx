@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Mod ID `hmag`。任意です。[バージョンとリンク](supported.mdx)を参照してください。生物はレジストリIDで表示します。
+
+## 憑依
+
+| グループ | 生物 |
+| --- | --- |
+| すぐに憑依できる(魂なし) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| 魂を取り除くと憑依できる | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| 憑依も捕獲もできない | - |
+
+魂は[空の魂の容器](../vessels.mdx)か `/requiem soul remove` で取り除きます。一覧になく、禁止もされていないモブも、魂を取り除けばデフォルトの挙動で憑依できます。
+
+## 移動
+
+| 移動 | 生物 |
+| --- | --- |
+| 常に飛行 | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| ゆっくり落下し、落下ダメージなし | `harpy` |
+| 水生生物、陸でのたうつ | `savagefang` |
+| 泳ぐ | `drowned_girl`, `swamper` |
+| 水に浮く | `melty_monster` |
+| 跳ねる | `slime_girl`, `magical_slime`, `jiangshi` |
+| 重い(慣性が大きい) | `ogre`, `giant_mummy` |
+
+## 能力
+
+どちらのキーも、その生物に憑依している間に使えます。ダッシュ(—)の生物には固有の能力がありません。データパックでどれも変更や無効化ができます([データパックの能力](../datapacks/possession-abilities.mdx))。
+
+**状況:** キーは、そのMod自身の仕組みを、その条件(年齢、体力、時間帯、手持ちアイテム、対象との距離)とともに実行します。条件を満たさないと、画面にヒントが表示されます。Modにそうした仕組みがない生物には、固有の能力はありません。サーバーの自動テストで確認しています。ゲーム内で手作業で確認できたのはドラゴンのブレスだけです。能力キーは右マウスボタンを共有しています。メインハンドが空で、照準の先にブロックがない必要があります。または操作設定で別のキーに割り当ててください。
+
+**固有の能力がない生物:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl。
+
+| 生物 | 攻撃キー | 能力キー | クールダウン | 仕組み |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | 近接攻撃。ノーマルとハードでは、毒、弱体化、移動速度低下も与える。 | 9ブロック以内のモブに毒の種を1〜3個投げる。ノーマルとハードでは弾けて、毒、弱体化、移動速度低下を与える。 | 3秒 | Mod自身のロジック |
+| Banshee (`banshee`) | 近接攻撃。ノーマルとハードでは、空腹と弱体化も与える。 | 狙っているモブに突進し(最大24ブロック、視線が必要)、接触すると攻撃する。 | 1秒 | Mod自身のロジック |
+| Catoblepas (`catoblepas`) | 近接攻撃。ノーマルとハードでは、盲目と移動速度低下も与える。 | — | — | — |
+| Creeper Girl (`creeper_girl`) | 導火線に点火、または停止する。爆発で体は壊れる。 | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | 近接攻撃。ノーマルとハードでは、空腹、移動速度低下、採掘速度低下も与える。 | — | — | — |
+| Cursed Doll (`cursed_doll`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | — | — | — |
+| Dodomeki (`dodomeki`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | — | — | — |
+| Dogu (`dogu`) | 近接攻撃。ノーマルとハードでは、移動速度低下と採掘速度低下も与える。 | — | — | — |
+| Drowned Girl (`drowned_girl`) | 近接攻撃。 | 10ブロック以内のモブにトライデントを投げる(失わない)。メインハンドにトライデントがあるときのみ。 | 2秒 | Mod自身のロジック |
+| Dullahan (`dullahan`) | 近接攻撃。ノーマルとハードでは、弱体化も与える。 | — | — | — |
+| Dyssomnia (`dyssomnia`) | 1.5秒後に24ブロック以内のモブに魔法の弾を撃つ。ノーマルとハードでは盲目を与える。 | 16ブロック以内に対象がいると、味方のファントムを1〜2体召喚する(ハードでは1〜3体)。空の下の日中と、32ブロック以内にファントムがいる間は不可。 | 2.5秒 | Mod自身のロジック |
+| Ender Executor (`ender_executor`) | 近接攻撃。 | 24ブロック以内のモブに魔法の光線を照射し続ける。対象が視界に入っていれば2秒後にダメージを与える。ノーマルとハードのみ。 | 2.75秒 | Mod自身のロジック |
+| Fortress Keeper (`fortress_keeper`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | 1秒狙った後、9ブロック以内のモブに爆発するマグマの弾を撃つ。 | 3秒 | Mod自身のロジック |
+| Ghastly Seeker (`ghastly_seeker`) | 弱い近接攻撃(1ダメージ)。 | 1秒チャージした後、24ブロック以内のモブに爆発する火の玉を撃つ。 | 3.5秒 | Mod自身のロジック |
+| Ghost (`ghost`) | 近接攻撃。 | 狙っているモブに突進し(最大32ブロック、視線が必要)、接触すると攻撃する。 | 1秒 | Mod自身のロジック |
+| Giant Mummy (`giant_mummy`) | 近接攻撃。ノーマルとハードでは、空腹と移動速度低下も与える。 | — | — | — |
+| Glaryad (`glaryad`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | — | — | — |
+| Harpy (`harpy`) | 近接攻撃。 | 狙っている2〜7ブロック先のモブに飛びかかる。地上からのみ。飛びかかり自体はダメージを与えない。 | 1.2秒 | Mod自身のロジック |
+| Hornet (`hornet`) | 近接攻撃。ノーマルとハードでは、毒も与える。 | 狙っているモブに突進し(最大24ブロック、視線が必要)、接触すると攻撃する。 | 1秒 | Mod自身のロジック |
+| Husk Girl (`husk_girl`) | 近接攻撃。素手の場合は空腹を与えることもある。 | — | — | — |
+| Imp (`imp`) | 近接攻撃。ノーマルとハードでは、採掘速度低下と弱体化も与える。 | — | — | — |
+| Jack o' Frost (`jack_frost`) | 近接攻撃。 | 15ブロック以内のモブに、硬い雪玉を3〜5個連射する。 | 2秒 | Mod自身のロジック |
+| Jiangshi (`jiangshi`) | 近接攻撃。ノーマルとハードでは、毒も与える。 | 狙っている2〜8ブロック先のモブに飛びかかる。地上からのみ。飛びかかり自体はダメージを与えない。 | 0.6秒 | Mod自身のロジック |
+| Kasha (`kasha`) | 近接攻撃。ノーマルとハードでは、対象に火もつける。 | 狙っている2〜4ブロック先のモブに飛びかかる。地上からのみ。飛びかかり自体はダメージを与えない。 | 0.25秒 | Mod自身のロジック |
+| Kobold (`kobold`) | 近接攻撃。ノーマルとハードでは、採掘速度低下も与える。 | — | — | — |
+| Lich (`lich`) | 15ブロック以内のモブに魔法の弾を撃つ。ノーマルとハードでは弱体化を与える。 | 7.5ブロック未満に対象がいると、味方のヴェックスを3体召喚しようとする。失敗した場合は魔法の弾を撃つ。16ブロック以内にヴェックスが3体いる間は不可。 | 2秒 | Mod自身のロジック |
+| Magical Slime (`magical_slime`) | 近接攻撃。 | — | — | — |
+| Melty Monster (`melty_monster`) | 近接攻撃。 | 8ブロック以内のモブに小さな火の玉を撃つ。 | 2秒 | Mod自身のロジック |
+| Monolith (`monolith`) | 1秒チャージした後、2〜15ブロック先のモブに光線を照射し続ける。対象が視界に入っていれば3秒後にダメージを与え、ノーマルとハードでは弱体化、移動速度低下、または採掘速度低下を伴う。 | 3ブロック以内に対象がいると、1秒後に咆哮し、近くのすべてにダメージを与えて吹き飛ばす。ノーマルとハードでは、盲目、移動速度低下、弱体化、採掘速度低下も与える。 | 1.5秒 | Mod自身のロジック |
+| Necrostalker (`necrotic_reaper`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | — | — | — |
+| Nightwalker (`nightwalker`) | 近接攻撃。 | 6ブロック以内のモブに魔法の弾を撃つ。ノーマルとハードでは採掘速度低下を与える。 | 3秒 | Mod自身のロジック |
+| Ogre (`ogre`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | 周囲の柔らかめのブロックの一部を破壊する。ノーマルとハードのみで、モブによる破壊が許可されている場合のみ。 | 0.6秒 | Mod自身のロジック |
+| Redcap (`redcap`) | 近接攻撃。 | — | — | — |
+| Savagefang (`savagefang`) | 近接攻撃。 | — | — | — |
+| Scorpion (`scorpion`) | 近接攻撃。ノーマルとハードでは、毒も与える。 | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | 近接攻撃。 | — | — | — |
+| Slime Girl (`slime_girl`) | 近接攻撃。ノーマルとハードでは、移動速度低下も与える。 | 狙っている2〜6ブロック先のモブに飛びかかる。地上からのみ。飛びかかり自体はダメージを与えない。 | 0.3秒 | Mod自身のロジック |
+| Snow Canine (`snow_canine`) | 近接攻撃。 | 狙っている2〜5ブロック先のモブに飛びかかる。地上からのみ。飛びかかり自体はダメージを与えない。 | 0.4秒 | Mod自身のロジック |
+| Spider's Nest (`spider_nest`) | 近接攻撃。ノーマルとハードでは、毒と移動速度低下も与える。 | 10ブロック以内に対象がいると、1秒後に味方の洞窟グモを1〜2匹放つ。12ブロック以内に洞窟グモが6匹いる間は不可。 | 7.5秒 | Mod自身のロジック |
+| Stray Girl (`stray_girl`) | 近接攻撃。 | — | — | — |
+| Swamper (`swamper`) | 近接攻撃。ノーマルとハードでは、毒と移動速度低下も与える。 | 8ブロック以内のモブに盲目の墨を吐く。 | 3秒 | Mod自身のロジック |
+| Wither Ghost (`wither_ghost`) | 衰弱を与える近接攻撃。 | 狙っているモブに突進し(最大32ブロック、視線が必要)、接触すると攻撃する。 | 1秒 | Mod自身のロジック |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | 衰弱を与える近接攻撃。 | — | — | — |
+| Zombie Girl (`zombie_girl`) | 近接攻撃。 | — | — | — |
+
+## 特性、インベントリ、食事
+
+| 特性 | 生物 |
+| --- | --- |
+| 溺れない | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| 火に耐性 | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| 水でダメージを受ける | `ender_executor`, `melty_monster`, `kasha` |
+| 水中を見通す | `drowned_girl`, `savagefang`, `swamper` |
+| 暗視 | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| アイテム1つを持つ | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| 人型のゾンビ: 全インベントリ、防具 | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| 人型のスケルトン: 全インベントリ、防具、無料の矢 | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| 生肉で回復 | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| 植物性の食べ物で回復 | `hornet`, `catoblepas`, `glaryad` |
+| 生魚で回復 | `swamper`, `kasha` |
+
+## 制限事項
+
+- 表の各能力は、オリジナルのMod 9.0.39(Forge 1.20.1)を使ったサーバーの自動テストで実行しました。
+- アニメーションと視覚効果はクライアントで確認していません。
+- 移動と特性は移植版向けに選んだ近似であり、モブのAIの複製ではありません。
+- 別のビルドや移植版は異なるIDを使う可能性があり、その場合はここにある内容は適用されません。

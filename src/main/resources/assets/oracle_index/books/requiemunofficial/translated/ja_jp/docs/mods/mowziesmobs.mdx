@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Mod ID `mowziesmobs`。任意です。[バージョンとリンク](supported.mdx)を参照してください。生物はレジストリIDで表示します。
+
+## 憑依
+
+| グループ | 生物 |
+| --- | --- |
+| すぐに憑依できる(魂なし) | - |
+| 魂を取り除くと憑依できる | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| 憑依も捕獲もできない | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+魂は[空の魂の容器](../vessels.mdx)か `/requiem soul remove` で取り除きます。一覧になく、禁止もされていないモブも、魂を取り除けばデフォルトの挙動で憑依できます。
+
+## 移動
+
+| 移動 | 生物 |
+| --- | --- |
+| 常に飛行 | `lantern` |
+| 飛行可能 | `naga`, `bluff` |
+
+## 能力
+
+どちらのキーも、その生物に憑依している間に使えます。ダッシュ(—)の生物には固有の能力がありません。データパックでどれも変更や無効化ができます([データパックの能力](../datapacks/possession-abilities.mdx))。
+
+**状況:** キーは、そのMod自身の仕組みを、その条件(年齢、体力、時間帯、手持ちアイテム、対象との距離)とともに実行します。条件を満たさないと、画面にヒントが表示されます。Modにそうした仕組みがない生物には、固有の能力はありません。サーバーの自動テストで確認しています。ゲーム内で手作業で確認できたのはドラゴンのブレスだけです。能力キーは右マウスボタンを共有しています。メインハンドが空で、照準の先にブロックがない必要があります。または操作設定で別のキーに割り当ててください。
+
+**固有の能力がない生物:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor。
+
+| 生物 | 攻撃キー | 能力キー | クールダウン | 仕組み |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | 通常の近接攻撃。 | 0.5秒硬直し、地面に降りて、12ブロック以内の対象、または正面に向けて地割れを放つ。 | 3.5秒 | Mod自身のロジック |
+| Elokosa (`elokosa_follower_howler`) | 夜の形態のみ: 4.75ブロック以内の対象に、爪の単撃か連撃。 | 夜の形態のみ、地上から: 4.5ブロック以内の対象からは後方宙返りで離れ、届く距離のより遠い対象には飛びかかって着地時に切り裂く。 | 5秒 | Mod自身のロジック |
+| Elokosa Howler (`elokosa_howler`) | 夜の形態のみ: 4.75ブロック以内の対象に、爪の単撃か、尾の鎌で締めくくることもある連撃。 | 夜の形態のみ、地上から: 4.5ブロック以内の対象からは後方宙返りで離れ、届く距離のより遠い対象には飛びかかって着地時に切り裂く。 | 5秒 | Mod自身のロジック |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | 負傷時には連続することがある大振りの斧のなぎ払い。時々、背中が無防備になる振り下ろし。 | 地面を踏み鳴らし、6ブロック以内の地上のすべてに当たる衝撃波を起こす。 | 10秒 | Mod自身のロジック |
+| Foliaath (`foliaath`) | 完全に地上に出ているときのみ、4ブロック以内の対象に噛みつく。 | 通常のダメージが届かない地中に隠れる。もう一度押すと地上に出て、4ブロック以内なら対象に噛みつく。 | 1.5秒 | Mod自身のロジック |
+| Frostmaw (`frostmaw`) | 6.5ブロックを超える範囲の爪のなぎ払い。4回に1回は2連撃。 | 氷の水晶を持ち、地上か水中にいるとき: 視線に沿った氷のブレス(13秒)、または14.5ブロック以上離れた対象に氷の球(10秒)。スニーク中で体力が60%未満なら、地面への叩きつけ(25秒)。 | 13秒 | Mod自身のロジック |
+| Grottol (`grottol`) | 通常の近接攻撃。 | — | — | — |
+| Lantern (`lantern`) | 通常の近接攻撃。 | — | — | — |
+| Naga (`naga`) | 通常の近接攻撃。 | 下にいる対象に対して: 2ブロック以上上から毒の球を吐く(6秒)。スニーク中は急降下して襲う(4.5秒)。予備動作中にダメージを受けると墜落する。 | 6秒 | Mod自身のロジック |
+| Tongbi, the Sculptor (`sculptor`) | 通常の近接攻撃。 | — | — | — |
+| Umvuthana (`umvuthana`) | 短く踏み込んで3.75ブロック以内の対象を切り裂く(4秒に1回)。仮面が許せば、攻撃されると自動で防御と反撃をする。 | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | 短く踏み込んで3.75ブロック以内の対象を切り裂く(4秒に1回)。 | Umvuthi専用: 見ている相手にSunblockを与え、5秒間ゆっくり回復させる。 | 5秒 | Mod自身のロジック |
+| Umvuthana Raptor (`umvuthana_raptor`) | 短く踏み込んで3.75ブロック以内の対象を切り裂く(2秒に加え、群れの仲間1体につき0.4秒)。攻撃されると自動で防御と反撃をする。 | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | 対象が4ブロック以内(近づいている場合は6ブロック)なら太陽フレア。それ以外は、空の下にいる対象に太陽の一撃(1.5〜2.5秒ごと)。 | 体力が60%以下のとき: 視線に沿った太陽光線(11.5秒)。スニーク中で、10.5ブロック以内に敵がいてSunblockがなければ超新星(11.5秒)。それ以外の場合、近くに4体未満ならUmvuthanaを3体呼ぶ(10秒)。 | 11.5秒 | Mod自身のロジック |
+
+## 特性、インベントリ、食事
+
+| 特性 | 生物 |
+| --- | --- |
+| 暗視 | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| 移動不可 | `foliaath` |
+| アイテム1つを持つ | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| 生肉で回復 | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| 植物性の食べ物で回復 | `lantern` |
+
+## 制限事項
+
+- 表のすべての能力は、Modを導入した自動テストで実行しました。アニメーションと見た目は目視で確認していません。
+- 移動と特性は移植版向けに選んだ近似であり、モブのAIの複製ではありません。
+- エンティティIDは1.21.1のソースに由来します。ボスは魂を取り除けば憑依できます。

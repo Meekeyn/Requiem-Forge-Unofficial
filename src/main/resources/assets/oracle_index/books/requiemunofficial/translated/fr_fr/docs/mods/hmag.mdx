@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Id du mod `hmag`. Facultatif ; voir [versions et liens](supported.mdx). Les créatures sont affichées par identifiant de registre.
+
+## Possession
+
+| Groupe | Créatures |
+| --- | --- |
+| Possédables immédiatement (sans âme) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Possédables après le retrait de l'âme | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| Ne peuvent être ni possédés ni capturés | - |
+
+Une âme se retire avec un [Réceptacle d'âme vide](../vessels.mdx) ou `/requiem soul remove`. Les mobs qui ne sont ni listés ni bloqués peuvent aussi être possédés ensuite, avec un comportement par défaut.
+
+## Déplacement
+
+| Déplacement | Créatures |
+| --- | --- |
+| vole toujours | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| tombe lentement, aucun dégât de chute | `harpy` |
+| créature aquatique, se débat sur terre | `savagefang` |
+| nage | `drowned_girl`, `swamper` |
+| flotte | `melty_monster` |
+| avance par bonds | `slime_girl`, `magical_slime`, `jiangshi` |
+| lourd (plus d'inertie) | `ogre`, `giant_mummy` |
+
+## Capacités
+
+Les deux touches agissent tant que tu possèdes la créature. Les créatures marquées d'un tiret n'ont pas de capacité propre. Un pack de données peut modifier ou désactiver n'importe laquelle d'entre elles ([capacités par pack de données](../datapacks/possession-abilities.mdx)).
+
+**État :** les touches exécutent les mécaniques propres au mod avec leurs conditions (âge, santé, moment de la journée, objet en main, distance de la cible) ; quand une condition n'est pas remplie, un indice s'affiche à l'écran. Une créature sans mécanique de ce genre dans le mod n'a pas de capacité propre. Vérifié par des tests automatisés sur serveur ; en jeu, seul le souffle du dragon a été confirmé à la main. La touche de capacité partage le clic droit : il faut une main principale vide et aucun bloc sous le réticule, ou bien l'assigner à une autre touche dans Contrôles.
+
+**Sans capacité propre :** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| Créature | Touche d'attaque | Touche de capacité | Recharge | Comment elle est faite |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi du poison, de la faiblesse et de la lenteur. | Lance 1 à 3 graines empoisonnées sur un mob à moins de 9 blocs ; en Normal et Difficile, elles éclatent en poison, faiblesse et lenteur. | 3 s | logique propre au mod |
+| Banshee (`banshee`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la faim et la faiblesse. | Charge le mob que tu vises (jusqu'à 24 blocs, ligne de vue requise) et le frappe au contact. | 1 s | logique propre au mod |
+| Catoblepas (`catoblepas`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la cécité et la lenteur. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Allume ou éteint la mèche ; l'explosion détruit le corps. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la faim, la lenteur et la fatigue de minage. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | — | — | — |
+| Dodomeki (`dodomeki`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | — | — | — |
+| Dogu (`dogu`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur et la fatigue de minage. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Coup au corps à corps. | Lance un trident sur un mob à moins de 10 blocs sans le perdre ; seulement avec un trident dans la main principale. | 2 s | logique propre au mod |
+| Dullahan (`dullahan`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la faiblesse. | — | — | — |
+| Dyssomnia (`dyssomnia`) | Après 1,5 seconde, tire un projectile magique sur un mob à moins de 24 blocs ; en Normal et Difficile, il aveugle. | Avec une cible à moins de 16 blocs, invoque 1 à 2 phantoms alliés (1 à 3 en Difficile) ; pas en plein jour à ciel ouvert, ni tant qu'un phantom se trouve à moins de 32 blocs. | 2,5 s | logique propre au mod |
+| Ender Executor (`ender_executor`) | Coup au corps à corps. | Maintient un rayon magique sur un mob à moins de 24 blocs ; il inflige des dégâts après 2 secondes si la cible reste en vue. Normal et Difficile uniquement. | 2,75 s | logique propre au mod |
+| Fortress Keeper (`fortress_keeper`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | Vise pendant une seconde, puis tire un projectile de magma explosif sur un mob à moins de 9 blocs. | 3 s | logique propre au mod |
+| Ghastly Seeker (`ghastly_seeker`) | Faible coup au corps à corps (1 dégât). | Charge pendant une seconde, puis tire une boule de feu explosive sur un mob à moins de 24 blocs. | 3,5 s | logique propre au mod |
+| Ghost (`ghost`) | Coup au corps à corps. | Charge le mob que tu vises (jusqu'à 32 blocs, ligne de vue requise) et le frappe au contact. | 1 s | logique propre au mod |
+| Giant Mummy (`giant_mummy`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la faim et la lenteur. | — | — | — |
+| Glaryad (`glaryad`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | — | — | — |
+| Harpy (`harpy`) | Coup au corps à corps. | Bondit sur le mob visé, à une distance de 2 à 7 blocs ; seulement depuis le sol. Le bond lui-même n'inflige aucun dégât. | 1,2 s | logique propre au mod |
+| Hornet (`hornet`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi du poison. | Charge le mob que tu vises (jusqu'à 24 blocs, ligne de vue requise) et le frappe au contact. | 1 s | logique propre au mod |
+| Husk Girl (`husk_girl`) | Coup au corps à corps ; à mains nues, il peut aussi provoquer la faim. | — | — | — |
+| Imp (`imp`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la fatigue de minage et la faiblesse. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Coup au corps à corps. | Lance une salve de 3 à 5 boules de neige dures sur un mob à moins de 15 blocs. | 2 s | logique propre au mod |
+| Jiangshi (`jiangshi`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi du poison. | Bondit sur le mob visé, à une distance de 2 à 8 blocs ; seulement depuis le sol. Le bond lui-même n'inflige aucun dégât. | 0,6 s | logique propre au mod |
+| Kasha (`kasha`) | Coup au corps à corps ; en Normal et Difficile, il enflamme aussi la cible. | Bondit sur le mob visé, à une distance de 2 à 4 blocs ; seulement depuis le sol. Le bond lui-même n'inflige aucun dégât. | 0,25 s | logique propre au mod |
+| Kobold (`kobold`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la fatigue de minage. | — | — | — |
+| Lich (`lich`) | Tire un projectile magique sur un mob à moins de 15 blocs ; en Normal et Difficile, il provoque la faiblesse. | Avec une cible à moins de 7,5 blocs, tente d'invoquer 3 vex alliés ; une tentative ratée tire un projectile magique. Pas tant que 3 vex sont à moins de 16 blocs. | 2 s | logique propre au mod |
+| Magical Slime (`magical_slime`) | Coup au corps à corps. | — | — | — |
+| Melty Monster (`melty_monster`) | Coup au corps à corps. | Tire une petite boule de feu sur un mob à moins de 8 blocs. | 2 s | logique propre au mod |
+| Monolith (`monolith`) | Charge pendant une seconde, puis maintient un rayon sur un mob à 2 à 15 blocs ; il inflige des dégâts après 3 secondes si la cible reste en vue, en Normal et Difficile avec faiblesse, lenteur ou fatigue de minage. | Avec une cible à moins de 3 blocs, rugit après une seconde : blesse et repousse tout ce qui est proche ; en Normal et Difficile, aveugle, ralentit, affaiblit et fatigue aussi. | 1,5 s | logique propre au mod |
+| Necrostalker (`necrotic_reaper`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | — | — | — |
+| Nightwalker (`nightwalker`) | Coup au corps à corps. | Tire un projectile magique sur un mob à moins de 6 blocs ; en Normal et Difficile, il provoque la fatigue de minage. | 3 s | logique propre au mod |
+| Ogre (`ogre`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | Fracasse certains des blocs les plus tendres autour de lui. Normal et Difficile uniquement, et seulement si le griefing des mobs est autorisé. | 0,6 s | logique propre au mod |
+| Redcap (`redcap`) | Coup au corps à corps. | — | — | — |
+| Savagefang (`savagefang`) | Coup au corps à corps. | — | — | — |
+| Scorpion (`scorpion`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi du poison. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Coup au corps à corps. | — | — | — |
+| Slime Girl (`slime_girl`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi la lenteur. | Bondit sur le mob visé, à une distance de 2 à 6 blocs ; seulement depuis le sol. Le bond lui-même n'inflige aucun dégât. | 0,3 s | logique propre au mod |
+| Snow Canine (`snow_canine`) | Coup au corps à corps. | Bondit sur le mob visé, à une distance de 2 à 5 blocs ; seulement depuis le sol. Le bond lui-même n'inflige aucun dégât. | 0,4 s | logique propre au mod |
+| Spider's Nest (`spider_nest`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi du poison et de la lenteur. | Avec une cible à moins de 10 blocs, libère 1 à 2 araignées venimeuses alliées après une seconde ; pas tant que 6 araignées venimeuses sont à moins de 12 blocs. | 7,5 s | logique propre au mod |
+| Stray Girl (`stray_girl`) | Coup au corps à corps. | — | — | — |
+| Swamper (`swamper`) | Coup au corps à corps ; en Normal et Difficile, il inflige aussi du poison et de la lenteur. | Crache de l'encre aveuglante sur un mob à moins de 8 blocs. | 3 s | logique propre au mod |
+| Wither Ghost (`wither_ghost`) | Coup au corps à corps qui inflige le wither. | Charge le mob que tu vises (jusqu'à 32 blocs, ligne de vue requise) et le frappe au contact. | 1 s | logique propre au mod |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Coup au corps à corps qui inflige le wither. | — | — | — |
+| Zombie Girl (`zombie_girl`) | Coup au corps à corps. | — | — | — |
+
+## Traits, inventaire et nourriture
+
+| Trait | Créatures |
+| --- | --- |
+| Ne se noient pas | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Immunisés au feu | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Blessés par l'eau | `ender_executor`, `melty_monster`, `kasha` |
+| Voient sous l'eau | `drowned_girl`, `savagefang`, `swamper` |
+| Vision nocturne | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Tiennent un objet | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Zombies humanoïdes : inventaire complet, armure | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Squelettes humanoïdes : inventaire complet, armure, flèches gratuites | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Se soignent avec de la viande crue | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Se soignent avec de la nourriture végétale | `hornet`, `catoblepas`, `glaryad` |
+| Se soignent avec du poisson cru | `swamper`, `kasha` |
+
+## Limites
+
+- Chaque capacité du tableau a été exécutée dans des tests automatisés sur serveur avec le mod original 9.0.39 (Forge 1.20.1).
+- Les animations et les visuels n'ont pas été vérifiés sur un client.
+- Le déplacement et les traits sont des approximations choisies pour le portage, pas des copies de l'IA du mob.
+- Une autre version ou un autre portage peut utiliser d'autres identifiants ; rien de tout ceci ne s'applique alors.

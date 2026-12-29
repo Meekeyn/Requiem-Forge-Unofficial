@@ -1,0 +1,87 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+Mod ID `iceandfire`。任意です。[バージョンとリンク](supported.mdx)を参照してください。生物はレジストリIDで表示します。
+
+## 憑依
+
+| グループ | 生物 |
+| --- | --- |
+| すぐに憑依できる(魂なし) | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| 魂を取り除くと憑依できる | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal`, `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_queen` |
+| 憑依も捕獲もできない | `myrmex_swarmer`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+魂は[空の魂の容器](../vessels.mdx)か `/requiem soul remove` で取り除きます。一覧になく、禁止もされていないモブも、魂を取り除けばデフォルトの挙動で憑依できます。
+
+## 移動
+
+| 移動 | 生物 |
+| --- | --- |
+| 常に飛行 | `pixie`, `ghost` |
+| 飛行可能 | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| 飛行可能、壁を登る | `myrmex_royal` |
+| 水生生物 | `hippocampus` |
+| 泳ぐ | `siren` |
+| 壁を登る | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| 重い(慣性が大きい) | `troll` |
+
+## 能力
+
+どちらのキーも、その生物に憑依している間に使えます。ダッシュ(—)の生物には固有の能力がありません。データパックでどれも変更や無効化ができます([データパックの能力](../datapacks/possession-abilities.mdx))。
+
+**状況:** キーは、そのMod自身の仕組みを、その条件(年齢、体力、時間帯、手持ちアイテム、対象との距離)とともに実行します。条件を満たさないと、画面にヒントが表示されます。Modにそうした仕組みがない生物には、固有の能力はありません。サーバーの自動テストで確認しています。ゲーム内で手作業で確認できたのはドラゴンのブレスだけです。能力キーは右マウスボタンを共有しています。メインハンドが空で、照準の先にブロックがない必要があります。または操作設定で別のキーに割り当ててください。
+
+**固有の能力がない生物:** Dread Beast, Dread Ghoul, Dread Knight Horse, Dread Knight, Dread Scuttler, Dread Thrall, Ghost, Hippocampus, Hippogryph, Pixie。
+
+| 生物 | 攻撃キー | 能力キー | クールダウン | 仕組み |
+| --- | --- | --- | --- | --- |
+| Amphithere (`amphithere`) | 噛みつき、尾で打ち、または翼で叩く。成体のみ。 | 5ブロック以内の対象に翼を打ちつけ、攻撃力の半分のダメージを与える。成体のみ。 | 1.5秒 | Mod自身のロジック |
+| Cockatrice (`cockatrice`) | 対象をつつくか飛びかかる。至近距離のみ。 | 4〜16ブロック先の対象を4秒間見つめる: 互いに見合っている間、衰弱、移動速度低下、吐き気を与える。 | 4秒 | Mod自身のロジック |
+| Cyclops (`cyclops`) | 対象を遠くへ蹴り飛ばすか、踏みつける。至近距離のみ。 | 至近距離の対象を掴んで噛みつく。ドラゴン、ラヴェジャー、プレイヤーが憑依した体は持ち上げられない。 | 2秒 | Mod自身のロジック |
+| Death Worm (`deathworm`) | 対象に噛みつく。サイズが1を超える個体は、時々地面を吹き飛ばす。 | 2〜12ブロック先の対象に飛びかかり、近くに着地すると噛みつく。砂の上からのみ。 | 4秒 | Mod自身のロジック |
+| Dread Beast (`dread_beast`) | 対象に噛みつく。 | — | — | — |
+| Dread Ghoul (`dread_ghoul`) | 爪で切り裂く。 | — | — | — |
+| Dread Knight Horse (`dread_horse`) | 対象を弱く攻撃する。 | — | — | — |
+| Dread Knight (`dread_knight`) | 剣で攻撃する。 | — | — | — |
+| Dread Lich (`dread_lich`) | 対象を弱く攻撃する。 | ドレッドの手下を召喚する(最大5体)。対象と、手に持ったリッチの杖が必要。 | 5秒 | Mod自身のロジック |
+| Dread Scuttler (`dread_scuttler`) | 対象に噛みつく。 | — | — | — |
+| Dread Thrall (`dread_thrall`) | 武器で攻撃する。 | — | — | — |
+| Fire Dragon (`fire_dragon`) | Modの騎乗時の噛みつきで、見ている相手に噛みつく。射程とダメージはドラゴンの成長とともに増える。 | Mod自身の騎乗時のブレスを5秒間: 放射かチャージで、射程とダメージはドラゴンの段階による。孵化直後の個体はブレスを吐けない。 | 5秒 | Mod自身のロジック |
+| Ghost (`ghost`) | 対象を攻撃する。ほぼ密着した距離のみ。 | — | — | — |
+| Gorgon (`gorgon`) | 対象を打つ。盲目の対象には毒も与える。 | 15ブロック以内の対象を、体力に関係なく石化する。互いに見合う必要がある。盲目や目隠しをした対象、プレイヤーが憑依した体には効かない。 | 2秒 | Mod自身のロジック |
+| Hippocampus (`hippocampus`) | 対象を弱く攻撃する。 | — | — | — |
+| Hippogryph (`hippogryph`) | 噛みつくか、爪で対象を空中に打ち上げる。至近距離のみ。 | — | — | — |
+| Hydra (`hydra`) | 複数の頭が、6ブロック未満の対象に噛みつき、強い毒を与える。 | 頭が6〜24ブロック先の対象に3秒間毒を吐く。 | 3.75秒 | Mod自身のロジック |
+| Ice Dragon (`ice_dragon`) | Modの騎乗時の噛みつきで、見ている相手に噛みつく。射程とダメージはドラゴンの成長とともに増える。 | Mod自身の騎乗時のブレスを5秒間: 放射かチャージで、射程とダメージはドラゴンの段階による。孵化直後の個体はブレスを吐けない。 | 5秒 | Mod自身のロジック |
+| Lightning Dragon (`lightning_dragon`) | Modの騎乗時の噛みつきで、見ている相手に噛みつく。射程とダメージはドラゴンの成長とともに増える。 | Mod自身の騎乗時のブレスを5秒間: 放射かチャージで、射程とダメージはドラゴンの段階による。孵化直後の個体はブレスを吐けない。 | 5秒 | Mod自身のロジック |
+| Pixie (`pixie`) | 対象を弱く攻撃する。 | — | — | — |
+| Sea Serpent (`sea_serpent`) | 7ブロック以内の対象に噛みつく。 | 水から跳び出し、水に戻るときに周囲全員にダメージを与える。水面にいて、前方が開けた水域のときのみ。 | 7.5秒 | Mod自身のロジック |
+| Siren (`siren`) | 対象に噛みつくか引き寄せる。歌を止める。 | 歌を歌い、50ブロック以内のプレイヤーと村人を、誰かが近づくまで引き寄せる。もう一度押すと止まる。陸上のみ。耳栓で防げる。 | 100秒 | Mod自身のロジック |
+| Stymphalian Bird (`stymphalian_bird`) | 対象をつつく。ほぼ密着した距離のみ。 | 翼の構えを取り、2〜15ブロック先の対象に青銅の羽根4枚を2回連射する。 | 1.5秒 | Mod自身のロジック |
+| Troll (`troll`) | 武器で対象を攻撃する。2ブロック以内のみ。 | 対象が2〜5ブロック先にいるとき地面を叩きつける。衝撃は打撃点近くの全員にダメージを与えるが、ブロックは壊さない。ゲームルールmobGriefingが有効である必要がある。 | 1.75秒 | Mod自身のロジック |
+
+## 特性、インベントリ、食事
+
+| 特性 | 生物 |
+| --- | --- |
+| 溺れない | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| 火に耐性 | `ghost` |
+| 水中を見通す | `siren`, `hippocampus` |
+| 暗視 | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| アイテム1つを持つ | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| 生肉で回復 | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| 植物性の食べ物で回復 | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| 生魚で回復 | `siren` |
+
+大型のドラゴンは、憑依中に3×3のクラフト欄とメインインベントリを持ちます。
+
+## 制限事項
+
+- 表のすべての能力は、Modを導入した自動テストで実行しました。アニメーションと見た目は目視で確認していません。
+- 移動と特性は移植版向けに選んだ近似であり、モブのAIの複製ではありません。
+- IDは元の1.20のソースに由来します。Community Editionにはミルメクスがおらず、独自のクラスを使います。ExtraTortik移植版のIDは未確認です。ドラゴンなどの大型生物は、魂を取り除けば憑依できます。

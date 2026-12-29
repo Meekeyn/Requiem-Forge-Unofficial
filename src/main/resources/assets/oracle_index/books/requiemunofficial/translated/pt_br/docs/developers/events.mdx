@@ -1,0 +1,98 @@
+---
+title: "Desenvolvedores de complementos: eventos"
+icon: minecraft:bell
+related_items: []
+---
+
+# Eventos da API
+
+Todos os eventos estão em `ua.meekeyn.requiemunofficial.api.event` e são publicados no **servidor** em `NeoForge.EVENT_BUS`.
+
+| Evento | Quando | Entrega | Cancelável | Dados |
+| --- | --- | --- | --- | --- |
+| `PossessionAttemptEvent` | Um fantasma está prestes a possuir um mob ou voltar ao próprio corpo; também antes de uma alma entrar em um mob na morte ou por meio de um totem | Imediata | Sim | player, target, phase, message |
+| `PossessedActionEvent` | A tecla de ataque ou de habilidade foi pressionada e está fora da recarga, antes de qualquer coisa rodar | Imediata | Sim | player, host, key |
+| `PossessionStartedEvent` | Um jogador assumiu o controle de um mob | Fim do tick do servidor | Não | player, host, transfer |
+| `PossessionEndedEvent` | Um jogador parou de possuir, por qualquer motivo | Fim do tick do servidor | Não | player, host (pode ser `null`), transfer |
+| `SoulStateChangedEvent` | O estado da alma mudou | Fim do tick do servidor | Não | player, estado antigo, estado novo |
+
+## Eventos imediatos
+
+`PossessionAttemptEvent` e `PossessedActionEvent` são publicados no meio da lógica do jogo. **Listeners de tentativa não podem mudar o estado da alma nem a possessão.** Cancele e não faça mais nada que os afete.
+
+- Uma possessão dentro do jogo publica a tentativa duas vezes: `Phase.START` no clique e `Phase.COMPLETE` logo antes de acontecer. Comandos, a API e o retorno ao próprio corpo publicam somente `COMPLETE`. Para bloquear, cancele em qualquer fase; aplique efeitos colaterais somente em `COMPLETE`.
+- `setMessage` define a mensagem de chat exibida se você cancelar. Por padrão não há nenhuma.
+- Não é publicado quando uma possessão é restaurada após o login ou passa para o mob em que o hospedeiro se transformou.
+- Se for cancelado na morte ou no uso do totem, o jogador ou o hospedeiro antigo morre normalmente e o totem não é gasto.
+- Uma ação cancelada não inicia a recarga. `PossessedActionEvent` é publicado mesmo que o mob não tenha habilidade nessa tecla.
+
+## Eventos em fila
+
+Started, Ended e SoulStateChanged são colocados em fila e publicados no **fim do tick do servidor** (ou quando o jogador sai antes disso). Mudar o estado da alma ou a possessão a partir deles é seguro. Até lá, outra coisa pode ter acontecido: consulte o `RequiemApi` para saber o estado atual.
+
+- Um remanescente que morre recebe a mudança para `VAGRANT` depois do renascimento, com a nova entidade de jogador, então um menu pode ser aberto aqui.
+- `transfer` é verdadeiro quando o hospedeiro se transformou em outro mob, por exemplo de zumbi em afogado: Ended vem primeiro, depois Started.
+- Sair do jogo não encerra uma possessão e não publica nenhum evento Ended.
+
+## Exemplo
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+import ua.meekeyn.requiemunofficial.api.event.PossessedActionEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionEndedEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionStartedEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class ExampleEvents {
+
+    // Immediate and cancellable. Only cancel here, do not change soul state or possession.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (event.getTarget().getType() == EntityType.IRON_GOLEM) {
+            event.setMessage(Component.literal("Iron resists your soul."));
+            event.setCanceled(true);
+        }
+    }
+
+    // Immediate and cancellable: the attack or ability key was pressed.
+    @SubscribeEvent
+    public static void onAction(PossessedActionEvent event) {
+        if (event.getKey() == AbilityKey.ABILITY && event.getHost().isInWater()) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Queued to the end of the server tick: safe to change things from here.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT && RequiemApi.isGhost(player)) {
+            player.sendSystemMessage(Component.literal("You are a ghost now."));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStarted(PossessionStartedEvent event) {
+        event.getPlayer().sendSystemMessage(Component.literal("Possessed: ")
+                .append(event.getHost().getDisplayName()));
+    }
+
+    @SubscribeEvent
+    public static void onEnded(PossessionEndedEvent event) {
+        if (!event.isTransfer()) {
+            event.getPlayer().sendSystemMessage(Component.literal("You left the body."));
+        }
+    }
+}
+```

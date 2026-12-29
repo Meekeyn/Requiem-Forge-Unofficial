@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Id-ul modului `mowziesmobs`. Opțional; vezi [versiuni și linkuri](supported.mdx). Creaturile sunt afișate după id-ul din registru.
+
+## Posedare
+
+| Grup | Creaturi |
+| --- | --- |
+| Posedabile imediat (fără suflet) | - |
+| Posedabile după eliminarea sufletului | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Nu pot fi posedate sau capturate | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+Sufletul se elimină cu un [Vas de suflet gol](../vessels.mdx) sau cu `/requiem soul remove`. Mobii care nu sunt listați și nu sunt blocați pot fi și ei posedați după aceea, cu comportament implicit.
+
+## Mișcare
+
+| Mișcare | Creaturi |
+| --- | --- |
+| zboară mereu | `lantern` |
+| poate zbura | `naga`, `bluff` |
+
+## Abilități
+
+Ambele taste acționează cât timp posedezi creatura. Creaturile cu o liniuță nu au o abilitate proprie. Un pachet de date poate modifica sau dezactiva oricare dintre ele ([abilități din pachete de date](../datapacks/possession-abilities.mdx)).
+
+**Stare:** tastele rulează mecanicile proprii ale modului, cu condițiile lui (vârstă, sănătate, ora din zi, obiectul din mână, distanța până la țintă); când o condiție nu este îndeplinită, pe ecran apare un indiciu. O creatură care nu are o astfel de mecanică în mod nu are o abilitate proprie. Verificat prin teste automate pe server; în joc doar suflarea dragonilor a fost confirmată manual. Tasta de abilitate folosește tot butonul din dreapta al mouse-ului: necesită mâna principală goală și niciun bloc sub țintă, sau asociază-o altei taste în Controale.
+
+**Fără abilitate proprie:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Creatură | Tasta de atac | Tasta de abilitate | Reîncărcare | Cum este realizat |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Atac corp la corp obișnuit. | Încremenește o jumătate de secundă, se lasă la pământ și trimite o fisură spre ținta aflată la cel mult 12 blocuri sau drept înainte. | 3.5 s | logica proprie a modului |
+| Elokosa (`elokosa_follower_howler`) | Doar în forma de noapte: o singură lovitură de gheare sau un combo asupra unei ținte aflate la cel mult 4,75 blocuri. | Doar în forma de noapte, de pe sol: sare înapoi de la o țintă aflată la cel mult 4,5 blocuri sau sare asupra uneia mai îndepărtate la care poate ajunge și o sfâșie la aterizare. | 5 s | logica proprie a modului |
+| Elokosa Howler (`elokosa_howler`) | Doar în forma de noapte: o singură lovitură de gheare sau un combo care se poate încheia cu coasa cozii, asupra unei ținte aflate la cel mult 4,75 blocuri. | Doar în forma de noapte, de pe sol: sare înapoi de la o țintă aflată la cel mult 4,5 blocuri sau sare asupra uneia mai îndepărtate la care poate ajunge și o sfâșie la aterizare. | 5 s | logica proprie a modului |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Lovitură largă de topor care se poate înlănțui când e rănit, sau uneori o lovitură de sus care îi lasă spatele expus daunelor. | Izbește pământul cu o undă de șoc care lovește tot ce stă pe o rază de 6 blocuri. | 10 s | logica proprie a modului |
+| Foliaath (`foliaath`) | Mușcă o țintă aflată la cel mult 4 blocuri, doar când este complet ieșit din pământ. | Se ascunde în pământ, unde daunele obișnuite nu îl ating; la o nouă apăsare iese și își mușcă ținta dacă este la cel mult 4 blocuri. | 1.5 s | logica proprie a modului |
+| Frostmaw (`frostmaw`) | Lovitură de gheare în arc pe 6,5 blocuri, o dată din patru dublă. | Cu cristalul său de gheață, pe sol sau în apă: suflare de gheață în direcția privirii (13 s) sau o bilă de gheață într-o țintă aflată la 14,5 blocuri sau mai departe (10 s); ghemuit și sub 60% sănătate, o izbitură în pământ (25 s). | 13 s | logica proprie a modului |
+| Grottol (`grottol`) | Atac corp la corp obișnuit. | — | — | — |
+| Lantern (`lantern`) | Atac corp la corp obișnuit. | — | — | — |
+| Naga (`naga`) | Atac corp la corp obișnuit. | Asupra unei ținte aflate mai jos: scuipă o bilă de otravă de la cel puțin 2 blocuri deasupra (6 s) sau se năpustește asupra ei cât timp e ghemuit (4,5 s); dacă e rănit în timpul pregătirii, naga este doborât. | 6 s | logica proprie a modului |
+| Tongbi, the Sculptor (`sculptor`) | Atac corp la corp obișnuit. | — | — | — |
+| Umvuthana (`umvuthana`) | Taie o țintă aflată la cel mult 3,75 blocuri cu un mic atac fulger, o dată la 4 secunde; parează și contraatacă singur când e lovit, dacă masca îi permite. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Taie o țintă aflată la cel mult 3,75 blocuri cu un mic atac fulger, o dată la 4 secunde. | Doar pentru Umvuthi: îi dă celui la care privești Sunblock și îl vindecă încet timp de 5 secunde. | 5 s | logica proprie a modului |
+| Umvuthana Raptor (`umvuthana_raptor`) | Taie o țintă aflată la cel mult 3,75 blocuri cu un mic atac fulger, la fiecare 2 secunde plus 0,4 pentru fiecare membru al haitei; parează și contraatacă singur când e lovit. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Erupție solară când ținta este la cel mult 4 blocuri, sau 6 dacă se apropie; altfel o rază solară asupra unei ținte aflate sub cerul liber (la fiecare 1,5-2,5 s). | La cel mult 60% sănătate: rază solară în direcția privirii (11,5 s) sau o supernovă cât timp e ghemuit, dacă un inamic este la cel mult 10,5 blocuri și nu există Sunblock (11,5 s); altfel cheamă trei Umvuthana dacă sunt mai puțin de patru în apropiere (10 s). | 11.5 s | logica proprie a modului |
+
+## Trăsături, inventar și hrană
+
+| Trăsătură | Creaturi |
+| --- | --- |
+| Vedere pe timp de noapte | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Imobile | `foliaath` |
+| Țin un obiect | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Se vindecă cu carne crudă | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Se vindecă cu hrană vegetală | `lantern` |
+
+## Limitări
+
+- Fiecare abilitate din tabel a fost rulată în teste automate cu modul instalat; animațiile și aspectul nu au fost verificate vizual.
+- Mișcarea și trăsăturile sunt aproximări alese pentru portare, nu copii ale IA-ului mobului.
+- Id-urile entităților provin din sursa pentru 1.21.1. Bosșii pot fi posedați după eliminarea sufletului.

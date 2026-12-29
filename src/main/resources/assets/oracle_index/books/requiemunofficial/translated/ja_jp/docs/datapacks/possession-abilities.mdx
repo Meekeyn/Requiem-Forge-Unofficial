@@ -1,0 +1,133 @@
+---
+title: "データパック: 憑依能力"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# データパック: 憑依能力
+
+憑依したモブが攻撃キーや能力キーで何をするかを、Javaなしで定義します。
+
+フォルダ: `data/<namespace>/requiem/possession_abilities/*.json`。名前空間は自由です。`/reload` で再読み込みします。このModはこうしたファイルを同梱していません。他のMod向けの能力はJavaで書かれており、あなたのファイルはそれより優先されます。
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| フィールド | 意味 |
+| --- | --- |
+| `entities` | 必須。エンティティIDと `#entity_type_tags` のリスト。 |
+| `attack`, `ability` | 任意。キーごとに1つのオブジェクト。 |
+| `cooldown` | ティック単位、1から72000。デフォルトは `attack` が20、`ability` が40。 |
+| `reach` | 狙える距離。0より大きく、最大64。デフォルトは `attack` が4.5、`ability` が16。 |
+| `actions` | 必須。1回のキー入力で順番に実行されるリスト。 |
+
+## 優先順位
+
+キーごとに個別に判定します。
+
+1. データパックと他のModのファイル。
+2. アドオンが[Javaで登録した](../developers/api.mdx)能力。
+3. このMod自身の、他のModとの連携。
+4. 組み込みの挙動。
+
+レベル1のファイル同士では、タグが上位のパックにあっても、エンティティIDの完全一致がタグの一致より優先されます。同じ種類の一致では、上位のパックが優先されます。
+
+`"actions": []` はキーを無効にします。組み込みの挙動も含めて何も起こりません(`attack` の場合は通常の近接攻撃もできません)。
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## アクション
+
+| タイプ | パラメーターとデフォルト値 | 対象が必要 | 効果 |
+| --- | --- | --- | --- |
+| `melee` | - | はい | 宿主自身の近接攻撃。攻撃力の属性がない場合は1ダメージ |
+| `damage` | `amount` (0 - 1000000) | はい | 宿主による固定ダメージ |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | はい | 対象にステータス効果 |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | いいえ | 宿主にステータス効果 |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | はい | 対象を突き飛ばす |
+| `pull` | `strength` 0.85 (0 - 10) | はい | 対象を宿主の方へ引き寄せる |
+| `ignite` | `seconds` 4 (0 - 3600) | はい | 対象に火をつける |
+| `freeze` | `ticks` 100 (1 - 72000) | はい | 凍結を加える |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | いいえ | 視線の方向にジャンプする |
+| `teleport` | `distance` 16 (1 - 64) | いいえ | 前方の空いた場所へテレポートする |
+| `teleport_behind` | - | はい | 対象の背後へテレポートする |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | いいえ | 視線の方向に飛び道具のエンティティを発射する |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | いいえ | 宿主の前方の扇形の範囲を押し出す(ダメージも与えられる) |
+| `ranged_attack` | - | はい | モブ自身の遠距離攻撃。モブが持たない場合はスキップされる |
+| `sound` | `sound` | いいえ | 音を鳴らす。演出のみ |
+| `breath` | `range` 8 (1 - 64)、`angle` 40 (1 - 180、扇全体の角度)、`damage` 1ヒットにつき2、`duration_ticks` 40 (1 - 600)、`interval` 10 (ヒット間のティック数)、`block_effects` false、スタイル | いいえ | プレイヤーの視線に追従する持続的な扇形の攻撃。`block_effects` を有効にすると、炎は火をつけ、冷気は水を凍らせるか雪を残す |
+| `beam` | `range` 16 (1 - 64)、`radius` 0.4 (0 - 8)、`damage` 1ヒットにつき4、`duration_ticks` 1 (1 - 600)、`interval` 10、`pierce` false、スタイル | いいえ | 視線に沿った光線で、ブロックに遮られる。最初のモブに当たり、`pierce` を有効にするとすべてのモブに当たる |
+| `explosion` | `power` 2 (0.1 - 16)、`block_damage` false、`fire` false、`at` `host` | `at` を参照 | 宿主とプレイヤーを傷つけない爆発 |
+| `slam` | `radius` 4 (0.5 - 32)、`damage` 6、`knockback` 0.8 (-10 - 10、負の値は引き寄せ)、`lift` 0.4 (-10 - 10)、`at` `host`、スタイル | `at` を参照 | 指定した点の周囲のすべてを攻撃して吹き飛ばす |
+| `cloud` | `radius` 3 (0.5 - 16)、`damage` 0、`duration_ticks` 100 (1 - 1200)、`interval` 20、`at` `look`、スタイル(デフォルトの属性は `poison`) | `at` を参照 | 残留する範囲。プレイヤーが体から出ても残る |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | `at` を参照 | 一時的な味方。プレイヤー、宿主、味方同士を攻撃せず、`lifetime` が過ぎると消え、何もドロップしない。プレイヤー1人につき最大24体 |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | `at` を参照 | 一時的なブロック。空気の場所にのみ置かれる(例: クモの巣) |
+
+### 共通のパラメーター
+
+**スタイル**(`breath`、`beam`、`slam`、`cloud`)。すべて任意です。
+
+| パラメーター | 意味 |
+| --- | --- |
+| `element` | `generic`(デフォルト)、`fire`、`frost`、`lightning`、`poison`、`water`。パーティクル、音、命中時の効果(炎上、凍結と移動速度低下、短いスタン、毒、消火)を決める。炎は火に耐性のあるモブにダメージを与えず、水は水に弱いモブに2倍のダメージを与える |
+| `particle` | 属性のパーティクルの代わりに使うパーティクルID。パラメーターのないパーティクルのみ |
+| `sound` | 属性の音の代わりに使う音ID |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | すべての被害者に追加で与えるステータス効果 |
+
+**`at`**: `host`、`target`(この場合、アクションには対象が必要)、`look`(対象、または `reach` 内でプレイヤーが見ている地点)。
+
+**タイミング**(すべてのアクション共通): `delay` 0 (0 - 200ティック)、`repeat` 1 (1 - 20回)、`repeat_interval` 5 (1 - 100ティック)。プレイヤーが体から出た場合や対象がいなくなった場合、遅延中のアクションは破棄されます。クールダウンが一連の動作全体より短くなることはありません。
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## ルール
+
+- 炎、冷気、クモの巣、爆発を含め、ブロックが変化するのはゲームルール `mobGriefing` が許可する場合のみです。
+- 範囲攻撃、光線、ブレスには宿主からの視線が通る必要があり、対象と同じくPvPとチームのルールに従います。
+- 対象は、`reach` 内で狙っている見えるモブです。PvP、チームのルール、クリエイティブのプレイヤー、自由な幽霊は尊重されます。
+- 対象がなく、音以外のすべてのアクションが対象を必要とする場合は、何も起こらず、クールダウンも始まりません。すべてのアクションがスキップされた場合も、クールダウンは始まりません。
+- 登録されていない効果、エンティティ、音を参照するアクションは、警告を出してスキップされます。キーのすべてのアクションがこうしてスキップされると、そのキーは次の優先順位の挙動になります。これにより、導入していないModのモブや効果をファイルに書けます。
+- 不明な `type` や範囲外の値があると、ファイル全体が拒否されます。エラーはログに出力されます。
+- 落下速度低下、浮遊、イルカの好意、暗視の `self_effect` は、プレイヤーにも与えられます。
+
+> [!NOTE]
+> 能力キーはデフォルトで右マウスボタンであり、アイテムの使用と共有しています。能力が発動しない場合は、設定の操作設定のRequiemで**能力**を割り当て直してください。これはコードから読み取ったもので、ゲーム内でのテストは行っていません。

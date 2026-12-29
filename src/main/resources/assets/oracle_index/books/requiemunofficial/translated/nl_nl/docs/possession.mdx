@@ -16,7 +16,7 @@ Een doelwit wordt geaccepteerd als aan al het volgende wordt voldaan:
 
 1. Je bent een zwerver, bezit nog niets en staat niet onder Boetedoening die bezit blokkeert.
 2. Het doelwit leeft, is geen speler en heeft geen passagiers.
-3. Het staat **niet** in de tag `requiemunofficial:possession/possession_blacklist` (bazen, geesten, de Mortician).
+3. Het staat **niet** in de tag `requiemunofficial:possession/possession_blacklist` (bazen, geesten, de Mortician), of het staat in `possession/possessable_bosses` (bazen van de ondersteunde mods).
 4. Het is **zielloos**: het staat in de tag `requiemunofficial:possession/soulless` (zombies, skeletten, golems, phantoms, zoglins), of de ziel is verwijderd met een [Leeg zielenvat](vessels.mdx) of `/requiem soul remove`.
 5. Het wordt op dit moment niet door iemand anders bezeten.
 
@@ -34,7 +34,7 @@ Bezeten mobs krijgen geen gevechtservaring en geen zeldzame drops, omdat de kill
 
 ## Detectie
 
-Vijandige mobs kunnen een bezeten gastheer opmerken en aanvallen. De spelregel `requiem:possessionDetection` is `DISABLED`, `NORMAL` (standaard) of `HARD`.
+Vijandige mobs kunnen een bezeten gastheer opmerken en aanvallen. De spelregel `requiem:possessionDetection` is `DISABLED`, `NORMAL` (standaard) of `HARD`. Phantoms laten een bezittende speler met rust: ze jagen alleen op spelers, en een speler in een lichaam telt als die mob.
 
 ## Honger en diëten
 
@@ -53,6 +53,10 @@ Speciaal voedsel (geconfigureerd in [Mobvoorwerpen](datapacks/mob-items.mdx)): z
 
 Wat een gastheer kan dragen, hangt af van tags: `inventory/item_users` (één vastgehouden voorwerp), `inventory/armor_users`, `inventory/inventory_carriers` (hele inventaris), `inventory/hotbar_carriers`, `inventory/supercrafters` (draagbaar 3x3-craften) en `inventory/armor_banned`. De spelregel `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) bepaalt of de ziel de inventaris behoudt wanneer ze vertrekt.
 
+Mensachtige mobs van de [ondersteunde mods](mods/overview.mdx) hebben een hotbar, bepantseringsvakken en handen, dus een Umvuthana houdt zijn masker. Gedragen bepantsering wordt mogelijk niet op hun modellen getoond.
+
+De loopsnelheid van een lichaam uit een andere mod is beperkt tot 0,7-1,3 keer de normale spelersnelheid, en ook de vlieg- en zwemsnelheid is begrensd: de eigen snelheidswaarden van de mods zijn bedoeld voor hun AI.
+
 ## Zicht
 
 Sommige gastheren zien anders: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Shaders hiervoor zijn meegeleverd.
@@ -60,3 +64,7 @@ Sommige gastheren zien anders: `vision/dichromats`, `vision/tetrachromats`, `vis
 ## Een gastheer verlaten
 
 Verlaat een gastheer met de dissociatietoets (`,`) wanneer je Emancipatie hebt, of op elk moment vanuit een wrijvingsloze gastheer. De port voegt een optionele toets toe om overal te vertrekken (zie [Verschillen](differences.mdx)).
+
+## Vliegende lichamen
+
+Een gevleugeld lichaam loopt en valt zoals elk ander. Spring en druk in de lucht opnieuw op springen om op te stijgen; springen gaat omhoog, Shift daalt. Landen, water of snel twee keer drukken beëindigt de vlucht. Grote lichamen stappen één blok omhoog.

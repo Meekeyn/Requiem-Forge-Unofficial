@@ -1,0 +1,133 @@
+---
+title: "Packs de données : capacités de possession"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Packs de données : capacités de possession
+
+Ce que fait un mob possédé avec la touche d'attaque ou la touche de capacité, sans Java.
+
+Dossier : `data/<namespace>/requiem/possession_abilities/*.json`. N'importe quel espace de noms convient. Recharge avec `/reload`. Le mod ne fournit aucun fichier de ce type : ses capacités pour les autres mods sont écrites en Java, et un fichier de ta part est prioritaire sur elles.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Champ | Signification |
+| --- | --- |
+| `entities` | Liste obligatoire d'identifiants d'entités et de `#entity_type_tags`. |
+| `attack`, `ability` | Facultatifs, un objet par touche. |
+| `cooldown` | Ticks, de 1 à 72000. 20 par défaut pour `attack`, 40 pour `ability`. |
+| `reach` | Distance de ciblage, supérieure à 0 et d'au plus 64. 4,5 par défaut pour `attack`, 16 pour `ability`. |
+| `actions` | Liste obligatoire, exécutée dans l'ordre à chaque pression. |
+
+## Priorité
+
+Pour chaque touche séparément :
+
+1. les fichiers des packs de données et d'autres mods ;
+2. les capacités [enregistrées en Java](../developers/api.mdx) par des addons ;
+3. l'intégration propre à ce mod avec d'autres mods ;
+4. le comportement intégré.
+
+Entre les fichiers du niveau 1, un identifiant d'entité exact l'emporte sur une correspondance par tag, même si le tag est dans un pack plus haut. À correspondances égales, le pack le plus haut l'emporte.
+
+`"actions": []` désactive la touche : rien ne se passe, pas même le comportement intégré (pour `attack`, pas non plus de coup au corps à corps normal).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Actions
+
+| Type | Paramètres et valeurs par défaut | Cible requise | Effet |
+| --- | --- | --- | --- |
+| `melee` | - | oui | Le coup au corps à corps de l'hôte ; 1 dégât s'il n'a pas d'attribut d'attaque |
+| `damage` | `amount` (0 - 1000000) | oui | Dégâts fixes infligés par l'hôte |
+| `effect` | `effect` ; `duration` 100 (1 - 1000000) ; `amplifier` 0 (0 - 255) | oui | Effet de statut sur la cible |
+| `self_effect` | `effect` ; `duration` 100 ; `amplifier` 0 | non | Effet de statut sur l'hôte |
+| `knockback` | `horizontal` 1.0 (0 - 10) ; `vertical` 0.35 (-10 - 10) | oui | Repousse la cible |
+| `pull` | `strength` 0.85 (0 - 10) | oui | Attire la cible vers l'hôte |
+| `ignite` | `seconds` 4 (0 - 3600) | oui | Met le feu à la cible |
+| `freeze` | `ticks` 100 (1 - 72000) | oui | Ajoute du gel |
+| `leap` | `horizontal` 1.2 (-10 - 10) ; `vertical` 0.5 (-10 - 10) | non | Saut dans la direction du regard |
+| `teleport` | `distance` 16 (1 - 64) | non | Téléportation vers l'avant sur un emplacement libre |
+| `teleport_behind` | - | oui | Se téléporte derrière la cible |
+| `projectile` | `entity` ; `speed` 1.5 (0.01 - 20) ; `inaccuracy` 1.0 (0 - 100) | non | Tire une entité projectile dans la direction du regard |
+| `gust` | `radius` 6 (0.5 - 32) ; `strength` 1.1 (0 - 10) ; `damage` 0 | non | Poussée (et dégâts) dans un cône devant l'hôte |
+| `ranged_attack` | - | oui | L'attaque à distance propre au mob ; ignorée s'il n'en a pas |
+| `sound` | `sound` | non | Joue un son ; purement cosmétique |
+| `breath` | `range` 8 (1 - 64) ; `angle` 40 (1 - 180, cône complet) ; `damage` 2 par coup ; `duration_ticks` 40 (1 - 600) ; `interval` 10 (ticks entre les coups) ; `block_effects` false ; style | non | Cône continu qui suit le regard du joueur. Avec `block_effects`, le feu allume des incendies et le gel gèle l'eau ou laisse de la neige |
+| `beam` | `range` 16 (1 - 64) ; `radius` 0.4 (0 - 8) ; `damage` 4 par coup ; `duration_ticks` 1 (1 - 600) ; `interval` 10 ; `pierce` false ; style | non | Rayon le long du regard, arrêté par les blocs. Touche le premier mob, ou tous avec `pierce` |
+| `explosion` | `power` 2 (0.1 - 16) ; `block_damage` false ; `fire` false ; `at` `host` | voir `at` | Explosion qui épargne l'hôte et le joueur |
+| `slam` | `radius` 4 (0.5 - 32) ; `damage` 6 ; `knockback` 0.8 (-10 - 10, une valeur négative attire) ; `lift` 0.4 (-10 - 10) ; `at` `host` ; style | voir `at` | Frappe et projette tout ce qui entoure un point |
+| `cloud` | `radius` 3 (0.5 - 16) ; `damage` 0 ; `duration_ticks` 100 (1 - 1200) ; `interval` 20 ; `at` `look` ; style (élément par défaut `poison`) | voir `at` | Zone persistante ; elle reste même si le joueur quitte le corps |
+| `summon` | `entity` ; `count` 2 (1 - 12) ; `lifetime` 600 (20 - 72000) ; `at` `host` | voir `at` | Alliés temporaires : ils n'attaquent jamais le joueur, l'hôte ni entre eux, disparaissent après `lifetime` et ne lâchent rien. 24 au maximum par joueur |
+| `place_block` | `block` ; `radius` 0 (0 - 3) ; `lifetime` 200 (1 - 12000) ; `at` `target` | voir `at` | Blocs temporaires, uniquement dans l'air, par exemple des toiles d'araignée |
+
+### Paramètres communs
+
+**Style** (`breath`, `beam`, `slam`, `cloud`), tous facultatifs :
+
+| Paramètre | Signification |
+| --- | --- |
+| `element` | `generic` (par défaut), `fire`, `frost`, `lightning`, `poison`, `water`. Définit les particules, le son et l'effet d'un coup : brûlure, gel et lenteur, bref étourdissement, poison, extinction. Le feu ne blesse pas les mobs immunisés au feu ; l'eau blesse deux fois plus les mobs sensibles à l'eau |
+| `particle` | Identifiant de particule à la place de celle de l'élément ; uniquement des particules sans paramètres |
+| `sound` | Identifiant de son à la place de celui de l'élément |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Effet de statut supplémentaire sur chaque victime |
+
+**`at`** : `host` ; `target` (l'action exige alors une cible) ; `look` (la cible, ou le point que le joueur regarde dans la limite de `reach`).
+
+**Temporisation**, pour chaque action : `delay` 0 (0 - 200 ticks), `repeat` 1 (1 - 20 fois), `repeat_interval` 5 (1 - 100 ticks). Les actions différées sont abandonnées si le joueur a quitté le corps ou si la cible a disparu. La recharge n'est jamais plus courte que la séquence entière.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Règles
+
+- Les blocs ne changent que si la règle de jeu `mobGriefing` le permet, y compris pour le feu, le gel, les toiles d'araignée et les explosions.
+- Les zones, rayons et souffles exigent une ligne de vue depuis l'hôte et suivent les mêmes règles de JcJ et d'équipe que les cibles.
+- La cible est le mob visible visé dans la limite de `reach`. Le JcJ, les règles d'équipe, les joueurs en créatif et les fantômes libres sont respectés.
+- S'il n'y a pas de cible et que chaque action autre qu'un son en exige une, rien ne se passe et aucune recharge ne démarre. La recharge ne démarre pas non plus si toutes les actions ont été ignorées.
+- Une action qui fait référence à un effet, une entité ou un son non enregistré est ignorée avec un avertissement. Si toutes les actions d'une touche sont ignorées ainsi, la touche retombe sur le niveau de priorité suivant. Un fichier peut donc nommer des mobs et des effets d'un mod qui n'est pas installé.
+- Un `type` inconnu ou une valeur hors limites fait rejeter le fichier entier ; l'erreur est dans le journal.
+- `self_effect` avec chute lente, lévitation, grâce du dauphin ou vision nocturne est aussi donné au joueur.
+
+> [!NOTE]
+> La touche de capacité est le clic droit par défaut et partage ce bouton avec l'utilisation d'objet. Si une capacité ne se déclenche pas, réassigne **Capacité** dans Options, Contrôles, Requiem. Ceci a été lu dans le code et n'a pas été testé en jeu.

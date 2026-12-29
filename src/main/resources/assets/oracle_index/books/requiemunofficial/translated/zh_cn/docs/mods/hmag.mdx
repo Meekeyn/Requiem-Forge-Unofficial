@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+模组 id `hmag`。可选；参见[版本与链接](supported.mdx)。生物以注册 id 显示。
+
+## 附身
+
+| 分组 | 生物 |
+| --- | --- |
+| 可立即附身（无魂） | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| 移除灵魂后可附身 | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| 无法被附身或捕获 | - |
+
+灵魂可用[空灵魂容器](../vessels.mdx)或 `/requiem soul remove` 移除。未列出且未被阻止的生物之后也可以被附身，并采用默认行为。
+
+## 移动
+
+| 移动 | 生物 |
+| --- | --- |
+| 始终飞行 | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| 缓慢下落，无摔落伤害 | `harpy` |
+| 水生生物，在陆地上扑腾 | `savagefang` |
+| 可游泳 | `drowned_girl`, `swamper` |
+| 漂浮 | `melty_monster` |
+| 跳跃移动 | `slime_girl`, `magical_slime`, `jiangshi` |
+| 沉重（惯性更大） | `ogre`, `giant_mummy` |
+
+## 能力
+
+附身该生物时两个按键都会生效。标记为短横线的生物没有自己的能力。数据包可以更改或禁用其中任何一项（[数据包能力](../datapacks/possession-abilities.mdx)）。
+
+**状态：**按键会按模组自身的条件（年龄、生命值、时间、手持物品、目标距离）运行模组自身的机制；条件不满足时，屏幕上会出现提示。模组中没有此类机制的生物没有自己的能力。已通过自动化服务器测试检查；游戏内只有龙息经过手动确认。能力键与鼠标右键共用：需要主手为空且准星下没有方块，或在按键设置中绑定到其他按键。
+
+**没有自身能力的生物：**卡托布莱帕斯、苦力怕娘、绯红屠戮者、诅咒人偶、百目鬼、土偶、杜拉罕、巨型木乃伊、荧光树精、尸壳娘、小恶魔、狗头人、魔法史莱姆、死灵潜行者、红帽子、凶牙鱼、蝎子娘、骷髅娘、流浪者娘、凋灵骷髅娘、僵尸娘。
+
+| 生物 | 攻击键 | 能力键 | 冷却 | 实现方式 |
+| --- | --- | --- | --- | --- |
+| 花妖（`alraune`） | 近战攻击；普通和困难难度下还会造成中毒、虚弱和缓慢。 | 向 9 格内的生物投出 1-3 颗毒种子；普通和困难难度下种子爆裂，造成中毒、虚弱和缓慢。 | 3 秒 | 模组自身逻辑 |
+| 报丧女妖（`banshee`） | 近战攻击；普通和困难难度下还会造成饥饿和虚弱。 | 向你瞄准的生物冲锋（最远 24 格，需要视线），接触时命中。 | 1 秒 | 模组自身逻辑 |
+| 卡托布莱帕斯（`catoblepas`） | 近战攻击；普通和困难难度下还会造成失明和缓慢。 | — | — | — |
+| 苦力怕娘（`creeper_girl`） | 启动或停止引信；爆炸会摧毁身体。 | — | — | — |
+| 绯红屠戮者（`crimson_slaughterer`） | 近战攻击；普通和困难难度下还会造成饥饿、缓慢和挖掘疲劳。 | — | — | — |
+| 诅咒人偶（`cursed_doll`） | 近战攻击；普通和困难难度下还会造成缓慢。 | — | — | — |
+| 百目鬼（`dodomeki`） | 近战攻击；普通和困难难度下还会造成缓慢。 | — | — | — |
+| 土偶（`dogu`） | 近战攻击；普通和困难难度下还会造成缓慢和挖掘疲劳。 | — | — | — |
+| 溺尸娘（`drowned_girl`） | 近战攻击。 | 向 10 格内的生物投掷三叉戟且不会失去它；仅在主手持有三叉戟时可用。 | 2 秒 | 模组自身逻辑 |
+| 杜拉罕（`dullahan`） | 近战攻击；普通和困难难度下还会造成虚弱。 | — | — | — |
+| 失眠魔（`dyssomnia`） | 1.5 秒后向 24 格内的生物射出魔法弹；普通和困难难度下会致盲。 | 目标在 16 格内时召唤 1-2 只友方幻翼（困难难度 1-3 只）；白天露天下不可用，32 格内有幻翼时也不可用。 | 2.5 秒 | 模组自身逻辑 |
+| 末影处刑者（`ender_executor`） | 近战攻击。 | 对 24 格内的生物持续照射魔法光束；若目标保持在视野中，2 秒后造成伤害。仅限普通和困难难度。 | 2.75 秒 | 模组自身逻辑 |
+| 要塞守卫（`fortress_keeper`） | 近战攻击；普通和困难难度下还会造成缓慢。 | 瞄准一秒后，向 9 格内的生物射出爆炸岩浆弹。 | 3 秒 | 模组自身逻辑 |
+| 恶魂探寻者（`ghastly_seeker`） | 微弱的近战攻击（1 点伤害）。 | 蓄力一秒后，向 24 格内的生物射出爆炸火球。 | 3.5 秒 | 模组自身逻辑 |
+| 幽灵（`ghost`） | 近战攻击。 | 向你瞄准的生物冲锋（最远 32 格，需要视线），接触时命中。 | 1 秒 | 模组自身逻辑 |
+| 巨型木乃伊（`giant_mummy`） | 近战攻击；普通和困难难度下还会造成饥饿和缓慢。 | — | — | — |
+| 荧光树精（`glaryad`） | 近战攻击；普通和困难难度下还会造成缓慢。 | — | — | — |
+| 鹰身女妖（`harpy`） | 近战攻击。 | 向你瞄准的生物扑去，距离 2 到 7 格；只能从地面发动。扑击本身不造成伤害。 | 1.2 秒 | 模组自身逻辑 |
+| 大黄蜂娘（`hornet`） | 近战攻击；普通和困难难度下还会造成中毒。 | 向你瞄准的生物冲锋（最远 24 格，需要视线），接触时命中。 | 1 秒 | 模组自身逻辑 |
+| 尸壳娘（`husk_girl`） | 近战攻击；空手时还可能造成饥饿。 | — | — | — |
+| 小恶魔（`imp`） | 近战攻击；普通和困难难度下还会造成挖掘疲劳和虚弱。 | — | — | — |
+| 杰克霜精（`jack_frost`） | 近战攻击。 | 向 15 格内的生物投出 3-5 个坚硬雪球。 | 2 秒 | 模组自身逻辑 |
+| 僵尸道长（`jiangshi`） | 近战攻击；普通和困难难度下还会造成中毒。 | 向你瞄准的生物扑去，距离 2 到 8 格；只能从地面发动。扑击本身不造成伤害。 | 0.6 秒 | 模组自身逻辑 |
+| 火车（`kasha`） | 近战攻击；普通和困难难度下还会点燃目标。 | 向你瞄准的生物扑去，距离 2 到 4 格；只能从地面发动。扑击本身不造成伤害。 | 0.25 秒 | 模组自身逻辑 |
+| 狗头人（`kobold`） | 近战攻击；普通和困难难度下还会造成挖掘疲劳。 | — | — | — |
+| 巫妖（`lich`） | 向 15 格内的生物射出魔法弹；普通和困难难度下造成虚弱。 | 目标在 7.5 格内时尝试召唤 3 只友方恼鬼；失败时发射魔法弹。16 格内已有 3 只恼鬼时不可用。 | 2 秒 | 模组自身逻辑 |
+| 魔法史莱姆（`magical_slime`） | 近战攻击。 | — | — | — |
+| 熔融怪（`melty_monster`） | 近战攻击。 | 向 8 格内的生物射出小火球。 | 2 秒 | 模组自身逻辑 |
+| 巨石碑（`monolith`） | 蓄力一秒后，对 2-15 格外的生物持续照射光束；若目标保持在视野中，3 秒后造成伤害，普通和困难难度下附带虚弱、缓慢或挖掘疲劳。 | 目标在 3 格内时，一秒后咆哮：伤害并击退附近的一切；普通和困难难度下还会致盲、缓慢、虚弱和挖掘疲劳。 | 1.5 秒 | 模组自身逻辑 |
+| 死灵潜行者（`necrotic_reaper`） | 近战攻击；普通和困难难度下还会造成缓慢。 | — | — | — |
+| 夜行者（`nightwalker`） | 近战攻击。 | 向 6 格内的生物射出魔法弹；普通和困难难度下造成挖掘疲劳。 | 3 秒 | 模组自身逻辑 |
+| 食人魔（`ogre`） | 近战攻击；普通和困难难度下还会造成缓慢。 | 砸碎周围部分较软的方块。仅限普通和困难难度，且仅在允许生物破坏时可用。 | 0.6 秒 | 模组自身逻辑 |
+| 红帽子（`redcap`） | 近战攻击。 | — | — | — |
+| 凶牙鱼（`savagefang`） | 近战攻击。 | — | — | — |
+| 蝎子娘（`scorpion`） | 近战攻击；普通和困难难度下还会造成中毒。 | — | — | — |
+| 骷髅娘（`skeleton_girl`） | 近战攻击。 | — | — | — |
+| 史莱姆娘（`slime_girl`） | 近战攻击；普通和困难难度下还会造成缓慢。 | 向你瞄准的生物扑去，距离 2 到 6 格；只能从地面发动。扑击本身不造成伤害。 | 0.3 秒 | 模组自身逻辑 |
+| 雪犬娘（`snow_canine`） | 近战攻击。 | 向你瞄准的生物扑去，距离 2 到 5 格；只能从地面发动。扑击本身不造成伤害。 | 0.4 秒 | 模组自身逻辑 |
+| 蜘蛛巢（`spider_nest`） | 近战攻击；普通和困难难度下还会造成中毒和缓慢。 | 目标在 10 格内时，一秒后放出 1-2 只友方洞穴蜘蛛；12 格内已有 6 只洞穴蜘蛛时不可用。 | 7.5 秒 | 模组自身逻辑 |
+| 流浪者娘（`stray_girl`） | 近战攻击。 | — | — | — |
+| 沼泽者（`swamper`） | 近战攻击；普通和困难难度下还会造成中毒和缓慢。 | 向 8 格内的生物喷吐致盲墨汁。 | 3 秒 | 模组自身逻辑 |
+| 凋灵幽灵（`wither_ghost`） | 近战攻击，使目标凋零。 | 向你瞄准的生物冲锋（最远 32 格，需要视线），接触时命中。 | 1 秒 | 模组自身逻辑 |
+| 凋灵骷髅娘（`wither_skeleton_girl`） | 近战攻击，使目标凋零。 | — | — | — |
+| 僵尸娘（`zombie_girl`） | 近战攻击。 | — | — | — |
+
+## 特性、物品栏与食物
+
+| 特性 | 生物 |
+| --- | --- |
+| 不会溺水 | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| 免疫火焰 | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| 怕水 | `ender_executor`, `melty_monster`, `kasha` |
+| 水下视物 | `drowned_girl`, `savagefang`, `swamper` |
+| 夜视 | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| 可持有一件物品 | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| 类人僵尸：完整物品栏、盔甲 | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| 类人骷髅：完整物品栏、盔甲、免费箭矢 | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| 用生肉恢复生命 | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| 用植物类食物恢复生命 | `hornet`, `catoblepas`, `glaryad` |
+| 用生鱼恢复生命 | `swamper`, `kasha` |
+
+## 限制
+
+- 表中的每项能力都使用原版模组 9.0.39（Forge 1.20.1）运行过自动化服务器测试。
+- 动画和视觉效果尚未在客户端上检查。
+- 移动和特性是为移植版选定的近似处理，并非生物 AI 的复制。
+- 其他构建或移植版可能使用不同的 id；那样这里的内容均不适用。

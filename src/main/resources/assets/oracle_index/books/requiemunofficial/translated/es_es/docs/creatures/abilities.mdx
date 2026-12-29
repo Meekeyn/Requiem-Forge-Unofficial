@@ -6,6 +6,8 @@ related_items: []
 
 # Habilidades por criatura
 
+Un [paquete de datos](../datapacks/possession-abilities.mdx) o un [complemento](../developers/api.mdx) puede sustituir o desactivar cualquiera de las acciones siguientes.
+
 Estas acciones están escritas en el código del mod, no en paquetes de datos. Activadores: la **Tecla de ataque** es el botón de ataque normal, la **Tecla de habilidad** es la tecla separada de Requiem (botón derecho del ratón por defecto), **Pasivo** no necesita ninguna entrada. Los números (alcance, enfriamiento en ticks, 20 ticks = 1 segundo) se leen de `PossessionManager`.
 
 > [!WARNING]
@@ -26,7 +28,7 @@ Aquí solo hay criaturas vanilla. Las habilidades de Alex's Mobs están en la p�
 | `snow_golem` | Tecla de ataque | Lanza una bola de nieve (alcance 10, enfriamiento 20), también sin objetivo. |
 | `snow_golem` | Tecla de habilidad | Lanza una bola de nieve hacia delante (enfriamiento 20). |
 | `iron_golem` | Tecla de ataque | Golpe fuerte: 10 de daño más retroceso y elevación (alcance 5.5, enfriamiento 24). |
-| `witch` | Tecla de ataque | Lanza una poción (alcance 10, enfriamiento 24); elige Debilidad contra los no-muertos. Nunca se bebe nada automáticamente mientras está poseída. |
+| `witch` | Tecla de ataque | Lanza una poción (alcance 10, enfriamiento 24); elige Debilidad contra los no-muertos. Nunca bebe automáticamente mientras está poseída: prepara la poción en tu mano vacía (respiración acuática, resistencia al fuego, curación, velocidad, según la situación) y te la bebes tú. Una poción así no se puede acumular y no deja botella. |
 | `guardian` | Tecla de ataque | Rayo láser: 40 ticks de calentamiento, luego 6 de daño mágico si el objetivo sigue a la vista (enfriamiento 80, alcance 15). Se seca en tierra. |
 | `elder_guardian` | Tecla de ataque | El mismo rayo que el guardián, 8 de daño. |
 | `llama` | Tecla de ataque | Escupe (alcance 10, enfriamiento 20). Igual para `trader_llama`. |

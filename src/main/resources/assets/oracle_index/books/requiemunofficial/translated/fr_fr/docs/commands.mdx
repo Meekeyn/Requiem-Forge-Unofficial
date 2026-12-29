@@ -77,5 +77,19 @@ Le fichier de configuration commun du mod (`requiemunofficial-common.toml` dans 
 | `extras.ichorVesselUseConditions` | false | **Propre au portage.** La Récupération exige de la santé manquante ; l'ichor d'Usure et de Pénitence ne peut pas être bu. |
 | `possession.allowUnconditionalPossessionExit` | false | **Propre au portage.** Active la touche `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Propre au portage.** Un rémanent vivant peut quitter son propre corps avec `,`. |
+| `possession.ignoreAbilityConditions` | false | **Propre au portage.** Les capacités des corps issus d'autres mods s'activent sans leurs conditions (seuil de santé, eau, sol ou ciel, distance minimale, ressource stockée, nourriture, recharge propre au mod). Une cible reste nécessaire quand l'attaque en exige une ; certaines animations peuvent s'arrêter tôt hors de leur environnement naturel. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Multiplicateur de la chance de capture d'âme. |
+| `possession.possessAnyMob` | false | Tout mob vivant absent de la liste noire de possession peut être possédé. |
+| `possession.extraPossessableEntities` | [] | Identifiants d'entités ou `#tags` supplémentaires pouvant être possédés. |
+| `possession.extraUnpossessableEntities` | [] | Identifiants d'entités ou `#tags` ne pouvant jamais être possédés. |
+| `aggro.aggroOnRelease` | HOST | Ce que font les mobs hostiles qui pourchassent un corps possédé quand l'âme le quitte. |
+| `aggro.rememberPlayerHostility` | true | Les monstres qui pourchassent déjà le joueur se tournent vers le corps possédé. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Quels corps portent les accessoires Curios. |
+| `compat.curios.extraAccessoryCarriers` | [] | Identifiants ou `#tags` supplémentaires traités comme humanoïdes pour les accessoires. |
+| `compat.curios.respectDropRules` | true | Respecte les règles de butin de Curios et d'autres mods. |
+| `compat.curios.dropOnHostDeath` | true | Les accessoires d'un corps possédé tombent à sa mort. |
+| `compat.origins.mode` | BODY | À qui appartiennent une origine et ses pouvoirs : au corps ou à l'âme. |
+| `compat.origins.shellsKeepOrigin` | true | Les enveloppes de joueur retiennent l'origine du corps qui y est laissé. |
+| `compat.origins.generatedShellsUseInitialOrigin` | true | Les enveloppes créées sans vrai corps reçoivent l'origine choisie au départ. |
 
 L'option côté client **Rendu soigné du shader incorporel** (`fancyDemonRender`, activée par défaut) se trouve dans le même écran de paramètres. Elle active l'effet visuel spécial affiché sur l'âme incorporelle et peut être désactivée si elle coûte des images par seconde.

@@ -1,0 +1,159 @@
+---
+title: "アドオン開発者向け: API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# アドオンAPI
+
+アドオンは、魂の照会と操作、憑依への反応、モブの能力と移動プロファイルの追加ができます。APIは両方のバージョンにあります。これらのページのコード例はNeoForge 1.21.1(Java 21)向けです。Forge 1.20.1(Java 17)では、イベントは `MinecraftForge.EVENT_BUS` に投げられ、`PossessionAttemptEvent#getPhase()` は `getAttemptPhase()` という名前です。
+
+公開されているのは `ua.meekeyn.requiemunofficial.api` と `api.event` のクラスだけです。それ以外は予告なく変更されることがあります。
+
+> [!TIP]
+> モブに能力、移動、特性を持たせたいだけなら、Javaは不要です。[データパック](../datapacks/overview.mdx)と[データパックの能力](../datapacks/possession-abilities.mdx)を使ってください。
+
+## コンパイル環境の準備
+
+公開されたMavenアーティファクトはありません。[ソースリポジトリ](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge)の `1.21-neoforge` ブランチからModをビルドし(`gradlew build`、jarは `build/libs/` に生成されます)、ローカルのjarを参照してください。過去にリリースされた古いjarには `api` パッケージが含まれていない場合があります。
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+あなたのModにとって依存関係が任意の場合は、`type = "optional"` を指定し、APIをimportするコードはすべて、`ModList.get().isLoaded("requiemunofficial")` がtrueのときだけ読み込まれるクラスに置いてください。Requiemのイベントを受け取る `@EventBusSubscriber` クラスも同様です。代わりに手動で登録してください。
+
+## APIの内容
+
+| クラス | 目的 |
+| --- | --- |
+| `RequiemApi` | 魂の状態の照会、幽霊の一覧、憑依、解放、魂の状態の変更。 |
+| `PossessionAbilities` | エンティティタイプとキーに対してJavaの能力を登録する。 |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | 能力のハンドラーとその入力。 |
+| `PossessionMobility`, `MobilityProfile` | 宿主の飛行、水泳、登攀、速度。 |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | [APIイベント](events.mdx)を参照。 |
+
+## 能力と移動
+
+Modのコンストラクターか共通セットアップで登録します。エンティティタイプが存在しなくてもよいため、Modの読み込みを確認する必要はありません。
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+能力のルール:
+
+- キーごとの優先順位は、データパックと他のModのファイル、次にJavaでの登録、次にこのModが同梱するすべて(他のModとの連携と組み込みの挙動)です。同じタイプとキーを再登録すると、古いハンドラーは置き換えられます。
+- `cooldownTicks` は1から72000、`reach` は0より大きく最大64です。それ以外は `IllegalArgumentException` になります。
+- クールダウンを始めるには `true` を返します。何も起きなかった場合は `false` を返します。どちらの場合も、組み込みの挙動が代わりに使われることはありません。
+- `context.target()` は `null` になることがあります。すでに `context.canAffect` と視線でフィルタされています。範囲効果の被害者も `canAffect` でフィルタしてください。
+- ハンドラーはサーバースレッドで実行されます。例外はログに記録され、クールダウンは始まります。
+
+移動のルール:
+
+- 優先順位は、`entity_mobility.json` の項目、次に `registerProfile`、次に登録順のリゾルバー、最後に自動判定です。
+- 移動はクライアントで予測されるため、両側で登録してください。リゾルバーは1ティックに何度も呼ばれます。高速で副作用がなく、同期されたデータだけを使うようにしてください。
+- ビルダーのデフォルト値はデータパックのデフォルト値と同じです。`Mode.AUTO` は、そのモードだけをエンティティのクラスとナビゲーションから判定します。
+
+## 照会と操作
+
+`Player` を受け取る照会メソッドはクライアントでも使えますが、ローカルプレイヤーに対してのみです。`getPossessor` はクライアントでは `null` を返します。`release`、`tryPossess`、`setSoulState` はサーバースレッドで実行する必要があり、そうでないと `IllegalStateException` を投げます。
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| メソッド | 結果 |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | プレイヤーの魂の状態。 |
+| `isGhost` | 放浪者で、憑依していない。 |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | 誰が何に憑依しているか。読み込み中は宿主が `null` になることがある。 |
+| `getGhosts(level)`, `getGhosts(server)` | クリエイティブやスペクテイターのプレイヤーを含む、すべての自由な幽霊。 |
+| `tryPossess(player, target)` | 距離に関係なく憑依する。それ以外は通常のルール。 |
+| `release(player)` | 解放の効果を無視して宿主から出る。 |
+| `setSoulState(player, state)` | Modと同じ方法で魂の状態を変更する。指定の状態になったかを返す。 |
+
+次は[イベント](events.mdx)と、[ゴーストハンティングアドオン](ghost-addon.mdx)の構想です。

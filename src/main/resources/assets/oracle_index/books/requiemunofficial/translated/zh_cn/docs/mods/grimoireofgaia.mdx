@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+模组 id `grimoireofgaia`。可选；参见[版本与链接](supported.mdx)。生物以注册 id 显示。
+
+## 附身
+
+| 分组 | 生物 |
+| --- | --- |
+| 可立即附身（无魂） | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| 移除灵魂后可附身 | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| 无法被附身或捕获 | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+灵魂可用[空灵魂容器](../vessels.mdx)或 `/requiem soul remove` 移除。未列出且未被阻止的生物之后也可以被附身，并采用默认行为。
+
+## 移动
+
+| 移动 | 生物 |
+| --- | --- |
+| 始终飞行 | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: only with a broom in hand) |
+| 始终飞行，可穿墙 | `banshee` |
+| 缓慢下落，无摔落伤害 | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| 可游泳 | `cecaelia`, `mermaid`, `sharko` |
+| 可攀墙 | `arachne` |
+| 跳跃移动 | `toad` |
+| 沉重（惯性更大） | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## 能力
+
+附身该生物时两个按键都会生效。标记为短横线的生物没有自己的能力。数据包可以更改或禁用其中任何一项（[数据包能力](../datapacks/possession-abilities.mdx)）。
+
+**状态：**按键会按模组自身的条件（年龄、生命值、时间、手持物品、目标距离）运行模组自身的机制；条件不满足时，屏幕上会出现提示。模组中没有此类机制的生物没有自己的能力。已通过自动化服务器测试检查；游戏内只有龙息经过手动确认。能力键与鼠标右键共用：需要主手为空且准星下没有方块，或在按键设置中绑定到其他按键。
+
+**没有自身能力的生物：**工蚁、骸骨骑士、圆石魔像、圆石傀儡、独眼巨人、树精、杜拉罕、凝胶史莱姆、墓螨、野马、曼德拉草、蘑菇人、美人鱼、宝箱怪、牛头人、木乃伊、娜迦、鬼、萨堤尔女、鲨鱼娘、淤泥娘、斯芬克斯、孢子人、树妖、魅魔、女武神、凋灵牛、雪女。
+
+| 生物 | 攻击键 | 能力键 | 冷却 | 实现方式 |
+| --- | --- | --- | --- | --- |
+| 工蚁（`ant`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 拾荒蚁（`ant_salvager`） | 近战攻击，使目标缓慢并挖掘疲劳。 | 发射一枚毒弹射物；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 阿努比斯（`anubis`） | 近战攻击，使目标缓慢和失明。 | 发射一枚使目标缓慢的魔法弹射物；仅在生命值高于 75% 时可用；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 阿剌克涅（`arachne`） | 近战攻击，使目标缓慢。 | 发射蛛网，在方块上留下蜘蛛网；仅在生命值高于 50% 时可用；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 报丧女妖（`banshee`） | 近战攻击，点燃目标。 | 向 2 格外的目标冲锋，接触时打击并将其点燃。 | 1 秒 | 模组自身逻辑 |
+| 蜜蜂娘（`bee`） | 近战攻击，使目标中毒。 | 发射一枚毒弹射物；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 眼魔（`behender`） | 近战攻击。 | 发射一枚带随机效果的魔法弹射物；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 骸骨骑士（`bone_knight`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 章鱼娘（`cecaelia`） | 近战攻击，使目标挖掘疲劳。 | 发射一个爆炸气泡；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 半人马（`centaur`） | 近战攻击。 | 拉弓一秒后射出一支箭；仅在手持弓时可用；生命值跌至 25% 以下后，在完全恢复前无法射击。 | 3 秒 | 模组自身逻辑 |
+| 圆石魔像（`cobble_golem`） | 重击，将目标抛向空中。 | — | — | — |
+| 圆石傀儡（`cobblestone_golem`） | 重击，将目标抛向空中。 | — | — | — |
+| 爬行者（`creep`） | 没有近战伤害：像能力一样点燃或熄灭引信。 | 点燃引信：身体在 1.5 秒后爆炸死亡；再次按下可停止。 | 0.5 秒 | 模组自身逻辑 |
+| 独眼巨人（`cyclops`） | 近战攻击，使目标缓慢。 | — | — | — |
+| 死亡之书（`deathword`） | 近战攻击，使目标飘浮。 | 召唤随机的骷髅、蜘蛛或僵尸（若关闭生物破坏则为苦力怕），一生中最多四次。 | 3 秒 | 模组自身逻辑 |
+| 树精（`dryad`） | 近战攻击。 | — | — | — |
+| 杜拉罕（`dullahan`） | 近战攻击，使目标缓慢。 | — | — | — |
+| 矮人（`dwarf`） | 近战攻击，使目标缓慢并挖掘疲劳。 | 拉弓一秒后射出一支箭；仅在手持弓时可用。 | 3 秒 | 模组自身逻辑 |
+| 末影龙娘（`ender_dragon_girl`） | 近战攻击。 | 向目标传送最多 16 格，仅在其距离超过 16 格时可用。 | 1.5 秒 | 模组自身逻辑 |
+| 末影之眼（`ender_eye`） | 近战攻击。 | 向目标传送最多 16 格，仅在其距离超过 16 格时可用。 | 1.5 秒 | 模组自身逻辑 |
+| 血肉巫妖（`flesh_lich`） | 近战攻击。 | 发射一个火球；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 凝胶史莱姆（`gelatinous_slime`） | 近战攻击，使目标中毒。 | — | — | — |
+| 哥布林（`goblin`） | 近战攻击。 | 投掷一枚炸弹；仅在手持炸弹时可用；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 野生哥布林（`goblin_feral`） | 近战攻击；爆弹变种在击中时点燃自己，1.5 秒后爆炸身亡。 | 拉弓一秒后射出一支箭；仅在手持弓时可用。 | 3 秒 | 模组自身逻辑 |
+| 墓螨（`gravemite`） | 近战攻击。 | — | — | — |
+| 狮鹫（`gryphon`） | 近战攻击，使目标缓慢。 | 从地面向 2-4 格外的目标扑击。 | 0.5 秒 | 模组自身逻辑 |
+| 鹰身女妖（`harpy`） | 近战攻击，使目标缓慢。 | 从地面向 2-4 格外的目标扑击；生命值低于 25% 开始逃跑的身体无法扑击。 | 0.5 秒 | 模组自身逻辑 |
+| 野马（`horse`） | 近战攻击。 | — | — | — |
+| 猎人（`hunter`） | 近战攻击，使目标中毒。 | 拉弓一秒后射出一支箭；仅在手持弓时可用。 | 3 秒 | 模组自身逻辑 |
+| 狗头人（`kobold`） | 近战攻击，使目标挖掘疲劳。 | 拉弓一秒后射出一支箭；仅在手持弓时可用。 | 3 秒 | 模组自身逻辑 |
+| 曼德拉草（`mandragora`） | 近战攻击，使目标缓慢并反胃。 | — | — | — |
+| 蘑菇人（`matango`） | 近战攻击。 | — | — | — |
+| 美人鱼（`mermaid`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 宝箱怪（`mimic`） | 近战攻击，造成饥饿。 | — | — | — |
+| 牛头人（`minotaur`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 牛头怪（`minotaurus`） | 近战攻击，使目标缓慢并挖掘疲劳。 | 拉弓一秒后射出一支箭；仅在手持弓时可用。 | 3 秒 | 模组自身逻辑 |
+| 木乃伊（`mummy`） | 近战攻击，造成饥饿。 | — | — | — |
+| 娜迦（`naga`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 九尾狐（`nine_tails`） | 近战攻击，点燃目标。 | 发射一个火球；仅在生命值高于 75% 时可用；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 鬼（`oni`） | 近战攻击，使目标缓慢。 | — | — | — |
+| 兽人（`orc`） | 近战攻击。 | 发射一枚使目标缓慢的魔法弹射物；仅在手持魔法杖时可用；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 萨堤尔女（`satyress`） | 近战攻击，使目标缓慢。 | — | — | — |
+| 萨满（`shaman`） | 近战攻击，使目标中毒。 | 投掷一瓶喷溅型剧毒药水，仅在生命值高于 75% 时可用。 | 3 秒 | 模组自身逻辑 |
+| 鲨鱼娘（`sharko`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 塞壬（`siren`） | 近战攻击，使目标挖掘疲劳。 | 拉弓一秒后射出一支箭；仅在手持弓时可用。 | 3 秒 | 模组自身逻辑 |
+| 淤泥娘（`sludge_girl`） | 近战攻击，使目标中毒和缓慢。 | — | — | — |
+| 斯芬克斯（`sphinx`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 孢子人（`sporeling`） | 近战攻击。 | — | — | — |
+| 树妖（`spriggan`） | 近战攻击。 | — | — | — |
+| 魅魔（`succubus`） | 近战攻击，使目标挖掘疲劳并治疗身体。 | — | — | — |
+| 蟾蜍（`toad`） | 近战攻击，使目标中毒。 | 从地面向 2-4 格外的目标扑击。 | 0.5 秒 | 模组自身逻辑 |
+| 女武神（`valkyrie`） | 近战攻击，使目标缓慢并挖掘疲劳。 | — | — | — |
+| 猫人（`werecat`） | 近战攻击，使目标缓慢并挖掘疲劳。 | 从地面向 2-4 格外的目标扑击；生命值低于 25% 开始逃跑的身体无法扑击。 | 0.5 秒 | 模组自身逻辑 |
+| 女巫（`witch`） | 近战攻击。 | 投掷一瓶根据目标距离和状态选择的喷溅药水。 | 3 秒 | 模组自身逻辑 |
+| 凋灵牛（`wither_cow`） | 近战攻击，使目标凋零。 | — | — | — |
+| 鹰身法师（`wizard_harpy`） | 近战攻击。 | 从书中发射一枚魔法弹射物；仅在副手持有法术书时可用；下一次射击在 1-3 秒后就绪，目标越远越久。 | 1 秒 | 模组自身逻辑 |
+| 雪女（`yuki_onna`） | 近战攻击，使目标缓慢。 | — | — | — |
+
+被附身的女巫仍会把药水酿到你手中，但绝不会替你喝掉。新的药水只会在上一瓶消失 5 秒后出现在空着的手中（或替换空瓶）。酿出的药水无法囤积：它会一直留在出现时的快捷栏格子中直到你喝掉它；如果移动或丢出它，或离开身体，它就会消失。喝完不会留下空瓶。只有任意一只手持有扫帚时它才能飞行；否则只能行走。主手持扫帚时不会出现药水，所以请把扫帚放在副手以兼得两者。
+
+## 特性、物品栏与食物
+
+| 特性 | 生物 |
+| --- | --- |
+| 不会溺水 | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| 免疫火焰 | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| 水下视物 | `cecaelia`, `mermaid`, `sharko` |
+| 夜视 | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| 可持有一件物品 | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| 属于傀儡分组 | `cobble_golem`, `cobblestone_golem` |
+| 用生肉恢复生命 | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| 用植物类食物恢复生命 | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| 用生鱼恢复生命 | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## 限制
+
+- 表中的每项能力都在安装该模组的情况下运行过自动化测试；动画和外观未经肉眼检查。
+- 移动和特性是为移植版选定的近似处理，并非生物 AI 的复制。
+- 该模组在两个版本上都处于 alpha 阶段，id 可能改变。商人无法被附身。

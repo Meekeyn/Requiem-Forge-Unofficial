@@ -6,14 +6,14 @@ related_items: ["requiemunofficial:rift_rune"]
 
 # 与原版 Requiem 的差异
 
-原版 Requiem 2.0.0-beta.16 运行于 Minecraft 1.19.2 的 Quilt 之上。Requiem Unofficial 是移植到 **NeoForge 1.21.1** 的版本（另有独立的 Forge 1.20.1 分支），并保留了 beta.16 的规则。其行为移植自 beta.16 的代码，但移植版由作者自行测试，而非原团队测试。
+原版 Requiem 2.0.0-beta.16 运行于 Minecraft 1.19.2 的 Quilt 之上。Requiem Unofficial 是移植到 **Forge 1.20.1** 的版本（另有独立的 NeoForge 1.21.1 分支），并保留了 beta.16 的规则。其行为移植自 beta.16 的代码，但移植版由作者自行测试，而非原团队测试。
 
 ## 平台
 
 | | 原版 | 移植版 |
 | --- | --- | --- |
-| 加载器 | Quilt（可运行 Fabric 模组） | NeoForge 1.21.1 |
-| Minecraft | 1.19.2 | 1.21.1 |
+| 加载器 | Quilt（可运行 Fabric 模组） | Forge 1.20.1 |
+| Minecraft | 1.19.2 | 1.20.1 |
 | Origins | 可选 | 可选，包含灵魂类型图层 |
 | Pandemonium 扩展 | 有 | 无 |
 | 配置方式 | 游戏规则和数据包 | 游戏规则、数据包**以及**配置文件 |
@@ -32,6 +32,7 @@ related_items: ["requiemunofficial:rift_rune"]
 
 ## 移植版新增内容
 
+- 公开的[附属模组 API](developers/api.mdx)、[数据包能力](datapacks/possession-abilities.mdx)以及更多[模组](mods/supported.mdx)的数据。
 - `/requiemunofficial mortal` 命令。
 - 游戏规则 `requiem:dropVesselOnDisconnect`。
 - 一个配置文件，其选项列在[命令、游戏规则、按键与配置](commands.mdx)中。所有标有*仅限移植版*的内容默认关闭，因此默认体验与原版一致。

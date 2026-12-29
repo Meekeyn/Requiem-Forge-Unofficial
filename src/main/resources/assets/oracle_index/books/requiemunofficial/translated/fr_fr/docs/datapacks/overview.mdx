@@ -6,7 +6,7 @@ related_items: []
 
 # Packs de données : vue d'ensemble
 
-Requiem est piloté par les données. Tout ce qui suit peut être modifié avec un pack de données ordinaire (`data/<namespace>/...`) sans code Java. Les packs se rechargent avec `/reload`.
+Requiem est piloté par les données. Tout ce qui suit peut être modifié avec un pack de données ordinaire (`.../data/<namespace>/...`) sans code Java. Pour compléter les tags du mod (par exemple `possession/soulless`), le dossier doit être exactement `data/requiemunofficial/...` (ou `data/requiem/...`) ; voir [Réglages d'une créature](mob-parameters.mdx). Les packs se rechargent avec `/reload`.
 
 ## Ce qui est générique et ce qui est propre à Requiem
 
@@ -27,7 +27,9 @@ Elles n'existent que dans ce mod et constituent la véritable surface de configu
 | Page | Dossier ou fichier | Contrôle |
 | --- | --- | --- |
 | [Capacités](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | Ce que les âmes et les hôtes peuvent faire. |
+| [Capacités de possession](possession-abilities.mdx) | `requiem/possession_abilities` | Ce que fait un hôte avec les touches d'attaque et de capacité. |
 | [Tags](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | Quels mobs sont des hôtes, lesquels portent des objets, régimes, vision, blocs d'obélisque. |
+| [Réglages des créatures](mob-parameters.mdx) | tags, `entity_mobility.json`, `mob_items` | Un livre de recettes pour une créature : possession, inventaire, armure, faim, régime. |
 | [Objets des mobs](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | Ce que mangent les mobs possédés, avec quoi ils se soignent et comment les morts-vivants sont guéris. |
 | [Résurrections](resurrections.mdx) | `requiem_resurrections` | Comment un rémanent mourant devient un zombie, un zombie momifié, un noyé ou un squelette. |
 | [Mobilité des entités](mobility.mdx) | `entity_mobility.json` | Vol, nage, escalade, gravité des hôtes. |

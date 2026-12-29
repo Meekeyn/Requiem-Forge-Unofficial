@@ -28,6 +28,7 @@ Tagbestanden staan in `data/<namespace>/tags/entity_type/...`, `tags/block/...` 
 | `possession/soulless` | Mobs zonder ziel (zombies, skeletten, golems, phantoms, zoglins). Altijd geldige gastheren. |
 | `possession/possessables` | Bedoelde gastheren (ongeveer 150 items). Blokkeert het bezit van een zielloze mob **niet**; zie [Bezit](../possession.mdx). |
 | `possession/possession_blacklist` | Nooit te bezitten: `bosses`, `ghosts`, Mortician. Wordt als eerste gecontroleerd. |
+| `possession/possessable_bosses` | Uitzonderingen op beide zwarte lijsten: bazen van de ondersteunde mods. Verwijder een item met de `"remove"`-lijst van de loader om een baas weer te verbieden. |
 | `possession/frictionless_hosts` | Kunnen op elk moment zonder Emancipatie worden verlaten (golems, onbeweeglijke mobs). |
 
 ### Gedrag
@@ -37,7 +38,7 @@ Tagbestanden staan in `data/<namespace>/tags/entity_type/...`, `tags/block/...` 
 | `behavior/immovable` | Kan niet normaal bewegen (shulker, steengolem van Biomes Makeover). |
 | `behavior/regular_eaters` | Gebruiken een normale hongerbalk (mensen, piglins). |
 | `behavior/arrow_generators` | Bogen en kruisbogen gebruiken geen munitie (standaard: mensachtige skeletten, steengolem). |
-| `behavior/regular_sleepers` | Mogen slapen wanneer ze bezeten zijn. |
+| `behavior/regular_sleepers` | Mogen slapen wanneer ze bezeten zijn. Wordt nog niet door deze port gelezen. |
 
 ### Inventaris
 
@@ -51,7 +52,20 @@ Tagbestanden staan in `data/<namespace>/tags/entity_type/...`, `tags/block/...` 
 
 ### Zicht
 
-`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (nachtzicht), `vision/hemeralopes` (nachtblindheid).
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (nachtzicht), `vision/hemeralopes` (nachtblindheid; wordt nog niet door deze port gelezen).
+
+### Eigenschappen en zicht onder water
+
+Deze vier worden door de mod alleen onder `requiemunofficial:` gelezen.
+
+| Tag (`requiemunofficial:`) | Effect op een bezeten lichaam |
+| --- | --- |
+| `traits/water_breathing` | Het lichaam verdrinkt niet. |
+| `traits/fire_immune` | Het lichaam en de speler krijgen Vuurbestendigheid. |
+| `traits/water_hurt` | Water doet het lichaam pijn, zoals bij blazes. |
+| `vision/underwater` | De speler ziet helder onder water (waterademen en conduitkracht). |
+
+De bestanden staan in `data/requiemunofficial/tags/entity_type/`.
 
 ### Transformatie
 
@@ -70,6 +84,8 @@ Tagbestanden staan in `data/<namespace>/tags/entity_type/...`, `tags/block/...` 
 ### Groepen
 
 Herbruikbare groepen: `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, en de groepen van Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Ze voeden de dieet- en genezingsregels.
+
+Dankzij de dieetgroepen `modded_carnivores`, `modded_herbivores` en `modded_fish_eaters` (namespace `requiemunofficial`) kunnen mobs van de [ondersteunde mods](../mods/supported.mdx) herstellen van rauw vlees, planten en rauwe vis.
 
 ## Bloktags
 

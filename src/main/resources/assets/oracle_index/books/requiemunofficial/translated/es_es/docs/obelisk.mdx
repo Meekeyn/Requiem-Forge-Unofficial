@@ -15,7 +15,26 @@ Un obelisco es una columna de piedras rúnicas dentro de un marco de taquilita.
 Cada capa del núcleo debe usar un único tipo de piedra rúnica. Una capa completa añade un nivel de esa runa, hasta el máximo de la runa. Las piedras rúnicas de taquilita normales no añaden nada.
 
 > [!TIP]
-> Con Universal Multiblock Viewer instalado, abre la guía del *Obelisco* en JEI/EMI para ver un modelo 3D con una variante pequeña y otra grande.
+> Con Universal Multiblock Viewer instalado, abre la guía del *Obelisco* en JEI/EMI para ver un modelo 3D con variantes pequeña (1x1), mediana (2x2) y grande (3x3).
+
+## Tamaños, altura y la capa de la grieta
+
+Hay **un solo** tipo de obelisco, no varios niveles. El juego lo mide por sí mismo:
+
+| Parte | Permitido |
+| --- | --- |
+| Anchura del núcleo | 1x1, 2x2, 3x3, 4x4 o 5x5 piedras rúnicas. Sirve cualquier tamaño intermedio. |
+| Altura del núcleo | De 1 a 20 capas. Sirve cualquier altura. |
+| Base y remate | Un **anillo hueco** de bloques de marco, un bloque por fuera del núcleo. Solo se comprueba el anillo; el centro puede contener cualquier cosa (normalmente aire). No es una placa maciza. |
+| Esquinas | Un bloque de marco en cada esquina exterior de cada capa del núcleo. |
+
+Un núcleo más ancho hace que los efectos de runa duren más (configuración `runeEffectWidthDurationBonusTicks`), y cada capa completa añade un nivel de su runa. Los tres tamaños que muestra la guía 3D (1x1, 2x2 y 3x3) son solo ejemplos.
+
+**La capa de la grieta de almas es opcional.** Solo se necesita para la pantalla de la grieta: punto de resurrección, teletransporte entre grietas y los rituales de descomposición (consulta [Piedras rúnicas](runestones.mdx)). Un obelisco sin ella sigue funcionando para todas las demás runas. La capa de la grieta puede estar a cualquier altura.
+
+El **bloque principal** es el bloque inferior noroeste del núcleo, no el superior. Es el controlador que almacena la energía de almas y comprueba la estructura.
+
+Estas reglas coinciden con el comprobador de obeliscos del Requiem original.
 
 ## Energía
 

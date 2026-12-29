@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Id-ul modului `hmag`. Opțional; vezi [versiuni și linkuri](supported.mdx). Creaturile sunt afișate după id-ul din registru.
+
+## Posedare
+
+| Grup | Creaturi |
+| --- | --- |
+| Posedabile imediat (fără suflet) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Posedabile după eliminarea sufletului | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| Nu pot fi posedate sau capturate | - |
+
+Sufletul se elimină cu un [Vas de suflet gol](../vessels.mdx) sau cu `/requiem soul remove`. Mobii care nu sunt listați și nu sunt blocați pot fi și ei posedați după aceea, cu comportament implicit.
+
+## Mișcare
+
+| Mișcare | Creaturi |
+| --- | --- |
+| zboară mereu | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| cade încet, fără daune de cădere | `harpy` |
+| creatură acvatică, se zbate pe uscat | `savagefang` |
+| înoată | `drowned_girl`, `swamper` |
+| plutește | `melty_monster` |
+| se mișcă în salturi | `slime_girl`, `magical_slime`, `jiangshi` |
+| greu (mai multă inerție) | `ogre`, `giant_mummy` |
+
+## Abilități
+
+Ambele taste acționează cât timp posedezi creatura. Creaturile cu o liniuță nu au o abilitate proprie. Un pachet de date poate modifica sau dezactiva oricare dintre ele ([abilități din pachete de date](../datapacks/possession-abilities.mdx)).
+
+**Stare:** tastele rulează mecanicile proprii ale modului, cu condițiile lui (vârstă, sănătate, ora din zi, obiectul din mână, distanța până la țintă); când o condiție nu este îndeplinită, pe ecran apare un indiciu. O creatură care nu are o astfel de mecanică în mod nu are o abilitate proprie. Verificat prin teste automate pe server; în joc doar suflarea dragonilor a fost confirmată manual. Tasta de abilitate folosește tot butonul din dreapta al mouse-ului: necesită mâna principală goală și niciun bloc sub țintă, sau asociază-o altei taste în Controale.
+
+**Fără abilitate proprie:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| Creatură | Tasta de atac | Tasta de abilitate | Reîncărcare | Cum este realizat |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | Lovitură corp la corp; pe Normal și Greu provoacă și otravă, slăbiciune și încetinire. | Aruncă 1-3 semințe otrăvite într-un mob aflat la cel mult 9 blocuri; pe Normal și Greu acestea izbucnesc în otravă, slăbiciune și încetinire. | 3 s | logica proprie a modului |
+| Banshee (`banshee`) | Lovitură corp la corp; pe Normal și Greu provoacă și foame și slăbiciune. | Se repede asupra mobului spre care țintești (până la 24 de blocuri, necesită vizibilitate directă) și îl lovește la contact. | 1 s | logica proprie a modului |
+| Catoblepas (`catoblepas`) | Lovitură corp la corp; pe Normal și Greu provoacă și orbire și încetinire. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Pornește sau oprește fitilul; explozia distruge corpul. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Lovitură corp la corp; pe Normal și Greu provoacă și foame, încetinire și oboseală la minat. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | — | — | — |
+| Dodomeki (`dodomeki`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | — | — | — |
+| Dogu (`dogu`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire și oboseală la minat. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Lovitură corp la corp. | Aruncă un trident într-un mob aflat la cel mult 10 blocuri fără să-l piardă; doar cu un trident în mâna principală. | 2 s | logica proprie a modului |
+| Dullahan (`dullahan`) | Lovitură corp la corp; pe Normal și Greu provoacă și slăbiciune. | — | — | — |
+| Dyssomnia (`dyssomnia`) | După 1,5 secunde trage un glonț magic într-un mob aflat la cel mult 24 de blocuri; pe Normal și Greu orbește. | Cu o țintă la cel mult 16 blocuri, invocă 1-2 phantomi aliați (1-3 pe Greu); nu ziua sub cerul liber și nu cât timp există un phantom la cel mult 32 de blocuri. | 2.5 s | logica proprie a modului |
+| Ender Executor (`ender_executor`) | Lovitură corp la corp. | Menține o rază magică asupra unui mob aflat la cel mult 24 de blocuri; provoacă daune după 2 secunde dacă ținta rămâne vizibilă. Doar pe Normal și Greu. | 2.75 s | logica proprie a modului |
+| Fortress Keeper (`fortress_keeper`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | Ochește o secundă, apoi trage un glonț exploziv de magmă într-un mob aflat la cel mult 9 blocuri. | 3 s | logica proprie a modului |
+| Ghastly Seeker (`ghastly_seeker`) | Lovitură corp la corp slabă (1 daună). | Se încarcă o secundă, apoi trage o minge de foc explozivă într-un mob aflat la cel mult 24 de blocuri. | 3.5 s | logica proprie a modului |
+| Ghost (`ghost`) | Lovitură corp la corp. | Se repede asupra mobului spre care țintești (până la 32 de blocuri, necesită vizibilitate directă) și îl lovește la contact. | 1 s | logica proprie a modului |
+| Giant Mummy (`giant_mummy`) | Lovitură corp la corp; pe Normal și Greu provoacă și foame și încetinire. | — | — | — |
+| Glaryad (`glaryad`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | — | — | — |
+| Harpy (`harpy`) | Lovitură corp la corp. | Sare asupra mobului spre care țintești, aflat la 2-7 blocuri; doar de pe sol. Saltul în sine nu provoacă daune. | 1.2 s | logica proprie a modului |
+| Hornet (`hornet`) | Lovitură corp la corp; pe Normal și Greu provoacă și otravă. | Se repede asupra mobului spre care țintești (până la 24 de blocuri, necesită vizibilitate directă) și îl lovește la contact. | 1 s | logica proprie a modului |
+| Husk Girl (`husk_girl`) | Lovitură corp la corp; cu mâna goală poate provoca și foame. | — | — | — |
+| Imp (`imp`) | Lovitură corp la corp; pe Normal și Greu provoacă și oboseală la minat și slăbiciune. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Lovitură corp la corp. | Aruncă o salvă de 3-5 bulgări tari de zăpadă într-un mob aflat la cel mult 15 blocuri. | 2 s | logica proprie a modului |
+| Jiangshi (`jiangshi`) | Lovitură corp la corp; pe Normal și Greu provoacă și otravă. | Sare asupra mobului spre care țintești, aflat la 2-8 blocuri; doar de pe sol. Saltul în sine nu provoacă daune. | 0.6 s | logica proprie a modului |
+| Kasha (`kasha`) | Lovitură corp la corp; pe Normal și Greu dă și foc țintei. | Sare asupra mobului spre care țintești, aflat la 2-4 blocuri; doar de pe sol. Saltul în sine nu provoacă daune. | 0.25 s | logica proprie a modului |
+| Kobold (`kobold`) | Lovitură corp la corp; pe Normal și Greu provoacă și oboseală la minat. | — | — | — |
+| Lich (`lich`) | Trage un glonț magic într-un mob aflat la cel mult 15 blocuri; pe Normal și Greu provoacă slăbiciune. | Cu o țintă la mai puțin de 7,5 blocuri încearcă să invoce 3 vexi aliați; o încercare nereușită trage un glonț magic. Nu cât timp există 3 vexi la cel mult 16 blocuri. | 2 s | logica proprie a modului |
+| Magical Slime (`magical_slime`) | Lovitură corp la corp. | — | — | — |
+| Melty Monster (`melty_monster`) | Lovitură corp la corp. | Trage o minge de foc mică într-un mob aflat la cel mult 8 blocuri. | 2 s | logica proprie a modului |
+| Monolith (`monolith`) | Se încarcă o secundă, apoi menține o rază asupra unui mob aflat la 2-15 blocuri; provoacă daune după 3 secunde dacă ținta rămâne vizibilă, pe Normal și Greu cu slăbiciune, încetinire sau oboseală la minat. | Cu o țintă la cel mult 3 blocuri, urlă după o secundă: rănește și aruncă înapoi tot ce e în apropiere; pe Normal și Greu orbește, încetinește, slăbește și obosește. | 1.5 s | logica proprie a modului |
+| Necrostalker (`necrotic_reaper`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | — | — | — |
+| Nightwalker (`nightwalker`) | Lovitură corp la corp. | Trage un glonț magic într-un mob aflat la cel mult 6 blocuri; pe Normal și Greu provoacă oboseală la minat. | 3 s | logica proprie a modului |
+| Ogre (`ogre`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | Sparge o parte dintre blocurile mai moi din jur. Doar pe Normal și Greu și doar dacă mobGriefing este permis. | 0.6 s | logica proprie a modului |
+| Redcap (`redcap`) | Lovitură corp la corp. | — | — | — |
+| Savagefang (`savagefang`) | Lovitură corp la corp. | — | — | — |
+| Scorpion (`scorpion`) | Lovitură corp la corp; pe Normal și Greu provoacă și otravă. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Lovitură corp la corp. | — | — | — |
+| Slime Girl (`slime_girl`) | Lovitură corp la corp; pe Normal și Greu provoacă și încetinire. | Sare asupra mobului spre care țintești, aflat la 2-6 blocuri; doar de pe sol. Saltul în sine nu provoacă daune. | 0.3 s | logica proprie a modului |
+| Snow Canine (`snow_canine`) | Lovitură corp la corp. | Sare asupra mobului spre care țintești, aflat la 2-5 blocuri; doar de pe sol. Saltul în sine nu provoacă daune. | 0.4 s | logica proprie a modului |
+| Spider's Nest (`spider_nest`) | Lovitură corp la corp; pe Normal și Greu provoacă și otravă și încetinire. | Cu o țintă la cel mult 10 blocuri, eliberează după o secundă 1-2 păianjeni de peșteră aliați; nu cât timp există 6 păianjeni de peșteră la cel mult 12 blocuri. | 7.5 s | logica proprie a modului |
+| Stray Girl (`stray_girl`) | Lovitură corp la corp. | — | — | — |
+| Swamper (`swamper`) | Lovitură corp la corp; pe Normal și Greu provoacă și otravă și încetinire. | Scuipă cerneală orbitoare într-un mob aflat la cel mult 8 blocuri. | 3 s | logica proprie a modului |
+| Wither Ghost (`wither_ghost`) | Lovitură corp la corp care aplică Wither. | Se repede asupra mobului spre care țintești (până la 32 de blocuri, necesită vizibilitate directă) și îl lovește la contact. | 1 s | logica proprie a modului |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Lovitură corp la corp care aplică Wither. | — | — | — |
+| Zombie Girl (`zombie_girl`) | Lovitură corp la corp. | — | — | — |
+
+## Trăsături, inventar și hrană
+
+| Trăsătură | Creaturi |
+| --- | --- |
+| Nu se îneacă | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Imune la foc | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Rănite de apă | `ender_executor`, `melty_monster`, `kasha` |
+| Văd sub apă | `drowned_girl`, `savagefang`, `swamper` |
+| Vedere pe timp de noapte | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Țin un obiect | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Zombi umanoizi: inventar complet, armură | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Schelete umanoide: inventar complet, armură, săgeți gratuite | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Se vindecă cu carne crudă | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Se vindecă cu hrană vegetală | `hornet`, `catoblepas`, `glaryad` |
+| Se vindecă cu pește crud | `swamper`, `kasha` |
+
+## Limitări
+
+- Fiecare abilitate din tabel a fost rulată în teste automate pe server cu modul original 9.0.39 (Forge 1.20.1).
+- Animațiile și aspectul vizual nu au fost verificate pe un client.
+- Mișcarea și trăsăturile sunt aproximări alese pentru portare, nu copii ale IA-ului mobului.
+- O altă versiune sau portare poate folosi alte id-uri; atunci nimic din cele de mai sus nu se aplică.

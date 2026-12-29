@@ -1,0 +1,87 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+Id-ul modului `iceandfire`. Opțional; vezi [versiuni și linkuri](supported.mdx). Creaturile sunt afișate după id-ul din registru.
+
+## Posedare
+
+| Grup | Creaturi |
+| --- | --- |
+| Posedabile imediat (fără suflet) | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Posedabile după eliminarea sufletului | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal`, `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_queen` |
+| Nu pot fi posedate sau capturate | `myrmex_swarmer`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+Sufletul se elimină cu un [Vas de suflet gol](../vessels.mdx) sau cu `/requiem soul remove`. Mobii care nu sunt listați și nu sunt blocați pot fi și ei posedați după aceea, cu comportament implicit.
+
+## Mișcare
+
+| Mișcare | Creaturi |
+| --- | --- |
+| zboară mereu | `pixie`, `ghost` |
+| poate zbura | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| poate zbura, se cațără pe pereți | `myrmex_royal` |
+| creatură acvatică | `hippocampus` |
+| înoată | `siren` |
+| se cațără pe pereți | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| greu (mai multă inerție) | `troll` |
+
+## Abilități
+
+Ambele taste acționează cât timp posedezi creatura. Creaturile cu o liniuță nu au o abilitate proprie. Un pachet de date poate modifica sau dezactiva oricare dintre ele ([abilități din pachete de date](../datapacks/possession-abilities.mdx)).
+
+**Stare:** tastele rulează mecanicile proprii ale modului, cu condițiile lui (vârstă, sănătate, ora din zi, obiectul din mână, distanța până la țintă); când o condiție nu este îndeplinită, pe ecran apare un indiciu. O creatură care nu are o astfel de mecanică în mod nu are o abilitate proprie. Verificat prin teste automate pe server; în joc doar suflarea dragonilor a fost confirmată manual. Tasta de abilitate folosește tot butonul din dreapta al mouse-ului: necesită mâna principală goală și niciun bloc sub țintă, sau asociază-o altei taste în Controale.
+
+**Fără abilitate proprie:** Dread Beast, Dread Ghoul, Dread Knight Horse, Dread Knight, Dread Scuttler, Dread Thrall, Ghost, Hippocampus, Hippogryph, Pixie.
+
+| Creatură | Tasta de atac | Tasta de abilitate | Reîncărcare | Cum este realizat |
+| --- | --- | --- | --- | --- |
+| Amphithere (`amphithere`) | Mușcă, lovește cu coada sau bate din aripi. Doar adulții. | Bate din aripi spre o țintă aflată la cel mult 5 blocuri, pentru jumătate din daunele de atac. Doar adulții. | 1.5 s | logica proprie a modului |
+| Cockatrice (`cockatrice`) | Ciugulește ținta sau sare asupra ei; doar de aproape. | Se holbează la o țintă aflată la 4-16 blocuri timp de 4 secunde: Wither, încetinire și Greață cât timp vă priviți unul pe altul. | 4 s | logica proprie a modului |
+| Cyclops (`cyclops`) | Aruncă ținta departe cu o lovitură de picior sau o calcă; doar de aproape. | Înșfacă o țintă de aproape și o mușcă. Nu poate ridica dragoni, ravageri sau corpuri posedate de jucători. | 2 s | logica proprie a modului |
+| Death Worm (`deathworm`) | Mușcă ținta; un vierme de dimensiune mai mare de 1 aruncă uneori pământul în aer. | Sare asupra unei ținte aflate la 2-12 blocuri și o mușcă la aterizarea în apropiere. Doar de pe nisip. | 4 s | logica proprie a modului |
+| Dread Beast (`dread_beast`) | Mușcă ținta. | — | — | — |
+| Dread Ghoul (`dread_ghoul`) | Sfâșie cu ghearele. | — | — | — |
+| Dread Knight Horse (`dread_horse`) | Lovește slab ținta. | — | — | — |
+| Dread Knight (`dread_knight`) | Lovește cu sabia. | — | — | — |
+| Dread Lich (`dread_lich`) | Lovește slab ținta. | Invocă un slujitor al groazei, până la cinci. Necesită o țintă și toiagul lichului în mână. | 5 s | logica proprie a modului |
+| Dread Scuttler (`dread_scuttler`) | Mușcă ținta. | — | — | — |
+| Dread Thrall (`dread_thrall`) | Lovește cu arma. | — | — | — |
+| Fire Dragon (`fire_dragon`) | Mușcă ceea ce privești cu mușcătura de călăreț a modului; raza și daunele cresc odată cu dragonul. | Suflarea de călăreț proprie a modului timp de 5 secunde: jet sau încărcătură, cu raza și daunele după stadiul dragonului. Puii abia eclozați nu pot sufla. | 5 s | logica proprie a modului |
+| Ghost (`ghost`) | Lovește ținta; doar de foarte aproape. | — | — | — |
+| Gorgon (`gorgon`) | Lovește ținta; o țintă orbită este și otrăvită. | Preface în piatră o țintă aflată la cel mult 15 blocuri, indiferent de sănătatea ei. Trebuie să vă priviți unul pe altul; nu funcționează pe ținte oarbe sau legate la ochi ori pe corpuri posedate de jucători. | 2 s | logica proprie a modului |
+| Hippocampus (`hippocampus`) | Lovește slab ținta. | — | — | — |
+| Hippogryph (`hippogryph`) | Mușcă sau aruncă ținta în aer cu ghearele; doar de aproape. | — | — | — |
+| Hydra (`hydra`) | Mai multe capete mușcă și otrăvesc puternic o țintă aflată mai aproape de 6 blocuri. | Capetele scuipă otravă într-o țintă aflată la 6-24 de blocuri timp de 3 secunde. | 3.75 s | logica proprie a modului |
+| Ice Dragon (`ice_dragon`) | Mușcă ceea ce privești cu mușcătura de călăreț a modului; raza și daunele cresc odată cu dragonul. | Suflarea de călăreț proprie a modului timp de 5 secunde: jet sau încărcătură, cu raza și daunele după stadiul dragonului. Puii abia eclozați nu pot sufla. | 5 s | logica proprie a modului |
+| Lightning Dragon (`lightning_dragon`) | Mușcă ceea ce privești cu mușcătura de călăreț a modului; raza și daunele cresc odată cu dragonul. | Suflarea de călăreț proprie a modului timp de 5 secunde: jet sau încărcătură, cu raza și daunele după stadiul dragonului. Puii abia eclozați nu pot sufla. | 5 s | logica proprie a modului |
+| Pixie (`pixie`) | Lovește slab ținta. | — | — | — |
+| Sea Serpent (`sea_serpent`) | Mușcă ținta aflată la cel mult 7 blocuri. | Sare din apă și îi rănește pe toți din jur când se scufundă la loc. Doar la suprafață, cu apă deschisă în față. | 7.5 s | logica proprie a modului |
+| Siren (`siren`) | Mușcă ținta sau o trage mai aproape; oprește cântecul. | Cântă și atrage jucătorii și sătenii pe o rază de 50 de blocuri până când unul ajunge aproape; apasă din nou pentru a opri. Doar pe uscat; dopurile de urechi protejează. | 100 s | logica proprie a modului |
+| Stymphalian Bird (`stymphalian_bird`) | Ciugulește ținta; doar de foarte aproape. | Ia poziția de zbor și trage două salve de câte patru pene de bronz într-o țintă aflată la 2-15 blocuri. | 1.5 s | logica proprie a modului |
+| Troll (`troll`) | Lovește ținta cu arma; doar la cel mult 2 blocuri. | Izbește pământul când ținta este la 2-5 blocuri; unda rănește pe toți cei de lângă lovitură, dar nu sparge blocuri. Necesită regula mobGriefing activată. | 1.75 s | logica proprie a modului |
+
+## Trăsături, inventar și hrană
+
+| Trăsătură | Creaturi |
+| --- | --- |
+| Nu se îneacă | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Imune la foc | `ghost` |
+| Văd sub apă | `siren`, `hippocampus` |
+| Vedere pe timp de noapte | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Țin un obiect | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| Se vindecă cu carne crudă | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Se vindecă cu hrană vegetală | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| Se vindecă cu pește crud | `siren` |
+
+Dragonii mari au o grilă de crafting 3×3 și un inventar principal cât timp sunt posedați.
+
+## Limitări
+
+- Fiecare abilitate din tabel a fost rulată în teste automate cu modul instalat; animațiile și aspectul nu au fost verificate vizual.
+- Mișcarea și trăsăturile sunt aproximări alese pentru portare, nu copii ale IA-ului mobului.
+- Id-urile provin din sursa originală pentru 1.20. Community Edition nu are myrmex și folosește clase proprii; id-ul portării ExtraTortik nu este verificat. Dragonii și celelalte creaturi mari pot fi posedate după eliminarea sufletului.

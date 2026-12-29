@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+Id du mod `mowziesmobs`. Facultatif ; voir [versions et liens](supported.mdx). Les créatures sont affichées par identifiant de registre.
+
+## Possession
+
+| Groupe | Créatures |
+| --- | --- |
+| Possédables immédiatement (sans âme) | - |
+| Possédables après le retrait de l'âme | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| Ne peuvent être ni possédés ni capturés | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+Une âme se retire avec un [Réceptacle d'âme vide](../vessels.mdx) ou `/requiem soul remove`. Les mobs qui ne sont ni listés ni bloqués peuvent aussi être possédés ensuite, avec un comportement par défaut.
+
+## Déplacement
+
+| Déplacement | Créatures |
+| --- | --- |
+| vole toujours | `lantern` |
+| peut voler | `naga`, `bluff` |
+
+## Capacités
+
+Les deux touches agissent tant que tu possèdes la créature. Les créatures marquées d'un tiret n'ont pas de capacité propre. Un pack de données peut modifier ou désactiver n'importe laquelle d'entre elles ([capacités par pack de données](../datapacks/possession-abilities.mdx)).
+
+**État :** les touches exécutent les mécaniques propres au mod avec leurs conditions (âge, santé, moment de la journée, objet en main, distance de la cible) ; quand une condition n'est pas remplie, un indice s'affiche à l'écran. Une créature sans mécanique de ce genre dans le mod n'a pas de capacité propre. Vérifié par des tests automatisés sur serveur ; en jeu, seul le souffle du dragon a été confirmé à la main. La touche de capacité partage le clic droit : il faut une main principale vide et aucun bloc sous le réticule, ou bien l'assigner à une autre touche dans Contrôles.
+
+**Sans capacité propre :** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| Créature | Touche d'attaque | Touche de capacité | Recharge | Comment elle est faite |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | Attaque au corps à corps ordinaire. | Se fige une demi-seconde, retombe au sol et envoie une fissure sur la cible à moins de 12 blocs, ou droit devant. | 3,5 s | logique propre au mod |
+| Elokosa (`elokosa_follower_howler`) | Forme nocturne uniquement : un seul coup de griffe ou un enchaînement sur une cible à moins de 4,75 blocs. | Forme nocturne uniquement, depuis le sol : salto arrière loin d'une cible à moins de 4,5 blocs, ou bond sur une cible plus éloignée qu'il peut atteindre, avec un coup à l'atterrissage. | 5 s | logique propre au mod |
+| Elokosa Howler (`elokosa_howler`) | Forme nocturne uniquement : un seul coup de griffe ou un enchaînement pouvant finir par un coup de faux avec la queue, sur une cible à moins de 4,75 blocs. | Forme nocturne uniquement, depuis le sol : salto arrière loin d'une cible à moins de 4,5 blocs, ou bond sur une cible plus éloignée qu'il peut atteindre, avec un coup à l'atterrissage. | 5 s | logique propre au mod |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | Large coup de hache qui peut s'enchaîner quand il est blessé, ou parfois un coup vertical qui laisse son dos vulnérable aux dégâts. | Frappe le sol du pied et crée une onde de choc qui touche tout ce qui se tient à moins de 6 blocs. | 10 s | logique propre au mod |
+| Foliaath (`foliaath`) | Mord une cible à moins de 4 blocs, seulement quand il est entièrement sorti du sol. | Se cache dans le sol, hors d'atteinte des dégâts ordinaires ; à la pression suivante, émerge et mord sa cible si elle est à moins de 4 blocs. | 1,5 s | logique propre au mod |
+| Frostmaw (`frostmaw`) | Balayage de griffes sur 6,5 blocs, une fois sur quatre un double. | Avec son cristal de glace, au sol ou dans l'eau : souffle de glace dans la direction du regard (13 s), ou boule de glace sur une cible à 14,5 blocs ou plus (10 s) ; accroupi et sous 60 % de santé, un coup au sol (25 s). | 13 s | logique propre au mod |
+| Grottol (`grottol`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Lantern (`lantern`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Naga (`naga`) | Attaque au corps à corps ordinaire. | Sur une cible en contrebas : crache une boule de poison depuis au moins 2 blocs au-dessus (6 s), ou fond sur elle quand tu es accroupi (4,5 s) ; être blessé pendant la préparation fait tomber le naga. | 6 s | logique propre au mod |
+| Tongbi, the Sculptor (`sculptor`) | Attaque au corps à corps ordinaire. | — | — | — |
+| Umvuthana (`umvuthana`) | Taillade une cible à moins de 3,75 blocs avec une courte fente, une fois toutes les 4 secondes ; bloque et contre-attaque seul quand il est frappé, si son masque le permet. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | Taillade une cible à moins de 3,75 blocs avec une courte fente, une fois toutes les 4 secondes. | Uniquement pour Umvuthi : donne à celui que tu regardes Sunblock et le soigne lentement pendant 5 secondes. | 5 s | logique propre au mod |
+| Umvuthana Raptor (`umvuthana_raptor`) | Taillade une cible à moins de 3,75 blocs avec une courte fente, toutes les 2 secondes plus 0,4 par membre de la meute ; bloque et contre-attaque seul quand il est frappé. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | Éruption solaire quand la cible est à moins de 4 blocs, ou 6 si elle approche ; sinon, une frappe solaire sur une cible à ciel ouvert (toutes les 1,5 à 2,5 s). | À 60 % de santé ou moins : rayon solaire dans la direction du regard (11,5 s), ou une supernova quand tu es accroupi si un ennemi est à moins de 10,5 blocs et qu'il n'y a pas de Sunblock (11,5 s) ; sinon appelle trois Umvuthana s'il y en a moins de quatre à proximité (10 s). | 11,5 s | logique propre au mod |
+
+## Traits, inventaire et nourriture
+
+| Trait | Créatures |
+| --- | --- |
+| Vision nocturne | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| Immobiles | `foliaath` |
+| Tiennent un objet | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| Se soignent avec de la viande crue | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| Se soignent avec de la nourriture végétale | `lantern` |
+
+## Limites
+
+- Chaque capacité du tableau a été exécutée dans des tests automatisés avec le mod installé ; les animations et l'apparence n'ont pas été vérifiées à l'œil.
+- Le déplacement et les traits sont des approximations choisies pour le portage, pas des copies de l'IA du mob.
+- Les identifiants d'entités viennent des sources 1.21.1. Les boss peuvent être possédés après le retrait de leur âme.

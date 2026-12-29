@@ -1,0 +1,109 @@
+---
+title: "Hostile Mobs and Girls"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Hostile Mobs and Girls
+
+Mod-id `hmag`. Optioneel; zie [versies en links](supported.mdx). Wezens worden met hun registry-id getoond.
+
+## Bezit
+
+| Groep | Wezens |
+| --- | --- |
+| Meteen te bezitten (zielloos) | `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy` |
+| Te bezitten na het verwijderen van de ziel | `zombie_girl`, `husk_girl`, `drowned_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl`, `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `alraune`, `catoblepas`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `slime_girl`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp`, `glaryad`, `nightwalker`, `swamper`, `spider_nest`, `monolith`, `dyssomnia`, `fortress_keeper` |
+| Niet te bezitten of te vangen | - |
+
+Een ziel wordt verwijderd met een [Leeg zielenvat](../vessels.mdx) of `/requiem soul remove`. Mobs die niet vermeld en niet geblokkeerd zijn, kunnen daarna ook worden bezeten, met standaardgedrag.
+
+## Beweging
+
+| Beweging | Wezens |
+| --- | --- |
+| vliegt altijd | `hornet`, `ghost`, `wither_ghost`, `ghastly_seeker`, `banshee` |
+| valt langzaam, geen valschade | `harpy` |
+| waterwezen, spartelt op land | `savagefang` |
+| zwemt | `drowned_girl`, `swamper` |
+| drijft | `melty_monster` |
+| springt | `slime_girl`, `magical_slime`, `jiangshi` |
+| zwaar (meer traagheid) | `ogre`, `giant_mummy` |
+
+## Vaardigheden
+
+Beide toetsen werken terwijl je het wezen bezit. Wezens met een streepje hebben geen eigen vaardigheid. Een datapack kan elk hiervan wijzigen of uitschakelen ([datapackvaardigheden](../datapacks/possession-abilities.mdx)).
+
+**Status:** de toetsen voeren de eigen mechanieken van de mod uit, met de bijbehorende voorwaarden (leeftijd, gezondheid, tijdstip, voorwerp in de hand, afstand tot het doelwit); als niet aan een voorwaarde is voldaan, verschijnt er een hint op het scherm. Een wezen zonder zo'n mechaniek in de mod heeft geen eigen vaardigheid. Gecontroleerd met geautomatiseerde servertests; in het spel is alleen de drakenadem handmatig bevestigd. De vaardigheidstoets deelt de rechtermuisknop: daarvoor is een lege hoofdhand nodig en geen blok onder het dradenkruis, of wijs hem in Besturing aan een andere toets toe.
+
+**Geen eigen vaardigheid:** Catoblepas, Creeper Girl, Crimson Slaughterer, Cursed Doll, Dodomeki, Dogu, Dullahan, Giant Mummy, Glaryad, Husk Girl, Imp, Kobold, Magical Slime, Necrostalker, Redcap, Savagefang, Scorpion, Skeleton Girl, Stray Girl, Wither Skeleton Girl, Zombie Girl.
+
+| Wezen | Aanvalstoets | Vaardigheidstoets | Afkoeltijd | Hoe het gemaakt is |
+| --- | --- | --- | --- | --- |
+| Alraune (`alraune`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook vergif, zwakte en traagheid. | Gooit 1-3 gifzaden naar een mob binnen 9 blokken; op Normaal en Moeilijk barsten ze uit in vergif, zwakte en traagheid. | 3 s | eigen logica van de mod |
+| Banshee (`banshee`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook honger en zwakte. | Stormt af op de mob waarop je mikt (tot 24 blokken, zichtlijn nodig) en raakt die bij contact. | 1 s | eigen logica van de mod |
+| Catoblepas (`catoblepas`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook blindheid en traagheid. | — | — | — |
+| Creeper Girl (`creeper_girl`) | Start of stopt de lont; de explosie vernietigt het lichaam. | — | — | — |
+| Crimson Slaughterer (`crimson_slaughterer`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook honger, traagheid en mijnvermoeidheid. | — | — | — |
+| Cursed Doll (`cursed_doll`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | — | — | — |
+| Dodomeki (`dodomeki`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | — | — | — |
+| Dogu (`dogu`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid en mijnvermoeidheid. | — | — | — |
+| Drowned Girl (`drowned_girl`) | Nabije aanval. | Gooit een drietand naar een mob binnen 10 blokken zonder hem te verliezen; alleen met een drietand in de hoofdhand. | 2 s | eigen logica van de mod |
+| Dullahan (`dullahan`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook zwakte. | — | — | — |
+| Dyssomnia (`dyssomnia`) | Schiet na 1,5 seconde een magische kogel op een mob binnen 24 blokken; op Normaal en Moeilijk verblindt die. | Met een doelwit binnen 16 blokken roept het 1-2 bevriende phantoms op (1-3 op Moeilijk); niet bij daglicht onder de open hemel en niet zolang er een phantom binnen 32 blokken is. | 2,5 s | eigen logica van de mod |
+| Ender Executor (`ender_executor`) | Nabije aanval. | Houdt een magische straal op een mob binnen 24 blokken; die doet na 2 seconden schade als het doelwit in zicht blijft. Alleen Normaal en Moeilijk. | 2,75 s | eigen logica van de mod |
+| Fortress Keeper (`fortress_keeper`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | Richt een seconde en schiet dan een explosieve magmakogel op een mob binnen 9 blokken. | 3 s | eigen logica van de mod |
+| Ghastly Seeker (`ghastly_seeker`) | Zwakke nabije aanval (1 schade). | Laadt een seconde op en schiet dan een explosieve vuurbal op een mob binnen 24 blokken. | 3,5 s | eigen logica van de mod |
+| Ghost (`ghost`) | Nabije aanval. | Stormt af op de mob waarop je mikt (tot 32 blokken, zichtlijn nodig) en raakt die bij contact. | 1 s | eigen logica van de mod |
+| Giant Mummy (`giant_mummy`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook honger en traagheid. | — | — | — |
+| Glaryad (`glaryad`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | — | — | — |
+| Harpy (`harpy`) | Nabije aanval. | Springt op de mob waarop je mikt, 2 tot 7 blokken ver; alleen vanaf de grond. De sprong zelf doet geen schade. | 1,2 s | eigen logica van de mod |
+| Hornet (`hornet`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook vergif. | Stormt af op de mob waarop je mikt (tot 24 blokken, zichtlijn nodig) en raakt die bij contact. | 1 s | eigen logica van de mod |
+| Husk Girl (`husk_girl`) | Nabije aanval; met een lege hand kan die ook honger veroorzaken. | — | — | — |
+| Imp (`imp`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook mijnvermoeidheid en zwakte. | — | — | — |
+| Jack o' Frost (`jack_frost`) | Nabije aanval. | Gooit een salvo van 3-5 harde sneeuwballen naar een mob binnen 15 blokken. | 2 s | eigen logica van de mod |
+| Jiangshi (`jiangshi`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook vergif. | Springt op de mob waarop je mikt, 2 tot 8 blokken ver; alleen vanaf de grond. De sprong zelf doet geen schade. | 0,6 s | eigen logica van de mod |
+| Kasha (`kasha`) | Nabije aanval; op Normaal en Moeilijk zet die het doelwit ook in brand. | Springt op de mob waarop je mikt, 2 tot 4 blokken ver; alleen vanaf de grond. De sprong zelf doet geen schade. | 0,25 s | eigen logica van de mod |
+| Kobold (`kobold`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook mijnvermoeidheid. | — | — | — |
+| Lich (`lich`) | Schiet een magische kogel op een mob binnen 15 blokken; op Normaal en Moeilijk veroorzaakt die zwakte. | Met een doelwit dichterbij dan 7,5 blokken probeert het 3 bevriende vexen op te roepen; een mislukte poging vuurt een magische kogel af. Niet zolang er 3 vexen binnen 16 blokken zijn. | 2 s | eigen logica van de mod |
+| Magical Slime (`magical_slime`) | Nabije aanval. | — | — | — |
+| Melty Monster (`melty_monster`) | Nabije aanval. | Schiet een kleine vuurbal op een mob binnen 8 blokken. | 2 s | eigen logica van de mod |
+| Monolith (`monolith`) | Laadt een seconde op en houdt dan een straal op een mob op 2-15 blokken; die doet na 3 seconden schade als het doelwit in zicht blijft, op Normaal en Moeilijk met zwakte, traagheid of mijnvermoeidheid. | Met een doelwit binnen 3 blokken brult het na een seconde: beschadigt alles in de buurt en werpt het terug; op Normaal en Moeilijk verblindt, vertraagt, verzwakt en vermoeit het ook. | 1,5 s | eigen logica van de mod |
+| Necrostalker (`necrotic_reaper`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | — | — | — |
+| Nightwalker (`nightwalker`) | Nabije aanval. | Schiet een magische kogel op een mob binnen 6 blokken; op Normaal en Moeilijk veroorzaakt die mijnvermoeidheid. | 3 s | eigen logica van de mod |
+| Ogre (`ogre`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | Vermorzelt enkele van de zachtere blokken eromheen. Alleen Normaal en Moeilijk, en alleen als mobGriefing is toegestaan. | 0,6 s | eigen logica van de mod |
+| Redcap (`redcap`) | Nabije aanval. | — | — | — |
+| Savagefang (`savagefang`) | Nabije aanval. | — | — | — |
+| Scorpion (`scorpion`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook vergif. | — | — | — |
+| Skeleton Girl (`skeleton_girl`) | Nabije aanval. | — | — | — |
+| Slime Girl (`slime_girl`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook traagheid. | Springt op de mob waarop je mikt, 2 tot 6 blokken ver; alleen vanaf de grond. De sprong zelf doet geen schade. | 0,3 s | eigen logica van de mod |
+| Snow Canine (`snow_canine`) | Nabije aanval. | Springt op de mob waarop je mikt, 2 tot 5 blokken ver; alleen vanaf de grond. De sprong zelf doet geen schade. | 0,4 s | eigen logica van de mod |
+| Spider's Nest (`spider_nest`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook vergif en traagheid. | Met een doelwit binnen 10 blokken laat het na een seconde 1-2 bevriende grotspinnen los; niet zolang er 6 grotspinnen binnen 12 blokken zijn. | 7,5 s | eigen logica van de mod |
+| Stray Girl (`stray_girl`) | Nabije aanval. | — | — | — |
+| Swamper (`swamper`) | Nabije aanval; op Normaal en Moeilijk veroorzaakt die ook vergif en traagheid. | Spuugt verblindende inkt op een mob binnen 8 blokken. | 3 s | eigen logica van de mod |
+| Wither Ghost (`wither_ghost`) | Nabije aanval die wither veroorzaakt. | Stormt af op de mob waarop je mikt (tot 32 blokken, zichtlijn nodig) en raakt die bij contact. | 1 s | eigen logica van de mod |
+| Wither Skeleton Girl (`wither_skeleton_girl`) | Nabije aanval die wither veroorzaakt. | — | — | — |
+| Zombie Girl (`zombie_girl`) | Nabije aanval. | — | — | — |
+
+## Eigenschappen, inventaris en voedsel
+
+| Eigenschap | Wezens |
+| --- | --- |
+| Verdrinkt niet | `drowned_girl`, `savagefang`, `swamper`, `dogu`, `ghost`, `wither_ghost`, `lich`, `banshee`, `necrotic_reaper`, `jiangshi`, `giant_mummy`, `zombie_girl`, `husk_girl`, `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Vuurbestendig | `wither_skeleton_girl`, `wither_ghost`, `melty_monster`, `kasha`, `ghastly_seeker`, `crimson_slaughterer`, `imp` |
+| Heeft pijn van water | `ender_executor`, `melty_monster`, `kasha` |
+| Ziet onder water | `drowned_girl`, `savagefang`, `swamper` |
+| Nachtzicht | `creeper_girl`, `ender_executor`, `kobold`, `ogre`, `melty_monster`, `cursed_doll`, `jack_frost`, `hornet`, `dullahan`, `scorpion`, `kasha`, `dogu`, `ghastly_seeker`, `redcap`, `magical_slime`, `crimson_slaughterer`, `snow_canine`, `savagefang`, `dodomeki`, `imp`, `nightwalker`, `swamper` |
+| Houdt één voorwerp vast | `creeper_girl`, `ender_executor`, `kobold`, `lich`, `ogre`, `cursed_doll`, `jack_frost`, `dullahan`, `redcap`, `slime_girl`, `imp`, `jiangshi`, `necrotic_reaper`, `dodomeki`, `nightwalker`, `kasha`, `snow_canine`, `glaryad`, `swamper`, `crimson_slaughterer` |
+| Mensachtige zombies: volledige inventaris, bepantsering | `zombie_girl`, `husk_girl`, `drowned_girl` |
+| Mensachtige skeletten: volledige inventaris, bepantsering, gratis pijlen | `skeleton_girl`, `stray_girl`, `wither_skeleton_girl` |
+| Herstelt met rauw vlees | `ender_executor`, `kobold`, `ogre`, `hornet`, `scorpion`, `kasha`, `redcap`, `crimson_slaughterer`, `snow_canine`, `harpy`, `savagefang`, `dodomeki`, `imp` |
+| Herstelt met plantaardig voedsel | `hornet`, `catoblepas`, `glaryad` |
+| Herstelt met rauwe vis | `swamper`, `kasha` |
+
+## Beperkingen
+
+- Elke vaardigheid in de tabel is uitgevoerd in geautomatiseerde servertests met de originele mod 9.0.39 (Forge 1.20.1).
+- Animaties en beelden zijn niet op een client gecontroleerd.
+- Beweging en eigenschappen zijn benaderingen die voor de port zijn gekozen, geen kopieën van de AI van de mob.
+- Een andere build of port kan andere id's gebruiken; dan geldt niets hiervan.

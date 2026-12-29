@@ -6,6 +6,8 @@ related_items: []
 
 # Capacités par créature
 
+Un [pack de données](../datapacks/possession-abilities.mdx) ou un [addon](../developers/api.mdx) peut remplacer ou désactiver n'importe laquelle des actions ci-dessous.
+
 Ces actions sont écrites dans le code du mod, pas dans des packs de données. Déclencheurs : la **touche d'attaque** est le bouton d'attaque normal, la **touche de capacité** est la touche Requiem distincte (clic droit par défaut), **Passif** ne nécessite aucune entrée. Les valeurs (portée, délai de recharge en ticks, 20 ticks = 1 seconde) sont lues dans `PossessionManager`.
 
 > [!WARNING]
@@ -26,7 +28,7 @@ Seules les créatures vanilla figurent ici. Les capacités d'Alex's Mobs sont su
 | `snow_golem` | Touche d'attaque | Lance une boule de neige (portée 10, recharge 20), aussi sans cible. |
 | `snow_golem` | Touche de capacité | Lance une boule de neige vers l'avant (recharge 20). |
 | `iron_golem` | Touche d'attaque | Coup puissant : 10 dégâts plus recul et soulèvement (portée 5,5, recharge 24). |
-| `witch` | Touche d'attaque | Lance une potion (portée 10, recharge 24) ; choisit Faiblesse contre les morts-vivants. Ne boit jamais automatiquement pendant la possession. |
+| `witch` | Touche d'attaque | Lance une potion (portée 10, recharge 24) ; choisit Faiblesse contre les morts-vivants. Ne boit jamais automatiquement pendant la possession : elle prépare la potion dans ta main vide (respiration aquatique, résistance au feu, soin, rapidité, selon la situation) et tu la bois. Une telle potion ne peut pas être mise de côté et ne laisse pas de fiole. |
 | `guardian` | Touche d'attaque | Rayon laser : 40 ticks de préparation, puis 6 dégâts magiques si la cible reste en vue (recharge 80, portée 15). Se dessèche sur terre. |
 | `elder_guardian` | Touche d'attaque | Même rayon que le gardien, 8 dégâts. |
 | `llama` | Touche d'attaque | Crache (portée 10, recharge 20). Idem pour `trader_llama`. |

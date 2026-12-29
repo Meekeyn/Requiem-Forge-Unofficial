@@ -1,0 +1,133 @@
+---
+title: "Pacotes de dados: habilidades de possessão"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Pacotes de dados: habilidades de possessão
+
+O que um mob possuído faz na tecla de ataque ou na tecla de habilidade, sem Java.
+
+Pasta: `data/<namespace>/requiem/possession_abilities/*.json`. Qualquer namespace funciona. Recarregue com `/reload`. O mod não inclui nenhum arquivo desse tipo: suas habilidades para outros mods são escritas em Java, e um arquivo seu tem prioridade sobre elas.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Campo | Significado |
+| --- | --- |
+| `entities` | Lista obrigatória de ids de entidade e `#entity_type_tags`. |
+| `attack`, `ability` | Opcional, um objeto por tecla. |
+| `cooldown` | Ticks, de 1 a 72000. Padrão 20 para `attack`, 40 para `ability`. |
+| `reach` | Distância de mira, acima de 0 e no máximo 64. Padrão 4.5 para `attack`, 16 para `ability`. |
+| `actions` | Lista obrigatória, executada em ordem em um único toque de tecla. |
+
+## Prioridade
+
+Para cada tecla separadamente:
+
+1. arquivos em pacotes de dados e outros mods;
+2. habilidades [registradas em Java](../developers/api.mdx) por complementos;
+3. a integração do próprio mod com outros mods;
+4. o comportamento embutido.
+
+Entre arquivos do nível 1, um id exato de entidade vence uma correspondência por tag, mesmo que a tag esteja em um pacote superior. Entre correspondências iguais, o pacote superior vence.
+
+`"actions": []` desativa a tecla: nada acontece, nem mesmo o comportamento embutido (para `attack`, também não há ataque corpo a corpo normal).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Ações
+
+| Tipo | Parâmetros e padrões | Exige alvo | Efeito |
+| --- | --- | --- | --- |
+| `melee` | - | sim | O ataque corpo a corpo do próprio hospedeiro; 1 de dano se ele não tiver atributo de ataque |
+| `damage` | `amount` (0 - 1000000) | sim | Dano fixo causado pelo hospedeiro |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | sim | Efeito de estado no alvo |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | não | Efeito de estado no hospedeiro |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | sim | Empurra o alvo para longe |
+| `pull` | `strength` 0.85 (0 - 10) | sim | Arrasta o alvo até o hospedeiro |
+| `ignite` | `seconds` 4 (0 - 3600) | sim | Põe fogo no alvo |
+| `freeze` | `ticks` 100 (1 - 72000) | sim | Adiciona congelamento |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | não | Salto na direção do olhar |
+| `teleport` | `distance` 16 (1 - 64) | não | Teletransporte para a frente até um ponto livre |
+| `teleport_behind` | - | sim | Teletransporte para trás do alvo |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | não | Dispara uma entidade projétil na direção do olhar |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | não | Empurra (e fere) em um cone à frente do hospedeiro |
+| `ranged_attack` | - | sim | O ataque à distância do próprio mob; ignorado se o mob não tiver um |
+| `sound` | `sound` | não | Toca um som; apenas estético |
+| `breath` | `range` 8 (1 - 64); `angle` 40 (1 - 180, cone completo); `damage` 2 por acerto; `duration_ticks` 40 (1 - 600); `interval` 10 (ticks entre acertos); `block_effects` false; estilo | não | Cone contínuo que segue o olhar do jogador. Com `block_effects`, o fogo acende chamas e o gelo congela a água ou deixa neve |
+| `beam` | `range` 16 (1 - 64); `radius` 0.4 (0 - 8); `damage` 4 por acerto; `duration_ticks` 1 (1 - 600); `interval` 10; `pierce` false; estilo | não | Raio na direção do olhar, bloqueado por blocos. Atinge o primeiro mob, ou todos com `pierce` |
+| `explosion` | `power` 2 (0.1 - 16); `block_damage` false; `fire` false; `at` `host` | veja `at` | Explosão que poupa o hospedeiro e o jogador |
+| `slam` | `radius` 4 (0.5 - 32); `damage` 6; `knockback` 0.8 (-10 - 10, negativo puxa para dentro); `lift` 0.4 (-10 - 10); `at` `host`; estilo | veja `at` | Atinge e arremessa tudo ao redor de um ponto |
+| `cloud` | `radius` 3 (0.5 - 16); `damage` 0; `duration_ticks` 100 (1 - 1200); `interval` 20; `at` `look`; estilo (elemento padrão `poison`) | veja `at` | Área persistente; permanece mesmo que o jogador deixe o corpo |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | veja `at` | Aliados temporários: nunca atacam o jogador, o hospedeiro ou uns aos outros, somem após `lifetime` e não dropam nada. No máximo 24 por jogador |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | veja `at` | Blocos temporários, somente no ar, por exemplo teias de aranha |
+
+### Parâmetros compartilhados
+
+**Estilo** (`breath`, `beam`, `slam`, `cloud`), todos opcionais:
+
+| Parâmetro | Significado |
+| --- | --- |
+| `element` | `generic` (padrão), `fire`, `frost`, `lightning`, `poison`, `water`. Define as partículas, o som e o efeito de um acerto: queimadura, congelamento e lentidão, um atordoamento curto, veneno, extinção de fogo. O fogo não fere mobs imunes a fogo; a água fere em dobro mobs sensíveis à água |
+| `particle` | Id de partícula no lugar da do elemento; somente partículas sem parâmetros |
+| `sound` | Id de som no lugar do som do elemento |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Efeito de estado extra em cada vítima |
+
+**`at`**: `host`; `target` (a ação então exige um alvo); `look` (o alvo, ou o ponto para o qual o jogador olha dentro de `reach`).
+
+**Tempo**, para todas as ações: `delay` 0 (0 - 200 ticks), `repeat` 1 (1 - 20 vezes), `repeat_interval` 5 (1 - 100 ticks). Ações atrasadas são descartadas se o jogador tiver deixado o corpo ou o alvo tiver sumido. A recarga nunca é mais curta que a sequência inteira.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Regras
+
+- Blocos só mudam se a regra do jogo `mobGriefing` permitir, incluindo fogo, gelo, teias de aranha e explosões.
+- Áreas, raios e sopros exigem linha de visão a partir do hospedeiro e seguem as mesmas regras de PvP e de equipe que os alvos.
+- O alvo é o mob visível mirado dentro de `reach`. PvP, regras de equipe, jogadores no criativo e fantasmas livres são respeitados.
+- Se não houver alvo e todas as ações que não são de som precisarem de um, nada acontece e nenhuma recarga começa. A recarga também não começa se todas as ações forem ignoradas.
+- Uma ação que se refere a um efeito, entidade ou som não registrado é ignorada com um aviso. Se todas as ações de uma tecla forem ignoradas dessa forma, a tecla recorre ao próximo nível de prioridade. Isso permite que um arquivo cite mobs e efeitos de um mod que não está instalado.
+- Um `type` desconhecido ou um valor fora do intervalo rejeita o arquivo inteiro; o erro fica no log.
+- `self_effect` com queda lenta, levitação, graça do golfinho ou visão noturna também é dado ao jogador.
+
+> [!NOTE]
+> A tecla de habilidade é o botão direito do mouse por padrão e é compartilhada com o uso de itens. Se uma habilidade não disparar, associe **Habilidade do corpo** a outra tecla em Opções, Controles, Requiem. Isso foi lido do código e não foi testado no jogo.

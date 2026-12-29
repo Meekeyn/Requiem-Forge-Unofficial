@@ -16,7 +16,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 1. あなたが放浪者であり、すでに憑依しておらず、憑依を妨げる贖罪の状態でもない。
 2. 対象が生きており、プレイヤーではなく、乗っているエンティティがいない。
-3. タグ `requiemunofficial:possession/possession_blacklist`(ボス、幽霊、モーティシャン)に**含まれていない**。
+3. タグ `requiemunofficial:possession/possession_blacklist`(ボス、幽霊、モーティシャン)に**含まれていない**か、`possession/possessable_bosses`(対応Modのボス)に含まれている。
 4. **魂がない**こと。タグ `requiemunofficial:possession/soulless`(ゾンビ、スケルトン、ゴーレム、ファントム、ゾグリン)に含まれているか、[空の魂の容器](vessels.mdx)または `/requiem soul remove` で魂が取り除かれている。
 5. 他の誰かに現在憑依されていない。
 
@@ -34,7 +34,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 ## 検知
 
-敵対モブは、憑依された宿主に気づいて攻撃することがあります。ゲームルール `requiem:possessionDetection` は `DISABLED`、`NORMAL`(デフォルト)、`HARD` のいずれかです。
+敵対モブは、憑依された宿主に気づいて攻撃することがあります。ゲームルール `requiem:possessionDetection` は `DISABLED`、`NORMAL`(デフォルト)、`HARD` のいずれかです。ファントムは憑依中のプレイヤーを襲いません。ファントムはプレイヤーだけを狩り、体に入ったプレイヤーはそのモブとして扱われるためです。
 
 ## 空腹と食事
 
@@ -53,6 +53,10 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 宿主が持てるものはタグで決まります。`inventory/item_users`(手持ちアイテム1つ)、`inventory/armor_users`、`inventory/inventory_carriers`(インベントリ全体)、`inventory/hotbar_carriers`、`inventory/supercrafters`(持ち運べる3x3クラフト)、`inventory/armor_banned` です。ゲームルール `requiem:possessionKeepInventory`(`NEVER`、`LIVING`、`ALWAYS`)は、魂が離れるときにインベントリを保持するかどうかを制御します。
 
+[対応Mod](mods/overview.mdx)の人型モブはホットバー、防具スロット、手を持つため、Umvuthanaは仮面を着けたままです。着用した防具がモデルに表示されないことがあります。
+
+ほかのModの体の歩行速度は、通常のプレイヤーの速度の0.7-1.3倍に制限され、飛行と水泳の速度にも上限があります。Mod独自の速度の値はAI向けに作られているためです。
+
 ## 視界
 
 宿主によっては見え方が異なります。`vision/dichromats`、`vision/tetrachromats`、`vision/night_eyed`、`vision/hemeralopes` です。これらのシェーダーが含まれています。
@@ -60,3 +64,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 ## 宿主から出る
 
 **解放**がある場合は乖離キー(`,`)で、摩擦のない宿主からはいつでも出られます。移植版には、どこでも出られるオプションのキーが追加されています([違い](differences.mdx)を参照)。
+
+## 飛行する体
+
+翼のある体も、ほかの体と同じように歩いたり落ちたりします。ジャンプした後、空中でもう一度ジャンプを押すと飛び立ちます。ジャンプで上昇、Shiftで下降します。着地、水、またはすばやい2回押しで飛行が終わります。大きな体は1ブロックの段差を登れます。

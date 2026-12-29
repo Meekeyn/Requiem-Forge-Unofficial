@@ -16,7 +16,7 @@ Um alvo é aceito quando todas estas condições são verdadeiras:
 
 1. Você é um errante, não está possuindo ninguém e não está sob uma Penitência que bloqueia a possessão.
 2. O alvo está vivo, não é um jogador e não tem passageiros.
-3. Ele **não** está na tag `requiemunofficial:possession/possession_blacklist` (chefes, fantasmas, o Agente funerário).
+3. Ele **não** está na tag `requiemunofficial:possession/possession_blacklist` (chefes, fantasmas, o Agente funerário), ou está em `possession/possessable_bosses` (chefes dos mods suportados).
 4. Ele é **sem alma**: ou está na tag `requiemunofficial:possession/soulless` (zumbis, esqueletos, golens, phantoms, zoglins), ou sua alma foi removida com um [Recipiente de alma vazio](vessels.mdx) ou `/requiem soul remove`.
 5. Ele não está possuído por outra pessoa no momento.
 
@@ -34,7 +34,7 @@ Mobs possuídos não dão XP de combate nem itens raros, porque a morte não é 
 
 ## Detecção
 
-Mobs hostis podem perceber um hospedeiro possuído e atacar. A regra do jogo `requiem:possessionDetection` é `DISABLED`, `NORMAL` (padrão) ou `HARD`.
+Mobs hostis podem perceber um hospedeiro possuído e atacar. A regra do jogo `requiem:possessionDetection` é `DISABLED`, `NORMAL` (padrão) ou `HARD`. Os phantoms deixam em paz um jogador que está possuindo: eles caçam apenas jogadores, e um jogador em um corpo conta como aquele mob.
 
 ## Fome e dietas
 
@@ -53,6 +53,10 @@ Comidas especiais (configuradas em [Itens de mobs](datapacks/mob-items.mdx)): zu
 
 O que um hospedeiro pode carregar depende de tags: `inventory/item_users` (um item na mão), `inventory/armor_users`, `inventory/inventory_carriers` (inventário inteiro), `inventory/hotbar_carriers`, `inventory/supercrafters` (criação 3x3 portátil) e `inventory/armor_banned`. A regra do jogo `requiem:possessionKeepInventory` (`NEVER`, `LIVING`, `ALWAYS`) controla se a alma mantém o inventário quando sai.
 
+Mobs humanoides dos [mods suportados](mods/overview.mdx) têm barra de atalhos, espaços de armadura e mãos, então um Umvuthana mantém a sua máscara. A armadura vestida pode não aparecer nos modelos deles.
+
+A velocidade de caminhada de um corpo de outro mod é limitada a 0,7-1,3 da velocidade normal do jogador, e a velocidade de voo e de natação também tem um teto: os valores de velocidade dos próprios mods são pensados para a IA deles.
+
 ## Visão
 
 Alguns hospedeiros enxergam de forma diferente: `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`. Os shaders correspondentes estão incluídos.
@@ -60,3 +64,7 @@ Alguns hospedeiros enxergam de forma diferente: `vision/dichromats`, `vision/tet
 ## Deixar um hospedeiro
 
 Saia com a tecla de dissociação (`,`) quando tiver Emancipação, ou a qualquer momento de um hospedeiro sem atrito. O port adiciona uma tecla opcional para sair em qualquer lugar (veja [Diferenças](differences.mdx)).
+
+## Corpos voadores
+
+Um corpo com asas anda e cai como qualquer outro. Pule e depois pressione pular de novo no ar para decolar; pular sobe, Shift desce. Pousar, a água ou um toque duplo rápido encerra o voo. Corpos grandes sobem degraus de um bloco.

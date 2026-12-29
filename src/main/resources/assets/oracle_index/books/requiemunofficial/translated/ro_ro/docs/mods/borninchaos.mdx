@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Id-ul modului `born_in_chaos_v1`. Opțional; vezi [versiuni și linkuri](supported.mdx). Creaturile sunt afișate după id-ul din registru.
+
+## Posedare
+
+| Grup | Creaturi |
+| --- | --- |
+| Posedabile imediat (fără suflet) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Posedabile după eliminarea sufletului | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| Nu pot fi posedate sau capturate | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+Sufletul se elimină cu un [Vas de suflet gol](../vessels.mdx) sau cu `/requiem soul remove`. Mobii care nu sunt listați și nu sunt blocați pot fi și ei posedați după aceea, cu comportament implicit.
+
+## Mișcare
+
+| Mișcare | Creaturi |
+| --- | --- |
+| zboară mereu | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| poate zbura | `corpse_fly`, `bloody_gadfly` |
+| creatură acvatică, se zbate pe uscat | `corpse_fish`, `glutton_fish` |
+| înoată | `thornshell_crab` |
+| se cațără pe pereți | `baby_spider` |
+| greu (mai multă inerție) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## Abilități
+
+Ambele taste acționează cât timp posedezi creatura. Creaturile cu o liniuță nu au o abilitate proprie. Un pachet de date poate modifica sau dezactiva oricare dintre ele ([abilități din pachete de date](../datapacks/possession-abilities.mdx)).
+
+**Stare:** tastele rulează mecanicile proprii ale modului, cu condițiile lui (vârstă, sănătate, ora din zi, obiectul din mână, distanța până la țintă); când o condiție nu este îndeplinită, pe ecran apare un indiciu. O creatură care nu are o astfel de mecanică în mod nu are o abilitate proprie. Verificat prin teste automate pe server; în joc doar suflarea dragonilor a fost confirmată manual. Tasta de abilitate folosește tot butonul din dreapta al mouse-ului: necesită mâna principală goală și niciun bloc sub țintă, sau asociază-o altei taste în Controale.
+
+**Fără abilitate proprie:** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack.
+
+| Creatură | Tasta de atac | Tasta de abilitate | Reîncărcare | Cum este realizat |
+| --- | --- | --- | --- | --- |
+| Baby Skeleton (`baby_skeleton`) | Lovitură corp la corp. | — | — | — |
+| Baby Spider (`baby_spider`) | Lovitură corp la corp care otrăvește ținta pe dificultatea Greu. | Saltul propriu al păianjenului asupra unei ținte aflate la 2-4 blocuri, de pe sol. | 1 s | logica proprie a modului |
+| Barrel Zombie (`barrel_zombie`) | Lovitură corp la corp. | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | Lovitură corp la corp; animalele și jucătorii primesc miază, iar acest corp se regenerează. | — | — | — |
+| Bone Imp (`bone_imp`) | Lovitură corp la corp. | — | — | — |
+| Bonescaller (`bonescaller`) | Trage o săgeată magică, atacul la distanță propriu al modului. | Ridică până la două schelete pui și primește Rezistență. Doar după ce a pierdut cel puțin 2 puncte de sănătate și cât timp nu arde. | 8 s | logica proprie a modului |
+| Bonescaller (`bonescaller_not_despawn`) | Trage o săgeată magică, atacul la distanță propriu al modului. | Ridică până la două schelete pui și primește Rezistență. Doar după ce a pierdut cel puțin 2 puncte de sănătate și cât timp nu arde. | 8 s | logica proprie a modului |
+| Corpse Fish (`corpse_fish`) | Lovitură corp la corp. | — | — | — |
+| Corpse Fly (`corpse_fly`) | Lovitură corp la corp; infestează cu muște zombii în descompunere. Corpul tău supraviețuiește, spre deosebire de modul original. | — | — | — |
+| Dark Vortex (`dark_vortex`) | Trage un proiectil care orbește, atacul la distanță propriu al modului. | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | Lovitură corp la corp care provoacă foame și un miros de putrezit. | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | Lovitură corp la corp care provoacă foame și un miros de putrezit. | — | — | — |
+| Decrepit Skeleton (`decrepit_skeleton`) | Lovitură corp la corp. | — | — | — |
+| Diamond Termite (`diamond_termite`) | Lovitură corp la corp. | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | Lovitură corp la corp care fracturează oasele țintei. | Cheamă până la doi câini ai groazei și primește Rezistență. Doar după ce a pierdut cel puțin 20 de puncte de sănătate. | 7 s | logica proprie a modului |
+| Door Knight (`door_knight`) | Lovitură corp la corp. | Se apără cu ușa: Rezistență puternică timp de o secundă. Necesită cel puțin 5 puncte de sănătate, să nu ardă și să nu fie pe magmă. | 1 s | logica proprie a modului |
+| Door Knight (`door_knight_not_despawn`) | Lovitură corp la corp. | Se apără cu ușa: Rezistență puternică timp de o secundă. Necesită cel puțin 5 puncte de sănătate, să nu ardă și să nu fie pe magmă. | 1 s | logica proprie a modului |
+| Dread Hound (`dread_hound`) | Lovitură corp la corp; lovirea mort-viilor îi dă acestui corp Putere. | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | Lovitură corp la corp; lovirea mort-viilor îi dă acestui corp Putere. | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | Lovitură corp la corp care pune un semn blestemat pe jucători. | — | — | — |
+| Felsteed (`felsteed`) | Lovitură corp la corp. | — | — | — |
+| Firelight (`firelight`) | Lovitură corp la corp care dă foc țintei. | — | — | — |
+| Firelight (`firelight_not_despawn`) | Lovitură corp la corp care dă foc țintei. | — | — | — |
+| Glutton Fish (`glutton_fish`) | Lovitură corp la corp care fracturează oasele țintei. | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | Lovitură corp la corp care aplică Flacără infernală. | — | — | — |
+| Krampus (`krampus`) | Lovitură corp la corp care uneori dezarmează jucătorii. | Furie de gheață: un viscol de 40 de secunde care rănește și îngheață tot pe o rază de 3,75 blocuri. Doar la cel mult 60% sănătate, fără să ardă și după cinci lovituri primite de la ultimul viscol. | 40 s | logica proprie a modului |
+| Krampus Henchman (`krampus_henchman`) | Lovitură corp la corp care uneori dezarmează jucătorii. | — | — | — |
+| Lifestealer (`lifestealer`) | Lovitură corp la corp care aplică Furt de viață și dezvăluie forma adevărată: îi păstrezi controlul. | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | Lovitură corp la corp care aplică Furt de viață. | Explozie întunecată: se încarcă 2,5 secunde, apoi provoacă 10 daune pe o rază de 5,5 blocuri, aplică Furt de viață și vindecă 10. Doar după ce a pierdut cel puțin 30 de puncte de sănătate și cu peste 15 puncte rămase. | 15.5 s | logica proprie a modului |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | Lovitură corp la corp care pune pe țintă unul dintre blestemele lordului. | Lasă să cadă o bombă-dovleac sau invocă slujitori dovleac, apoi se teleportează 10 blocuri. Necesită peste 40 de puncte de sănătate. | 7 s | logica proprie a modului |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Trage cu pistolul-dovleac: daune mari și Flacără infernală în jurul loviturii. | Se teleportează 13 blocuri și uneori lasă o bombă-dovleac. Necesită cel puțin 30 de puncte de sănătate. | 2 s | logica proprie a modului |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Trage cu pistolul-dovleac: daune mari și Flacără infernală în jurul loviturii. | Lasă să cadă o bombă-dovleac sau invocă slujitori dovleac, apoi se teleportează 10 blocuri. Doar cu peste 20 de puncte de sănătate și după ce a pierdut mai mult de 10. | 6 s | logica proprie a modului |
+| Lord The Headless (`lord_the_headless`) | Lovitură corp la corp care pune pe țintă unul dintre blestemele lordului. | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | Lovitură corp la corp care amețește scurt ținta. | — | — | — |
+| Corpse Maggot (`maggot`) | Lovitură corp la corp. | — | — | — |
+| Missionary (`missionary_raider`) | Trage o încărcătură întunecată care cheamă fălci sub țintă. | Prima apăsare: se teleportează 8 blocuri și ridică ajutoare mort-vii 3 secunde mai târziu (la fiecare 15 s). A doua apăsare în acest interval: o lovitură amețitoare în jurul corpului, 9 daune (la fiecare 25 s). Doar după ce a pierdut cel puțin 10 puncte de sănătate. | 1 s | logica proprie a modului |
+| Missionary (`missioner`) | Trage o încărcătură întunecată care cheamă fălci sub țintă. | Prima apăsare: se teleportează 8 blocuri și ridică ajutoare mort-vii 3 secunde mai târziu (la fiecare 15 s). A doua apăsare în acest interval: o lovitură amețitoare în jurul corpului, 9 daune (la fiecare 25 s). Doar după ce a pierdut cel puțin 10 puncte de sănătate. | 1 s | logica proprie a modului |
+| Spiders Mother (`mother_spider`) | Lovitură corp la corp care otrăvește ținta și o înfășoară într-un cocon. | Cheamă până la doi păianjeni pui și primește Rezistență. Doar când e rănit. | 5 s | logica proprie a modului |
+| Mr. Pumpkin (`mr_pumpkin`) | Lovitură corp la corp. | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | Trage o încărcătură-dovleac explozivă, atacul la distanță propriu al modului. | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | Lovitură corp la corp care aplică Privirea terorii. | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | Aprinde fitilul ca un creeper obișnuit, a doua apăsare îl stinge; explozia distruge corpul. | Se împarte în două copii fantomatice: treci într-una, cealaltă îți este aliat timp de 30 de secunde. | 1 s | logica proprie a modului |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | Lovitură corp la corp care aplică Flacără infernală. | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | Lovitură corp la corp. | — | — | — |
+| Pumpkin Spirit (`pumpkin_spirit`) | Lovitură corp la corp. | — | — | — |
+| Pumpkinhead (`pumpkinhead`) | Trage o încărcătură-dovleac explozivă, atacul la distanță propriu al modului. | Se teleportează aproximativ 8 blocuri într-o direcție aleatorie (șansă 90%). Necesită cel puțin 30 de puncte de sănătate. | 1 s | logica proprie a modului |
+| Restless Spirit (`restless_spirit`) | Lovitură corp la corp care încetinește ținta. | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | Lovitură corp la corp. | — | — | — |
+| Seared Spirit (`seared_spirit`) | Lovitură corp la corp care dă foc țintei. | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | Lovitură corp la corp care dă foc țintei. | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | Lovitură corp la corp. | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | Lovitură corp la corp. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsleft`) | Lovitură corp la corp. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | Lovitură corp la corp. | — | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | Lovitură corp la corp care aplică Stratificarea sufletului. | Invocă doi Mr. Pumpkin, primește Rezistență și se teleportează 8 blocuri. Nu cât timp arde. | 10 s | logica proprie a modului |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Trage o încărcătură-dovleac explozivă, atacul la distanță propriu al modului. | Invocă un Mr. Pumpkin, primește Rezistență și se teleportează 8 blocuri. Doar după ce a pierdut mai mult de 5 puncte de sănătate și cât timp nu arde. | 10 s | logica proprie a modului |
+| Sir The Headless (`sir_the_headless`) | Lovitură corp la corp care aplică Stratificarea sufletului. | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | Lovitură corp la corp. | Aprinde bomba: explodează în aproximativ 3 secunde și de obicei ucide și acest corp. Doar la cel mult 15 puncte de sănătate. | 4 s | logica proprie a modului |
+| Skeleton Thrasher (`skeleton_thrasher`) | Lovitură corp la corp care amețește scurt ținta. | Se apără cu scutul: Rezistență puternică timp de o secundă. Necesită cel puțin 5 puncte de sănătate, să nu ardă și să nu fie pe magmă. | 1 s | logica proprie a modului |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Lovitură corp la corp care amețește scurt ținta. | Se apără cu scutul: Rezistență puternică timp de o secundă. Necesită cel puțin 5 puncte de sănătate, să nu ardă și să nu fie pe magmă. | 1 s | logica proprie a modului |
+| Spirit Guide (`spirit_guide`) | Lovitură corp la corp care aplică Secătuire magică și foame. | Invocă până la două spirite ajutătoare și primește Rezistență. Doar după ce a pierdut cel puțin 2 puncte de sănătate și cât timp nu arde. | 13 s | logica proprie a modului |
+| Spirit of Chaos (`spiritof_chaos`) | Lovitură corp la corp. | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | Trage o săgeată magică, atacul la distanță propriu al modului. | Ridică până la doi drăcușori de oase și primește Rezistență. Doar după ce a pierdut cel puțin 5 puncte de sănătate și cât timp nu arde. | 12 s | logica proprie a modului |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Trage o săgeată magică, atacul la distanță propriu al modului. | Ridică până la doi drăcușori de oase și primește Rezistență. Doar după ce a pierdut cel puțin 5 puncte de sănătate și cât timp nu arde. | 12 s | logica proprie a modului |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Trage o săgeată magică, atacul la distanță propriu al modului. | Ridică până la trei drăcușori de oase, primește Rezistență și Putere. Doar după ce a pierdut mai mult de 5 puncte de sănătate și cât timp nu arde. | 13 s | logica proprie a modului |
+| Swarmer (`swarmer`) | Lovitură corp la corp care provoacă foame și un miros de putrezit. | Eliberează o muscă de cadavre (șansă 80%). Nu cât timp arde. | 4 s | logica proprie a modului |
+| Thornshell Crab (`thornshell_crab`) | Lovitură corp la corp. | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | Lovitură corp la corp care amețește scurt ținta. | — | — | — |
+| Zombie Clown (`zombie_clown`) | Lovitură corp la corp care îmbată ținta. | Sparge un stimulent: acest corp și toți monștrii pe o rază de 3,5 blocuri primesc Stimulare timp de 20 de secunde. Doar după ce a pierdut cel puțin 10 puncte de sănătate și cât timp nu arde. | 20 s | logica proprie a modului |
+| Zombie Clown (`zombie_clown_not_despawn`) | Lovitură corp la corp care îmbată ținta. | Sparge un stimulent: acest corp și toți monștrii pe o rază de 3,5 blocuri primesc Stimulare timp de 20 de secunde. Doar după ce a pierdut cel puțin 10 puncte de sănătate și cât timp nu arde. | 20 s | logica proprie a modului |
+| Zombie Fisherman (`zombie_fisherman`) | Lovitură corp la corp; jucătorii capătă un miros de putrezit. | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | Lovitură corp la corp care sparge un scut ridicat. | — | — | — |
+
+## Trăsături, inventar și hrană
+
+| Trăsătură | Creaturi |
+| --- | --- |
+| Nu se îneacă | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Imune la foc | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| Văd sub apă | `corpse_fish`, `glutton_fish` |
+| Vedere pe timp de noapte | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Țin un obiect | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| În grupul zombilor | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| În grupul scheletelor | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| Se vindecă cu carne crudă | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| Se vindecă cu hrană vegetală | `diamond_termite` |
+| Se vindecă cu pește crud | `thornshell_crab` |
+
+## Limitări
+
+- Fiecare abilitate din tabel a fost rulată în teste automate cu modul instalat; animațiile și aspectul nu au fost verificate vizual.
+- Când modul transformă mobul în forma următoare (cal pierdut, a doua etapă, schelet dintr-un zombi), rămâi în noul corp.
+- Mișcarea și trăsăturile sunt aproximări alese pentru portare, nu copii ale IA-ului mobului.
+- Datele vizează id-urile 1.7.x; mobii mai noi decât fișierul jar pentru 1.19.2 au fost descriși pe baza unui wiki și a fișierelor de traducere. Rescrierea anunțată, 2.0, poate schimba id-urile.

@@ -6,40 +6,114 @@ related_items: []
 
 # Alex's Mobs
 
+> [!IMPORTANT]
+> 버전과 링크: [지원 모드](supported.mdx). Forge 1.20.1 브랜치는 Alex's Mobs 1.22.9와 Citadel 2.6.3으로 개발합니다. NeoForge 1.21.1에는 비공식 포팅과 포크만 있으며, Requiem과 함께 **게임에서 테스트한 것은 하나도 없습니다**. 메서드 이름이 바뀐 포팅은 효과는 유지되지만 애니메이션이 조용히 사라지고, 모드 id가 다른 포팅은 아무것도 적용되지 않습니다.
+
 모드 id는 `alexsmobs`입니다. 이 모드가 설치되어 있을 때만 항목이 적용됩니다.
 
 데이터가 있는 생물: **101**.
 
-## 능력 (코드 기준)
+## 능력
 
-Alex's Mobs는 컴파일 의존성 없이 등록 id로만 감지합니다. 애니메이션 호출은 리플렉션을 사용하며, 이름이 다르면 조용히 실패합니다. **공격 키** 효과:
+두 키는 그 생물에게 빙의한 동안 작동합니다. 대시(—)가 있는 생물은 고유 능력이 없습니다. 데이터 팩으로 이 능력을 바꾸거나 끌 수 있습니다([데이터 팩 능력](../datapacks/possession-abilities.mdx)).
 
-| 그룹 | 생물 | 효과 |
-| --- | --- | --- |
-| 화염구 | `sunbird`, `straddler` | 작은 화염구(sunbird) 또는 큰 화염구(straddler). 대상이 없어도 앞으로 발사합니다(사거리 15, 쿨다운 24) |
-| 돌풍 | `guster` | 밀치기, 구속 50틱, 피해 4. 대상이 없으면 반지름 6블록 범위로 앞쪽에 돌풍을 일으킵니다 |
-| 발차기 | `kangaroo` | 발차기 또는 주먹질, 밀치기와 띄우기, 피해 3 |
-| 순간이동 공격자 | `cosmaw`, `endergrade`, `enderiophage`, `spectre` | 대상의 약 1.8블록 뒤로 순간이동한 뒤 피해 3 |
-| 독 | `cave_centipede`, `komodo_dragon`, `rattlesnake`, `tarantula_hawk`, `warped_toad` | 독 100틱 (rattlesnake는 더 강함) |
-| 속박형 붙잡기 | `alligator_snapping_turtle`, `anaconda`, `crocodile`, `giant_squid`, `mimic_octopus` | 대상을 끌어당기고 구속 60틱(강함) |
-| 추위와 어둠 | `froststalker`, `skreecher` | 구속과 빙결(froststalker), 어둠과 구속(skreecher) |
-| 상태 이상 | `skunk` 실명과 멀미; `soul_vulture` 위더; `crimson_mosquito` 나약함, 그리고 당신을 2 회복시킴 | |
-| 고래 | `cachalot_whale`, `orca` | 밀치기와 아래로 밀어내기 |
-| 돌진형 | `bison`, `elephant`, `gazelle`, `moose`, `rhinoceros`, `tusklin` | 대상에게 달려듭니다 |
-| 강타형 | `bison`, `bunfungus`, `elephant`, `gorilla`, `grizzly_bear`, `kangaroo`, `laviathan`, `mantis_shrimp`, `moose`, `rhinoceros`, `rocky_roller`, `sea_bear`, `tiger`, `tusklin`, `void_worm`, `warped_mosco` | 더 강한 밀치기와 띄우기 (rhinoceros, elephant, void_worm이 가장 강함) |
+**상태:** 키는 모드 고유의 메커니즘을 그 조건(나이, 체력, 시간대, 손에 든 아이템, 대상과의 거리)과 함께 실행합니다. 조건이 충족되지 않으면 화면에 힌트가 나타납니다. 모드에 그런 메커니즘이 없는 생물은 고유 능력이 없습니다. 자동 서버 테스트로 확인했으며, 게임에서 직접 확인한 것은 드래곤 브레스뿐입니다. 능력 키는 마우스 우클릭과 공유합니다. 주 손이 비어 있고 조준점에 블록이 없어야 하며, 조작 설정에서 다른 키를 지정해도 됩니다.
 
-**능력 키:**
+**고유 능력이 없는 생물:** Alligator Snapping Turtle, Banana Slug, Blobfish, Caiman, Cave Centipede, Cockroach, Comb Jelly, Cosmaw, Cosmic Cod, Crow, Devil's Hole Pupfish, Dropbear, Emu, Endergrade, Enderiophage, Flutter, Fly, Flying Fish, Frilled Shark, Gazelle, Gelada Monkey, Gorilla, Grizzly Bear, Hammerhead Shark, Jerboa, Kangaroo, Komodo Dragon, Laviathan, Leafcutter Ant, Lobster, Mantis Shrimp, Moose, Mudskipper, Murmur, Potoo, Raccoon, Rain Frog, Rattlesnake, Rhinoceros, Roadrunner, Sea Bear, Seagull, Seal, Skelewag, Skreecher, Spectre, Straddler, Stradpole, Sugar Glider, Tarantula Hawk, Toucan, Triops, Tusklin, Underminer, Warped Toad.
 
-| 생물 | 동작 | 쿨다운 |
-| --- | --- | --- |
-| `cosmaw`, `endergrade`, `enderiophage`, `spectre`, `farseer` | 앞으로 최대 32블록 순간이동 | 40 |
-| `guster` | 앞으로 돌풍 | 30 |
-| `kangaroo` | 도약 (앞으로 1.2, 위로 0.7) | 30 |
-| `roadrunner`, `gazelle` | 긴 도약 (앞으로 1.8, 위로 0.25) | 40 |
-
-**상시 규칙:** 불에 강하고 물에 약한 그룹(`bone_serpent`, `laviathan`, `straddler`, `stradpole`, `sunbird`)은 화염 저항을 얻고, 용암에서 헤엄치며, 물에서 피해를 입습니다. 물속 호흡자(`blobfish`, `catfish`, `comb_jelly`, `cosmic_cod`, `devils_hole_pupfish`, `flying_fish`, `frilled_shark`, `giant_squid`, `hammerhead_shark`, `lobster`, `mantis_shrimp`, `mimic_octopus`, `skelewag`, `triops`)는 물속에서 숨을 쉽니다. 밤눈: `cave_centipede`, `cockroach`, `dropbear`, `endergrade`, `enderiophage`, `farseer`, `froststalker`, `murmur`, `raccoon`, `rattlesnake`, `skreecher`, `soul_vulture`, `spectre`, `tarantula_hawk`, `underminer`, `void_worm`, `warped_mosco`, `warped_toad`. 점프력: kangaroo 0.78, bunfungus, rocky_roller, warped_toad 0.62, jerboa, rain_frog, mudskipper 0.55, elephant, rhinoceros, moose 0.36.
-
-회복 음식(데이터): 초식동물은 식물, 육식동물은 날고기, 물고기를 먹는 동물은 날생선을 먹습니다.
+| 생물 | 공격 키 | 능력 키 | 쿨다운 | 구현 방식 |
+| --- | --- | --- | --- | --- |
+| Alligator Snapping Turtle (`alligator_snapping_turtle`) | 턱을 벌렸다가 세게 닫습니다. 대상이 아주 가까워야 합니다. | — | — | — |
+| Anaconda (`anaconda`) | 일반 근접 공격. | 바로 옆의 대상을 휘감아 조릅니다. 웅크리면 놓습니다. 너비가 매우 큰 대상에게는 불가능합니다. | 1초 | 모드 자체 로직 |
+| Anteater (`anteater`) | 발톱으로 할퀴어 대상을 옆으로 쳐냅니다. | 근처의 가위개미를 핥아 먹고 회복합니다. 연속 최대 3마리입니다. | 2초 | 모드 자체 로직 |
+| Bald Eagle (`bald_eagle`) | 일반 근접 공격. | 비행 중 급강하합니다: 대상을 치거나 작은 먹이를 낚아챕니다. 다시 누르면 놓습니다. | 3초 | 모드 자체 로직 |
+| Banana Slug (`banana_slug`) | 일반 근접 공격. | — | — | — |
+| Bison (`bison`) | 대상을 들이받아 뒤로 날립니다. | 땅을 긁은 뒤 돌진해 대상을 던져 올립니다. 육지의 성체만 가능하며 대상이 5블록 이상 떨어져 있어야 합니다. | 2초 | 모드 자체 로직 |
+| Blobfish (`blobfish`) | 일반 근접 공격. | — | — | — |
+| Blue Jay (`blue_jay`) | 일반 근접 공격. | 노래를 불러 주변 몬스터를 강조 표시합니다. 손에 씨앗이 있거나 근처에 떨어져 있어야 합니다. | 2초 | 모드 자체 로직 |
+| Bone Serpent (`bone_serpent`) | 일반 근접 공격. | 용암이나 물에서 대상에게 뛰어오릅니다. | 4초 | 모드 자체 로직 |
+| Bunfungus (`bunfungus`) | 대상과 주변 몬스터를 내리치거나 배로 들이받습니다. | 지면에서 5블록 이상 떨어진 대상에게 도약해 공중에서 타격합니다. | 0.5초 | 모드 자체 로직 |
+| Cachalot Whale (`cachalot_whale`) | 일반 근접 공격. | 바라보는 대상을 들이받으며, 대왕오징어는 붙잡습니다. 둘 다 물속에 있어야 합니다. | 5초 | 모드 자체 로직 |
+| Caiman (`caiman`) | 대상을 물고 흔들며 끌어당깁니다. | — | — | — |
+| Capuchin Monkey (`capuchin_monkey`) | 할퀴어 대상을 밀쳐냅니다. | 대상에게 돌을 던집니다. 고대 다트가 있으면 다트를 던집니다. | 1초 | 모드 자체 로직 |
+| Catfish (`catfish`) | 일반 근접 공격. | 큰 개체는 작은 몹을, 작은 개체는 아이템을 삼켰다가 나중에 뱉습니다. 물속에서만 삼킵니다. | 3초 | 모드 자체 로직 |
+| Cave Centipede (`centipede_head`) | 대상을 물어 강하게 중독시킵니다. | — | — | — |
+| Cockroach (`cockroach`) | 일반 근접 공격. | — | — | — |
+| Comb Jelly (`comb_jelly`) | 일반 근접 공격. | — | — | — |
+| Cosmaw (`cosmaw`) | 대상을 뭅니다. | — | — | — |
+| Cosmic Cod (`cosmic_cod`) | 일반 근접 공격. | — | — | — |
+| Crimson Mosquito (`crimson_mosquito`) | 대상의 피를 빨아 최대 4방울까지 저장합니다. | 저장한 피 한 방울을 대상에게 뱉습니다. 공격으로 모은 피가 필요합니다. | 1초 | 모드 자체 로직 |
+| Crocodile (`crocodile`) | 턱을 벌려 달려들어 자기보다 좁은 먹이를 뭅니다. | 데스 롤: 이미 물고 있는 먹이를 찢습니다. 물속에서만 가능합니다. | 2초 | 모드 자체 로직 |
+| Crow (`crow`) | 일반 근접 공격. | — | — | — |
+| Devil's Hole Pupfish (`devils_hole_pupfish`) | 일반 근접 공격. | — | — | — |
+| Dropbear (`dropbear`) | 대상을 물거나 후려칩니다. 3블록보다 높이 떨어지면 착지하며 주변 모두를 강타합니다. | — | — | — |
+| Elephant (`elephant`) | 코로 대상을 내던지거나 짓밟습니다. | 대상에게 돌진하며 경로의 모두를 칩니다. 엄니가 있는 성체만 가능합니다. | 20초 | 모드 자체 로직 |
+| Emu (`emu`) | 대상을 두 번 할큅니다. | — | — | — |
+| Endergrade (`endergrade`) | 일반 근접 공격. | — | — | — |
+| Enderiophage (`enderiophage`) | 일반 근접 공격. | — | — | — |
+| Farseer (`farseer`) | 가까운 대상을 손으로 때립니다. | 2블록보다 멀리 보이는 대상에게 레이저를 연속 발사합니다. 실명 상태에서는 불가능합니다. | 5초 | 모드 자체 로직 |
+| Flutter (`flutter`) | 대상에게 꽃가루 덩어리를 쏩니다. 성체만 가능합니다. | — | — | — |
+| Fly (`fly`) | 일반 근접 공격. | — | — | — |
+| Flying Fish (`flying_fish`) | 일반 근접 공격. | — | — | — |
+| Frilled Shark (`frilled_shark`) | 물어서 출혈(exsanguination)을 일으킵니다. | — | — | — |
+| Froststalker (`froststalker`) | 대상을 물거나 베거나 밀칩니다. | 얼음 파편을 사방으로 털어 내며 가시를 잃을 수 있습니다. 가시가 있어야 합니다. | 4초 | 모드 자체 로직 |
+| Gazelle (`gazelle`) | 일반 근접 공격. | — | — | — |
+| Gelada Monkey (`gelada_monkey`) | 대상을 후려칩니다. | — | — | — |
+| Giant Squid (`giant_squid`) | 일반 근접 공격. | 7블록 안의 대상을 붙잡아 최대 10초 동안 짓누릅니다. 물속에서만 가능합니다. | 2초 | 모드 자체 로직 |
+| Gorilla (`gorilla`) | 주먹으로 대상을 때립니다. | — | — | — |
+| Grizzly Bear (`grizzly_bear`) | 발톱으로 후려쳐 대상을 옆으로 쳐냅니다. | — | — | — |
+| Guster (`guster`) | 대상에게 모래를 쏩니다. | 바로 옆의 대상을 들어 올려 빙빙 돌립니다. | 3.25초 | 모드 자체 로직 |
+| Hammerhead Shark (`hammerhead_shark`) | 일반 근접 공격. | — | — | — |
+| Hummingbird (`hummingbird`) | 일반 근접 공격. | 바라보는 꽃이나 작물에 수분합니다. 네 번마다 작물이 자랍니다. 성체만 가능합니다. | 10초 | 모드 자체 로직 |
+| Jerboa (`jerboa`) | 일반 근접 공격. | — | — | — |
+| Kangaroo (`kangaroo`) | 대상을 차거나 때립니다. | — | — | — |
+| Komodo Dragon (`komodo_dragon`) | 대상을 물어 중독시킵니다. | — | — | — |
+| Laviathan (`laviathan`) | 일반 근접 공격. | — | — | — |
+| Leafcutter Ant (`leafcutter_ant`) | 대상을 뭅니다. | — | — | — |
+| Lobster (`lobster`) | 일반 근접 공격. | — | — | — |
+| Maned Wolf (`maned_wolf`) | 일반 근접 공격. | 몸을 털어 냄새로 동물을 유인합니다. 손에 사과가 있거나 근처에 떨어져 있어야 합니다. | 6.5초 | 모드 자체 로직 |
+| Mantis Shrimp (`mantis_shrimp`) | 엄청난 밀치기의 펀치. 물 밖의 대상에게는 불을 붙입니다. | — | — | — |
+| Mimic Octopus (`mimic_octopus`) | 일반 근접 공격. | 아래 블록처럼 위장합니다. 길들인 개체는 다른 몹을 흉내 내 대상을 겁줍니다. | 10초 | 모드 자체 로직 |
+| Mimicube (`mimicube`) | 일반 근접 공격. | 대상에게 삼지창을 던집니다. 손에 삼지창이 있어야 합니다. | 1.5초 | 모드 자체 로직 |
+| Moose (`moose`) | 뿔로 들이받습니다. | — | — | — |
+| Mudskipper (`mudskipper`) | 8블록 안의 대상에게 진흙 덩이를 뱉습니다. | — | — | — |
+| Mungus (`mungus`) | 일반 근접 공격. | 자신의 것과 같은 버섯에 10초 동안 광선을 비춰 퍼뜨립니다. 등의 버섯 하나를 소모합니다. | 60초 | 모드 자체 로직 |
+| Murmur (`murmur`) | 일반 근접 공격. | 머리를 보내 8초 동안 대상을 물게 합니다. | 3초 | 모드 자체 로직 |
+| Murmur (`murmur_head`) | 일반 근접 공격. | — | — | — |
+| Orca (`orca`) | 대상을 뭅니다. 물속에서는 꼬리로 칠 수도 있습니다. | 수면 근처의 대상에게 물 밖으로 뛰어오릅니다. | 4초 | 모드 자체 로직 |
+| Platypus (`platypus`) | 일반 근접 공격. | 제자리에 머무는 동안 바닥에서 아이템을 파냅니다. 물속이어야 하며, 손에 레드스톤이 있거나 근처에 떨어져 있어야 합니다. | 5초 | 모드 자체 로직 |
+| Potoo (`potoo`) | 일반 근접 공격. | — | — | — |
+| Raccoon (`raccoon`) | 대상을 할큅니다. | — | — | — |
+| Rain Frog (`rain_frog`) | 일반 근접 공격. | — | — | — |
+| Rattlesnake (`rattlesnake`) | 가까이에서 물어 중독시킵니다. | — | — | — |
+| Rhinoceros (`rhinoceros`) | 뿔로 베거나 날려 버리며, 뿔에 바른 물약 효과를 부여합니다. | — | — | — |
+| Roadrunner (`roadrunner`) | 일반 근접 공격. | — | — | — |
+| Rocky Roller (`rocky_roller`) | 일반 근접 공격. | 앞으로 구릅니다. 대상이 있으면 닿는 모두에게 피해를 주고 벽에 부딪히면 지진을 일으킵니다. | 1초 | 모드 자체 로직 |
+| Sea Bear (`sea_bear`) | 물속의 대상을 난폭하게 공격합니다. 모래 원 안에 있으면 안전합니다. | — | — | — |
+| Seagull (`seagull`) | 일반 근접 공격. | — | — | — |
+| Seal (`seal`) | 일반 근접 공격. | — | — | — |
+| Shoebill (`shoebill`) | 대상을 쫍니다. | 물속에서 약 2초 동안 가만히 서 있으면 낚시 전리품을 잡습니다(1~2분에 한 번). | 90초 | 모드 자체 로직 |
+| Skelewag (`skelewag`) | 대상을 찌르거나 주변을 여러 번 벱니다. | — | — | — |
+| Skreecher (`skreecher`) | 일반 근접 공격. | — | — | — |
+| Skunk (`skunk`) | 일반 근접 공격. | 뒤쪽으로 분사해 멀미를 일으키고 얼룩을 남깁니다. 적에게 등을 돌리세요. 성체만 가능합니다. | 15초 | 모드 자체 로직 |
+| Snow Leopard (`snow_leopard`) | 앞발로 후려쳐 대상을 옆으로 쳐냅니다. | 4블록보다 멀리 있는 대상에게 도약해 2.5배의 피해를 줍니다. 성체만 가능합니다. | 1초 | 모드 자체 로직 |
+| Soul Vulture (`soul_vulture`) | 일반 근접 공격. | 비행 중 대상에게 급강하합니다. 다쳤고 영혼이 가득 차지 않았으면 회복합니다. | 10초 | 모드 자체 로직 |
+| Spectre (`spectre`) | 일반 근접 공격. | — | — | — |
+| Straddler (`straddler`) | 대상에게 스트래드폴을 발사합니다. | — | — | — |
+| Stradpole (`stradpole`) | 일반 근접 공격. | — | — | — |
+| Sugar Glider (`sugar_glider`) | 일반 근접 공격. | — | — | — |
+| Sunbird (`sunbird`) | 일반 근접 공격. | 주변 언데드를 햇빛으로 태우고 팬텀을 저주합니다. 이들이 근처에 있을 때만 작동합니다. | 5초 | 모드 자체 로직 |
+| Tarantula Hawk (`tarantula_hawk`) | 침을 쏘아 쇠약해지는 침 효과를 겁니다. 이미 쏘인 대상은 물기만 합니다. | — | — | — |
+| Tasmanian Devil (`tasmanian_devil`) | 대상을 물어 밀쳐냅니다. | 울부짖어 몬스터를 쫓아냅니다. 손에 썩은 살점이 있거나 근처에 떨어져 있어야 합니다. | 4초 | 모드 자체 로직 |
+| Terrapin (`terrapin`) | 일반 근접 공격. | 등딱지 속에서 회전하며 벽에 튕깁니다. 성체는 닿는 모두에게 피해를 줍니다. 육지에서만 가능합니다. | 5초 | 모드 자체 로직 |
+| Tiger (`tiger`) | 앞발로 대상을 때립니다. | 지면에서 12블록 안의 대상에게 도약해 덮치고 최대 5초 동안 물어뜯습니다. 웅크리면 놓습니다. | 3.5초 | 모드 자체 로직 |
+| Toucan (`toucan`) | 일반 근접 공격. | — | — | — |
+| Triops (`triops`) | 일반 근접 공격. | — | — | — |
+| Tusklin (`tusklin`) | 엄니로 대상을 들이받거나 내던집니다. | — | — | — |
+| Underminer (`underminer`) | 일반 근접 공격. | — | — | — |
+| Void Worm (`void_worm`) | 대상을 물어 멀리 던집니다. | 대상을 추적하는 탄환 4발을 뱉습니다. | 2초 | 모드 자체 로직 |
+| Warped Mosco (`warped_mosco`) | 강한 밀치기의 펀치. 비행 중에는 대상을 들이받습니다. | 가까운 대상 옆의 땅을 내리칩니다. 체력이 4분의 1 미만이면 대신 혈림프를 뱉습니다. | 3초 | 모드 자체 로직 |
+| Warped Toad (`warped_toad`) | 8블록 안의 대상을 혀로 붙잡아 끌어당깁니다. | — | — | — |
 
 ## 생물 표
 

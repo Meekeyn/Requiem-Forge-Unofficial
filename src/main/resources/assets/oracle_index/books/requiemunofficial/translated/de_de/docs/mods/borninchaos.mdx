@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+Mod-ID `born_in_chaos_v1`. Optional; siehe [Versionen und Links](supported.mdx). Kreaturen werden mit ihrer Registry-ID angezeigt.
+
+## Besessenheit
+
+| Gruppe | Kreaturen |
+| --- | --- |
+| Sofort besitzbar (seelenlos) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Besitzbar nach dem Entfernen der Seele | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| Kann nicht besessen oder eingefangen werden | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+Eine Seele wird mit einem [Leeren Seelengefäß](../vessels.mdx) oder `/requiem soul remove` entfernt. Mobs, die nicht aufgeführt und nicht blockiert sind, können danach ebenfalls besessen werden, mit Standardverhalten.
+
+## Bewegung
+
+| Bewegung | Kreaturen |
+| --- | --- |
+| fliegt immer | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| kann fliegen | `corpse_fly`, `bloody_gadfly` |
+| Wasserkreatur, zappelt an Land | `corpse_fish`, `glutton_fish` |
+| schwimmt | `thornshell_crab` |
+| klettert Wände | `baby_spider` |
+| schwer (mehr Trägheit) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## Fähigkeiten
+
+Beide Tasten wirken, während du die Kreatur besitzt. Kreaturen mit einem Strich haben keine eigene Fähigkeit. Ein Datenpaket kann jede davon ändern oder deaktivieren ([Datenpaket-Fähigkeiten](../datapacks/possession-abilities.mdx)).
+
+**Status:** Die Tasten führen die eigenen Mechaniken der Mod mit deren Bedingungen aus (Alter, Gesundheit, Tageszeit, Gegenstand in der Hand, Entfernung zum Ziel); ist eine Bedingung nicht erfüllt, erscheint ein Hinweis auf dem Bildschirm. Eine Kreatur ohne solche Mechanik in der Mod hat keine eigene Fähigkeit. Geprüft durch automatisierte Servertests; im Spiel wurde nur der Drachenatem von Hand bestätigt. Die Fähigkeitstaste teilt sich die rechte Maustaste: Sie braucht eine leere Haupthand und keinen Block unter dem Fadenkreuz, oder du belegst sie in der Steuerung auf eine andere Taste.
+
+**Keine eigene Fähigkeit:** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack.
+
+| Kreatur | Angriffstaste | Fähigkeitstaste | Abklingzeit | Umsetzung |
+| --- | --- | --- | --- | --- |
+| Baby Skeleton (`baby_skeleton`) | Nahkampftreffer. | — | — | — |
+| Baby Spider (`baby_spider`) | Nahkampftreffer, der das Ziel auf Schwer vergiftet. | Der eigene Sprung der Spinne auf ein 2 bis 4 Blöcke entferntes Ziel, vom Boden aus. | 1 s | Logik der Mod |
+| Barrel Zombie (`barrel_zombie`) | Nahkampftreffer. | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | Nahkampftreffer; Tiere und Spieler bekommen Myiasis, und dieser Körper regeneriert. | — | — | — |
+| Bone Imp (`bone_imp`) | Nahkampftreffer. | — | — | — |
+| Bonescaller (`bonescaller`) | Feuert einen magischen Pfeil, den eigenen Fernangriff der Mod. | Erweckt bis zu zwei Baby-Skelette und erhält Resistenz. Nur nach mindestens 2 verlorener Gesundheit und nicht, während er brennt. | 8 s | Logik der Mod |
+| Bonescaller (`bonescaller_not_despawn`) | Feuert einen magischen Pfeil, den eigenen Fernangriff der Mod. | Erweckt bis zu zwei Baby-Skelette und erhält Resistenz. Nur nach mindestens 2 verlorener Gesundheit und nicht, während er brennt. | 8 s | Logik der Mod |
+| Corpse Fish (`corpse_fish`) | Nahkampftreffer. | — | — | — |
+| Corpse Fly (`corpse_fly`) | Nahkampftreffer; befällt verwesende Zombies mit Fliegen. Dein Körper überlebt, anders als in der Mod. | — | — | — |
+| Dark Vortex (`dark_vortex`) | Feuert ein blendendes Geschoss, den eigenen Fernangriff der Mod. | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | Nahkampftreffer, der Hunger und Verwesungsgeruch verursacht. | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | Nahkampftreffer, der Hunger und Verwesungsgeruch verursacht. | — | — | — |
+| Decrepit Skeleton (`decrepit_skeleton`) | Nahkampftreffer. | — | — | — |
+| Diamond Termite (`diamond_termite`) | Nahkampftreffer. | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | Nahkampftreffer, der die Knochen des Ziels bricht. | Ruft bis zu zwei Schreckenshunde und erhält Resistenz. Nur nach mindestens 20 verlorener Gesundheit. | 7 s | Logik der Mod |
+| Door Knight (`door_knight`) | Nahkampftreffer. | Blockt mit der Tür: starke Resistenz für eine Sekunde. Braucht mindestens 5 Gesundheit, nicht brennend und nicht auf Magma. | 1 s | Logik der Mod |
+| Door Knight (`door_knight_not_despawn`) | Nahkampftreffer. | Blockt mit der Tür: starke Resistenz für eine Sekunde. Braucht mindestens 5 Gesundheit, nicht brennend und nicht auf Magma. | 1 s | Logik der Mod |
+| Dread Hound (`dread_hound`) | Nahkampftreffer; das Treffen von Untoten gibt diesem Körper Stärke. | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | Nahkampftreffer; das Treffen von Untoten gibt diesem Körper Stärke. | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | Nahkampftreffer, der Spielern ein verfluchtes Mal aufdrückt. | — | — | — |
+| Felsteed (`felsteed`) | Nahkampftreffer. | — | — | — |
+| Firelight (`firelight`) | Nahkampftreffer, der das Ziel in Brand setzt. | — | — | — |
+| Firelight (`firelight_not_despawn`) | Nahkampftreffer, der das Ziel in Brand setzt. | — | — | — |
+| Glutton Fish (`glutton_fish`) | Nahkampftreffer, der die Knochen des Ziels bricht. | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | Nahkampftreffer, der Höllenflamme verursacht. | — | — | — |
+| Krampus (`krampus`) | Nahkampftreffer, der Spieler manchmal entwaffnet. | Eiszorn: ein 40 Sekunden langer Schneesturm, der alles innerhalb von 3,75 Blöcken verletzt und unterkühlt. Nur ab 60 % Gesundheit oder weniger, nicht brennend und nach fünf Treffern seit dem letzten Sturm. | 40 s | Logik der Mod |
+| Krampus Henchman (`krampus_henchman`) | Nahkampftreffer, der Spieler manchmal entwaffnet. | — | — | — |
+| Lifestealer (`lifestealer`) | Nahkampftreffer, der Lebensraub verursacht und die wahre Gestalt enthüllt: Du behältst die Kontrolle. | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | Nahkampftreffer, der Lebensraub verursacht. | Dunkler Schwall: lädt 2,5 Sekunden, verursacht dann 10 Schaden innerhalb von 5,5 Blöcken, wirkt Lebensraub und heilt 10. Nur nach mindestens 30 verlorener Gesundheit und über 15 Gesundheit. | 15.5 s | Logik der Mod |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | Nahkampftreffer, der das Ziel mit einem der Flüche des Lords belegt. | Wirft eine Kürbisbombe ab oder beschwört Kürbisdiener und teleportiert sich dann 10 Blöcke. Braucht mehr als 40 Gesundheit. | 7 s | Logik der Mod |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | Feuert die Kürbispistole: schwerer Schaden und Höllenflamme rund um den Treffer. | Teleportiert sich 13 Blöcke und hinterlässt manchmal eine Kürbisbombe. Braucht mindestens 30 Gesundheit. | 2 s | Logik der Mod |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | Feuert die Kürbispistole: schwerer Schaden und Höllenflamme rund um den Treffer. | Wirft eine Kürbisbombe ab oder beschwört Kürbisdiener und teleportiert sich dann 10 Blöcke. Nur über 20 Gesundheit und nach mehr als 10 verlorener. | 6 s | Logik der Mod |
+| Lord The Headless (`lord_the_headless`) | Nahkampftreffer, der das Ziel mit einem der Flüche des Lords belegt. | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | Nahkampftreffer, der das Ziel kurz betäubt. | — | — | — |
+| Corpse Maggot (`maggot`) | Nahkampftreffer. | — | — | — |
+| Missionary (`missionary_raider`) | Feuert eine dunkle Ladung, die Kiefer unter dem Ziel hervorruft. | Erster Druck: teleportiert sich 8 Blöcke und erweckt 3 Sekunden später untote Helfer (alle 15 s). Zweiter Druck innerhalb dieser Zeit: ein betäubender Schlag rund um den Körper, 9 Schaden (alle 25 s). Nur nach mindestens 10 verlorener Gesundheit. | 1 s | Logik der Mod |
+| Missionary (`missioner`) | Feuert eine dunkle Ladung, die Kiefer unter dem Ziel hervorruft. | Erster Druck: teleportiert sich 8 Blöcke und erweckt 3 Sekunden später untote Helfer (alle 15 s). Zweiter Druck innerhalb dieser Zeit: ein betäubender Schlag rund um den Körper, 9 Schaden (alle 25 s). Nur nach mindestens 10 verlorener Gesundheit. | 1 s | Logik der Mod |
+| Spiders Mother (`mother_spider`) | Nahkampftreffer, der das Ziel vergiftet und in einen Kokon hüllt. | Ruft bis zu zwei Baby-Spinnen und erhält Resistenz. Nur wenn verwundet. | 5 s | Logik der Mod |
+| Mr. Pumpkin (`mr_pumpkin`) | Nahkampftreffer. | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | Feuert eine explodierende Kürbisladung, den eigenen Fernangriff der Mod. | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | Nahkampftreffer, der den Blick des Schreckens verursacht. | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | Zündet die Lunte wie ein gewöhnlicher Creeper, ein zweiter Druck löscht sie; die Explosion zerstört den Körper. | Spaltet sich in zwei Phantomkopien: Du wechselst in eine, die andere ist 30 Sekunden lang dein Verbündeter. | 1 s | Logik der Mod |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | Nahkampftreffer, der Höllenflamme verursacht. | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | Nahkampftreffer. | — | — | — |
+| Pumpkin Spirit (`pumpkin_spirit`) | Nahkampftreffer. | — | — | — |
+| Pumpkinhead (`pumpkinhead`) | Feuert eine explodierende Kürbisladung, den eigenen Fernangriff der Mod. | Teleportiert sich etwa 8 Blöcke in eine zufällige Richtung (90 % Chance). Braucht mindestens 30 Gesundheit. | 1 s | Logik der Mod |
+| Restless Spirit (`restless_spirit`) | Nahkampftreffer, der das Ziel verlangsamt. | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | Nahkampftreffer. | — | — | — |
+| Seared Spirit (`seared_spirit`) | Nahkampftreffer, der das Ziel in Brand setzt. | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | Nahkampftreffer, der das Ziel in Brand setzt. | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | Nahkampftreffer. | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | Nahkampftreffer. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsleft`) | Nahkampftreffer. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | Nahkampftreffer. | — | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | Nahkampftreffer, der Seelenschichtung verursacht. | Beschwört zwei Mr. Pumpkins, erhält Resistenz und teleportiert sich 8 Blöcke. Nicht während er brennt. | 10 s | Logik der Mod |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | Feuert eine explodierende Kürbisladung, den eigenen Fernangriff der Mod. | Beschwört Mr. Pumpkin, erhält Resistenz und teleportiert sich 8 Blöcke. Nur nach mehr als 5 verlorener Gesundheit und nicht brennend. | 10 s | Logik der Mod |
+| Sir The Headless (`sir_the_headless`) | Nahkampftreffer, der Seelenschichtung verursacht. | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | Nahkampftreffer. | Zündet die Bombe: Sie explodiert nach etwa 3 Sekunden und tötet meist auch diesen Körper. Nur bei 15 Gesundheit oder weniger. | 4 s | Logik der Mod |
+| Skeleton Thrasher (`skeleton_thrasher`) | Nahkampftreffer, der das Ziel kurz betäubt. | Blockt mit dem Schild: starke Resistenz für eine Sekunde. Braucht mindestens 5 Gesundheit, nicht brennend und nicht auf Magma. | 1 s | Logik der Mod |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | Nahkampftreffer, der das Ziel kurz betäubt. | Blockt mit dem Schild: starke Resistenz für eine Sekunde. Braucht mindestens 5 Gesundheit, nicht brennend und nicht auf Magma. | 1 s | Logik der Mod |
+| Spirit Guide (`spirit_guide`) | Nahkampftreffer, der Magische Erschöpfung und Hunger verursacht. | Beschwört bis zu zwei Geisterhelfer und erhält Resistenz. Nur nach mindestens 2 verlorener Gesundheit und nicht brennend. | 13 s | Logik der Mod |
+| Spirit of Chaos (`spiritof_chaos`) | Nahkampftreffer. | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | Feuert einen magischen Pfeil, den eigenen Fernangriff der Mod. | Erweckt bis zu zwei Knochenkobolde und erhält Resistenz. Nur nach mindestens 5 verlorener Gesundheit und nicht brennend. | 12 s | Logik der Mod |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | Feuert einen magischen Pfeil, den eigenen Fernangriff der Mod. | Erweckt bis zu zwei Knochenkobolde und erhält Resistenz. Nur nach mindestens 5 verlorener Gesundheit und nicht brennend. | 12 s | Logik der Mod |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | Feuert einen magischen Pfeil, den eigenen Fernangriff der Mod. | Erweckt bis zu drei Knochenkobolde, erhält Resistenz und Stärke. Nur nach mehr als 5 verlorener Gesundheit und nicht brennend. | 13 s | Logik der Mod |
+| Swarmer (`swarmer`) | Nahkampftreffer, der Hunger und Verwesungsgeruch verursacht. | Entlässt eine Leichenfliege (80 % Chance). Nicht während er brennt. | 4 s | Logik der Mod |
+| Thornshell Crab (`thornshell_crab`) | Nahkampftreffer. | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | Nahkampftreffer, der das Ziel kurz betäubt. | — | — | — |
+| Zombie Clown (`zombie_clown`) | Nahkampftreffer, der das Ziel berauscht. | Zerschlägt ein Stimulans: Dieser Körper und alle Monster innerhalb von 3,5 Blöcken erhalten 20 Sekunden lang Stimulation. Nur nach mindestens 10 verlorener Gesundheit und nicht brennend. | 20 s | Logik der Mod |
+| Zombie Clown (`zombie_clown_not_despawn`) | Nahkampftreffer, der das Ziel berauscht. | Zerschlägt ein Stimulans: Dieser Körper und alle Monster innerhalb von 3,5 Blöcken erhalten 20 Sekunden lang Stimulation. Nur nach mindestens 10 verlorener Gesundheit und nicht brennend. | 20 s | Logik der Mod |
+| Zombie Fisherman (`zombie_fisherman`) | Nahkampftreffer; Spieler bekommen Verwesungsgeruch. | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | Nahkampftreffer, der einen erhobenen Schild durchbricht. | — | — | — |
+
+## Eigenschaften, Inventar und Nahrung
+
+| Eigenschaft | Kreaturen |
+| --- | --- |
+| Ertrinkt nicht | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| Feuerimmun | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| Sieht unter Wasser | `corpse_fish`, `glutton_fish` |
+| Nachtsicht | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| Hält einen Gegenstand | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| In der Zombie-Gruppe | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| In der Skelett-Gruppe | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| Heilt mit rohem Fleisch | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| Heilt mit pflanzlicher Nahrung | `diamond_termite` |
+| Heilt mit rohem Fisch | `thornshell_crab` |
+
+## Einschränkungen
+
+- Jede Fähigkeit in der Tabelle wurde in automatisierten Tests mit installierter Mod ausgeführt; Animationen und Aussehen wurden nicht per Augenschein geprüft.
+- Wenn die Mod den Mob in seine nächste Form verwandelt (Pferd verloren, zweite Phase, Skelett aus Zombie), bleibst du im neuen Körper.
+- Bewegung und Eigenschaften sind für den Port gewählte Näherungen, keine Kopien der Mob-KI.
+- Die Daten richten sich nach den 1.7.x-IDs; Mobs, die neuer als die 1.19.2-Jar sind, wurden anhand eines Wikis und von Übersetzungsdateien beschrieben. Das angekündigte Rewrite 2.0 kann IDs ändern.

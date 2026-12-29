@@ -16,7 +16,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 1. 당신은 방랑자이고, 이미 빙의 중이 아니며, 빙의를 막는 속죄 상태가 아닙니다.
 2. 대상은 살아 있고, 플레이어가 아니며, 탑승자가 없습니다.
-3. 대상이 태그 `requiemunofficial:possession/possession_blacklist`(보스, 유령, 장의사)에 **속하지 않습니다**.
+3. 대상이 태그 `requiemunofficial:possession/possession_blacklist`(보스, 유령, 장의사)에 **속하지 않거나**, `possession/possessable_bosses`(지원 모드의 보스)에 속합니다.
 4. 대상은 **영혼이 없습니다**. 태그 `requiemunofficial:possession/soulless`(좀비, 스켈레톤, 골렘, 팬텀, 조글린)에 속하거나, [빈 영혼 그릇](vessels.mdx) 또는 `/requiem soul remove`로 영혼이 제거된 상태여야 합니다.
 5. 다른 누군가가 이미 빙의 중이지 않습니다.
 
@@ -34,7 +34,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 ## 감지
 
-적대적인 몹은 빙의된 숙주를 알아채고 공격할 수 있습니다. 게임 규칙 `requiem:possessionDetection`은 `DISABLED`, `NORMAL`(기본값), `HARD` 중 하나입니다.
+적대적인 몹은 빙의된 숙주를 알아채고 공격할 수 있습니다. 게임 규칙 `requiem:possessionDetection`은 `DISABLED`, `NORMAL`(기본값), `HARD` 중 하나입니다. 팬텀은 빙의 중인 플레이어를 건드리지 않습니다. 팬텀은 플레이어만 사냥하며, 몸 안에 있는 플레이어는 그 몹으로 간주됩니다.
 
 ## 허기와 식단
 
@@ -53,6 +53,10 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 
 숙주가 가질 수 있는 것은 태그에 따라 달라집니다. `inventory/item_users`(손에 든 아이템 하나), `inventory/armor_users`, `inventory/inventory_carriers`(인벤토리 전체), `inventory/hotbar_carriers`, `inventory/supercrafters`(휴대용 3x3 제작), `inventory/armor_banned`가 있습니다. 게임 규칙 `requiem:possessionKeepInventory`(`NEVER`, `LIVING`, `ALWAYS`)는 영혼이 떠날 때 인벤토리를 유지할지 정합니다.
 
+[지원 모드](mods/overview.mdx)의 인간형 몹은 핫바, 방어구 칸, 손을 가지므로 Umvuthana는 가면을 유지합니다. 착용한 방어구가 모델에 보이지 않을 수 있습니다.
+
+다른 모드의 몸의 걷기 속도는 일반 플레이어 속도의 0.7~1.3배로 제한되며, 비행과 수영 속도에도 상한이 있습니다. 모드 자체의 속도 값은 AI용이기 때문입니다.
+
 ## 시야
 
 일부 숙주는 다르게 봅니다. `vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed`, `vision/hemeralopes`가 있으며 이를 위한 셰이더가 포함되어 있습니다.
@@ -60,3 +64,7 @@ related_items: ["requiemunofficial:humanity_enchanted_book", "requiemunofficial:
 ## 숙주에서 나오기
 
 해방이 있으면 분리 키(`,`)로 나올 수 있고, 마찰 없는 숙주에서는 언제든 나올 수 있습니다. 포팅판은 어디서든 나올 수 있는 선택적 키를 추가합니다([차이점](differences.mdx) 참고).
+
+## 날 수 있는 몸
+
+날개 달린 몸은 다른 몸처럼 걷고 떨어집니다. 점프한 뒤 공중에서 점프를 다시 누르면 이륙합니다. 점프는 상승, Shift는 하강입니다. 착지하거나 물에 닿거나 빠르게 두 번 누르면 비행이 끝납니다. 큰 몸은 한 블록 높이를 걸어 올라갑니다.

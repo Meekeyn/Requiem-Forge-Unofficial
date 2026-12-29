@@ -1,0 +1,87 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+Mod-id `iceandfire`. Optioneel; zie [versies en links](supported.mdx). Wezens worden met hun registry-id getoond.
+
+## Bezit
+
+| Groep | Wezens |
+| --- | --- |
+| Meteen te bezitten (zielloos) | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Te bezitten na het verwijderen van de ziel | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal`, `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_queen` |
+| Niet te bezitten of te vangen | `myrmex_swarmer`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+Een ziel wordt verwijderd met een [Leeg zielenvat](../vessels.mdx) of `/requiem soul remove`. Mobs die niet vermeld en niet geblokkeerd zijn, kunnen daarna ook worden bezeten, met standaardgedrag.
+
+## Beweging
+
+| Beweging | Wezens |
+| --- | --- |
+| vliegt altijd | `pixie`, `ghost` |
+| kan vliegen | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| kan vliegen, beklimt muren | `myrmex_royal` |
+| waterwezen | `hippocampus` |
+| zwemt | `siren` |
+| beklimt muren | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| zwaar (meer traagheid) | `troll` |
+
+## Vaardigheden
+
+Beide toetsen werken terwijl je het wezen bezit. Wezens met een streepje hebben geen eigen vaardigheid. Een datapack kan elk hiervan wijzigen of uitschakelen ([datapackvaardigheden](../datapacks/possession-abilities.mdx)).
+
+**Status:** de toetsen voeren de eigen mechanieken van de mod uit, met de bijbehorende voorwaarden (leeftijd, gezondheid, tijdstip, voorwerp in de hand, afstand tot het doelwit); als niet aan een voorwaarde is voldaan, verschijnt er een hint op het scherm. Een wezen zonder zo'n mechaniek in de mod heeft geen eigen vaardigheid. Gecontroleerd met geautomatiseerde servertests; in het spel is alleen de drakenadem handmatig bevestigd. De vaardigheidstoets deelt de rechtermuisknop: daarvoor is een lege hoofdhand nodig en geen blok onder het dradenkruis, of wijs hem in Besturing aan een andere toets toe.
+
+**Geen eigen vaardigheid:** Dread Beast, Dread Ghoul, Dread Knight Horse, Dread Knight, Dread Scuttler, Dread Thrall, Ghost, Hippocampus, Hippogryph, Pixie.
+
+| Wezen | Aanvalstoets | Vaardigheidstoets | Afkoeltijd | Hoe het gemaakt is |
+| --- | --- | --- | --- | --- |
+| Amphithere (`amphithere`) | Bijt, zwiept met de staart of slaat met de vleugels. Alleen volwassenen. | Slaat met de vleugels op een doelwit binnen 5 blokken voor de helft van de aanvalsschade. Alleen volwassenen. | 1,5 s | eigen logica van de mod |
+| Cockatrice (`cockatrice`) | Pikt het doelwit of springt erop; alleen van dichtbij. | Staart 4 seconden naar een doelwit op 4 tot 16 blokken: wither, traagheid en misselijkheid zolang jullie elkaar aankijken. | 4 s | eigen logica van de mod |
+| Cyclops (`cyclops`) | Schopt het doelwit ver weg of stampt erop; alleen van dichtbij. | Grijpt een doelwit van dichtbij en bijt het. Kan draken, ravagers en door spelers bezeten lichamen niet optillen. | 2 s | eigen logica van de mod |
+| Death Worm (`deathworm`) | Bijt het doelwit; een worm groter dan formaat 1 laat soms de grond ontploffen. | Springt op een doelwit op 2 tot 12 blokken en bijt het bij de landing in de buurt. Alleen vanuit zand. | 4 s | eigen logica van de mod |
+| Dread Beast (`dread_beast`) | Bijt het doelwit. | — | — | — |
+| Dread Ghoul (`dread_ghoul`) | Haalt uit met zijn klauwen. | — | — | — |
+| Dread Knight Horse (`dread_horse`) | Raakt het doelwit zwakjes. | — | — | — |
+| Dread Knight (`dread_knight`) | Slaat met zijn zwaard. | — | — | — |
+| Dread Lich (`dread_lich`) | Raakt het doelwit zwakjes. | Roept een vreesdienaar op, tot vijf. Vereist een doelwit en de lichstaf in de hand. | 5 s | eigen logica van de mod |
+| Dread Scuttler (`dread_scuttler`) | Bijt het doelwit. | — | — | — |
+| Dread Thrall (`dread_thrall`) | Slaat met zijn wapen. | — | — | — |
+| Fire Dragon (`fire_dragon`) | Bijt wat je aankijkt met de berijdersbeet van de mod; bereik en schade groeien met de draak. | De eigen berijdersadem van de mod gedurende 5 seconden: stroom of lading, bereik en schade naar drakenstadium. Pasgeboren draakjes kunnen niet ademen. | 5 s | eigen logica van de mod |
+| Ghost (`ghost`) | Raakt het doelwit; alleen op zeer korte afstand. | — | — | — |
+| Gorgon (`gorgon`) | Slaat het doelwit; een verblind doelwit wordt ook vergiftigd. | Verandert een doelwit binnen 15 blokken in steen, ongeacht zijn gezondheid. Jullie moeten elkaar aankijken; werkt niet op blinde of geblinddoekte doelwitten of door spelers bezeten lichamen. | 2 s | eigen logica van de mod |
+| Hippocampus (`hippocampus`) | Raakt het doelwit zwakjes. | — | — | — |
+| Hippogryph (`hippogryph`) | Bijt, of slaat het doelwit met de klauw de lucht in; alleen van dichtbij. | — | — | — |
+| Hydra (`hydra`) | Meerdere koppen bijten en vergiftigen zwaar een doelwit dichter dan 6 blokken. | Koppen spugen 3 seconden gif op een doelwit op 6 tot 24 blokken. | 3,75 s | eigen logica van de mod |
+| Ice Dragon (`ice_dragon`) | Bijt wat je aankijkt met de berijdersbeet van de mod; bereik en schade groeien met de draak. | De eigen berijdersadem van de mod gedurende 5 seconden: stroom of lading, bereik en schade naar drakenstadium. Pasgeboren draakjes kunnen niet ademen. | 5 s | eigen logica van de mod |
+| Lightning Dragon (`lightning_dragon`) | Bijt wat je aankijkt met de berijdersbeet van de mod; bereik en schade groeien met de draak. | De eigen berijdersadem van de mod gedurende 5 seconden: stroom of lading, bereik en schade naar drakenstadium. Pasgeboren draakjes kunnen niet ademen. | 5 s | eigen logica van de mod |
+| Pixie (`pixie`) | Raakt het doelwit zwakjes. | — | — | — |
+| Sea Serpent (`sea_serpent`) | Bijt het doelwit binnen 7 blokken. | Springt uit het water en verwondt iedereen in de buurt bij het terugduiken. Alleen aan de oppervlakte, met open water ervoor. | 7,5 s | eigen logica van de mod |
+| Siren (`siren`) | Bijt het doelwit of trekt het dichterbij; beëindigt het lied. | Zingt en lokt spelers en dorpelingen binnen 50 blokken tot er een dichtbij komt; druk opnieuw om te stoppen. Alleen op land; oordoppen beschermen. | 100 s | eigen logica van de mod |
+| Stymphalian Bird (`stymphalian_bird`) | Pikt het doelwit; alleen op zeer korte afstand. | Neemt de vleugelhouding aan en vuurt twee salvo's van vier bronzen veren op een doelwit op 2 tot 15 blokken. | 1,5 s | eigen logica van de mod |
+| Troll (`troll`) | Slaat het doelwit met zijn wapen; alleen binnen 2 blokken. | Slaat op de grond wanneer het doelwit 2 tot 5 blokken ver is; de ontploffing verwondt iedereen bij de slag maar breekt geen blokken. Vereist de regel mobGriefing. | 1,75 s | eigen logica van de mod |
+
+## Eigenschappen, inventaris en voedsel
+
+| Eigenschap | Wezens |
+| --- | --- |
+| Verdrinkt niet | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Vuurbestendig | `ghost` |
+| Ziet onder water | `siren`, `hippocampus` |
+| Nachtzicht | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Houdt één voorwerp vast | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| Herstelt met rauw vlees | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Herstelt met plantaardig voedsel | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| Herstelt met rauwe vis | `siren` |
+
+Grote draken hebben tijdens bezit een 3×3-craftingrooster en een hoofdinventaris.
+
+## Beperkingen
+
+- Elke vaardigheid in de tabel is uitgevoerd in geautomatiseerde tests met de mod geïnstalleerd; animaties en uiterlijk zijn niet met het oog gecontroleerd.
+- Beweging en eigenschappen zijn benaderingen die voor de port zijn gekozen, geen kopieën van de AI van de mob.
+- De id's komen uit de originele broncode van 1.20. Community Edition heeft geen myrmex en gebruikt eigen klassen; de id van de port van ExtraTortik is niet geverifieerd. Draken en de andere grote wezens kunnen na het verwijderen van de ziel worden bezeten.

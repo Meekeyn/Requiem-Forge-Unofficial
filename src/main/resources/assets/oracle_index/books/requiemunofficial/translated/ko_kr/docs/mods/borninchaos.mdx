@@ -1,0 +1,135 @@
+---
+title: "Born in Chaos"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Born in Chaos
+
+모드 id는 `born_in_chaos_v1`입니다. 선택 사항이며 [버전과 링크](supported.mdx)를 참고하세요. 생물은 등록 id로 표시됩니다.
+
+## 빙의
+
+| 구분 | 생물 |
+| --- | --- |
+| 바로 빙의 가능 (영혼 없음) | `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| 영혼을 제거하면 빙의 가능 | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `barrel_zombie`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `thornshell_crab`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider`, `supreme_bonescaller`, `supreme_bonescaller_not_despawn`, `supreme_bonescaller_stage_2`, `fallen_chaos_knight`, `nightmare_stalker`, `dark_vortex`, `dire_hound_leader`, `missioner`, `pumpkinhead`, `sir_pumpkinhead`, `sir_pumpkinhead_without_horse`, `sir_the_headless`, `lord_pumpkinhead`, `lord_pumpkinhead_withouta_horse`, `lord_the_headless`, `lord_pumpkinhead_head`, `lords_felsteed`, `krampus`, `lifestealer`, `lifestealer_true_form`, `mother_spider`, `spiritof_chaos` |
+| 빙의와 포획 불가 | `riding_felsteed`, `riding_lords_felsteed`, `pumpkin_bomb`, `baby_skeleton_minion`, `bone_imp_minion`, `controlled_baby_skeleton`, `mr_pumpkin_controlled`, `spirit_guide_assistant`, `phantom_creeper_copy`, `baby_spider_controlled`, `controlled_spiritual_assistant`, `bone_imp_2`, `baby_skeleton_2`, `phantom_bomb_entity` |
+
+영혼은 [빈 영혼 그릇](../vessels.mdx)이나 `/requiem soul remove`로 제거합니다. 목록에 없고 차단되지 않은 몹도 그 뒤에는 기본 동작으로 빙의할 수 있습니다.
+
+## 이동
+
+| 이동 | 생물 |
+| --- | --- |
+| 항상 비행 | `restless_spirit`, `mr_pumpkin`, `senor_pumpkin`, `scarlet_persecutor` |
+| 비행 가능 | `corpse_fly`, `bloody_gadfly` |
+| 수생 생물, 땅에서 파닥임 | `corpse_fish`, `glutton_fish` |
+| 헤엄침 | `thornshell_crab` |
+| 벽 오르기 | `baby_spider` |
+| 무거움 (관성이 더 큼) | `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `zombie_bruiser`, `pumpkin_bruiser`, `felsteed` |
+
+## 능력
+
+두 키는 그 생물에게 빙의한 동안 작동합니다. 대시(—)가 있는 생물은 고유 능력이 없습니다. 데이터 팩으로 이 능력을 바꾸거나 끌 수 있습니다([데이터 팩 능력](../datapacks/possession-abilities.mdx)).
+
+**상태:** 키는 모드 고유의 메커니즘을 그 조건(나이, 체력, 시간대, 손에 든 아이템, 대상과의 거리)과 함께 실행합니다. 조건이 충족되지 않으면 화면에 힌트가 나타납니다. 모드에 그런 메커니즘이 없는 생물은 고유 능력이 없습니다. 자동 서버 테스트로 확인했으며, 게임에서 직접 확인한 것은 드래곤 브레스뿐입니다. 능력 키는 마우스 우클릭과 공유합니다. 주 손이 비어 있고 조준점에 블록이 없어야 하며, 조작 설정에서 다른 키를 지정해도 됩니다.
+
+**고유 능력이 없는 생물:** Baby Skeleton, Barrel Zombie, Bloody Gadfly, Bone Imp, Corpse Fish, Corpse Fly, Dark Vortex, Decaying Zombie, Decaying Zombie, Decrepit Skeleton, Diamond Termite, Dread Hound, Dread Hound, Fallen Chaos Knight, Felsteed, Firelight, Firelight, Glutton Fish, Infernal Spirit, Krampus Henchman, Lifestealer, Lord The Headless, Lord's Felsteed, Corpse Maggot, Mr. Pumpkin, Mrs Pumpkin, Nightmare Stalker, Pumpkin Bruiser, Pumpkin Dunce, Pumpkin Spirit, Restless Spirit, Scarlet Persecutor, Seared Spirit, Seared Spirit, Senor Pumpkin, Siamese Skeletons, Siamese Skeleton, Siamese Skeleton, Sir The Headless, Spirit of Chaos, Thornshell Crab, Zombie Bruiser, Zombie Fisherman, Zombie Lumberjack.
+
+| 생물 | 공격 키 | 능력 키 | 쿨다운 | 구현 방식 |
+| --- | --- | --- | --- | --- |
+| Baby Skeleton (`baby_skeleton`) | 근접 공격. | — | — | — |
+| Baby Spider (`baby_spider`) | 근접 공격. 어려움 난이도에서는 대상을 중독시킵니다. | 거미 고유의 도약으로 2~4블록 떨어진 대상에게 뛰어듭니다. 지상에서만 가능합니다. | 1초 | 모드 자체 로직 |
+| Barrel Zombie (`barrel_zombie`) | 근접 공격. | — | — | — |
+| Bloody Gadfly (`bloody_gadfly`) | 근접 공격. 동물과 플레이어는 구더기증에 걸리고 이 몸은 재생합니다. | — | — | — |
+| Bone Imp (`bone_imp`) | 근접 공격. | — | — | — |
+| Bonescaller (`bonescaller`) | 모드 고유의 원거리 공격인 마법 화살을 발사합니다. | 아기 스켈레톤을 최대 2마리 일으키고 저항을 얻습니다. 체력을 2 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 8초 | 모드 자체 로직 |
+| Bonescaller (`bonescaller_not_despawn`) | 모드 고유의 원거리 공격인 마법 화살을 발사합니다. | 아기 스켈레톤을 최대 2마리 일으키고 저항을 얻습니다. 체력을 2 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 8초 | 모드 자체 로직 |
+| Corpse Fish (`corpse_fish`) | 근접 공격. | — | — | — |
+| Corpse Fly (`corpse_fly`) | 근접 공격. 썩어가는 좀비에게 파리를 들끓게 합니다. 모드와 달리 당신의 몸은 살아남습니다. | — | — | — |
+| Dark Vortex (`dark_vortex`) | 모드 고유의 원거리 공격인 실명 투사체를 발사합니다. | — | — | — |
+| Decaying Zombie (`decaying_zombie`) | 허기와 썩은 냄새를 일으키는 근접 공격. | — | — | — |
+| Decaying Zombie (`decaying_zombie_not_despawn`) | 허기와 썩은 냄새를 일으키는 근접 공격. | — | — | — |
+| Decrepit Skeleton (`decrepit_skeleton`) | 근접 공격. | — | — | — |
+| Diamond Termite (`diamond_termite`) | 근접 공격. | — | — | — |
+| Dire Hound Leader (`dire_hound_leader`) | 대상의 뼈를 부러뜨리는 근접 공격. | 드레드 하운드를 최대 2마리 부르고 저항을 얻습니다. 체력을 20 이상 잃은 후에만 가능합니다. | 7초 | 모드 자체 로직 |
+| Door Knight (`door_knight`) | 근접 공격. | 문으로 방어합니다: 1초 동안 강한 저항. 체력이 5 이상이어야 하며, 불타지 않고 마그마 위가 아니어야 합니다. | 1초 | 모드 자체 로직 |
+| Door Knight (`door_knight_not_despawn`) | 근접 공격. | 문으로 방어합니다: 1초 동안 강한 저항. 체력이 5 이상이어야 하며, 불타지 않고 마그마 위가 아니어야 합니다. | 1초 | 모드 자체 로직 |
+| Dread Hound (`dread_hound`) | 근접 공격. 언데드를 때리면 이 몸이 힘을 얻습니다. | — | — | — |
+| Dread Hound (`dread_hound_not_despawn`) | 근접 공격. 언데드를 때리면 이 몸이 힘을 얻습니다. | — | — | — |
+| Fallen Chaos Knight (`fallen_chaos_knight`) | 플레이어에게 저주의 표식을 남기는 근접 공격. | — | — | — |
+| Felsteed (`felsteed`) | 근접 공격. | — | — | — |
+| Firelight (`firelight`) | 대상에게 불을 붙이는 근접 공격. | — | — | — |
+| Firelight (`firelight_not_despawn`) | 대상에게 불을 붙이는 근접 공격. | — | — | — |
+| Glutton Fish (`glutton_fish`) | 대상의 뼈를 부러뜨리는 근접 공격. | — | — | — |
+| Infernal Spirit (`infernal_spirit`) | 지옥불(Infernal Flame)을 부여하는 근접 공격. | — | — | — |
+| Krampus (`krampus`) | 가끔 플레이어의 무기를 떨어뜨리는 근접 공격. | 얼음 격노: 40초 동안 눈보라가 3.75블록 안의 모든 것에 피해를 주고 얼립니다. 체력 60% 이하이고 불타지 않으며, 마지막 눈보라 이후 다섯 번 맞은 뒤에만 가능합니다. | 40초 | 모드 자체 로직 |
+| Krampus Henchman (`krampus_henchman`) | 가끔 플레이어의 무기를 떨어뜨리는 근접 공격. | — | — | — |
+| Lifestealer (`lifestealer`) | 생명력 흡수를 부여하는 근접 공격으로, 진정한 형태가 드러납니다. 조작권은 계속 당신에게 있습니다. | — | — | — |
+| Lifestealer (`lifestealer_true_form`) | 생명력 흡수를 부여하는 근접 공격. | 어둠의 파동: 2.5초 동안 충전한 뒤 5.5블록 안에 피해 10을 주고 생명력 흡수를 부여하며 10 회복합니다. 체력을 30 이상 잃었고 체력이 15를 넘을 때만 가능합니다. | 15.5초 | 모드 자체 로직 |
+| Lord Pumpkinhead (`lord_pumpkinhead`) | 대상에게 군주의 저주 중 하나를 거는 근접 공격. | 호박 폭탄을 떨어뜨리거나 호박 하인을 소환한 뒤 10블록 순간이동합니다. 체력이 40을 넘어야 합니다. | 7초 | 모드 자체 로직 |
+| Lord Pumpkinhead (`lord_pumpkinhead_head`) | 호박 권총을 발사합니다: 큰 피해를 주고 명중 지점 주변에 지옥불을 부여합니다. | 13블록 순간이동하며 가끔 호박 폭탄을 남깁니다. 체력이 30 이상이어야 합니다. | 2초 | 모드 자체 로직 |
+| Lord Pumpkinhead (`lord_pumpkinhead_withouta_horse`) | 호박 권총을 발사합니다: 큰 피해를 주고 명중 지점 주변에 지옥불을 부여합니다. | 호박 폭탄을 떨어뜨리거나 호박 하인을 소환한 뒤 10블록 순간이동합니다. 체력이 20을 넘고 10보다 많이 잃은 후에만 가능합니다. | 6초 | 모드 자체 로직 |
+| Lord The Headless (`lord_the_headless`) | 대상에게 군주의 저주 중 하나를 거는 근접 공격. | — | — | — |
+| Lord's Felsteed (`lords_felsteed`) | 대상을 잠시 기절시키는 근접 공격. | — | — | — |
+| Corpse Maggot (`maggot`) | 근접 공격. | — | — | — |
+| Missionary (`missionary_raider`) | 대상 아래에서 송곳니를 불러내는 어둠의 구체를 발사합니다. | 첫 번째 입력: 8블록 순간이동하고 3초 뒤 언데드 조력자를 일으킵니다(15초마다). 그 시간 안에 두 번째 입력: 몸 주위를 기절시키는 일격, 피해 9(25초마다). 체력을 10 이상 잃은 후에만 가능합니다. | 1초 | 모드 자체 로직 |
+| Missionary (`missioner`) | 대상 아래에서 송곳니를 불러내는 어둠의 구체를 발사합니다. | 첫 번째 입력: 8블록 순간이동하고 3초 뒤 언데드 조력자를 일으킵니다(15초마다). 그 시간 안에 두 번째 입력: 몸 주위를 기절시키는 일격, 피해 9(25초마다). 체력을 10 이상 잃은 후에만 가능합니다. | 1초 | 모드 자체 로직 |
+| Spiders Mother (`mother_spider`) | 대상을 중독시키고 고치로 감싸는 근접 공격. | 아기 거미를 최대 2마리 부르고 저항을 얻습니다. 다쳤을 때만 가능합니다. | 5초 | 모드 자체 로직 |
+| Mr. Pumpkin (`mr_pumpkin`) | 근접 공격. | — | — | — |
+| Mrs Pumpkin (`mrs_pumpkin`) | 모드 고유의 원거리 공격인 폭발하는 호박 탄을 발사합니다. | — | — | — |
+| Nightmare Stalker (`nightmare_stalker`) | 공포의 시선(Gaze of Terror)을 부여하는 근접 공격. | — | — | — |
+| Phantom Creeper (`phantom_creeper`) | 일반 크리퍼처럼 도화선에 불을 붙이고, 다시 누르면 끕니다. 폭발하면 몸이 파괴됩니다. | 환영 복제체 둘로 갈라집니다: 당신은 하나로 옮겨 가고, 다른 하나는 30초 동안 아군이 됩니다. | 1초 | 모드 자체 로직 |
+| Pumpkin Bruiser (`pumpkin_bruiser`) | 지옥불(Infernal Flame)을 부여하는 근접 공격. | — | — | — |
+| Pumpkin Dunce (`pumpkin_dunce`) | 근접 공격. | — | — | — |
+| Pumpkin Spirit (`pumpkin_spirit`) | 근접 공격. | — | — | — |
+| Pumpkinhead (`pumpkinhead`) | 모드 고유의 원거리 공격인 폭발하는 호박 탄을 발사합니다. | 무작위 방향으로 약 8블록 순간이동합니다(90% 확률). 체력이 30 이상이어야 합니다. | 1초 | 모드 자체 로직 |
+| Restless Spirit (`restless_spirit`) | 대상에게 구속을 거는 근접 공격. | — | — | — |
+| Scarlet Persecutor (`scarlet_persecutor`) | 근접 공격. | — | — | — |
+| Seared Spirit (`seared_spirit`) | 대상에게 불을 붙이는 근접 공격. | — | — | — |
+| Seared Spirit (`seared_spirit_not_despawn`) | 대상에게 불을 붙이는 근접 공격. | — | — | — |
+| Senor Pumpkin (`senor_pumpkin`) | 근접 공격. | — | — | — |
+| Siamese Skeletons (`siamese_skeletons`) | 근접 공격. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsleft`) | 근접 공격. | — | — | — |
+| Siamese Skeleton (`siamese_skeletonsright`) | 근접 공격. | — | — | — |
+| Sir Pumpkinhead (`sir_pumpkinhead`) | 영혼 층화(Soul Stratification)를 부여하는 근접 공격. | Mr. Pumpkin 2마리를 소환하고 저항을 얻은 뒤 8블록 순간이동합니다. 불타는 동안에는 불가능합니다. | 10초 | 모드 자체 로직 |
+| Sir Pumpkinhead (`sir_pumpkinhead_without_horse`) | 모드 고유의 원거리 공격인 폭발하는 호박 탄을 발사합니다. | Mr. Pumpkin을 소환하고 저항을 얻은 뒤 8블록 순간이동합니다. 체력을 5보다 많이 잃었고 불타고 있지 않을 때만 가능합니다. | 10초 | 모드 자체 로직 |
+| Sir The Headless (`sir_the_headless`) | 영혼 층화(Soul Stratification)를 부여하는 근접 공격. | — | — | — |
+| Skeleton Demoman (`skeleton_demoman`) | 근접 공격. | 폭탄에 불을 붙입니다: 약 3초 뒤 폭발하며 보통 이 몸도 죽습니다. 체력 15 이하일 때만 가능합니다. | 4초 | 모드 자체 로직 |
+| Skeleton Thrasher (`skeleton_thrasher`) | 대상을 잠시 기절시키는 근접 공격. | 방패로 방어합니다: 1초 동안 강한 저항. 체력이 5 이상이어야 하며, 불타지 않고 마그마 위가 아니어야 합니다. | 1초 | 모드 자체 로직 |
+| Skeleton Thrasher (`skeleton_thrasher_not_despawn`) | 대상을 잠시 기절시키는 근접 공격. | 방패로 방어합니다: 1초 동안 강한 저항. 체력이 5 이상이어야 하며, 불타지 않고 마그마 위가 아니어야 합니다. | 1초 | 모드 자체 로직 |
+| Spirit Guide (`spirit_guide`) | 마력 고갈(Magic Depletion)과 허기를 부여하는 근접 공격. | 정령 조수를 최대 2마리 소환하고 저항을 얻습니다. 체력을 2 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 13초 | 모드 자체 로직 |
+| Spirit of Chaos (`spiritof_chaos`) | 근접 공격. | — | — | — |
+| Supreme Bonescaller (`supreme_bonescaller`) | 모드 고유의 원거리 공격인 마법 화살을 발사합니다. | 본 임프를 최대 2마리 일으키고 저항을 얻습니다. 체력을 5 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 12초 | 모드 자체 로직 |
+| Supreme Bonescaller (`supreme_bonescaller_not_despawn`) | 모드 고유의 원거리 공격인 마법 화살을 발사합니다. | 본 임프를 최대 2마리 일으키고 저항을 얻습니다. 체력을 5 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 12초 | 모드 자체 로직 |
+| Supreme Bonescaller (`supreme_bonescaller_stage_2`) | 모드 고유의 원거리 공격인 마법 화살을 발사합니다. | 본 임프를 최대 3마리 일으키고 저항과 힘을 얻습니다. 체력을 5보다 많이 잃었고 불타고 있지 않을 때만 가능합니다. | 13초 | 모드 자체 로직 |
+| Swarmer (`swarmer`) | 허기와 썩은 냄새를 일으키는 근접 공격. | 시체 파리를 내보냅니다(80% 확률). 불타는 동안에는 불가능합니다. | 4초 | 모드 자체 로직 |
+| Thornshell Crab (`thornshell_crab`) | 근접 공격. | — | — | — |
+| Zombie Bruiser (`zombie_bruiser`) | 대상을 잠시 기절시키는 근접 공격. | — | — | — |
+| Zombie Clown (`zombie_clown`) | 대상을 취하게 하는 근접 공격. | 각성제를 깨뜨립니다: 이 몸과 3.5블록 안의 모든 몬스터가 20초 동안 각성(Stimulation)을 얻습니다. 체력을 10 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 20초 | 모드 자체 로직 |
+| Zombie Clown (`zombie_clown_not_despawn`) | 대상을 취하게 하는 근접 공격. | 각성제를 깨뜨립니다: 이 몸과 3.5블록 안의 모든 몬스터가 20초 동안 각성(Stimulation)을 얻습니다. 체력을 10 이상 잃었고 불타고 있지 않을 때만 가능합니다. | 20초 | 모드 자체 로직 |
+| Zombie Fisherman (`zombie_fisherman`) | 근접 공격. 플레이어에게 썩은 냄새를 부여합니다. | — | — | — |
+| Zombie Lumberjack (`zombie_lumberjack`) | 들고 있는 방패를 무력화하는 근접 공격. | — | — | — |
+
+## 특성, 인벤토리, 음식
+
+| 특성 | 생물 |
+| --- | --- |
+| 익사하지 않음 | `corpse_fish`, `glutton_fish`, `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `door_knight`, `door_knight_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `swarmer`, `spirit_guide`, `restless_spirit`, `bone_imp` |
+| 화염 면역 | `bone_imp`, `diamond_termite`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `senor_pumpkin`, `felsteed` |
+| 수중 시야 | `corpse_fish`, `glutton_fish` |
+| 야간 투시 | `maggot`, `corpse_fly`, `bloody_gadfly`, `diamond_termite`, `corpse_fish`, `glutton_fish`, `phantom_creeper`, `pumpkin_spirit`, `seared_spirit`, `seared_spirit_not_despawn`, `firelight`, `firelight_not_despawn`, `infernal_spirit`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `mr_pumpkin`, `senor_pumpkin`, `felsteed`, `krampus_henchman`, `baby_spider`, `pumpkin_bruiser`, `pumpkin_dunce`, `mrs_pumpkin`, `missionary_raider` |
+| 아이템 하나 들기 | `decaying_zombie`, `decaying_zombie_not_despawn`, `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `barrel_zombie`, `door_knight`, `door_knight_not_despawn`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn`, `bonescaller`, `bonescaller_not_despawn`, `bone_imp`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser`, `krampus_henchman`, `missionary_raider` |
+| 좀비 그룹 | `decaying_zombie`, `decaying_zombie_not_despawn`, `barrel_zombie`, `zombie_clown`, `zombie_clown_not_despawn`, `zombie_fisherman`, `zombie_lumberjack`, `zombie_bruiser` |
+| 스켈레톤 그룹 | `decrepit_skeleton`, `skeleton_demoman`, `baby_skeleton`, `siamese_skeletons`, `siamese_skeletonsleft`, `siamese_skeletonsright`, `skeleton_thrasher`, `skeleton_thrasher_not_despawn` |
+| 날고기로 회복 | `bone_imp`, `maggot`, `corpse_fly`, `bloody_gadfly`, `corpse_fish`, `glutton_fish`, `dread_hound`, `dread_hound_not_despawn`, `scarlet_persecutor`, `krampus_henchman`, `baby_spider` |
+| 식물성 음식으로 회복 | `diamond_termite` |
+| 날생선으로 회복 | `thornshell_crab` |
+
+## 제한 사항
+
+- 표의 모든 능력은 모드를 설치한 자동 테스트에서 실행했습니다. 애니메이션과 외형은 눈으로 확인하지 않았습니다.
+- 모드가 몹을 다음 형태(말을 잃음, 2단계, 좀비에서 스켈레톤)로 바꾸면 당신은 새 몸에 남습니다.
+- 이동과 특성은 포팅판을 위해 고른 근사치이며 몹 AI를 그대로 옮긴 것이 아닙니다.
+- 데이터는 1.7.x id를 기준으로 합니다. 1.19.2 jar보다 새로운 몹은 위키와 번역 파일을 바탕으로 설명했습니다. 예고된 2.0 재작성에서 id가 바뀔 수 있습니다.

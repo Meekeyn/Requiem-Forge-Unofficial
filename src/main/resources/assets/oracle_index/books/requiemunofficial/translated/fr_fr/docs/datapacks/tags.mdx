@@ -28,6 +28,7 @@ Les fichiers de tags vont dans `data/<namespace>/tags/entity_type/...`, `tags/bl
 | `possession/soulless` | Mobs sans âme (zombies, squelettes, golems, fantômes, zoglins). Toujours des hôtes valides. |
 | `possession/possessables` | Hôtes prévus (environ 150 entrées). Ne bloque **pas** la possession d'un mob sans âme ; voir [Possession](../possession.mdx). |
 | `possession/possession_blacklist` | Jamais possédable : `bosses`, `ghosts`, croque-mort. Vérifié en premier. |
+| `possession/possessable_bosses` | Exceptions aux deux listes noires : les boss des mods pris en charge. Retire une entrée avec la liste `"remove"` du chargeur pour interdire à nouveau un boss. |
 | `possession/frictionless_hosts` | Peut être quitté à tout moment sans Émancipation (golems, mobs immobiles). |
 
 ### Comportement
@@ -37,7 +38,7 @@ Les fichiers de tags vont dans `data/<namespace>/tags/entity_type/...`, `tags/bl
 | `behavior/immovable` | Ne peut pas se déplacer normalement (shulker, golem de pierre de Biomes Makeover). |
 | `behavior/regular_eaters` | Utilise une barre de faim normale (humains, piglins). |
 | `behavior/arrow_generators` | Les arcs et arbalètes n'utilisent pas de munitions (par défaut : squelettes humanoïdes, golem de pierre). |
-| `behavior/regular_sleepers` | Peut dormir quand il est possédé. |
+| `behavior/regular_sleepers` | Peut dormir quand il est possédé. Pas encore lu par ce portage. |
 
 ### Inventaire
 
@@ -51,7 +52,20 @@ Les fichiers de tags vont dans `data/<namespace>/tags/entity_type/...`, `tags/bl
 
 ### Vision
 
-`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (vision nocturne), `vision/hemeralopes` (cécité nocturne).
+`vision/dichromats`, `vision/tetrachromats`, `vision/night_eyed` (vision nocturne), `vision/hemeralopes` (cécité nocturne ; pas encore lu par ce portage).
+
+### Traits et vision sous-marine
+
+Ces quatre tags ne sont lus par le mod que sous `requiemunofficial:`.
+
+| Tag (`requiemunofficial:`) | Effet sur un corps possédé |
+| --- | --- |
+| `traits/water_breathing` | Le corps ne se noie pas. |
+| `traits/fire_immune` | Le corps et le joueur reçoivent Résistance au feu. |
+| `traits/water_hurt` | L'eau blesse le corps, comme pour les blazes. |
+| `vision/underwater` | Le joueur voit clairement sous l'eau (respiration aquatique et force de conduit). |
+
+Les fichiers vont dans `data/requiemunofficial/tags/entity_type/`.
 
 ### Transformation
 
@@ -70,6 +84,8 @@ Les fichiers de tags vont dans `data/<namespace>/tags/entity_type/...`, `tags/bl
 ### Groupes
 
 Groupes réutilisables : `undead`, `zombies`, `humanoid_zombies`, `skeletons`, `humanoid_skeletons`, `humans`, `villagers`, `villager_folk`, `illagers`, `piglins`, `witches`, `mushroom_folk`, `golems`, `bosses`, `ghosts`, `curable_undead`, ainsi que les groupes d'Alex's Mobs `alexsmobs_herbivores`, `alexsmobs_carnivores`, `alexsmobs_fish_eaters`. Ils alimentent les règles de régime et de guérison.
+
+Les groupes de régime `modded_carnivores`, `modded_herbivores` et `modded_fish_eaters` (espace de noms `requiemunofficial`) permettent aux mobs des [mods pris en charge](../mods/supported.mdx) de se soigner avec de la viande crue, des plantes et du poisson cru.
 
 ## Tags de blocs
 

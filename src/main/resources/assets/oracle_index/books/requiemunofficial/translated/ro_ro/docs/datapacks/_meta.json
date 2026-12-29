@@ -1,7 +1,9 @@
 {
   "overview.mdx": "Prezentare generală",
   "abilities.mdx": "Abilități",
+  "possession-abilities.mdx": "Abilități de posedare",
   "tags.mdx": "Etichete",
+  "mob-parameters.mdx": "Setările unei creaturi",
   "mob-items.mdx": "Obiecte pentru mobi: diete, vindecare, cură",
   "resurrections.mdx": "Reînvieri și scheletizare",
   "mobility.mdx": "Mobilitatea entităților",

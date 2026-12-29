@@ -1,0 +1,85 @@
+---
+title: "Datapacks: instellingen van één wezen"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Datapacks: instellingen van één wezen
+
+Deze pagina is een receptenboek. Elke rij beantwoordt "Ik wil dat mijn mob ...". Alles is gewone data: geen Java-code, toegepast met `/reload`. De bestanden staan in `data/<namespace>/...`. Om een mob aan een van de tags van de mod toe te voegen, **moet** de map `requiemunofficial` (of `requiem`) zijn. Een map met je eigen naam, zoals `data/mypack/`, maakt een andere tag die de mod nooit leest. `replace: false` betekent "toevoegen aan de bestaande lijst"; `replace: true` gooit de hele lijst weg, dus gebruik dat nooit op meegeleverde tags. `required: false` betekent "sla dit item over als zijn mod niet is geïnstalleerd"; zonder dat breekt een ontbrekende mob de hele tag.
+
+| Ik wil dat de mob ... | Waar | Wat je schrijft |
+| --- | --- | --- |
+| **meteen** te bezitten is, zonder vat | tag `possession/soulless` | voeg de mob-id toe |
+| eerst **zijn ziel moet verliezen** (Leeg zielenvat of `/requiem soul remove`) | tag `possession/soulless` | laat de mob er **buiten** |
+| **nooit** te bezitten is | tag `possession/possession_blacklist` | voeg de mob-id toe (wordt als eerste gecontroleerd, wint altijd) |
+| **handen** heeft: één voorwerp vasthouden en gebruiken | tag `inventory/item_users` | voeg de mob-id toe |
+| een **volledige inventaris** heeft (27 vakken en de hotbar) | tag `inventory/inventory_carriers` | voeg de mob-id toe, normaal ook aan `item_users` |
+| een **3x3-craftingrooster** in de inventaris heeft | tag `inventory/supercrafters` | voeg de mob-id toe |
+| **bepantsering kan dragen** | tag `inventory/armor_users` | voeg de mob-id toe |
+| **geen** bepantsering mag dragen | tag `inventory/armor_banned` | voeg de mob-id toe (wint van `armor_users`) |
+| een **normale hongerbalk** heeft | tag `behavior/regular_eaters` | voeg de mob-id toe |
+| alleen **bepaald voedsel** eet en daarvan herstelt | `requiem/mob_items/diets` en `healing` | zie [Mobvoorwerpen](mob-items.mdx) |
+| **op elk moment te verlaten** is zonder Emancipatie | tag `possession/frictionless_hosts` | voeg de mob-id toe |
+| vliegt, zwemt, klimt, springt, traag of licht is | `entity_mobility.json` | zie [Mobiliteit van entiteiten](mobility.mdx) |
+| iets speciaals doet met de aanvals- of vaardigheidstoets | `requiem/possession_abilities` | zie [Bezitsvaardigheden](possession-abilities.mdx) |
+| onder water ademt, vuurbestendig is, pijn heeft van water, onder water ziet | tags `traits/*`, `vision/underwater` | zie [Tags](tags.mdx) |
+| in het donker ziet, of in twee kleuren ziet | tags `vision/night_eyed`, `vision/dichromats`, `vision/tetrachromats` | voeg de mob-id toe |
+| **meer energie oplevert** bij vangst met een vat | tag `soul_capture/soul_aggregates` | voeg de mob-id toe |
+| **nooit** kan worden gevangen | tag `soul_capture/soul_capture_blacklist` | voeg de mob-id toe |
+
+## Voorbeeld: een volledige ghoul uit een andere mod
+
+Geef `mymod:ghoul` een zielloos lichaam, handen en een volledige inventaris maar geen bepantsering. Drie kleine bestanden:
+
+`data/requiemunofficial/tags/entity_type/possession/soulless.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/item_users.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+`data/requiemunofficial/tags/entity_type/inventory/inventory_carriers.json`
+
+```json
+{ "replace": false, "values": ["mymod:ghoul"] }
+```
+
+Voor een wezen dat maar één voorwerp vasthoudt, schrijf je alleen `item_users`. Voor helemaal geen inventaris schrijf je geen van beide. Als de andere mod kan ontbreken, schrijf de waarde als `{ "id": "mymod:ghoul", "required": false }`.
+
+## Hoe de inventarisinstellingen samenwerken
+
+| Tags op de mob | Wat de bezittende speler krijgt |
+| --- | --- |
+| geen | Geen handen, geen tas. De inventaris van de speler blijft bij de ziel. |
+| `item_users` | Hoofdhand en andere hand. Al het andere blijft bij de ziel en is vergrendeld. |
+| `item_users` + `inventory_carriers` | Handen, de tas met 27 vakken en de hotbar. |
+| `inventory_carriers` | De vakken van tas en hotbar, maar geen bruikbare handen. Voeg normaal ook `item_users` toe. |
+| `hotbar_carriers` | Alleen de hotbar. De tag is leeg in de meegeleverde data, omdat iedereen met een tas al een hotbar heeft. |
+| `supercrafters` | Voegt een draagbaar 3x3-craftingrooster toe (meegeleverd voor piglins en dorpelingen). |
+
+Een mob die zelf buit kan oprapen, telt als een mob met handen, ook zonder `item_users`. Voorwerpen in vakken die het lichaam niet kan dragen, gaan niet verloren: ze wachten bij de ziel en komen terug wanneer die vertrekt.
+
+## Bepantsering
+
+`armor_users` staat bepantsering toe in de vakken voor hoofd, borst, benen en voeten. Een mob die al een helm draagt, of waarvan de eigen AI bepantsering aanneemt, telt ook. `armor_banned` wint altijd (het meegeleverde bestand verbiedt het voor de piglinbruut).
+
+Er is **geen instelling per vak**. Je kunt niet zeggen "alleen laarzen": bepantsering is in alle vier de vakken toegestaan of helemaal niet. Een regel per vak vereist Java-code.
+
+## Honger
+
+Alleen mobs in `behavior/regular_eaters` (mensen, piglins, dorpelingen in de meegeleverde data) krijgen een hongerbalk. Die hoort bij het lichaam: een hongerig lichaam blijft hongerig wanneer je vertrekt en terugkomt. Elke andere gastheer heeft geen hongerbalk en geen hongerwaarde om in te stellen. Voedsel geneest alleen, en welk voedsel werkt, wordt bepaald door [mobvoorwerpen](mob-items.mdx) (`diets` en `healing`).
+
+## Wat datapacks niet kunnen veranderen
+
+- **Zonlicht.** De mod heeft geen instelling voor verbranden bij daglicht. Een zombie brandt omdat vanilla Minecraft dat bepaalt, en vuurbestendigheid is een gewoon effect of een eigen regel van een mod.
+- **Bepantsering per vak** en **afzonderlijke groottes van hotbar en tas** (zie hierboven).
+- **De tags `behavior/regular_sleepers` en `vision/hemeralopes`.** De bestanden zitten in de data, maar in deze port leest niets ze nog, dus mobs eraan toevoegen heeft geen effect.
+- **Exacte hongerwaarden.** Een mob heeft de normale hongerbalk of geen.
+
+Vaardigheden (wat een gastheer doet bij een toetsaanslag) zijn voor sommige wezens ingebouwd en kunnen worden toegevoegd of uitgeschakeld met [bezitsvaardigheden](possession-abilities.mdx) of de [API](../developers/api.mdx). De Origins-krachten in [Vaardigheden](abilities.mdx) zijn alleen markeringen.

@@ -77,5 +77,19 @@ summon minecraft:blaze ~ ~ ~ {cardinal_components:{"requiem:soul_holder":{"remov
 | `extras.ichorVesselUseConditions` | false | **Лише порт.** Для Повернення потрібне бракуюче здоров'я, ікор виснаження та покути випити не можна. |
 | `possession.allowUnconditionalPossessionExit` | false | **Лише порт.** Вмикає клавішу `V`. |
 | `possession.allowOwnBodyExitWithoutEmancipation` | false | **Лише порт.** Живий залишок може залишити власне тіло клавішею `,`. |
+| `possession.ignoreAbilityConditions` | false | **Лише порт.** Здібності тіл з інших модів спрацьовують без їхніх умов (поріг здоров'я, вода, земля чи небо, мінімальна відстань, накопичений ресурс, їжа, власна перезарядка мода). Ціль усе одно потрібна там, де атака її вимагає; деякі анімації можуть перериватися раніше поза природним середовищем. |
+| `soul.soulCaptureChanceMultiplier` | 1.0 | Множник шансу захоплення душі. |
+| `possession.possessAnyMob` | false | Можна заволодіти будь-яким живим мобом поза чорним списком заволодіння. |
+| `possession.extraPossessableEntities` | [] | Додаткові id сутностей або `#tags`, якими можна заволодіти. |
+| `possession.extraUnpossessableEntities` | [] | Id сутностей або `#tags`, якими заволодіти не можна ніколи. |
+| `aggro.aggroOnRelease` | HOST | Що роблять вороже налаштовані моби, які полювали на зайняте тіло, коли душа його залишає. |
+| `aggro.rememberPlayerHostility` | true | Чудовиська, які вже полюють на гравця, переключаються на зайняте тіло. |
+| `compat.curios.hostMode` | HUMANOID_ONLY | Які тіла носять аксесуари Curios. |
+| `compat.curios.extraAccessoryCarriers` | [] | Додаткові id або `#tags`, які вважаються гуманоїдними для аксесуарів. |
+| `compat.curios.respectDropRules` | true | Дотримуватися правил випадання Curios та інших модів. |
+| `compat.curios.dropOnHostDeath` | true | Аксесуари зайнятого тіла випадають, коли воно гине. |
+| `compat.origins.mode` | BODY | Кому належить походження та його сили: тілу чи душі. |
+| `compat.origins.shellsKeepOrigin` | true | Оболонки гравця пам'ятають походження залишеного в них тіла. |
+| `compat.origins.generatedShellsUseInitialOrigin` | true | Оболонки, створені без справжнього тіла, отримують обране на початку походження. |
 
 Клієнтська опція **Fancy incorporeal shader render** (`fancyDemonRender`, типово ввімкнена) є на тому самому екрані налаштувань. Вона перемикає особливий візуальний ефект безтілесної душі; її можна вимкнути, якщо падає FPS.

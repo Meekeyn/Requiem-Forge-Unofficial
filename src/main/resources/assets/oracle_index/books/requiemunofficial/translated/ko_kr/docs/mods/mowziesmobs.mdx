@@ -1,0 +1,67 @@
+---
+title: "Mowzie's Mobs"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Mowzie's Mobs
+
+모드 id는 `mowziesmobs`입니다. 선택 사항이며 [버전과 링크](supported.mdx)를 참고하세요. 생물은 등록 id로 표시됩니다.
+
+## 빙의
+
+| 구분 | 생물 |
+| --- | --- |
+| 바로 빙의 가능 (영혼 없음) | - |
+| 영혼을 제거하면 빙의 가능 | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler`, `ferrous_wroughtnaut`, `umvuthi`, `frostmaw`, `sculptor`, `elokosa_howler` |
+| 빙의와 포획 불가 | `baby_foliaath`, `umvuthana_follower_raptor`, `umvuthana_follower_player`, `umvuthana_crane_player` |
+
+영혼은 [빈 영혼 그릇](../vessels.mdx)이나 `/requiem soul remove`로 제거합니다. 목록에 없고 차단되지 않은 몹도 그 뒤에는 기본 동작으로 빙의할 수 있습니다.
+
+## 이동
+
+| 이동 | 생물 |
+| --- | --- |
+| 항상 비행 | `lantern` |
+| 비행 가능 | `naga`, `bluff` |
+
+## 능력
+
+두 키는 그 생물에게 빙의한 동안 작동합니다. 대시(—)가 있는 생물은 고유 능력이 없습니다. 데이터 팩으로 이 능력을 바꾸거나 끌 수 있습니다([데이터 팩 능력](../datapacks/possession-abilities.mdx)).
+
+**상태:** 키는 모드 고유의 메커니즘을 그 조건(나이, 체력, 시간대, 손에 든 아이템, 대상과의 거리)과 함께 실행합니다. 조건이 충족되지 않으면 화면에 힌트가 나타납니다. 모드에 그런 메커니즘이 없는 생물은 고유 능력이 없습니다. 자동 서버 테스트로 확인했으며, 게임에서 직접 확인한 것은 드래곤 브레스뿐입니다. 능력 키는 마우스 우클릭과 공유합니다. 주 손이 비어 있고 조준점에 블록이 없어야 하며, 조작 설정에서 다른 키를 지정해도 됩니다.
+
+**고유 능력이 없는 생물:** Grottol, Lantern, Tongbi, the Sculptor, Umvuthana, Umvuthana Raptor.
+
+| 생물 | 공격 키 | 능력 키 | 쿨다운 | 구현 방식 |
+| --- | --- | --- | --- | --- |
+| Bluff (`bluff`) | 일반 근접 공격. | 0.5초 동안 멈췄다가 땅에 내려앉아 12블록 안의 대상, 없으면 정면으로 균열 충격파를 보냅니다. | 3.5초 | 모드 자체 로직 |
+| Elokosa (`elokosa_follower_howler`) | 야간 형태 전용: 4.75블록 안의 대상에게 발톱 일격 또는 연속 공격. | 야간 형태, 지상 전용: 4.5블록 안의 대상에게서 뒤로 공중제비하며 물러나거나, 닿을 수 있는 더 먼 대상에게 도약해 착지하며 베어 냅니다. | 5초 | 모드 자체 로직 |
+| Elokosa Howler (`elokosa_howler`) | 야간 형태 전용: 4.75블록 안의 대상에게 발톱 일격, 또는 꼬리 낫으로 마무리할 수도 있는 연속 공격. | 야간 형태, 지상 전용: 4.5블록 안의 대상에게서 뒤로 공중제비하며 물러나거나, 닿을 수 있는 더 먼 대상에게 도약해 착지하며 베어 냅니다. | 5초 | 모드 자체 로직 |
+| Ferrous Wroughtnaut (`ferrous_wroughtnaut`) | 넓게 도끼를 휘두르며 다쳤을 때는 연속으로 이어질 수 있습니다. 가끔 내려찍기를 하는데 이때 등에 피해를 받을 수 있게 됩니다. | 땅을 굴러 6블록 안에 서 있는 모든 것을 때리는 충격파를 일으킵니다. | 10초 | 모드 자체 로직 |
+| Foliaath (`foliaath`) | 4블록 안의 대상을 뭅니다. 땅 밖으로 완전히 나왔을 때만 가능합니다. | 일반 피해가 닿지 않는 땅속에 숨습니다. 다시 누르면 나와서 대상이 4블록 안에 있으면 뭅니다. | 1.5초 | 모드 자체 로직 |
+| Frostmaw (`frostmaw`) | 6.5블록에 걸친 발톱 휘두르기이며, 네 번에 한 번은 두 번 휘두릅니다. | 얼음 수정이 있고 지상이나 물속일 때: 시선 방향의 얼음 브레스(13초), 또는 14.5블록 이상 떨어진 대상에게 얼음 구체(10초). 웅크린 상태에서 체력이 60% 미만이면 지면 강타(25초). | 13초 | 모드 자체 로직 |
+| Grottol (`grottol`) | 일반 근접 공격. | — | — | — |
+| Lantern (`lantern`) | 일반 근접 공격. | — | — | — |
+| Naga (`naga`) | 일반 근접 공격. | 아래에 있는 대상에게: 2블록 이상 위에서 독 구체를 뱉거나(6초), 웅크린 상태에서는 급강하합니다(4.5초). 준비 동작 중에 피해를 입으면 나가가 떨어집니다. | 6초 | 모드 자체 로직 |
+| Tongbi, the Sculptor (`sculptor`) | 일반 근접 공격. | — | — | — |
+| Umvuthana (`umvuthana`) | 3.75블록 안의 대상에게 짧게 달려들어 벱니다(4초에 한 번). 가면이 허용하면 맞았을 때 스스로 막고 반격합니다. | — | — | — |
+| Umvuthana Crane (`umvuthana_crane`) | 3.75블록 안의 대상에게 짧게 달려들어 벱니다(4초에 한 번). | Umvuthi 전용: 바라보는 대상에게 Sunblock을 주고 5초 동안 서서히 회복시킵니다. | 5초 | 모드 자체 로직 |
+| Umvuthana Raptor (`umvuthana_raptor`) | 3.75블록 안의 대상에게 짧게 달려들어 벱니다(2초에 무리 구성원 1마리당 0.4초 추가). 맞으면 스스로 막고 반격합니다. | — | — | — |
+| Umvuthi, the Sunbird (`umvuthi`) | 대상이 4블록 안(다가오는 중이면 6블록)에 있으면 태양 섬광, 그렇지 않으면 트인 하늘 아래의 대상에게 태양 강타(1.5~2.5초마다). | 체력 60% 이하: 시선 방향의 태양 광선(11.5초), 또는 웅크린 상태에서 적이 10.5블록 안에 있고 Sunblock이 없으면 초신성(11.5초). 그렇지 않으면 근처의 Umvuthana가 4마리 미만일 때 3마리를 부릅니다(10초). | 11.5초 | 모드 자체 로직 |
+
+## 특성, 인벤토리, 음식
+
+| 특성 | 생물 |
+| --- | --- |
+| 야간 투시 | `foliaath`, `grottol`, `lantern`, `naga`, `bluff`, `elokosa_follower_howler` |
+| 움직일 수 없음 | `foliaath` |
+| 아이템 하나 들기 | `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `elokosa_follower_howler` |
+| 날고기로 회복 | `foliaath`, `umvuthana`, `umvuthana_raptor`, `umvuthana_crane`, `naga`, `elokosa_follower_howler` |
+| 식물성 음식으로 회복 | `lantern` |
+
+## 제한 사항
+
+- 표의 모든 능력은 모드를 설치한 자동 테스트에서 실행했습니다. 애니메이션과 외형은 눈으로 확인하지 않았습니다.
+- 이동과 특성은 포팅판을 위해 고른 근사치이며 몹 AI를 그대로 옮긴 것이 아닙니다.
+- 개체 id는 1.21.1 소스에서 가져왔습니다. 보스는 영혼을 제거하면 빙의할 수 있습니다.

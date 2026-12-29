@@ -1,0 +1,159 @@
+---
+title: "Desarrolladores de complementos: la API"
+icon: minecraft:writable_book
+related_items: []
+---
+
+# API para complementos
+
+Los complementos pueden consultar y controlar almas, reaccionar a la posesión y añadir habilidades y perfiles de movimiento a los mobs. Ambas versiones tienen la API. Los ejemplos de código de estas páginas son para NeoForge 1.21.1 (Java 21). En Forge 1.20.1 (Java 17) los eventos se publican en `MinecraftForge.EVENT_BUS` y `PossessionAttemptEvent#getPhase()` se llama `getAttemptPhase()`.
+
+Solo las clases de `ua.meekeyn.requiemunofficial.api` y `api.event` son públicas. Todo lo demás puede cambiar sin previo aviso.
+
+> [!TIP]
+> Si solo quieres que tus mobs tengan habilidades, movimiento o rasgos, no necesitas Java: usa un [paquete de datos](../datapacks/overview.mdx) y las [habilidades por paquete de datos](../datapacks/possession-abilities.mdx).
+
+## Preparar la compilación
+
+No hay ningún artefacto Maven publicado. Compila el mod desde la rama `1.21-neoforge` del [repositorio de código](https://github.com/Meekeyn/Requiem-Forge-Unofficial/tree/1.21-neoforge) (`gradlew build`, el jar aparece en `build/libs/`) y referencia el jar local. Los jar publicados antiguos pueden no contener el paquete `api`.
+
+```groovy
+// build.gradle of your addon (NeoForge ModDevGradle)
+dependencies {
+    // put the jar into libs/ first
+    implementation files("libs/requiemunofficial-neoforge-1.1.jar")
+}
+```
+
+```toml
+# META-INF/neoforge.mods.toml
+[[dependencies.exampleaddon]]
+modId = "requiemunofficial"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+```
+
+Si la dependencia es opcional para tu mod, define `type = "optional"` y mantén todo el código que importa la API en clases que solo se carguen cuando `ModList.get().isLoaded("requiemunofficial")` sea true. Esto incluye las clases `@EventBusSubscriber` que escuchan eventos de Requiem: regístralas a mano.
+
+## Qué hay en la API
+
+| Clase | Finalidad |
+| --- | --- |
+| `RequiemApi` | Consultar el estado del alma, lista de fantasmas, poseer, liberar y cambiar el estado del alma. |
+| `PossessionAbilities` | Registrar una habilidad Java para un tipo de entidad y una tecla. |
+| `PossessionAbility`, `AbilityContext`, `AbilityKey` | El manejador de la habilidad y su entrada. |
+| `PossessionMobility`, `MobilityProfile` | Vuelo, natación, escalada y velocidad de los huéspedes. |
+| `PlayerSoulState` | `MORTAL`, `REMNANT`, `VAGRANT`. |
+| `api.event.*` | Consulta [Eventos de la API](events.mdx). |
+
+## Habilidades y movimiento
+
+Regístralas desde el constructor del mod o la configuración común. El tipo de entidad no tiene que existir, así que no hace falta comprobar si el mod está cargado.
+
+```java
+package com.example.addon;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.fml.common.Mod;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.MobilityProfile;
+import ua.meekeyn.requiemunofficial.api.PossessionAbilities;
+import ua.meekeyn.requiemunofficial.api.PossessionMobility;
+
+@Mod(ExampleAddon.MODID)
+public final class ExampleAddon {
+    public static final String MODID = "exampleaddon";
+
+    public ExampleAddon() {
+        ResourceLocation ghoul = ResourceLocation.fromNamespaceAndPath("examplemod", "ghoul");
+
+        // Attack key: 30 ticks cooldown, 4 blocks reach.
+        PossessionAbilities.register(ghoul, AbilityKey.ATTACK, 30, 4.0D, context -> {
+            LivingEntity target = context.target();
+            if (target == null) {
+                return false; // nothing happened, no cooldown
+            }
+            target.hurt(context.host().damageSources().mobAttack(context.host()), 6.0F);
+            target.addEffect(new MobEffectInstance(MobEffects.POISON, 80), context.host());
+            return true;
+        });
+
+        // A fixed movement profile.
+        PossessionMobility.registerProfile(ghoul, MobilityProfile.builder()
+                .flight(MobilityProfile.Mode.ENABLED)
+                .gravity(0.02D)
+                .inertia(0.6D)
+                .fallSpeedModifier(0.75D)
+                .build());
+
+        // A profile that depends on the individual entity.
+        MobilityProfile climber = MobilityProfile.builder().climbsWalls(true).build();
+        PossessionMobility.registerResolver(entity -> "examplemod".equals(BuiltInRegistries.ENTITY_TYPE
+                .getKey(entity.getType()).getNamespace()) && entity.isBaby() ? climber : null);
+    }
+}
+```
+
+Reglas para las habilidades:
+
+- Prioridad por tecla: archivos de paquetes de datos y otros mods, después el registro en Java y después todo lo que este mod incluye (integración con otros mods y comportamiento integrado). Registrar de nuevo el mismo tipo y tecla sustituye al manejador anterior.
+- `cooldownTicks` va de 1 a 72000 y `reach` es mayor que 0 y como máximo 64; si no, `IllegalArgumentException`.
+- Devuelve `true` para iniciar el enfriamiento. Devuelve `false` si no pasó nada. En ninguno de los dos casos se recurre al comportamiento integrado.
+- `context.target()` puede ser `null`. Ya está filtrado por `context.canAffect` y por la línea de visión. Usa `canAffect` para filtrar también las víctimas de los efectos de área.
+- Los manejadores se ejecutan en el hilo del servidor. Una excepción se anota en el registro y el enfriamiento empieza igualmente.
+
+Reglas para el movimiento:
+
+- Prioridad: entrada de `entity_mobility.json`, después `registerProfile`, después los resolvedores por orden de registro y después la detección automática.
+- El movimiento lo predice el cliente, así que regístralo en ambos lados. Un resolvedor se llama varias veces por tick: que sea rápido, sin efectos secundarios y que use solo datos sincronizados.
+- Los valores por defecto del constructor son los de los paquetes de datos. `Mode.AUTO` detecta ese modo concreto a partir de la clase de la entidad y su navegación.
+
+## Consultas y control
+
+Los métodos de consulta que reciben un `Player` también funcionan en el cliente, pero solo para el jugador local. `getPossessor` devuelve `null` en el cliente. `release`, `tryPossess` y `setSoulState` deben ejecutarse en el hilo del servidor; si no, lanzan `IllegalStateException`.
+
+```java
+package com.example.addon;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+public final class ExampleControl {
+
+    /** Server thread only. */
+    public static void forceInto(ServerPlayer player, LivingEntity mob) {
+        if (!RequiemApi.isVagrant(player)) {
+            RequiemApi.setSoulState(player, PlayerSoulState.VAGRANT);
+        }
+        if (RequiemApi.isPossessing(player)) {
+            RequiemApi.release(player);
+        }
+        // Same rules as in game, except distance. The mob must be soulless.
+        boolean success = RequiemApi.tryPossess(player, mob);
+        LivingEntity host = RequiemApi.getPossessedHost(player);
+        if (success && host != null) {
+            player.sendSystemMessage(host.getDisplayName());
+        }
+    }
+}
+```
+
+| Método | Resultado |
+| --- | --- |
+| `getSoulState`, `isRemnant`, `isVagrant` | Estado del alma del jugador. |
+| `isGhost` | Vagabundo y sin poseer. |
+| `isPossessing`, `getPossessedHost`, `getPossessor` | Quién posee qué. El huésped puede ser `null` mientras aún se está cargando. |
+| `getGhosts(level)`, `getGhosts(server)` | Todos los fantasmas libres, incluidos los jugadores en creativo y espectador. |
+| `tryPossess(player, target)` | Poseer a cualquier distancia; por lo demás, las reglas normales. |
+| `release(player)` | Abandonar el huésped, ignorando Emancipación. |
+| `setSoulState(player, state)` | Cambiar el estado del alma como lo hace el mod. Devuelve si se alcanzó el estado. |
+
+A continuación: [eventos](events.mdx) y un esbozo de un [complemento de caza de fantasmas](ghost-addon.mdx).

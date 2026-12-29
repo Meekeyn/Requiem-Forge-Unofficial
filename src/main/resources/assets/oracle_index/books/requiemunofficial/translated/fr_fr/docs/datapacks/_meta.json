@@ -1,7 +1,9 @@
 {
   "overview.mdx": "Vue d'ensemble",
   "abilities.mdx": "Capacités",
+  "possession-abilities.mdx": "Capacités de possession",
   "tags.mdx": "Tags",
+  "mob-parameters.mdx": "Réglages d'une créature",
   "mob-items.mdx": "Objets des mobs : régimes, soin, guérison",
   "resurrections.mdx": "Résurrections et squelettisation",
   "mobility.mdx": "Mobilité des entités",

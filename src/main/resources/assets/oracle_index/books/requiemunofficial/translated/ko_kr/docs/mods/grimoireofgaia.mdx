@@ -1,0 +1,121 @@
+---
+title: "Grimoire of Gaia 4"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Grimoire of Gaia 4
+
+모드 id는 `grimoireofgaia`입니다. 선택 사항이며 [버전과 링크](supported.mdx)를 참고하세요. 생물은 등록 id로 표시됩니다.
+
+## 빙의
+
+| 구분 | 생물 |
+| --- | --- |
+| 바로 빙의 가능 (영혼 없음) | `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| 영혼을 제거하면 빙의 가능 | `ant`, `ant_salvager`, `anubis`, `arachne`, `bee`, `behender`, `cecaelia`, `centaur`, `cobble_golem`, `cobblestone_golem`, `creep`, `cyclops`, `deathword`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `ender_eye`, `gelatinous_slime`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mandragora`, `matango`, `mermaid`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `sludge_girl`, `sphinx`, `sporeling`, `spriggan`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `horse`, `gravemite` |
+| 빙의와 포획 불가 | `trader`, `creeper_girl`, `ender_girl`, `slime_girl` |
+
+영혼은 [빈 영혼 그릇](../vessels.mdx)이나 `/requiem soul remove`로 제거합니다. 목록에 없고 차단되지 않은 몹도 그 뒤에는 기본 동작으로 빙의할 수 있습니다.
+
+## 이동
+
+| 이동 | 생물 |
+| --- | --- |
+| 항상 비행 | `bee`, `ender_eye`, `behender`, `deathword`, `witch` (`witch`: 손에 빗자루가 있을 때만) |
+| 항상 비행, 벽 통과 | `banshee` |
+| 느리게 낙하, 낙하 피해 없음 | `gryphon`, `harpy`, `mimic`, `sphinx`, `succubus`, `valkyrie`, `wizard_harpy`, `yuki_onna` |
+| 헤엄침 | `cecaelia`, `mermaid`, `sharko` |
+| 벽 오르기 | `arachne` |
+| 깡충 뜀 | `toad` |
+| 무거움 (관성이 더 큼) | `cobble_golem`, `cobblestone_golem`, `cyclops`, `minotaur`, `minotaurus`, `oni` |
+
+## 능력
+
+두 키는 그 생물에게 빙의한 동안 작동합니다. 대시(—)가 있는 생물은 고유 능력이 없습니다. 데이터 팩으로 이 능력을 바꾸거나 끌 수 있습니다([데이터 팩 능력](../datapacks/possession-abilities.mdx)).
+
+**상태:** 키는 모드 고유의 메커니즘을 그 조건(나이, 체력, 시간대, 손에 든 아이템, 대상과의 거리)과 함께 실행합니다. 조건이 충족되지 않으면 화면에 힌트가 나타납니다. 모드에 그런 메커니즘이 없는 생물은 고유 능력이 없습니다. 자동 서버 테스트로 확인했으며, 게임에서 직접 확인한 것은 드래곤 브레스뿐입니다. 능력 키는 마우스 우클릭과 공유합니다. 주 손이 비어 있고 조준점에 블록이 없어야 하며, 조작 설정에서 다른 키를 지정해도 됩니다.
+
+**고유 능력이 없는 생물:** Ant Worker, Bone Knight, Cobble Golem, Cobblestone Golem, Cyclops, Dryad, Dullahan, Gelatinous Slime, Gravemite, Wild Horse, Mandragora, Matango, Mermaid, Mimic, Minotaur, Mummy, Naga, Oni, Satyress, Sharko, Sludge Girl, Sphinx, Sporeling, Spriggan, Succubus, Valkyrie, Wither Cow, Yuki-Onna.
+
+| 생물 | 공격 키 | 능력 키 | 쿨다운 | 구현 방식 |
+| --- | --- | --- | --- | --- |
+| Ant Worker (`ant`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Ant Salvager (`ant_salvager`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | 독 투사체를 발사합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Anubis (`anubis`) | 대상에게 구속과 실명을 거는 근접 공격. | 구속을 거는 마법 투사체를 발사합니다. 체력이 75%를 넘을 때만 가능합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Arachne (`arachne`) | 대상에게 구속을 거는 근접 공격. | 블록에 거미줄을 남기는 거미줄 탄을 발사합니다. 체력이 50%를 넘을 때만 가능합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Banshee (`banshee`) | 대상에게 불을 붙이는 근접 공격. | 2블록보다 멀리 있는 대상에게 돌진하여 닿는 순간 때리고 불을 붙입니다. | 1초 | 모드 자체 로직 |
+| Honey Bee (`bee`) | 대상을 중독시키는 근접 공격. | 독 투사체를 발사합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Behender (`behender`) | 근접 공격. | 무작위 효과를 지닌 마법 투사체를 발사합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Bone Knight (`bone_knight`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Cecaelia (`cecaelia`) | 대상에게 채굴 피로를 거는 근접 공격. | 폭발하는 거품을 발사합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Centaur (`centaur`) | 근접 공격. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. 체력이 25% 아래로 떨어지면 완전히 회복할 때까지 쏠 수 없습니다. | 3초 | 모드 자체 로직 |
+| Cobble Golem (`cobble_golem`) | 대상을 공중으로 날리는 강한 타격. | — | — | — |
+| Cobblestone Golem (`cobblestone_golem`) | 대상을 공중으로 날리는 강한 타격. | — | — | — |
+| Creep (`creep`) | 근접 피해가 없습니다: 능력처럼 도화선에 불을 붙이거나 끕니다. | 도화선에 불을 붙입니다: 1.5초 뒤 몸이 폭발해 죽습니다. 다시 누르면 멈춥니다. | 0.5초 | 모드 자체 로직 |
+| Cyclops (`cyclops`) | 대상에게 구속을 거는 근접 공격. | — | — | — |
+| Deathword (`deathword`) | 대상을 공중 부양시키는 근접 공격. | 무작위로 스켈레톤, 거미, 좀비를 소환합니다(몹 훼손이 꺼져 있으면 크리퍼). 평생 최대 4번입니다. | 3초 | 모드 자체 로직 |
+| Dryad (`dryad`) | 근접 공격. | — | — | — |
+| Dullahan (`dullahan`) | 대상에게 구속을 거는 근접 공격. | — | — | — |
+| Dwarf (`dwarf`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. | 3초 | 모드 자체 로직 |
+| Ender Dragon Girl (`ender_dragon_girl`) | 근접 공격. | 대상 쪽으로 최대 16블록 순간이동합니다. 대상이 16블록보다 멀 때만 가능합니다. | 1.5초 | 모드 자체 로직 |
+| Ender Eye (`ender_eye`) | 근접 공격. | 대상 쪽으로 최대 16블록 순간이동합니다. 대상이 16블록보다 멀 때만 가능합니다. | 1.5초 | 모드 자체 로직 |
+| Flesh Lich (`flesh_lich`) | 근접 공격. | 화염구를 발사합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Gelatinous Slime (`gelatinous_slime`) | 대상을 중독시키는 근접 공격. | — | — | — |
+| Goblin (`goblin`) | 근접 공격. | 폭탄을 던집니다. 손에 폭탄이 있어야 합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Feral Goblin (`goblin_feral`) | 근접 공격. 폭탄병 변종은 때리면서 자신에게 불을 붙이고 1.5초 뒤 폭발해 죽습니다. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. | 3초 | 모드 자체 로직 |
+| Gravemite (`gravemite`) | 근접 공격. | — | — | — |
+| Gryphon (`gryphon`) | 대상에게 구속을 거는 근접 공격. | 대상이 2~4블록 떨어져 있으면 지상에서 뛰어듭니다. | 0.5초 | 모드 자체 로직 |
+| Harpy (`harpy`) | 대상에게 구속을 거는 근접 공격. | 대상이 2~4블록 떨어져 있으면 지상에서 뛰어듭니다. 체력이 25% 아래에서 도망치기 시작한 몸은 도약할 수 없습니다. | 0.5초 | 모드 자체 로직 |
+| Wild Horse (`horse`) | 근접 공격. | — | — | — |
+| Hunter (`hunter`) | 대상을 중독시키는 근접 공격. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. | 3초 | 모드 자체 로직 |
+| Kobold (`kobold`) | 대상에게 채굴 피로를 거는 근접 공격. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. | 3초 | 모드 자체 로직 |
+| Mandragora (`mandragora`) | 대상에게 구속을 걸고 멀미를 일으키는 근접 공격. | — | — | — |
+| Matango (`matango`) | 근접 공격. | — | — | — |
+| Mermaid (`mermaid`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Mimic (`mimic`) | 허기를 부여하는 근접 공격. | — | — | — |
+| Minotaur (`minotaur`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Minotaurus (`minotaurus`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. | 3초 | 모드 자체 로직 |
+| Mummy (`mummy`) | 허기를 부여하는 근접 공격. | — | — | — |
+| Naga (`naga`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Nine Tails (`nine_tails`) | 대상에게 불을 붙이는 근접 공격. | 화염구를 발사합니다. 체력이 75%를 넘을 때만 가능합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Oni (`oni`) | 대상에게 구속을 거는 근접 공격. | — | — | — |
+| Orc (`orc`) | 근접 공격. | 구속을 거는 마법 투사체를 발사합니다. 손에 마법 지팡이가 있어야 합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Satyress (`satyress`) | 대상에게 구속을 거는 근접 공격. | — | — | — |
+| Shaman (`shaman`) | 대상을 중독시키는 근접 공격. | 독 투척용 물약을 던집니다. 체력이 75%를 넘을 때만 가능합니다. | 3초 | 모드 자체 로직 |
+| Sharko (`sharko`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Siren (`siren`) | 대상에게 채굴 피로를 거는 근접 공격. | 1초 동안 활시위를 당겨 화살을 쏩니다. 손에 활이 있어야 합니다. | 3초 | 모드 자체 로직 |
+| Sludge Girl (`sludge_girl`) | 대상을 중독시키고 구속을 거는 근접 공격. | — | — | — |
+| Sphinx (`sphinx`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Sporeling (`sporeling`) | 근접 공격. | — | — | — |
+| Spriggan (`spriggan`) | 근접 공격. | — | — | — |
+| Succubus (`succubus`) | 대상에게 채굴 피로를 걸고 몸을 회복시키는 근접 공격. | — | — | — |
+| Toad (`toad`) | 대상을 중독시키는 근접 공격. | 대상이 2~4블록 떨어져 있으면 지상에서 뛰어듭니다. | 0.5초 | 모드 자체 로직 |
+| Valkyrie (`valkyrie`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | — | — | — |
+| Werecat (`werecat`) | 대상에게 구속과 채굴 피로를 거는 근접 공격. | 대상이 2~4블록 떨어져 있으면 지상에서 뛰어듭니다. 체력이 25% 아래에서 도망치기 시작한 몸은 도약할 수 없습니다. | 0.5초 | 모드 자체 로직 |
+| Witch (`witch`) | 근접 공격. | 대상과의 거리와 상태에 따라 고른 투척용 물약을 던집니다. | 3초 | 모드 자체 로직 |
+| Wither Cow (`wither_cow`) | 대상에게 위더를 거는 근접 공격. | — | — | — |
+| Wizard Harpy (`wizard_harpy`) | 근접 공격. | 책에서 마법 투사체를 발사합니다. 보조 손에 주문서가 있어야 합니다. 다음 발사는 1~3초 뒤 준비되며, 대상이 멀수록 늦어집니다. | 1초 | 모드 자체 로직 |
+| Yuki-Onna (`yuki_onna`) | 대상에게 구속을 거는 근접 공격. | — | — | — |
+
+빙의한 마녀도 손에 물약을 양조하지만 대신 마셔 주지는 않습니다. 새 물약은 이전 것이 없어진 지 5초 뒤에 빈 손(또는 빈 병 자리)에만 나타납니다. 양조한 물약은 비축할 수 없습니다. 마실 때까지 나타난 핫바 칸에 남아 있으며, 옮기거나 버리거나 몸을 떠나면 사라집니다. 마신 뒤에는 빈 병이 남지 않습니다. 어느 손이든 빗자루를 들고 있을 때만 날고, 없으면 걷습니다. 주 손에 빗자루를 들면 물약이 나타나지 않으므로, 둘 다 얻으려면 보조 손에 드세요.
+
+## 특성, 인벤토리, 음식
+
+| 특성 | 생물 |
+| --- | --- |
+| 익사하지 않음 | `cecaelia`, `mermaid`, `sharko`, `valkyrie`, `banshee`, `bone_knight`, `flesh_lich`, `mummy`, `wither_cow`, `yuki_onna` |
+| 화염 면역 | `ant`, `ant_salvager`, `arachne`, `cobble_golem`, `cobblestone_golem`, `ender_dragon_girl`, `flesh_lich`, `gelatinous_slime`, `goblin_feral`, `minotaur`, `naga`, `nine_tails`, `succubus`, `valkyrie`, `wizard_harpy` |
+| 수중 시야 | `cecaelia`, `mermaid`, `sharko` |
+| 야간 투시 | `ant`, `arachne`, `behender`, `deathword`, `dullahan`, `ender_dragon_girl`, `ender_eye`, `goblin`, `goblin_feral`, `kobold`, `mimic`, `oni`, `succubus`, `werecat`, `witch` |
+| 아이템 하나 들기 | `anubis`, `arachne`, `cecaelia`, `centaur`, `dryad`, `dullahan`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `hunter`, `kobold`, `mermaid`, `minotaur`, `minotaurus`, `mummy`, `naga`, `nine_tails`, `oni`, `orc`, `satyress`, `shaman`, `sharko`, `siren`, `succubus`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `yuki_onna`, `flesh_lich`, `bone_knight`, `spriggan` |
+| 골렘 그룹 | `cobble_golem`, `cobblestone_golem` |
+| 날고기로 회복 | `anubis`, `arachne`, `behender`, `cyclops`, `dwarf`, `ender_dragon_girl`, `goblin`, `goblin_feral`, `gryphon`, `harpy`, `hunter`, `kobold`, `mimic`, `minotaur`, `minotaurus`, `naga`, `nine_tails`, `oni`, `orc`, `sphinx`, `succubus`, `toad`, `valkyrie`, `werecat`, `witch`, `wizard_harpy`, `gravemite` |
+| 식물성 음식으로 회복 | `ant`, `ant_salvager`, `bee`, `centaur`, `dryad`, `mandragora`, `satyress`, `shaman`, `spriggan`, `horse` |
+| 날생선으로 회복 | `cecaelia`, `mermaid`, `sharko`, `siren`, `werecat` |
+
+## 제한 사항
+
+- 표의 모든 능력은 모드를 설치한 자동 테스트에서 실행했습니다. 애니메이션과 외형은 눈으로 확인하지 않았습니다.
+- 이동과 특성은 포팅판을 위해 고른 근사치이며 몹 AI를 그대로 옮긴 것이 아닙니다.
+- 이 모드는 두 버전 모두 알파 상태이므로 id가 바뀔 수 있습니다. 상인에게는 빙의할 수 없습니다.

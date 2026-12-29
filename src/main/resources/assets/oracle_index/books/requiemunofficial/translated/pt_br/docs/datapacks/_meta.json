@@ -1,7 +1,9 @@
 {
   "overview.mdx": "Visão geral",
   "abilities.mdx": "Habilidades",
+  "possession-abilities.mdx": "Habilidades de possessão",
   "tags.mdx": "Tags",
+  "mob-parameters.mdx": "Configurações de uma criatura",
   "mob-items.mdx": "Itens de mobs: dietas, cura, remédio",
   "resurrections.mdx": "Ressurreições e esqueletização",
   "mobility.mdx": "Mobilidade das entidades",

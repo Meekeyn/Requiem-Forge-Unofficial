@@ -6,7 +6,7 @@ related_items: []
 
 # 数据包：概览
 
-Requiem 由数据驱动。下面的任何内容都可以通过普通数据包（`data/<namespace>/...`）修改，无需编写 Java 代码。数据包可通过 `/reload` 重新加载。
+Requiem 由数据驱动。下面的任何内容都可以通过普通数据包（`.../data/<namespace>/...`）修改，无需编写 Java 代码。要扩展模组自己的标签（例如 `possession/soulless`），文件夹必须正好是 `data/requiemunofficial/...`（或 `data/requiem/...`）；参见[单个生物的设置](mob-parameters.mdx)。数据包可通过 `/reload` 重新加载。
 
 ## 哪些是通用的，哪些是 Requiem 专属的
 
@@ -27,7 +27,9 @@ Requiem 由数据驱动。下面的任何内容都可以通过普通数据包（
 | 页面 | 文件夹或文件 | 控制内容 |
 | --- | --- | --- |
 | [能力](abilities.mdx) | `powers`、`origins`、`origin_layers`、`entity_mobility.json` | 灵魂和宿主能做什么。 |
+| [附身能力](possession-abilities.mdx) | `requiem/possession_abilities` | 宿主在按下攻击键和能力键时做什么。 |
 | [标签](tags.mdx) | `tags/entity_type`、`tags/block`、`tags/item` | 哪些生物是宿主，哪些可以携带物品，饮食、视觉、方尖碑方块。 |
+| [生物设置](mob-parameters.mdx) | 标签、`entity_mobility.json`、`mob_items` | 针对单个生物的配方手册：附身、物品栏、盔甲、饥饿、饮食。 |
 | [生物物品](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | 被附身的生物吃什么、用什么治疗，以及亡灵如何被治愈。 |
 | [复活](resurrections.mdx) | `requiem_resurrections` | 死亡的残魂如何变成僵尸、尸壳、溺尸或骷髅。 |
 | [实体移动](mobility.mdx) | `entity_mobility.json` | 宿主的飞行、游泳、攀爬、重力。 |

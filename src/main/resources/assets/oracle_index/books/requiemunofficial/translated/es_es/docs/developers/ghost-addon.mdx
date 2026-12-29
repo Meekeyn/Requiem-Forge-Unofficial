@@ -1,0 +1,140 @@
+---
+title: "Desarrolladores de complementos: clases de fantasma y caza de fantasmas"
+icon: minecraft:lantern
+related_items: []
+---
+
+# Esbozo: clases de fantasma y caza de fantasmas
+
+Una idea distinta de la del mod original, así que corresponde a un **complemento aparte**. Nada de esto forma parte de Requiem; solo muestra qué ganchos usar.
+
+| Función | Gancho |
+| --- | --- |
+| Ofrecer una clase de fantasma al morir | `SoulStateChangedEvent` con el nuevo estado `VAGRANT`, y luego tu propia pantalla o comando |
+| Guardar la clase | Tus propios datos de jugador |
+| La clase cambia lo que hacen los mobs poseídos | `context.player()` dentro de una `PossessionAbility`, o cancelar `PossessedActionEvent` |
+| Encontrar fantasmas con un aparato | `RequiemApi.getGhosts(level)` |
+| Atrapar un fantasma | `PossessionAttemptEvent`: un fantasma atrapado no puede poseer ni volver |
+| Expulsar a un fantasma de un mob (exorcismo) | `RequiemApi.release(player)` |
+| Devolver a un jugador capturado | `RequiemApi.setSoulState(player, ...)` |
+
+## Lo que la API no cubre
+
+No hay ganchos para cómo vuela, se ve o se renderiza un fantasma libre, ni habilidades para la forma de fantasma libre. Los poderes de clase del propio fantasma, la pantalla de selección, la red, mantener inmóvil a un fantasma atrapado y un temporizador para liberarlo corren por cuenta de tu complemento.
+
+## Código
+
+La clase de un jugador (los datos persistentes de una entidad no se copian cuando un jugador muere, así que en un complemento real usa una vinculación de datos de NeoForge con `copyOnDeath`):
+
+```java
+package com.example.addon;
+
+import net.minecraft.world.entity.player.Player;
+
+public enum GhostClass {
+    WRAITH, POLTERGEIST, PHANTOM;
+
+    private static final String KEY = "exampleaddon:ghost_class";
+
+    public static GhostClass of(Player player) {
+        int index = player.getPersistentData().getInt(KEY);
+        return values()[Math.floorMod(index, values().length)];
+    }
+
+    public void assign(Player player) {
+        player.getPersistentData().putInt(KEY, ordinal());
+    }
+}
+```
+
+La captura y los eventos. `ExampleAddon` es la clase principal del mod de [la página de la API](api.mdx):
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class GhostHunting {
+
+    private static final String CAUGHT = "exampleaddon:caught";
+
+    public static boolean isCaught(ServerPlayer player) {
+        return player.getPersistentData().getBoolean(CAUGHT);
+    }
+
+    public static void setCaught(ServerPlayer player, boolean caught) {
+        player.getPersistentData().putBoolean(CAUGHT, caught);
+    }
+
+    // A captured ghost can neither possess a mob nor return to its body.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (isCaught(event.getPlayer())) {
+            event.setMessage(Component.literal("You are trapped."));
+            event.setCanceled(true);
+        }
+    }
+
+    // New ghost: ask for a class. Stopped being a soul: forget the trap.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT) {
+            // Open your own selection screen here; it sends the choice back with your own packet.
+            player.sendSystemMessage(Component.literal("Choose your ghost class."));
+        } else {
+            setCaught(player, false);
+        }
+    }
+}
+```
+
+El aparato de captura:
+
+```java
+package com.example.addon;
+
+import java.util.Comparator;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+
+/** Register it with your own DeferredRegister. */
+public class GhostTrapItem extends Item {
+
+    public GhostTrapItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player user, InteractionHand hand) {
+        ItemStack stack = user.getItemInHand(hand);
+        if (level instanceof ServerLevel serverLevel) {
+            // Ghosts are incorporeal, so pick by distance instead of clicking on them.
+            RequiemApi.getGhosts(serverLevel).stream()
+                    .filter(ghost -> ghost != user && !ghost.isSpectator() && !ghost.isCreative())
+                    .filter(ghost -> ghost.distanceToSqr(user) < 36.0D)
+                    .min(Comparator.comparingDouble((ServerPlayer ghost) -> ghost.distanceToSqr(user)))
+                    .ifPresent(ghost -> {
+                        GhostHunting.setCaught(ghost, true);
+                        user.getCooldowns().addCooldown(this, 100);
+                    });
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+}
+```

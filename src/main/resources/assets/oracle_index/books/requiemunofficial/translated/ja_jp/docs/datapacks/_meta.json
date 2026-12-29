@@ -1,7 +1,9 @@
 {
   "overview.mdx": "概要",
   "abilities.mdx": "能力",
+  "possession-abilities.mdx": "憑依能力",
   "tags.mdx": "タグ",
+  "mob-parameters.mdx": "生物1体の設定",
   "mob-items.mdx": "モブのアイテム: 食事、回復、治療",
   "resurrections.mdx": "蘇生と骨格化",
   "mobility.mdx": "エンティティの移動",

@@ -6,7 +6,7 @@ related_items: []
 
 # データパック: 概要
 
-Requiemはデータ駆動です。以下のものはすべて、Javaコードなしで通常のデータパック(`data/<namespace>/...`)によって変更できます。パックは `/reload` で再読み込みされます。
+Requiemはデータ駆動です。以下のものはすべて、Javaコードなしで通常のデータパック(`.../data/<namespace>/...`)によって変更できます。このMod自身のタグ(例: `possession/soulless`)を拡張するには、フォルダは正確に `data/requiemunofficial/...`(または `data/requiem/...`)でなければなりません。[生物1体の設定](mob-parameters.mdx)を参照してください。パックは `/reload` で再読み込みされます。
 
 ## 汎用のものとRequiem固有のもの
 
@@ -27,7 +27,9 @@ Requiemはデータ駆動です。以下のものはすべて、Javaコードな
 | ページ | フォルダまたはファイル | 制御するもの |
 | --- | --- | --- |
 | [能力](abilities.mdx) | `powers`, `origins`, `origin_layers`, `entity_mobility.json` | 魂と宿主にできること。 |
+| [憑依能力](possession-abilities.mdx) | `requiem/possession_abilities` | 攻撃キーと能力キーで宿主がすること。 |
 | [タグ](tags.mdx) | `tags/entity_type`, `tags/block`, `tags/item` | どのモブが宿主か、何を持てるか、食事、視界、オベリスクのブロック。 |
+| [生物の設定](mob-parameters.mdx) | タグ, `entity_mobility.json`, `mob_items` | 生物1体向けのレシピ集: 憑依、インベントリ、防具、空腹、食事。 |
 | [モブのアイテム](mob-items.mdx) | `requiem/mob_items/{diets,healing,cure}` | 憑依したモブが食べるもの、回復に使うもの、アンデッドの治療方法。 |
 | [蘇生](resurrections.mdx) | `requiem_resurrections` | 死にゆくレムナントが、ゾンビ、ハスク、ドラウンド、スケルトンになる仕組み。 |
 | [エンティティの移動](mobility.mdx) | `entity_mobility.json` | 宿主の飛行、水泳、登攀、重力。 |

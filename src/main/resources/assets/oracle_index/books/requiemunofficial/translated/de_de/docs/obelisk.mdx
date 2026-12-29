@@ -15,7 +15,26 @@ Ein Obelisk ist eine Säule aus Runensteinen in einem Rahmen aus Tachylit.
 Jede Kernschicht muss einen Runenstein-Typ verwenden. Eine vollständige Schicht fügt eine Stufe dieser Rune hinzu, bis zum Maximum der Rune. Einfache Tachylit-Runensteine fügen nichts hinzu.
 
 > [!TIP]
-> Ist Universal Multiblock Viewer installiert, öffne in JEI/EMI den Leitfaden *Obelisk* für ein 3D-Modell mit einer kleinen und einer großen Variante.
+> Ist Universal Multiblock Viewer installiert, öffne in JEI/EMI den Leitfaden *Obelisk* für ein 3D-Modell mit einer kleinen (1x1), mittleren (2x2) und großen (3x3) Variante.
+
+## Größen, Höhe und die Riss-Schicht
+
+Es gibt **eine** Art von Obelisk, nicht mehrere Stufen. Das Spiel misst ihn selbst aus:
+
+| Teil | Erlaubt |
+| --- | --- |
+| Kernbreite | 1x1, 2x2, 3x3, 4x4 oder 5x5 Runensteine. Jede Größe dazwischen funktioniert. |
+| Kernhöhe | 1 bis 20 Schichten. Jede Höhe funktioniert. |
+| Basis und Abschluss | Ein **hohler Ring** aus Rahmenblöcken, einen Block außerhalb des Kerns. Nur der Ring wird geprüft; die Mitte darf alles enthalten (meist Luft). Es ist keine massive Platte. |
+| Ecken | Ein Rahmenblock an jeder äußeren Ecke jeder Kernschicht. |
+
+Ein breiterer Kern verlängert die Runeneffekte (Konfiguration `runeEffectWidthDurationBonusTicks`), und jede vollständige Schicht fügt eine Stufe ihrer Rune hinzu. Die drei im 3D-Leitfaden gezeigten Größen (1x1, 2x2 und 3x3) sind nur Beispiele.
+
+**Die Seelenriss-Schicht ist optional.** Sie wird nur für den Rissbildschirm benötigt: Wiedereinstiegspunkt, Teleport zwischen Rissen und die Verfallsrituale (siehe [Runensteine](runestones.mdx)). Ein Obelisk ohne sie funktioniert für jede andere Rune trotzdem. Die Riss-Schicht darf in beliebiger Höhe liegen.
+
+Der **Kopfblock** ist der untere nordwestliche Block des Kerns, nicht der oberste. Er ist der Controller, der die Seelenenergie speichert und die Struktur prüft.
+
+Diese Regeln entsprechen dem Obelisk-Matcher des originalen Requiem.
 
 ## Energie
 

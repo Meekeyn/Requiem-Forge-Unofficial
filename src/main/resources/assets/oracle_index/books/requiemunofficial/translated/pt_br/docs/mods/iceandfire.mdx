@@ -1,0 +1,87 @@
+---
+title: "Ice and Fire"
+icon: minecraft:name_tag
+related_items: []
+---
+
+# Ice and Fire
+
+Id do mod `iceandfire`. Opcional; veja [versões e links](supported.mdx). As criaturas são mostradas pelo id de registro.
+
+## Possessão
+
+| Grupo | Criaturas |
+| --- | --- |
+| Podem ser possuídas de imediato (sem alma) | `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Podem ser possuídas depois que a alma é removida | `hippogryph`, `amphithere`, `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal`, `fire_dragon`, `ice_dragon`, `lightning_dragon`, `gorgon`, `cyclops`, `sea_serpent`, `deathworm`, `hydra`, `myrmex_queen` |
+| Não podem ser possuídas nem capturadas | `myrmex_swarmer`, `multipart`, `dragon_multipart`, `hydra_multipart`, `cylcops_multipart`, `stone_statue`, `dragon_skull`, `mob_skull`, `dragon_egg` |
+
+Uma alma é removida com um [Recipiente de alma vazio](../vessels.mdx) ou `/requiem soul remove`. Mobs que não estão listados nem bloqueados também podem ser possuídos depois disso, com o comportamento padrão.
+
+## Movimento
+
+| Movimento | Criaturas |
+| --- | --- |
+| sempre voa | `pixie`, `ghost` |
+| pode voar | `hippogryph`, `amphithere`, `stymphalian_bird` |
+| pode voar, escala paredes | `myrmex_royal` |
+| criatura aquática | `hippocampus` |
+| nada | `siren` |
+| escala paredes | `dread_scuttler`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| pesado (mais inércia) | `troll` |
+
+## Habilidades
+
+As duas teclas funcionam enquanto você possui a criatura. Criaturas com um traço não têm habilidade própria. Um pacote de dados pode mudar ou desativar qualquer uma delas ([habilidades por pacote de dados](../datapacks/possession-abilities.mdx)).
+
+**Estado:** as teclas executam a mecânica do próprio mod com as condições dele (idade, vida, hora do dia, item na mão, distância do alvo); quando uma condição não é atendida, uma dica aparece na tela. Uma criatura sem essa mecânica no mod não tem habilidade própria. Verificado por testes automatizados no servidor; no jogo, somente o sopro de dragão foi confirmado manualmente. A tecla de habilidade usa o mesmo botão direito do mouse: ela exige a mão principal vazia e nenhum bloco sob a mira, ou associe-a a outra tecla nos Controles.
+
+**Sem habilidade própria:** Dread Beast, Dread Ghoul, Dread Knight Horse, Dread Knight, Dread Scuttler, Dread Thrall, Ghost, Hippocampus, Hippogryph, Pixie.
+
+| Criatura | Tecla de ataque | Tecla de habilidade | Recarga | Como é feita |
+| --- | --- | --- | --- | --- |
+| Amphithere (`amphithere`) | Morde, chicoteia com a cauda ou golpeia com as asas. Somente adultos. | Bate as asas contra um alvo a até 5 blocos, causando metade do dano de ataque. Somente adultos. | 1.5 s | lógica do próprio mod |
+| Cockatrice (`cockatrice`) | Bica o alvo ou salta sobre ele; somente de perto. | Encara um alvo a 4 a 16 blocos por 4 segundos: definhamento, lentidão e náusea enquanto vocês se olham. | 4 s | lógica do próprio mod |
+| Cyclops (`cyclops`) | Chuta o alvo para longe ou pisa nele; somente de perto. | Agarra um alvo próximo e o morde. Não consegue levantar dragões, devastadores nem corpos possuídos por jogadores. | 2 s | lógica do próprio mod |
+| Death Worm (`deathworm`) | Morde o alvo; um verme de tamanho acima de 1 às vezes explode o chão. | Salta sobre um alvo a 2 a 12 blocos e o morde ao pousar perto. Somente a partir de areia. | 4 s | lógica do próprio mod |
+| Dread Beast (`dread_beast`) | Morde o alvo. | — | — | — |
+| Dread Ghoul (`dread_ghoul`) | Ataca com as garras. | — | — | — |
+| Dread Knight Horse (`dread_horse`) | Atinge o alvo fracamente. | — | — | — |
+| Dread Knight (`dread_knight`) | Ataca com a espada. | — | — | — |
+| Dread Lich (`dread_lich`) | Atinge o alvo fracamente. | Invoca um lacaio medonho, até cinco. Exige um alvo e o cajado de lich na mão. | 5 s | lógica do próprio mod |
+| Dread Scuttler (`dread_scuttler`) | Morde o alvo. | — | — | — |
+| Dread Thrall (`dread_thrall`) | Ataca com a arma. | — | — | — |
+| Fire Dragon (`fire_dragon`) | Morde o que você olha com a mordida de montaria do mod; o alcance e o dano crescem com o dragão. | O sopro de montaria do próprio mod por 5 segundos: jato ou carga, alcance e dano conforme o estágio do dragão. Filhotes recém-nascidos não podem soprar. | 5 s | lógica do próprio mod |
+| Ghost (`ghost`) | Atinge o alvo; somente à queima-roupa. | — | — | — |
+| Gorgon (`gorgon`) | Golpeia o alvo; um alvo cego também é envenenado. | Transforma em pedra um alvo a até 15 blocos, qualquer que seja a vida dele. Vocês precisam se olhar; não funciona em alvos cegos ou vendados nem em corpos possuídos por jogadores. | 2 s | lógica do próprio mod |
+| Hippocampus (`hippocampus`) | Atinge o alvo fracamente. | — | — | — |
+| Hippogryph (`hippogryph`) | Morde, ou lança o alvo para o ar com as garras; somente de perto. | — | — | — |
+| Hydra (`hydra`) | Várias cabeças mordem e envenenam fortemente um alvo a menos de 6 blocos. | As cabeças cospem veneno em um alvo a 6 a 24 blocos por 3 segundos. | 3.75 s | lógica do próprio mod |
+| Ice Dragon (`ice_dragon`) | Morde o que você olha com a mordida de montaria do mod; o alcance e o dano crescem com o dragão. | O sopro de montaria do próprio mod por 5 segundos: jato ou carga, alcance e dano conforme o estágio do dragão. Filhotes recém-nascidos não podem soprar. | 5 s | lógica do próprio mod |
+| Lightning Dragon (`lightning_dragon`) | Morde o que você olha com a mordida de montaria do mod; o alcance e o dano crescem com o dragão. | O sopro de montaria do próprio mod por 5 segundos: jato ou carga, alcance e dano conforme o estágio do dragão. Filhotes recém-nascidos não podem soprar. | 5 s | lógica do próprio mod |
+| Pixie (`pixie`) | Atinge o alvo fracamente. | — | — | — |
+| Sea Serpent (`sea_serpent`) | Morde o alvo a até 7 blocos. | Salta para fora da água e fere todos ao redor quando mergulha de volta. Somente na superfície, com água aberta à frente. | 7.5 s | lógica do próprio mod |
+| Siren (`siren`) | Morde o alvo ou o puxa para mais perto; encerra o canto. | Canta e atrai jogadores e aldeões em um raio de 50 blocos até que um chegue perto; pressione de novo para parar. Somente em terra; tampões de ouvido protegem. | 100 s | lógica do próprio mod |
+| Stymphalian Bird (`stymphalian_bird`) | Bica o alvo; somente à queima-roupa. | Assume a pose de asas e dispara duas rajadas de quatro penas de bronze contra um alvo a 2 a 15 blocos. | 1.5 s | lógica do próprio mod |
+| Troll (`troll`) | Atinge o alvo com a arma; somente a até 2 blocos. | Esmaga o chão quando o alvo está a 2 a 5 blocos; o impacto fere todos perto do golpe, mas não quebra blocos. Exige a regra mobGriefing ativada. | 1.75 s | lógica do próprio mod |
+
+## Características, inventário e comida
+
+| Característica | Criaturas |
+| --- | --- |
+| Não se afogam | `siren`, `hippocampus`, `dread_thrall`, `dread_ghoul`, `dread_beast`, `dread_knight`, `dread_scuttler`, `dread_lich`, `dread_horse`, `ghost` |
+| Imunes ao fogo | `ghost` |
+| Enxergam debaixo d'água | `siren`, `hippocampus` |
+| Visão noturna | `stymphalian_bird`, `pixie`, `siren`, `hippocampus`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Seguram um item | `dread_thrall`, `dread_ghoul`, `dread_knight`, `dread_lich`, `troll` |
+| Curam-se com carne crua | `hippogryph`, `amphithere`, `stymphalian_bird`, `siren`, `cockatrice`, `troll`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel`, `myrmex_royal` |
+| Curam-se com comida vegetal | `pixie`, `hippocampus`, `myrmex_worker`, `myrmex_soldier`, `myrmex_sentinel` |
+| Curam-se com peixe cru | `siren` |
+
+Dragões grandes têm uma grade de criação 3×3 e um inventário principal enquanto possuídos.
+
+## Limitações
+
+- Todas as habilidades da tabela foram executadas em testes automatizados com o mod instalado; as animações e a aparência não foram conferidas visualmente.
+- O movimento e as características são aproximações escolhidas para o port, não cópias da IA do mob.
+- Os ids vêm do código-fonte original da 1.20. A Community Edition não tem myrmex e usa classes próprias; o id do port ExtraTortik não foi verificado. Os dragões e as outras criaturas grandes podem ser possuídos depois que a alma é removida.

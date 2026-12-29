@@ -6,6 +6,8 @@ related_items: []
 
 # Fähigkeiten nach Kreatur
 
+Ein [Datenpaket](../datapacks/possession-abilities.mdx) oder ein [Addon](../developers/api.mdx) kann jede der folgenden Aktionen ersetzen oder deaktivieren.
+
 Diese Aktionen sind im Code der Mod festgelegt, nicht in Datenpaketen. Auslöser: **Angriffstaste** ist die normale Angriffstaste, **Fähigkeitstaste** ist die separate Requiem-Taste (standardmäßig die rechte Maustaste), **Passiv** braucht keine Eingabe. Zahlen (Reichweite, Abklingzeit in Ticks, 20 Ticks = 1 Sekunde) stammen aus `PossessionManager`.
 
 > [!WARNING]
@@ -26,7 +28,7 @@ Hier stehen nur Vanilla-Kreaturen. Die Fähigkeiten aus Alex's Mobs stehen auf d
 | `snow_golem` | Angriffstaste | Wirft einen Schneeball (Reichweite 10, Abklingzeit 20), auch ohne Ziel. |
 | `snow_golem` | Fähigkeitstaste | Wirft einen Schneeball nach vorn (Abklingzeit 20). |
 | `iron_golem` | Angriffstaste | Schwerer Schlag: 10 Schaden plus Rückstoß und Anheben (Reichweite 5,5, Abklingzeit 24). |
-| `witch` | Angriffstaste | Wirft einen Trank (Reichweite 10, Abklingzeit 24); wählt gegen Untote Schwäche. Trinkt nie automatisch, solange sie besessen ist. |
+| `witch` | Angriffstaste | Wirft einen Trank (Reichweite 10, Abklingzeit 24); wählt gegen Untote Schwäche. Trinkt nie automatisch, solange sie besessen ist: Sie braut den Trank in deine leere Hand (Wasseratmung, Feuerresistenz, Heilung oder Schnelligkeit, je nach Lage), und du trinkst ihn. Ein solcher Trank lässt sich nicht horten und hinterlässt keine Flasche. |
 | `guardian` | Angriffstaste | Laserstrahl: 40 Ticks Aufwärmzeit, dann 6 magischer Schaden, wenn das Ziel in Sicht bleibt (Abklingzeit 80, Reichweite 15). Trocknet an Land aus. |
 | `elder_guardian` | Angriffstaste | Derselbe Strahl wie beim Wächter, 8 Schaden. |
 | `llama` | Angriffstaste | Spuckt (Reichweite 10, Abklingzeit 20). Dasselbe gilt für `trader_llama`. |

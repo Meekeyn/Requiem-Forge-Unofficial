@@ -6,14 +6,14 @@ related_items: ["requiemunofficial:rift_rune"]
 
 # オリジナル版Requiemとの違い
 
-オリジナルのRequiem 2.0.0-beta.16は、Minecraft 1.19.2向けのQuilt上で動作します。Requiem Unofficialは**NeoForge 1.21.1**への移植版(Forge 1.20.1向けの別ブランチもあります)で、beta.16のルールを維持しています。挙動はbeta.16のコードから移植されましたが、動作確認はオリジナルのチームではなく、作者が行いました。
+オリジナルのRequiem 2.0.0-beta.16は、Minecraft 1.19.2向けのQuilt上で動作します。Requiem Unofficialは**Forge 1.20.1**への移植版(NeoForge 1.21.1向けの別ブランチもあります)で、beta.16のルールを維持しています。挙動はbeta.16のコードから移植されましたが、動作確認はオリジナルのチームではなく、作者が行いました。
 
 ## プラットフォーム
 
 | | オリジナル | 移植版 |
 | --- | --- | --- |
-| ローダー | Quilt(Fabric Modが動作する) | NeoForge 1.21.1 |
-| Minecraft | 1.19.2 | 1.21.1 |
+| ローダー | Quilt(Fabric Modが動作する) | Forge 1.20.1 |
+| Minecraft | 1.19.2 | 1.20.1 |
 | Origins | 任意 | 任意。魂の種類のレイヤーを含む |
 | Pandemonium拡張 | あり | なし |
 | 設定 | ゲームルールとデータパック | ゲームルール、データパック**および**設定ファイル |
@@ -32,6 +32,7 @@ related_items: ["requiemunofficial:rift_rune"]
 
 ## 移植版で追加されたもの
 
+- 公開[アドオンAPI](developers/api.mdx)、[データパックの能力](datapacks/possession-abilities.mdx)、そしてより多くの[Mod](mods/supported.mdx)向けのデータ。
 - `/requiemunofficial mortal` コマンド。
 - ゲームルール `requiem:dropVesselOnDisconnect`。
 - [コマンド、ゲームルール、キー、設定](commands.mdx)に載っているオプションを持つ設定ファイル。*移植版限定*と記されたものはすべてデフォルトでオフなので、デフォルトの体験はオリジナルと一致します。

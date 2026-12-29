@@ -6,14 +6,14 @@ related_items: ["requiemunofficial:rift_rune"]
 
 # Verschillen met het originele Requiem
 
-Het originele Requiem 2.0.0-beta.16 draait op Quilt voor Minecraft 1.19.2. Requiem Unofficial is een port naar **NeoForge 1.21.1** (met een aparte Forge 1.20.1-branch) en behoudt de regels van beta.16. Het gedrag is overgenomen uit de code van beta.16, maar de port is door de auteur getest, niet door het oorspronkelijke team.
+Het originele Requiem 2.0.0-beta.16 draait op Quilt voor Minecraft 1.19.2. Requiem Unofficial is een port naar **Forge 1.20.1** (met een aparte NeoForge 1.21.1-branch) en behoudt de regels van beta.16. Het gedrag is overgenomen uit de code van beta.16, maar de port is door de auteur getest, niet door het oorspronkelijke team.
 
 ## Platform
 
 | | Origineel | Port |
 | --- | --- | --- |
-| Loader | Quilt (Fabric-mods werken) | NeoForge 1.21.1 |
-| Minecraft | 1.19.2 | 1.21.1 |
+| Loader | Quilt (Fabric-mods werken) | Forge 1.20.1 |
+| Minecraft | 1.19.2 | 1.20.1 |
 | Origins | Optioneel | Optioneel, zieltypelaag is inbegrepen |
 | Pandemonium-uitbreiding | Ja | Nee |
 | Configuratie | Spelregels en datapacks | Spelregels, datapacks **en** een configuratiebestand |
@@ -32,6 +32,7 @@ De port gebruikt de namespace `requiemunofficial` voor eigen inhoud. Voor compat
 
 ## Toegevoegd door de port
 
+- Een openbare [addon-API](developers/api.mdx), [datapackvaardigheden](datapacks/possession-abilities.mdx) en data voor meer [mods](mods/supported.mdx).
 - Het commando `/requiemunofficial mortal`.
 - Spelregel `requiem:dropVesselOnDisconnect`.
 - Een configuratiebestand met de opties uit [Commando's, spelregels, toetsen en configuratie](commands.mdx). Alles wat als *Alleen in de port* is gemarkeerd, staat standaard uit, zodat de standaardervaring met het origineel overeenkomt.

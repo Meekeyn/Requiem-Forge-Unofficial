@@ -1,0 +1,133 @@
+---
+title: "Datenpakete: Besessenheitsfähigkeiten"
+icon: minecraft:blaze_powder
+related_items: []
+---
+
+# Datenpakete: Besessenheitsfähigkeiten
+
+Was ein besessener Mob auf der Angriffstaste oder der Fähigkeitstaste tut, ohne Java.
+
+Ordner: `data/<namespace>/requiem/possession_abilities/*.json`. Jeder Namespace funktioniert. Neu laden mit `/reload`. Die Mod liefert keine solchen Dateien mit: Ihre Fähigkeiten für andere Mods sind in Java geschrieben, und eine Datei von dir hat Vorrang vor ihnen.
+
+```json
+{
+  "entities": [
+    "iceandfire:troll",
+    "#mypack:brutes"
+  ],
+  "attack": {
+    "cooldown": 30,
+    "reach": 4,
+    "actions": [
+      { "type": "melee" },
+      { "type": "knockback", "horizontal": 1.2, "vertical": 0.45 }
+    ]
+  },
+  "ability": {
+    "cooldown": 100,
+    "actions": [
+      { "type": "leap", "horizontal": 1.2, "vertical": 0.55 },
+      { "type": "sound", "sound": "minecraft:entity.ravager.roar" }
+    ]
+  }
+}
+```
+
+| Feld | Bedeutung |
+| --- | --- |
+| `entities` | Erforderliche Liste von Entitäts-IDs und `#entity_type_tags`. |
+| `attack`, `ability` | Optional, ein Objekt pro Taste. |
+| `cooldown` | Ticks, 1 bis 72000. Standard 20 für `attack`, 40 für `ability`. |
+| `reach` | Zielentfernung, größer als 0 und höchstens 64. Standard 4.5 für `attack`, 16 für `ability`. |
+| `actions` | Erforderliche Liste, wird bei einem Tastendruck der Reihe nach ausgeführt. |
+
+## Priorität
+
+Für jede Taste getrennt:
+
+1. Dateien in Datenpaketen und anderen Mods;
+2. von Addons [in Java registrierte](../developers/api.mdx) Fähigkeiten;
+3. die eigene Integration dieser Mod mit anderen Mods;
+4. eingebautes Verhalten.
+
+Zwischen Dateien der Stufe 1 schlägt eine exakte Entitäts-ID einen Tag-Treffer, selbst wenn das Tag in einem höheren Paket liegt. Bei gleichwertigen Treffern gewinnt das höhere Paket.
+
+`"actions": []` deaktiviert die Taste: Nichts passiert, nicht einmal das eingebaute Verhalten (bei `attack` auch kein normaler Nahkampf).
+
+```json
+{
+  "entities": [ "minecraft:creeper" ],
+  "attack": { "actions": [] }
+}
+```
+
+## Aktionen
+
+| Typ | Parameter und Standardwerte | Braucht Ziel | Wirkung |
+| --- | --- | --- | --- |
+| `melee` | - | ja | Der eigene Nahkampftreffer des Wirts; 1 Schaden, wenn er kein Angriffsattribut hat |
+| `damage` | `amount` (0 - 1000000) | ja | Fester Schaden durch den Wirt |
+| `effect` | `effect`; `duration` 100 (1 - 1000000); `amplifier` 0 (0 - 255) | ja | Statuseffekt auf das Ziel |
+| `self_effect` | `effect`; `duration` 100; `amplifier` 0 | nein | Statuseffekt auf den Wirt |
+| `knockback` | `horizontal` 1.0 (0 - 10); `vertical` 0.35 (-10 - 10) | ja | Stößt das Ziel weg |
+| `pull` | `strength` 0.85 (0 - 10) | ja | Zieht das Ziel zum Wirt |
+| `ignite` | `seconds` 4 (0 - 3600) | ja | Setzt das Ziel in Brand |
+| `freeze` | `ticks` 100 (1 - 72000) | ja | Fügt Erfrieren hinzu |
+| `leap` | `horizontal` 1.2 (-10 - 10); `vertical` 0.5 (-10 - 10) | nein | Sprung in Blickrichtung |
+| `teleport` | `distance` 16 (1 - 64) | nein | Teleport nach vorn an eine freie Stelle |
+| `teleport_behind` | - | ja | Teleport hinter das Ziel |
+| `projectile` | `entity`; `speed` 1.5 (0.01 - 20); `inaccuracy` 1.0 (0 - 100) | nein | Feuert eine Projektil-Entität entlang der Blickrichtung ab |
+| `gust` | `radius` 6 (0.5 - 32); `strength` 1.1 (0 - 10); `damage` 0 | nein | Stoß (und Schaden) in einem Kegel vor dem Wirt |
+| `ranged_attack` | - | ja | Der eigene Fernangriff des Mobs; wird übersprungen, wenn er keinen hat |
+| `sound` | `sound` | nein | Spielt einen Ton ab; rein kosmetisch |
+| `breath` | `range` 8 (1 - 64); `angle` 40 (1 - 180, voller Kegel); `damage` 2 pro Treffer; `duration_ticks` 40 (1 - 600); `interval` 10 (Ticks zwischen Treffern); `block_effects` false; Stil | nein | Anhaltender Kegel, der dem Blick des Spielers folgt. Mit `block_effects` entzündet Feuer Brände, und Frost gefriert Wasser oder hinterlässt Schnee |
+| `beam` | `range` 16 (1 - 64); `radius` 0.4 (0 - 8); `damage` 4 pro Treffer; `duration_ticks` 1 (1 - 600); `interval` 10; `pierce` false; Stil | nein | Strahl entlang des Blicks, wird von Blöcken gestoppt. Trifft den ersten Mob oder mit `pierce` alle |
+| `explosion` | `power` 2 (0.1 - 16); `block_damage` false; `fire` false; `at` `host` | siehe `at` | Explosion, die den Wirt und den Spieler verschont |
+| `slam` | `radius` 4 (0.5 - 32); `damage` 6; `knockback` 0.8 (-10 - 10, negativ zieht heran); `lift` 0.4 (-10 - 10); `at` `host`; Stil | siehe `at` | Trifft und schleudert alles rund um einen Punkt |
+| `cloud` | `radius` 3 (0.5 - 16); `damage` 0; `duration_ticks` 100 (1 - 1200); `interval` 20; `at` `look`; Stil (Standardelement `poison`) | siehe `at` | Verweilender Bereich; bleibt auch, wenn der Spieler den Körper verlässt |
+| `summon` | `entity`; `count` 2 (1 - 12); `lifetime` 600 (20 - 72000); `at` `host` | siehe `at` | Temporäre Verbündete: Sie greifen nie den Spieler, den Wirt oder einander an, verschwinden nach `lifetime` und lassen nichts fallen. Höchstens 24 pro Spieler |
+| `place_block` | `block`; `radius` 0 (0 - 3); `lifetime` 200 (1 - 12000); `at` `target` | siehe `at` | Temporäre Blöcke, nur in Luft, z. B. Spinnennetze |
+
+### Gemeinsame Parameter
+
+**Stil** (`breath`, `beam`, `slam`, `cloud`), alle optional:
+
+| Parameter | Bedeutung |
+| --- | --- |
+| `element` | `generic` (Standard), `fire`, `frost`, `lightning`, `poison`, `water`. Legt Partikel, Ton und die Wirkung eines Treffers fest: Verbrennen, Erfrieren und Langsamkeit, kurze Betäubung, Vergiftung, Löschen. Feuer verletzt feuerimmune Mobs nicht; Wasser verletzt wasserempfindliche Mobs doppelt so stark |
+| `particle` | Partikel-ID anstelle der des Elements; nur Partikel ohne Parameter |
+| `sound` | Ton-ID anstelle der des Elements |
+| `effect`, `effect_duration` 100, `effect_amplifier` 0 | Zusätzlicher Statuseffekt auf jedes Opfer |
+
+**`at`**: `host`; `target` (die Aktion braucht dann ein Ziel); `look` (das Ziel oder der Punkt, auf den der Spieler innerhalb von `reach` blickt).
+
+**Zeitsteuerung** für jede Aktion: `delay` 0 (0 - 200 Ticks), `repeat` 1 (1 - 20 Mal), `repeat_interval` 5 (1 - 100 Ticks). Verzögerte Aktionen werden verworfen, wenn der Spieler den Körper verlassen hat oder das Ziel weg ist. Die Abklingzeit ist nie kürzer als die gesamte Abfolge.
+
+```json
+{
+  "entities": [ "mypack:drake" ],
+  "ability": {
+    "cooldown": 120,
+    "reach": 24,
+    "actions": [
+      { "type": "breath", "element": "fire", "range": 14, "angle": 35, "damage": 4, "duration_ticks": 60, "block_effects": true },
+      { "type": "slam", "delay": 60, "radius": 5, "damage": 8, "lift": 0.6 }
+    ]
+  }
+}
+```
+
+
+## Regeln
+
+- Blöcke ändern sich nur, wenn die Spielregel `mobGriefing` es erlaubt, einschließlich Feuer, Frost, Spinnennetzen und Explosionen.
+- Bereiche, Strahlen und Atem brauchen Sichtlinie vom Wirt und folgen denselben PvP- und Teamregeln wie Ziele.
+- Das Ziel ist der sichtbare Mob, auf den innerhalb von `reach` gezielt wird. PvP, Teamregeln, Kreativspieler und freie Geister werden respektiert.
+- Gibt es kein Ziel und jede Aktion außer Tönen braucht eines, passiert nichts und keine Abklingzeit beginnt. Die Abklingzeit beginnt auch nicht, wenn alle Aktionen übersprungen wurden.
+- Eine Aktion, die auf einen nicht registrierten Effekt, eine Entität oder einen Ton verweist, wird mit einer Warnung übersprungen. Werden so alle Aktionen einer Taste übersprungen, fällt die Taste auf die nächste Prioritätsstufe zurück. So kann eine Datei Mobs und Effekte einer nicht installierten Mod nennen.
+- Ein unbekannter `type` oder ein Wert außerhalb des Bereichs verwirft die ganze Datei; der Fehler steht im Log.
+- `self_effect` mit Sanftem Fall, Schwebekraft, Gunst des Delfins oder Nachtsicht wird auch dem Spieler gegeben.
+
+> [!NOTE]
+> Die Fähigkeitstaste ist standardmäßig die rechte Maustaste und teilt sie sich mit der Gegenstandsbenutzung. Löst eine Fähigkeit nicht aus, belege **Körperfähigkeit** unter Optionen, Steuerung, Requiem neu. Dies wurde aus dem Code gelesen und nicht im Spiel getestet.

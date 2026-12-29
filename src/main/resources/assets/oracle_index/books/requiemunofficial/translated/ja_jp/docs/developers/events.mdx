@@ -1,0 +1,98 @@
+---
+title: "アドオン開発者向け: イベント"
+icon: minecraft:bell
+related_items: []
+---
+
+# APIイベント
+
+すべてのイベントは `ua.meekeyn.requiemunofficial.api.event` にあり、**サーバー**の `NeoForge.EVENT_BUS` に投げられます。
+
+| イベント | タイミング | 配信 | キャンセル | データ |
+| --- | --- | --- | --- | --- |
+| `PossessionAttemptEvent` | 幽霊がモブに憑依する、または自分の体に戻ろうとするとき。死亡時やトーテムで魂がモブに入る前にも発生 | 即時 | 可 | プレイヤー、対象、段階、メッセージ |
+| `PossessedActionEvent` | 攻撃キーか能力キーが押され、クールダウン中でないとき。何かが実行される前 | 即時 | 可 | プレイヤー、宿主、キー |
+| `PossessionStartedEvent` | プレイヤーがモブを操り始めた | サーバーティックの終了時 | 不可 | プレイヤー、宿主、移行 |
+| `PossessionEndedEvent` | 理由を問わず、プレイヤーが憑依をやめた | サーバーティックの終了時 | 不可 | プレイヤー、宿主(`null` の場合あり)、移行 |
+| `SoulStateChangedEvent` | 魂の状態が変わった | サーバーティックの終了時 | 不可 | プレイヤー、古い状態、新しい状態 |
+
+## 即時イベント
+
+`PossessionAttemptEvent` と `PossessedActionEvent` は、ゲームロジックの途中で投げられます。**試行のリスナーは、魂の状態や憑依を変更してはいけません。** キャンセルするだけにし、それらに影響する他の操作はしないでください。
+
+- ゲーム内の憑依では試行が2回投げられます。クリック時の `Phase.START` と、実行直前の `Phase.COMPLETE` です。コマンド、API、自分の体への帰還は `COMPLETE` だけを投げます。阻止するには、どの段階でキャンセルしても構いません。副作用は `COMPLETE` でのみ適用してください。
+- `setMessage` は、キャンセルしたときに表示するチャットメッセージを設定します。デフォルトではありません。
+- ログイン後に憑依が復元される場合や、宿主が変化したモブに憑依が移る場合は投げられません。
+- 死亡時やトーテム使用時にキャンセルした場合、プレイヤーや元の宿主は通常どおり死亡し、トーテムは消費されません。
+- キャンセルされたアクションはクールダウンを開始しません。`PossessedActionEvent` は、モブがそのキーの能力を持たなくても投げられます。
+
+## キューに入るイベント
+
+Started、Ended、SoulStateChangedはキューに入り、**サーバーティックの終了時**(またはそれより前にプレイヤーがログアウトした時点)に投げられます。これらから魂の状態や憑依を変更しても安全です。ただし、その間に別のことが起きている可能性があるため、現在の状態は `RequiemApi` で確認してください。
+
+- 死亡したレムナントの `VAGRANT` への変化は、リスポーン後に新しいプレイヤーエンティティで通知されるため、ここでメニューを開けます。
+- 宿主が別のモブに変化した場合(例: ゾンビからドラウンド)、`transfer` はtrueになります。先にEnded、次にStartedが来ます。
+- ログアウトしても憑依は終了せず、Endedイベントは投げられません。
+
+## 例
+
+```java
+package com.example.addon;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import ua.meekeyn.requiemunofficial.api.AbilityKey;
+import ua.meekeyn.requiemunofficial.api.PlayerSoulState;
+import ua.meekeyn.requiemunofficial.api.RequiemApi;
+import ua.meekeyn.requiemunofficial.api.event.PossessedActionEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionAttemptEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionEndedEvent;
+import ua.meekeyn.requiemunofficial.api.event.PossessionStartedEvent;
+import ua.meekeyn.requiemunofficial.api.event.SoulStateChangedEvent;
+
+@EventBusSubscriber(modid = ExampleAddon.MODID)
+public final class ExampleEvents {
+
+    // Immediate and cancellable. Only cancel here, do not change soul state or possession.
+    @SubscribeEvent
+    public static void onAttempt(PossessionAttemptEvent event) {
+        if (event.getTarget().getType() == EntityType.IRON_GOLEM) {
+            event.setMessage(Component.literal("Iron resists your soul."));
+            event.setCanceled(true);
+        }
+    }
+
+    // Immediate and cancellable: the attack or ability key was pressed.
+    @SubscribeEvent
+    public static void onAction(PossessedActionEvent event) {
+        if (event.getKey() == AbilityKey.ABILITY && event.getHost().isInWater()) {
+            event.setCanceled(true);
+        }
+    }
+
+    // Queued to the end of the server tick: safe to change things from here.
+    @SubscribeEvent
+    public static void onSoulState(SoulStateChangedEvent event) {
+        ServerPlayer player = event.getPlayer();
+        if (event.getNewState() == PlayerSoulState.VAGRANT && RequiemApi.isGhost(player)) {
+            player.sendSystemMessage(Component.literal("You are a ghost now."));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStarted(PossessionStartedEvent event) {
+        event.getPlayer().sendSystemMessage(Component.literal("Possessed: ")
+                .append(event.getHost().getDisplayName()));
+    }
+
+    @SubscribeEvent
+    public static void onEnded(PossessionEndedEvent event) {
+        if (!event.isTransfer()) {
+            event.getPlayer().sendSystemMessage(Component.literal("You left the body."));
+        }
+    }
+}
+```
