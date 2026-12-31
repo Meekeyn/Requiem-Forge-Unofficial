@@ -6,7 +6,7 @@ related_items: []
 
 # Addon API
 
-Addons can query and control souls, react to possession and add abilities and movement profiles for mobs. The API exists **only on the NeoForge 1.21.1 branch** (Java 21). The Forge 1.20.1 version has no API.
+Addons can query and control souls, react to possession and add abilities and movement profiles for mobs. Both versions have the API. The code samples on these pages are for NeoForge 1.21.1 (Java 21). On Forge 1.20.1 (Java 17) events are posted on `MinecraftForge.EVENT_BUS`, and `PossessionAttemptEvent#getPhase()` is called `getAttemptPhase()`.
 
 Only the classes in `ua.meekeyn.requiemunofficial.api` and `api.event` are public. Everything else may change without notice.
 
@@ -113,6 +113,32 @@ Rules for movement:
 - Priority: `entity_mobility.json` entry, then `registerProfile`, then resolvers in registration order, then automatic detection.
 - Movement is predicted by the client, so register on both sides. A resolver is called several times per tick: keep it fast, side-effect free and use only synced data.
 - Builder defaults are the datapack defaults. `Mode.AUTO` detects that one mode from the entity class and navigation.
+
+## Longer abilities and targets
+
+```java
+PossessionAbilities.register(ghoul, AbilityKey.ABILITY, 60, 16.0D, context -> {
+    LivingEntity target = context.target();
+    if (target == null) {
+        return false;
+    }
+    // The mob's own code now sees the target for two seconds.
+    RequiemApi.holdTarget(context.host(), target, 40);
+    // Every 10 ticks while the player stays in the body.
+    context.repeat(40, 10, elapsed -> target.isAlive(), () -> context.host().setGlowingTag(false));
+    context.later(20, () -> context.host().setGlowingTag(true));
+    return true;
+});
+```
+
+| Method | Use |
+| --- | --- |
+| `RequiemApi.holdTarget(host, target, ticks)` | Keep an AI target on a possessed body. A plain `setTarget` is rejected. Needed for delayed hits, gazes and breaths of modded mobs. |
+| `RequiemApi.provoke(host, target)` | Make a monster fight back against the body. |
+| `context.repeat(duration, interval, step, onEnd)`, `context.later(delay, action)` | Abilities that last longer than one key press. They stop when the player leaves the body. |
+| `RequiemApi.isHostOf(player, entity)` | Is this entity the player's body. Works on both sides. |
+| `RequiemApi.isFlying(player)` | Is the player flying in the body, for flight animations. |
+| `RequiemClientApi.getPossessedHost()` | Client only: the body of the local player, for rendering and hitboxes. |
 
 ## Queries and control
 

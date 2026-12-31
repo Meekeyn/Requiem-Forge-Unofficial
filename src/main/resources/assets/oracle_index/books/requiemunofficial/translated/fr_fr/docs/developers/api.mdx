@@ -6,7 +6,7 @@ related_items: []
 
 # API pour les addons
 
-Les addons peuvent interroger et contrôler les âmes, réagir à la possession et ajouter des capacités et des profils de déplacement aux mobs. L'API n'existe **que sur la branche NeoForge 1.21.1** (Java 21). La version Forge 1.20.1 n'a pas d'API.
+Les addons peuvent interroger et contrôler les âmes, réagir à la possession et ajouter des capacités et des profils de déplacement aux mobs. Les deux versions ont l'API. Les exemples de code de ces pages sont pour NeoForge 1.21.1 (Java 21). Sur Forge 1.20.1 (Java 17), les événements sont publiés sur `MinecraftForge.EVENT_BUS`, et `PossessionAttemptEvent#getPhase()` s'appelle `getAttemptPhase()`.
 
 Seules les classes de `ua.meekeyn.requiemunofficial.api` et `api.event` sont publiques. Tout le reste peut changer sans préavis.
 

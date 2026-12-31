@@ -6,7 +6,7 @@ related_items: []
 
 # Addon-API
 
-Addons können Seelen abfragen und steuern, auf Besessenheit reagieren sowie Fähigkeiten und Bewegungsprofile für Mobs hinzufügen. Die API gibt es **nur im Zweig NeoForge 1.21.1** (Java 21). Die Version für Forge 1.20.1 hat keine API.
+Addons können Seelen abfragen und steuern, auf Besessenheit reagieren sowie Fähigkeiten und Bewegungsprofile für Mobs hinzufügen. Beide Versionen haben die API. Die Codebeispiele auf diesen Seiten gelten für NeoForge 1.21.1 (Java 21). Unter Forge 1.20.1 (Java 17) werden Events über `MinecraftForge.EVENT_BUS` ausgelöst, und `PossessionAttemptEvent#getPhase()` heißt `getAttemptPhase()`.
 
 Nur die Klassen in `ua.meekeyn.requiemunofficial.api` und `api.event` sind öffentlich. Alles andere kann sich ohne Ankündigung ändern.
 

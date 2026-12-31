@@ -6,7 +6,7 @@ related_items: []
 
 # 애드온 API
 
-애드온은 영혼을 조회하고 제어하고, 빙의에 반응하며, 몹의 능력과 이동 특성을 추가할 수 있습니다. API는 **NeoForge 1.21.1 브랜치에만** 있습니다(Java 21). Forge 1.20.1 버전에는 API가 없습니다.
+애드온은 영혼을 조회하고 제어하고, 빙의에 반응하며, 몹의 능력과 이동 특성을 추가할 수 있습니다. 두 버전 모두 API가 있습니다. 이 문서들의 코드 예시는 NeoForge 1.21.1(Java 21) 기준입니다. Forge 1.20.1(Java 17)에서는 이벤트가 `MinecraftForge.EVENT_BUS`에 게시되며, `PossessionAttemptEvent#getPhase()`의 이름은 `getAttemptPhase()`입니다.
 
 `ua.meekeyn.requiemunofficial.api`와 `api.event`의 클래스만 공개 API입니다. 나머지는 예고 없이 바뀔 수 있습니다.
 

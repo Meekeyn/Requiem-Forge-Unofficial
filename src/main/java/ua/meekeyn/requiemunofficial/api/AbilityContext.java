@@ -1,8 +1,11 @@
 package ua.meekeyn.requiemunofficial.api;
 
+import java.util.function.IntPredicate;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
+import ua.meekeyn.requiemunofficial.common.possession.AbilityTasks;
 import ua.meekeyn.requiemunofficial.common.possession.PossessionAbilityManager;
 
 /**
@@ -28,5 +31,22 @@ public record AbilityContext(ServerPlayer player,
      */
     public boolean canAffect(LivingEntity entity) {
         return PossessionAbilityManager.canAffect(player, host, entity);
+    }
+
+    /**
+     * Runs {@code step} now and then every {@code interval} ticks until {@code duration} ticks pass, for abilities that
+     * last longer than one key press. Stops early if {@code step} returns {@code false}, or when the player leaves the
+     * body or the body dies.
+     *
+     * @param step  gets the ticks elapsed since the start
+     * @param onEnd runs exactly once however the task ends, or {@code null}: reset animations and flags here
+     */
+    public void repeat(int duration, int interval, IntPredicate step, @Nullable Runnable onEnd) {
+        AbilityTasks.whilePossessed(this, duration, interval, step::test, onEnd);
+    }
+
+    /** Runs {@code action} once after {@code delay} ticks if the player is still in the body. */
+    public void later(int delay, Runnable action) {
+        AbilityTasks.later(this, delay, action);
     }
 }

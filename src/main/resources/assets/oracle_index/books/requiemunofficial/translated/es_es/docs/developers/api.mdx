@@ -6,7 +6,7 @@ related_items: []
 
 # API para complementos
 
-Los complementos pueden consultar y controlar almas, reaccionar a la posesión y añadir habilidades y perfiles de movimiento a los mobs. La API existe **solo en la rama NeoForge 1.21.1** (Java 21). La versión para Forge 1.20.1 no tiene API.
+Los complementos pueden consultar y controlar almas, reaccionar a la posesión y añadir habilidades y perfiles de movimiento a los mobs. Ambas versiones tienen la API. Los ejemplos de código de estas páginas son para NeoForge 1.21.1 (Java 21). En Forge 1.20.1 (Java 17) los eventos se publican en `MinecraftForge.EVENT_BUS` y `PossessionAttemptEvent#getPhase()` se llama `getAttemptPhase()`.
 
 Solo las clases de `ua.meekeyn.requiemunofficial.api` y `api.event` son públicas. Todo lo demás puede cambiar sin previo aviso.
 
