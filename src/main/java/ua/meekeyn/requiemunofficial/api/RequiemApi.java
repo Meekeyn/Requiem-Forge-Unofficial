@@ -9,6 +9,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
+import ua.meekeyn.requiemunofficial.common.possession.PlayerBodyMovement;
+import ua.meekeyn.requiemunofficial.common.possession.PossessionAbilityManager;
 import ua.meekeyn.requiemunofficial.common.possession.PossessionManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulLifecycleManager;
 import ua.meekeyn.requiemunofficial.common.soul.SoulManager;
@@ -81,6 +83,60 @@ public final class RequiemApi {
     /** All free ghosts (see {@link #isGhost}) on the server, including those in creative or spectator mode. */
     public static List<ServerPlayer> getGhosts(MinecraftServer server) {
         return server.getPlayerList().getPlayers().stream().filter(RequiemApi::isGhost).toList();
+    }
+
+    /**
+     * Whether the entity is the body the player possesses. Works on both sides; on the client only for the local
+     * player. To get the body itself use {@link #getPossessedHost(ServerPlayer)} on the server and
+     * {@link ua.meekeyn.requiemunofficial.api.client.RequiemClientApi#getPossessedHost()} on the client.
+     */
+    public static boolean isHostOf(Player player, LivingEntity entity) {
+        return entity.getUUID().equals(SoulManager.getPossessedEntityId(player));
+    }
+
+    /**
+     * Whether the player is flying in a possessed body that can fly. Works on the server and for the local player on
+     * the client. A body that always flies (forced flight) does not set this; creative flight does not either.
+     */
+    public static boolean isFlying(Player player) {
+        return PlayerBodyMovement.isFlying(player);
+    }
+
+    /**
+     * Makes a possessed mob keep {@code target} as its AI target for {@code ticks}. The mod removes every other target
+     * of a possessed body, so a plain {@code Mob#setTarget} does not work. Use it for attacks that the mob's own code
+     * finishes later: a delayed melee hit, a gaze or a breath aimed at the target.
+     *
+     * @return {@code false} if the mob is not possessed or the possessor may not affect the target
+     * @throws IllegalArgumentException if {@code ticks} is not between 1 and 72000
+     */
+    public static boolean holdTarget(LivingEntity host, LivingEntity target, int ticks) {
+        if (ticks < 1 || ticks > 72000) {
+            throw new IllegalArgumentException("ticks must be between 1 and 72000: " + ticks);
+        }
+        ServerPlayer possessor = getPossessor(host);
+        if (possessor == null) {
+            return false;
+        }
+        requireServerThread(possessor);
+        if (target.level() != host.level() || !PossessionAbilityManager.canAffect(possessor, host, target)) {
+            return false;
+        }
+        PossessionManager.holdTarget(host, target, ticks);
+        return true;
+    }
+
+    /**
+     * Tells the mod that a possessed body attacked a monster, so that the monster fights back. Call it when your
+     * ability damages a mob through the mod's own code rather than as damage dealt by the body. Does nothing for
+     * entities that are not monsters or if the mob is not possessed.
+     */
+    public static void provoke(LivingEntity host, LivingEntity target) {
+        ServerPlayer possessor = getPossessor(host);
+        if (possessor != null) {
+            requireServerThread(possessor);
+            PossessionManager.markProvokedByPossessedHost(host, target);
+        }
     }
 
     /**

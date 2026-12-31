@@ -465,6 +465,38 @@ public final class RequiemApiGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "api_addon_helpers")
+    public static void addonHelpers(GameTestHelper helper) {
+        Fixture f = possess(helper, EntityType.VINDICATOR);
+        Mob target = target(helper, f);
+        helper.assertTrue(RequiemApi.isHostOf(f.player, f.host) && !RequiemApi.isHostOf(f.player, target),
+                "Only the host is the host");
+        helper.assertTrue(!RequiemApi.isFlying(f.player), "A vindicator does not fly");
+        f.host.setTarget(target);
+        helper.assertTrue(f.host.getTarget() == null, "A plain target must be rejected on a possessed body");
+        helper.assertTrue(RequiemApi.holdTarget(f.host, target, 20) && f.host.getTarget() == target,
+                "A held target must stay");
+        helper.assertTrue(!RequiemApi.holdTarget(target, f.host, 20), "A mob that is not possessed holds nothing");
+        helper.assertTrue(!RequiemApi.holdTarget(f.host, f.player, 20), "The possessor is never a target");
+
+        AtomicInteger steps = new AtomicInteger();
+        AtomicInteger ends = new AtomicInteger();
+        AtomicInteger delayed = new AtomicInteger();
+        PossessionAbilities.register(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.VINDICATOR), AbilityKey.ATTACK,
+                10, 5.0D, ctx -> {
+                    ctx.repeat(5, 1, elapsed -> steps.incrementAndGet() > 0, ends::incrementAndGet);
+                    ctx.later(3, delayed::incrementAndGet);
+                    return true;
+                });
+        press(f, PossessionActionPacket.Action.ATTACK);
+        helper.assertTrue(steps.get() == 1 && delayed.get() == 0, "The first step runs at once, the delayed one later");
+        helper.runAfterDelay(10, () -> {
+            helper.assertTrue(steps.get() == 5 && ends.get() == 1 && delayed.get() == 1,
+                    "Steps " + steps.get() + ", ends " + ends.get() + ", delayed " + delayed.get());
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", batch = "api_mobility")
     public static void mobilityProfiles(GameTestHelper helper) {
         PossessionMobility.registerProfile(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.ILLUSIONER),

@@ -114,6 +114,32 @@ public final class ExampleAddon {
 - Движение предсказывается клиентом, поэтому регистрируйте на обеих сторонах. Resolver вызывается несколько раз за тик: он должен быть быстрым, без побочных эффектов и использовать только синхронизированные данные.
 - Значения builder по умолчанию совпадают с датапаком. `Mode.AUTO` определяет этот один режим по классу и навигации сущности.
 
+## Долгие способности и цели
+
+```java
+PossessionAbilities.register(ghoul, AbilityKey.ABILITY, 60, 16.0D, context -> {
+    LivingEntity target = context.target();
+    if (target == null) {
+        return false;
+    }
+    // Теперь код самого моба две секунды видит эту цель.
+    RequiemApi.holdTarget(context.host(), target, 40);
+    // Каждые 10 тиков, пока игрок остаётся в теле.
+    context.repeat(40, 10, elapsed -> target.isAlive(), () -> context.host().setGlowingTag(false));
+    context.later(20, () -> context.host().setGlowingTag(true));
+    return true;
+});
+```
+
+| Метод | Зачем |
+| --- | --- |
+| `RequiemApi.holdTarget(host, target, ticks)` | Удержать цель ИИ у захваченного тела. Обычный `setTarget` отклоняется. Нужно для отложенных ударов, взглядов и дыхания мобов из модов. |
+| `RequiemApi.provoke(host, target)` | Заставить монстра дать телу отпор. |
+| `context.repeat(duration, interval, step, onEnd)`, `context.later(delay, action)` | Способности, которые длятся дольше одного нажатия. Прекращаются, когда игрок покидает тело. |
+| `RequiemApi.isHostOf(player, entity)` | Является ли сущность телом игрока. Работает на обеих сторонах. |
+| `RequiemApi.isFlying(player)` | Летит ли игрок в теле — для анимаций полёта. |
+| `RequiemClientApi.getPossessedHost()` | Только клиент: тело локального игрока, для отрисовки и хитбоксов. |
+
 ## Запросы и управление
 
 Методы запросов с `Player` работают и на клиенте, но только для локального игрока. `getPossessor` на клиенте возвращает `null`. `release`, `tryPossess` и `setSoulState` нужно вызывать в потоке сервера, иначе будет `IllegalStateException`.
